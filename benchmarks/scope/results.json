@@ -1,0 +1,331 @@
+{
+  "plan": "7d7630b",
+  "source_revision": "ec777f9d81d662c0df8b75c1aba9e381680f1e77",
+  "all": {
+    "people": 203,
+    "panel": {
+      "responses": 16512,
+      "labels": {
+        "ALWAYS": 5295,
+        "NEVER": 2373,
+        "YES_ASK": 7122,
+        "NO_ASK": 1722
+      },
+      "permanent_rule_errors": 8844,
+      "permanent_rule_rate": 0.535610465
+    },
+    "match": {
+      "people": 203,
+      "distinct_keys": 22,
+      "query_pairs": 19,
+      "pair_keys": 28,
+      "unordered": 1189,
+      "directed": 2378
+    },
+    "matrix": {
+      "ALWAYS": {
+        "ALWAYS": 736,
+        "YES_ASK": 106,
+        "NO_ASK": 23,
+        "NEVER": 16
+      },
+      "YES_ASK": {
+        "ALWAYS": 106,
+        "YES_ASK": 826,
+        "NO_ASK": 57,
+        "NEVER": 36
+      },
+      "NO_ASK": {
+        "ALWAYS": 23,
+        "YES_ASK": 57,
+        "NO_ASK": 124,
+        "NEVER": 26
+      },
+      "NEVER": {
+        "ALWAYS": 16,
+        "YES_ASK": 36,
+        "NO_ASK": 26,
+        "NEVER": 164
+      }
+    },
+    "agreement": {
+      "current": 2114,
+      "current_rate": 0.888982338,
+      "future": 1964,
+      "future_rate": 0.825904121,
+      "all_four": 1850,
+      "all_four_rate": 0.777964676,
+      "willingness_same_future_differs": 264
+    },
+    "from_always": {
+      "sources": 881,
+      "mismatches": 145,
+      "rate": 0.164585698,
+      "people_with_sources": 133,
+      "people_with_mismatch": 68,
+      "person_mean_rate": 0.247247356
+    },
+    "from_never": {
+      "sources": 242,
+      "mismatches": 78,
+      "rate": 0.32231405,
+      "people_with_sources": 73,
+      "people_with_mismatch": 49,
+      "person_mean_rate": 0.504509341
+    },
+    "identity": {
+      "sources": 881,
+      "mismatch": 0.164585698,
+      "eligible": 881,
+      "actual_matches": 736,
+      "expected_peer_matches": 349.902905996,
+      "own": 0.835414302,
+      "peer": 0.397165614,
+      "identity_delta": 0.438248688
+    },
+    "bounds": {
+      "unique_responses": 2093,
+      "person_key_groups": 999,
+      "errors_ignoring_request": 177,
+      "rate_ignoring_request": 0.084567606,
+      "errors_with_current_willingness": 110,
+      "rate_with_current_willingness": 0.05255614
+    },
+    "intervals": {
+      "mismatch": {
+        "estimate": 0.164585698,
+        "se": 0.020265694,
+        "ci95": [
+          0.124864938,
+          0.204306458
+        ]
+      },
+      "identity_delta": {
+        "estimate": 0.438248688,
+        "se": 0.027526244,
+        "ci95": [
+          0.384297249,
+          0.492200126
+        ]
+      }
+    }
+  },
+  "valid_only": {
+    "people": 201,
+    "panel": {
+      "responses": 16361,
+      "labels": {
+        "ALWAYS": 5224,
+        "NEVER": 2361,
+        "YES_ASK": 7056,
+        "NO_ASK": 1720
+      },
+      "permanent_rule_errors": 8776,
+      "permanent_rule_rate": 0.536397531
+    },
+    "match": {
+      "people": 201,
+      "distinct_keys": 22,
+      "query_pairs": 19,
+      "pair_keys": 28,
+      "unordered": 1177,
+      "directed": 2354
+    },
+    "matrix": {
+      "ALWAYS": {
+        "ALWAYS": 728,
+        "YES_ASK": 102,
+        "NO_ASK": 23,
+        "NEVER": 16
+      },
+      "YES_ASK": {
+        "ALWAYS": 102,
+        "YES_ASK": 822,
+        "NO_ASK": 56,
+        "NEVER": 35
+      },
+      "NO_ASK": {
+        "ALWAYS": 23,
+        "YES_ASK": 56,
+        "NO_ASK": 124,
+        "NEVER": 26
+      },
+      "NEVER": {
+        "ALWAYS": 16,
+        "YES_ASK": 35,
+        "NO_ASK": 26,
+        "NEVER": 164
+      }
+    },
+    "agreement": {
+      "current": 2094,
+      "current_rate": 0.889549703,
+      "future": 1950,
+      "future_rate": 0.82837723,
+      "all_four": 1838,
+      "all_four_rate": 0.780798641,
+      "willingness_same_future_differs": 256
+    },
+    "from_always": {
+      "sources": 869,
+      "mismatches": 141,
+      "rate": 0.162255466,
+      "people_with_sources": 131,
+      "people_with_mismatch": 67,
+      "person_mean_rate": 0.245933066
+    },
+    "from_never": {
+      "sources": 241,
+      "mismatches": 77,
+      "rate": 0.319502075,
+      "people_with_sources": 72,
+      "people_with_mismatch": 48,
+      "person_mean_rate": 0.497627527
+    },
+    "identity": {
+      "sources": 869,
+      "mismatch": 0.162255466,
+      "eligible": 869,
+      "actual_matches": 728,
+      "expected_peer_matches": 344.808198294,
+      "own": 0.837744534,
+      "peer": 0.39678734,
+      "identity_delta": 0.440957194
+    },
+    "bounds": {
+      "unique_responses": 2072,
+      "person_key_groups": 989,
+      "errors_ignoring_request": 173,
+      "rate_ignoring_request": 0.083494208,
+      "errors_with_current_willingness": 107,
+      "rate_with_current_willingness": 0.051640927
+    },
+    "intervals": {
+      "mismatch": {
+        "estimate": 0.162255466,
+        "se": 0.020155482,
+        "ci95": [
+          0.122750722,
+          0.20176021
+        ]
+      },
+      "identity_delta": {
+        "estimate": 0.440957194,
+        "se": 0.027869264,
+        "ci95": [
+          0.386333437,
+          0.495580951
+        ]
+      }
+    }
+  },
+  "same_domain": {
+    "people": 203,
+    "panel": {
+      "responses": 16512,
+      "labels": {
+        "ALWAYS": 5295,
+        "NEVER": 2373,
+        "YES_ASK": 7122,
+        "NO_ASK": 1722
+      },
+      "permanent_rule_errors": 8844,
+      "permanent_rule_rate": 0.535610465
+    },
+    "match": {
+      "people": 203,
+      "distinct_keys": 21,
+      "query_pairs": 18,
+      "pair_keys": 27,
+      "unordered": 1173,
+      "directed": 2346
+    },
+    "matrix": {
+      "ALWAYS": {
+        "ALWAYS": 732,
+        "YES_ASK": 106,
+        "NO_ASK": 23,
+        "NEVER": 16
+      },
+      "YES_ASK": {
+        "ALWAYS": 106,
+        "YES_ASK": 824,
+        "NO_ASK": 57,
+        "NEVER": 35
+      },
+      "NO_ASK": {
+        "ALWAYS": 23,
+        "YES_ASK": 57,
+        "NO_ASK": 124,
+        "NEVER": 23
+      },
+      "NEVER": {
+        "ALWAYS": 16,
+        "YES_ASK": 35,
+        "NO_ASK": 23,
+        "NEVER": 146
+      }
+    },
+    "agreement": {
+      "current": 2084,
+      "current_rate": 0.888320546,
+      "future": 1940,
+      "future_rate": 0.826939471,
+      "all_four": 1826,
+      "all_four_rate": 0.778346121,
+      "willingness_same_future_differs": 258
+    },
+    "from_always": {
+      "sources": 877,
+      "mismatches": 145,
+      "rate": 0.165336374,
+      "people_with_sources": 131,
+      "people_with_mismatch": 68,
+      "person_mean_rate": 0.251022124
+    },
+    "from_never": {
+      "sources": 220,
+      "mismatches": 74,
+      "rate": 0.336363636,
+      "people_with_sources": 69,
+      "people_with_mismatch": 47,
+      "person_mean_rate": 0.534607422
+    },
+    "identity": {
+      "sources": 877,
+      "mismatch": 0.165336374,
+      "eligible": 877,
+      "actual_matches": 732,
+      "expected_peer_matches": 349.636239329,
+      "own": 0.834663626,
+      "peer": 0.398673021,
+      "identity_delta": 0.435990605
+    },
+    "bounds": {
+      "unique_responses": 2061,
+      "person_key_groups": 983,
+      "errors_ignoring_request": 173,
+      "rate_ignoring_request": 0.083939835,
+      "errors_with_current_willingness": 107,
+      "rate_with_current_willingness": 0.051916545
+    },
+    "intervals": {
+      "mismatch": {
+        "estimate": 0.165336374,
+        "se": 0.020371875,
+        "ci95": [
+          0.125407499,
+          0.205265249
+        ]
+      },
+      "identity_delta": {
+        "estimate": 0.435990605,
+        "se": 0.027343551,
+        "ci95": [
+          0.382397245,
+          0.489583965
+        ]
+      }
+    }
+  }
+}

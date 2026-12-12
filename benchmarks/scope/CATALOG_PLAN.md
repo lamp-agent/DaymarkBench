@@ -1,0 +1,7 @@
+# Sensitivity to extra data in the vignettes
+
+The [original study, section IV-A](https://arxiv.org/html/2511.17959v1#S4) sometimes presented unnecessary data types. Our first [comparison](PLAN.md) included all responses and found 145 mismatches out of 881 directed comparisons starting at ALWAYS. We inspected the catalog fields and coverage of the stricter match below before computing any label comparisons on this subset.
+
+Restrict to **whole vignettes** with at least one recorded answer. For each of the catalog's recipients (tool1, tool2 and the assistant identified as mira), collect the descriptions of all responses for that recipient in original JSON order. Split each original key only at the first comma. Preserve embedded commas, spelling, case and spaces. Require exact equality between those descriptions joined by comma-space and the corresponding regular data_tool1, data_tool2 or data_MIRA string. All recorded recipients must be accounted for. Do not use a substring or attempt to parse individual names out of a comma-separated catalog field.
+
+Keep only pairs for which both complete vignettes pass. This left 583 unordered pairs from 178 people on the structural check. Apply the same full-label summaries, participant deletion and matched-peer contrast. Report the numbers of included vignettes, people, matched keys and comparisons. All original counts remain public. String or ordering differences may remove some ordinary cases. This filter does not recover the experiment's random assignment or estimate an effect of removing extra data.
