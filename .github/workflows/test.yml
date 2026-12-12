@@ -31,6 +31,8 @@ jobs:
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
       - run: python -m benchmarks.recheck.viewer --out runs/review.html
       - run: python -m benchmarks.digest --verify
+      - run: python -m benchmarks.digest.models --verify
+      - run: python -m benchmarks.digest.model_viewer --out runs/digest-models.html
       - run: python -m benchmarks.digest.viewer --out runs/digest.html
       - run: python -m benchmarks.digest.evaluate --agent examples.digest:choose --cap 2 --out runs/policy.json
       - run: python -m benchmarks.digest.evaluate --verify runs/policy.json

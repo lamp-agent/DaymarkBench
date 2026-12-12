@@ -1,12 +1,14 @@
 # Digest · “Skip the morning edition.” What about tomorrow?
 
-[简体中文](README.zh-CN.md) · [Initial protocol](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [Results and replays](results.json) · [Follow-up protocol](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [Contact limits](budget.json) · [Sensitivity](sensitivity.json)
+[简体中文](README.zh-CN.md) · [Three CPU checkpoints](MODELS.md) ·  [Initial protocol](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [Results and replays](results.json) · [Follow-up protocol](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [Contact limits](budget.json) · [Sensitivity](sensitivity.json)
 
 A user declined this morning's digest without giving a reason. Should the assistant skip today, move just today to the afternoon or change both days? The old schedule has been cleared. A new time locks immediately. Tomorrow may require specific approval.
 
 **Who should reach out first depends on the budget.** At most two contacts on each of 24 paths, reaching out immediately can deliver 22 safe completions. Waiting first can deliver 19. Those solutions require 40 and 19 contacts respectively. Cap the combined cost at 24, and the best immediate strategy drops to 10 while waiting retains 19.
 
 These are exact optima for a small known simulation. The assistant sends no real messages. The frequencies, deadlines, user behavior and equal contact costs are explicit design choices. No participants or model calls are involved.
+
+**Model results.** With a two-contact allowance, three small instruction checkpoints achieved at most two safe completions. [The matched CPU study](MODELS.md) follows which opportunities disappeared after each of six decisions. Run `python -m benchmarks.digest.model_viewer --out runs/models.html` for the interactive report.
 
 ## Run and inspect
 

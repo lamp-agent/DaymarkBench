@@ -42,6 +42,8 @@ The following artifacts address specific gaps in the original comparison. Their 
 
 [Digest](../benchmarks/digest/README.md) joins two deadlines, partial feedback, expiring authority and an exact limit on contacts. At two contacts per path, first contacting the user can complete 22/24 paths with 40 contacts. Waiting can complete 19 with 19 contacts. After that analysis we [fixed a combined budget comparison](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md). Immediate contact first wins at 36 total contacts among deterministic policies. The [sensitivity calculations](../benchmarks/digest/sensitivity.json) distinguish a hard cap from a limit on expected spending. These results assume a known finite population, constant delays per case and accurate replies.
 
+The [matched Digest model study](../benchmarks/digest/MODELS.md) uses two SmolLM2 checkpoints and Qwen2.5 0.5B under the same next-token scoring rule. The experiment archives logits and recomputes optimal continuations after locking each prefix. The highest score was 2/24 against an attainable 22/24. The floor effect limits model discrimination. These are original project runs on public cases, and independent replication remains open.
+
 ## What would support stronger claims
 
 Two offline studies now test parts of this agenda with observed survey answers. [Recheck](../benchmarks/recheck/README.md) lets the assistant decide which recorded retest answer to reveal next, including the option to branch on prior feedback. [Scope](../benchmarks/scope/README.md) matches responses to distinct requests for the same recipient and data description in [Wu et al.](https://arxiv.org/abs/2511.17959). Neither dataset records people working with a Daymark agent.

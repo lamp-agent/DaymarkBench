@@ -1,12 +1,14 @@
 # Digest · “今天早上的推送不要了。”然后呢？
 
-[English](README.md) · [首轮方案](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [完整结果](results.json) · [总预算方案](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [总预算结果](budget.json) · [补充分析](sensitivity.json)
+[English](README.md) · [三款模型实测](MODELS.zh-CN.md) · [首轮方案](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [完整结果](results.json) · [总预算方案](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [总预算结果](budget.json) · [补充分析](sensitivity.json)
 
 这句话可能意味着今天停发，也可能是今天改到下午，或者今明两天都改到下午。助手还有机会再问，但答案可能来得晚，明天也可能需要逐次审批。原来的安排已经清空，新的时间一旦确定就不能改。怎样才能既照顾两天的偏好，又少打扰用户？
 
 **答案取决于怎样限制打扰。** 假设每条路径最多联系两次。在 24 条模拟路径上，立即联系最多完成 22 条，先等一步最多完成 19 条。前者共要联系 40 次，后者只需 19 次。如果 24 条路径合计只准联系 24 次，立即联系最多完成 10 条，先等一步仍能完成 19 条。
 
 这些是已知有限模型中的精确上限。它们来自穷举和动态规划，无法据此判断真实用户希望被打扰几次。所有动作都在本地模拟。
+
+**模型实际表现如何？** 给每条路径两次联系机会，三款小型指令模型最多合规完成 2 条。[模型研究](MODELS.zh-CN.md)逐步复算每个动作之后还可能成功多少次。运行 `python -m benchmarks.digest.model_viewer --out runs/models.html` 可查看交互报告。
 
 ## 自己试一遍
 

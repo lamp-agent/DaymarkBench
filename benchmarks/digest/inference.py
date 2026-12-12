@@ -135,9 +135,10 @@ def verify(archive):
     return rebuilt
 
 
-def run_cpu(tag, root, cache, out):
-    ensure(not out.exists(), "choose a new output file")
+def backend(tag, root, cache):
+    """Build a verified, resumable scorer shared by the two CPU experiments."""
     score, meta = cpu.load(tag, root)
+    _model(tag, meta)
     directory = cache / digest(["bound-record", VERSION, tag, meta])
     count = 0
 
@@ -160,6 +161,12 @@ def run_cpu(tag, root, cache, out):
             print(f"{tag}: {count} new forward passes", flush=True)
         return record
 
+    return meta, get
+
+
+def run_cpu(tag, root, cache, out):
+    ensure(not out.exists(), "choose a new output file")
+    meta, get = backend(tag, root, cache)
     result = verify(collect(tag, meta, get))
     write_new(out, result)
     return result
