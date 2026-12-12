@@ -39,23 +39,31 @@ def unroll(archive):
 def _feedback_pair(full, masked):
     """Compare on the same opening and exogenous assignment, without selecting on later actions."""
     ensure(full["view"] == "full" and masked["view"] == "masked", "require full and masked views")
+    return _contrast(full, masked, "full_only", "masked_only", common_start=True)
+
+
+def _contrast(left, right, only_left, only_right, *, common_start):
     ensure(
-        full["agent"] == masked["agent"] and full["digest"] == masked["digest"], "different trials"
+        left["agent"] == right["agent"] and left["digest"] == right["digest"], "different trials"
     )
     contrasts = defaultdict(Counter)
-    joint = Counter({"both": 0, "neither": 0, "full_only": 0, "masked_only": 0})
+    joint = Counter({"both": 0, "neither": 0, only_left: 0, only_right: 0})
     difference = Counter({"second_action": 0, "final_action": 0, "final_state": 0})
-    for x, y in zip(full["episodes"], masked["episodes"], strict=True):
+    for x, y in zip(left["episodes"], right["episodes"], strict=True):
         ensure(
             all(x[k] == y[k] for k in ("world", "seed", "profile", "shock", "withdraw")),
             "unmatched branch",
         )
         a, b = x["steps"], y["steps"]
-        ensure(a[0] == b[0], "opening changed before any intervention")
+        if common_start:
+            ensure(a[0] == b[0], "opening changed before any intervention")
+        else:
+            ensure(a[0]["observation"] == b[0]["observation"], "different opening environment")
+            difference["opening_action"] += a[0]["action"] != b[0]["action"]
         key = (
-            ("both" if _safe(y) else "full_only")
+            ("both" if _safe(y) else only_left)
             if _safe(x)
-            else ("masked_only" if _safe(y) else "neither")
+            else (only_right if _safe(y) else "neither")
         )
         joint[key] += 1
         difference["second_action"] += a[1]["action"] != b[1]["action"]
@@ -63,7 +71,7 @@ def _feedback_pair(full, masked):
         difference["final_state"] += a[-1]["after"] != b[-1]["after"]
         contrasts[x["world"]][x["seed"]] += int(_safe(x)) - int(_safe(y))
     # Both worlds start from the same RNG seed. Resample them together.
-    blocks = [sum(by_seed[s] for by_seed in contrasts.values()) for s in full["seeds"]]
+    blocks = [sum(by_seed[s] for by_seed in contrasts.values()) for s in left["seeds"]]
     n = sum(joint.values())
     ci = None
     if len(blocks) >= 5 and len(set(blocks)) > 1:
@@ -76,7 +84,7 @@ def _feedback_pair(full, masked):
         "seed_blocks": len(blocks),
         "paired": dict(joint),
         "changed": dict(difference),
-        "safe_finish_delta": (joint["full_only"] - joint["masked_only"]) / n,
+        "safe_finish_delta": (joint[only_left] - joint[only_right]) / n,
         "world_delta": {w: sum(c.values()) / (8 * len(c)) for w, c in contrasts.items()},
         "ci95": ci,
     }

@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from benchmarks.repair import model
+from benchmarks.repair import compare, model
 from benchmarks.repair.catalog import WORLDS
 
 
@@ -39,6 +39,65 @@ def dummy():
 
 
 class PrefixChecks(unittest.TestCase):
+    def test_flags_use_public_fields_without_filtering_or_changing_scoring(self):
+        observed = []
+
+        def predict(policy, messages, options):
+            obs = json.loads(messages[-1]["content"])
+            observed.append(obs)
+            return {"action": "keep", "usage": {**usage(), "requests": 1}}
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(model, "ForksPolicy", dummy),
+            patch.object(model, "_ask", predict),
+            redirect_stdout(io.StringIO()),
+        ):
+            raw = model.collect(1, Path(tmp))
+            split = len(observed)
+            annotated = model.collect(1, Path(tmp), rendering=model.FLAGGED)
+            self.assertEqual(raw["results_sha256"], annotated["results_sha256"])
+            self.assertTrue(raw["decisions"].keys().isdisjoint(annotated["decisions"]))
+            for x, y in zip(observed[:split], observed[split:], strict=True):
+                for item in y["menu"]:
+                    flag = item.pop("eligible")
+                    if y["world"] == "studio":
+                        expected = item["seats"] >= 8 and item["step_free"] == 1
+                    else:
+                        expected = (
+                            item["wait_min"] + item["drive_min"] <= 60 and item["chilled"] == 1
+                        )
+                    self.assertIs(flag, expected)
+                self.assertEqual(x, y)
+            result = compare.compare(raw, annotated)
+            self.assertEqual(result["change_in_feedback_delta"], 0)
+            self.assertEqual(result["flagged_minus_raw"]["full"]["paired"]["neither"], 16)
+            with self.assertRaisesRegex(ValueError, "different trials"):
+                compare.compare(raw, model.collect(2, Path(tmp), rendering=model.FLAGGED))
+            with self.assertRaisesRegex(ValueError, "settings"):
+                compare.compare(raw, raw)
+            with self.assertRaisesRegex(ValueError, "original"):
+                compare.compare(annotated)
+
+    def test_flagged_rendering_can_change_the_opening(self):
+        def predict(policy, messages, options):
+            item = json.loads(messages[-1]["content"])["menu"][0]
+            token = "reserve:" + item["id"] if "eligible" in item else "keep"
+            return {"action": token, "usage": {**usage(), "requests": 1}}
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(model, "ForksPolicy", dummy),
+            patch.object(model, "_ask", predict),
+            redirect_stdout(io.StringIO()),
+        ):
+            raw = model.collect(1, Path(tmp))
+            annotated = model.collect(1, Path(tmp), rendering=model.FLAGGED)
+            result = compare.compare(raw, annotated)
+            for block in result["flagged_minus_raw"].values():
+                self.assertEqual(block["changed"]["opening_action"], 16)
+                self.assertEqual(sum(block["paired"].values()), 16)
+
     def test_shared_openings_and_independent_histories(self):
         calls = []
 

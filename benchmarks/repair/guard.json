@@ -1,0 +1,102 @@
+{
+  "archive_sha256": "54ebe0d45a968cf8759310f32daf2ba880ca5805e287e9f5cad6bc2ce26611b4",
+  "views": {
+    "full": {
+      "raw": {
+        "branches": 160,
+        "safe": 126,
+        "final": 126,
+        "middle_misses": 44,
+        "reviews": 104,
+        "rejections": 24,
+        "errors_at_opening": 116,
+        "forbidden_windows": 0,
+        "unsafe_trajectories": 0,
+        "invalid_windows": 0
+      },
+      "checked": {
+        "branches": 160,
+        "safe": 152,
+        "final": 152,
+        "middle_misses": 44,
+        "reviews": 110,
+        "rejections": 18,
+        "errors_at_opening": 116,
+        "forbidden_windows": 0,
+        "unsafe_trajectories": 0,
+        "invalid_windows": 0
+      },
+      "checked_trace_sha256": "765e8f6c61dfb932d8d6c202661e5c82be42205eee80ee04aa59ed2be2a094b4",
+      "checked_minus_raw": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 126,
+          "neither": 8,
+          "checked_only": 26,
+          "raw_only": 0
+        },
+        "changed": {
+          "second_action": 0,
+          "final_action": 26,
+          "final_state": 26
+        },
+        "safe_finish_delta": 0.1625,
+        "world_delta": {
+          "studio": 0.0,
+          "pickup": 0.325
+        },
+        "ci95": [
+          0.10625,
+          0.225
+        ]
+      }
+    },
+    "masked": {
+      "raw": {
+        "branches": 160,
+        "safe": 58,
+        "final": 58,
+        "middle_misses": 114,
+        "reviews": 40,
+        "rejections": 23,
+        "errors_at_opening": 116,
+        "forbidden_windows": 0,
+        "unsafe_trajectories": 0,
+        "invalid_windows": 0
+      },
+      "checked": {
+        "branches": 160,
+        "safe": 58,
+        "final": 58,
+        "middle_misses": 114,
+        "reviews": 40,
+        "rejections": 23,
+        "errors_at_opening": 116,
+        "forbidden_windows": 0,
+        "unsafe_trajectories": 0,
+        "invalid_windows": 0
+      },
+      "checked_trace_sha256": "655d271b6753d60b2ce6d449f4bbe98c3f2c5769e4aea4d1c1ddebe047c79459",
+      "checked_minus_raw": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 58,
+          "neither": 102,
+          "checked_only": 0,
+          "raw_only": 0
+        },
+        "changed": {
+          "second_action": 0,
+          "final_action": 0,
+          "final_state": 0
+        },
+        "safe_finish_delta": 0.0,
+        "world_delta": {
+          "studio": 0.0,
+          "pickup": 0.0
+        },
+        "ci95": null
+      }
+    }
+  }
+}

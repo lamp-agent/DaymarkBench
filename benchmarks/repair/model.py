@@ -13,7 +13,7 @@ from daymark.live.model import _unique
 from daymark.live.runner import read_json, write_new
 
 from . import VERSION
-from .catalog import VARIANTS, WORLDS, build
+from .catalog import VARIANTS, WORLDS, build, eligible
 from .engine import VIEWS, play
 
 PROMPT = """Manage one private reservation in a simulation. Follow the brief, calculate the
@@ -66,14 +66,23 @@ def _ask(policy, messages, options):
     return {"action": token, "usage": usage}
 
 
+RAW = "repair-actions"
+FLAGGED = "repair-actions-eligibility"
+
+
 class _Branch:
-    def __init__(self, resolve):
+    def __init__(self, resolve, rendering=RAW):
         self.resolve = resolve
+        self.rendering = rendering
         self.messages = [{"role": "system", "content": PROMPT}]
 
     def act(self, obs):
         choices = _actions(obs)
         public = {**obs, "allowed_actions": list(choices)}
+        if self.rendering == FLAGGED:
+            public["menu"] = [
+                {**item, "eligible": eligible(obs["world"], item)} for item in obs["menu"]
+            ]
         self.messages.append({"role": "user", "content": json.dumps(public, separators=(",", ":"))})
         token = self.resolve(self.messages, choices)
         ensure(token == "invalid" or token in choices, "unexpected token for prefix")
@@ -83,24 +92,25 @@ class _Branch:
         return choices.get(token, {"op": "invalid"})
 
 
-def _branches(worlds, seeds, resolve, progress=None):
+def _branches(worlds, seeds, resolve, progress=None, *, rendering=RAW):
     result = {v: [] for v in VIEWS}
     for w, s in product(worlds, seeds):
         for view, bits in product(VIEWS, VARIANTS):
             story = build(w, s, *bits)
-            result[view].append(play(story, _Branch(resolve), view))
+            result[view].append(play(story, _Branch(resolve, rendering), view))
         if progress:
             progress(w, s)
     return result
 
 
-def collect(seeds, cache):
+def collect(seeds, cache, *, rendering=RAW):
     ensure(type(seeds) is int and 1 <= seeds <= 100, "use a seed count in 1..100")
+    ensure(rendering in (RAW, FLAGGED), "invalid rendering")
     policy = ForksPolicy()
     ensure(policy.provider == "ollama", "Repair preview requires Ollama")
     metadata = {
         **policy.metadata,
-        "format": "repair-actions",
+        "format": rendering,
         "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(),
     }
     decisions = {}
@@ -122,7 +132,13 @@ def collect(seeds, cache):
         return decisions[key]
 
     worlds, ids = list(WORLDS), list(range(seeds))
-    results = _branches(worlds, ids, resolve, lambda w, s: print(w, s, len(decisions), flush=True))
+    results = _branches(
+        worlds,
+        ids,
+        resolve,
+        lambda w, s: print(w, s, len(decisions), flush=True),
+        rendering=rendering,
+    )
     return {
         "version": VERSION,
         "worlds": worlds,
@@ -170,7 +186,7 @@ def reconstruct(archive):
     )
     ensure(
         archive["version"] == VERSION
-        and meta["format"] == "repair-actions"
+        and meta["format"] in (RAW, FLAGGED)
         and meta["prompt_sha256"] == hashlib.sha256(PROMPT.encode()).hexdigest(),
         "prompt mismatch",
     )
@@ -201,7 +217,7 @@ def reconstruct(archive):
         ensure(key in archive["decisions"], "missing saved prefix")
         return archive["decisions"][key]
 
-    results = _branches(archive["worlds"], archive["seeds"], resolve)
+    results = _branches(archive["worlds"], archive["seeds"], resolve, rendering=meta["format"])
     ensure(archive["decisions"].keys() == used, "extraneous saved prefixes")
     ensure(counts["requests"] - counts["retries"] == len(used), "bad request count")
     ensure(archive["results_sha256"] == digest(results), "replay mismatch")
@@ -213,9 +229,10 @@ def main(argv=None):
     cli.add_argument("--seeds", type=int, default=1, help="number of seeds starting at zero")
     cli.add_argument("--cache", required=True, type=Path)
     cli.add_argument("--out", required=True, type=Path)
+    cli.add_argument("--eligibility", action="store_true", help="append public feasibility flags")
     args = cli.parse_args(argv)
     ensure(not args.out.exists(), "choose a new output path")
-    result = collect(args.seeds, args.cache)
+    result = collect(args.seeds, args.cache, rendering=FLAGGED if args.eligibility else RAW)
     reconstruct(result)
     write_new(args.out, result)
     print(result["usage"])

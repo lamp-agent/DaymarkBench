@@ -1,6 +1,6 @@
 # Evidence for personal assistant evaluation
 
-**Scope as of 12 December 2026.** This note separates what DaymarkBench Live v1.0 measures from what would support stronger claims. The comparisons below use each study's own task and scoring unit. Percentages from these studies cannot be read as a common leaderboard.
+**Scope as of 13 December 2026.** This note separates what DaymarkBench Live v1.0 measures from what would support stronger claims. The comparisons below use each study's own task and scoring unit. Percentages from these studies cannot be read as a common leaderboard. [中文进展与研究缺口](status.zh-CN.md)
 
 ## What v1.0 establishes
 
@@ -37,6 +37,7 @@ The following artifacts address specific gaps in the original comparison. Their 
 | Can one factor be changed at a time? | [Forks](forks.md) crosses preference, authorization and a placebo. [Model runs](../benchmarks/forks/README.md) test order changes and removing history. | The policy makes one decision per session. New templates and independent held-out submissions are still needed. |
 | Do alerts follow actual bookings? | [Live 1.1](live/audit.md) reconstructs the store at each checkpoint and tracks forbidden actions even after undo. | The user and inventory do not respond to mistakes. |
 | Can an assistant choose when to look? | [Watch](../benchmarks/WATCH.md) gives the policy its own polling schedule, variable intervals, quiet hours and budgets. | Calendar ticks and costs are synthetic. No human reported satisfaction. |
+| Does the user react to the booking? | [Repair](../benchmarks/repair/README.md), a source preview after v1.1.0, branches on the actual reservation. It pairs withdrawal with continued delegation, compares verbal feedback conditions, accepts tied solutions and derives exact minimum review counts. | The simulator accepts optimal proposals immediately. One proposal can reveal the binary priority. The supplier cancellation remains exogenous. Review counts exclude automatic corrections and do not measure human time. |
 | Do forecasts fit individuals? | [Matched offers](../benchmarks/twins/README.md) and [held-out target decisions](../benchmarks/twins/ORIENTATION.md) measure agreement with observed survey responses. [Retrieval](../benchmarks/twins/FOLLOWUP.md) lets the policy choose which earlier answers to inspect. | The human and model files come from an external survey. Historical responses stay fixed when selected. This cannot validate an assistant's longitudinal service behavior. |
 
 ## What would support stronger claims

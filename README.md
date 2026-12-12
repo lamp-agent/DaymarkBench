@@ -14,8 +14,11 @@ DaymarkBench is an open evaluation suite for personal AI agents. It tests decisi
 | [Live](docs/live/audit.md) | Same incoming events over 90 simulated days | Can the agent handle the situation it actually created while meeting the original goal? |
 | [Watch](benchmarks/WATCH.md) | Same stream of silent events | Which monitoring policy helps at 12, 24 or 48 checks per day? |
 | [Human choices](benchmarks/twins/README.md) | Same product at exactly the same price | What happens when forecasts are exchanged between real survey participants? |
+| [Repair · research preview](benchmarks/repair/README.md) | Same opening, then user feedback and possible cancellation | Can the assistant correct a mistake after the user takes back control? How many proposals must the user review? |
 
-Keep the results separate. Only Live executes persistent service writes. Forks and Watch are also synthetic. The respondent study reanalyzes public data from [Twin-2K-500](https://arxiv.org/abs/2505.17479) and evaluates budgeted retrieval of earlier answers. No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
+Keep the results separate. Live executes persistent service writes across simulated days. Repair carries one reservation through three decisions. Forks and Watch are also synthetic. The respondent study reanalyzes public data from [Twin-2K-500](https://arxiv.org/abs/2505.17479) and evaluates budgeted retrieval of earlier answers. No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
+
+**After permission changed**, replaying a local model's actions from the matching still-authorized cases got the final booking right 62 times in 80 trials. Only 16 also respected the user's authority. When the model could respond to the withdrawal, 64 finished correctly without overstepping. [Reproduce Repair](benchmarks/repair/README.md) from a source checkout with `python -m benchmarks.repair study --verify`. The preview was added after v1.1.0.
 
 ## A day in Live
 

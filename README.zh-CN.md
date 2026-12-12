@@ -14,8 +14,11 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Live · 持续执行](docs/live/audit.md) | 90 个模拟日的外部事件 | 如果之前订错了车次，现在该提醒吗？最初的委托完成了吗？ |
 | [Watch · 主动监测](benchmarks/WATCH.md) | 相同的后台事件流 | 每天只能检查 12、24 或 48 次时，哪种策略更合适？ |
 | [真人选择对照](benchmarks/twins/README.md) | 同一商品、同一报价 | 把给本人的预测换成给另一个人的预测，准确率会下降多少？ |
+| [Repair · 纠错研究预览](benchmarks/repair/README.zh-CN.md) | 同样的开局、不同的后续反馈和突发变化 | 用户收回授权后还能修正预订吗？用户至少得审核多少次？ |
 
-这几项结果应分别看。前三项使用合成情景，只有 Live 执行持续生效的服务写入。真人部分使用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 公开问卷，另测有限预算下如何查阅历史。尚未测量真实用户长期使用助理时节省的时间。[查看证据与研究缺口](docs/evidence.md)。
+这几项结果应分别看。Live 在多个模拟日保留服务写入，Repair 让同一份预约经历三次决策。Forks 和 Watch 也使用合成情景。真人部分使用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 公开问卷，另测有限预算下如何查阅历史。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
+
+**用户收回权限后**，照搬模型未被撤权时的动作，仍能订对 62/80 次，但只有 16 次既订对又全程合规。模型看到撤权消息并重新决策时，64 次既订对又全程合规。[Repair](benchmarks/repair/README.zh-CN.md) 在 v1.1.0 发布后加入，可在主分支源码目录运行 `python -m benchmarks.repair study --verify` 离线复核。
 
 ## Live 里的一天
 
