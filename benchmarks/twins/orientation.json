@@ -1,0 +1,182 @@
+{
+  "plan_commit": "60faad3",
+  "people": 2058,
+  "tolerance": 1e-09,
+  "overall": {
+    "rows": 82320,
+    "rectangles": 56647,
+    "represented": 2053,
+    "forecasts": {
+      "additive": {
+        "orientation": {
+          "estimate": 0.5,
+          "se": 0.0,
+          "ci95": [
+            0.5,
+            0.5
+          ]
+        },
+        "wins": 0,
+        "ties": 56647,
+        "losses": 0,
+        "row_correct": 63048,
+        "accuracy": 0.765889213,
+        "all_correct": 0,
+        "all_reversed": 0
+      },
+      "specific": {
+        "orientation": {
+          "estimate": 0.593994386,
+          "se": 0.005772537,
+          "ci95": [
+            0.582680213,
+            0.605308559
+          ]
+        },
+        "wins": 33648,
+        "ties": 0,
+        "losses": 22999,
+        "row_correct": 63234,
+        "accuracy": 0.768148688,
+        "all_correct": 93,
+        "all_reversed": 25
+      },
+      "earlier_response": {
+        "orientation": {
+          "estimate": 0.833265663,
+          "se": 0.004387423,
+          "ci95": [
+            0.824666314,
+            0.841865011
+          ]
+        },
+        "wins": 40444,
+        "ties": 13516,
+        "losses": 2687,
+        "row_correct": 69059,
+        "accuracy": 0.838909135,
+        "all_correct": 15597,
+        "all_reversed": 160
+      }
+    }
+  },
+  "target_half": {
+    "0": {
+      "rows": 41160,
+      "rectangles": 28846,
+      "represented": 2040,
+      "forecasts": {
+        "additive": {
+          "orientation": {
+            "estimate": 0.5,
+            "se": 0.0,
+            "ci95": [
+              0.5,
+              0.5
+            ]
+          },
+          "wins": 0,
+          "ties": 28846,
+          "losses": 0,
+          "row_correct": 31493,
+          "accuracy": 0.765136054,
+          "all_correct": 0,
+          "all_reversed": 0
+        },
+        "specific": {
+          "orientation": {
+            "estimate": 0.586493795,
+            "se": 0.007451939,
+            "ci95": [
+              0.571887994,
+              0.601099595
+            ]
+          },
+          "wins": 16918,
+          "ties": 0,
+          "losses": 11928,
+          "row_correct": 31594,
+          "accuracy": 0.767589893,
+          "all_correct": 42,
+          "all_reversed": 15
+        },
+        "earlier_response": {
+          "orientation": {
+            "estimate": 0.837897802,
+            "se": 0.005342763,
+            "ci95": [
+              0.827425987,
+              0.848369617
+            ]
+          },
+          "wins": 20803,
+          "ties": 6734,
+          "losses": 1309,
+          "row_correct": 34611,
+          "accuracy": 0.840889213,
+          "all_correct": 8085,
+          "all_reversed": 74
+        }
+      }
+    },
+    "1": {
+      "rows": 41160,
+      "rectangles": 27801,
+      "represented": 2035,
+      "forecasts": {
+        "additive": {
+          "orientation": {
+            "estimate": 0.5,
+            "se": 0.0,
+            "ci95": [
+              0.5,
+              0.5
+            ]
+          },
+          "wins": 0,
+          "ties": 27801,
+          "losses": 0,
+          "row_correct": 31555,
+          "accuracy": 0.766642371,
+          "all_correct": 0,
+          "all_reversed": 0
+        },
+        "specific": {
+          "orientation": {
+            "estimate": 0.601776914,
+            "se": 0.007680071,
+            "ci95": [
+              0.586723976,
+              0.616829853
+            ]
+          },
+          "wins": 16730,
+          "ties": 0,
+          "losses": 11071,
+          "row_correct": 31640,
+          "accuracy": 0.768707483,
+          "all_correct": 51,
+          "all_reversed": 10
+        },
+        "earlier_response": {
+          "orientation": {
+            "estimate": 0.828459408,
+            "se": 0.005548061,
+            "ci95": [
+              0.817585208,
+              0.839333608
+            ]
+          },
+          "wins": 19641,
+          "ties": 6782,
+          "losses": 1378,
+          "row_correct": 34448,
+          "accuracy": 0.836929057,
+          "all_correct": 7512,
+          "all_reversed": 86
+        }
+      }
+    }
+  },
+  "positive_by_plan": true
+}

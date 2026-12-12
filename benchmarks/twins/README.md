@@ -19,10 +19,11 @@ Four prediction columns come from the authors' **released, imputed** simulation 
 
 Using the text persona in place of demographics with GPT-4.1 mini changes accuracy by **+8.03 points**. With forecasts reassigned within the offer the difference is still **+7.47 points**. The paired difference between the two gains is **+0.57 points** [0.17, 0.96]. This decomposition describes these files. It cannot isolate a causal effect of the representation or the reason a model chose an answer.
 
-Two follow-up questions put the distinction under pressure.
+Three follow-up questions put the distinction under pressure.
 
 * [Does a short history help?](MEMORY.md) A small logistic model sees up to 39 earlier choices on **other** products. Within a fixed training fold, the offer-only version scores 73.33% and gets exactly zero benefit from assigning its predictions to the right person. This study gives the estimator additional in-domain evidence.
 * [Can it predict a reversal?](CROSSINGS.md) Two people face two identical offers and prefer opposite products. A common product ranking and a fixed personal willingness to buy cannot fit all four choices. A correct forecast of individual differences should recover the direction more often than its reverse.
+* [What transfers to different products?](ORIENTATION.md) With both targets held out, the two methods have similar single-answer accuracy. Their ability to tell which person prefers which product differs sharply.
 
 ## Matched offers and uncertainty
 
