@@ -64,7 +64,7 @@ def _model(tag, meta):
         "intra_op_threads": "2",
         "inter_op_threads": "1",
         "format": "next-token-A-F",
-        "token_ids": "32,33,34,35,36,37" if tag == "qwen05" else "49,50,51,52,53,54",
+        "token_ids": "32,33,34,35,36,37" if tag in ("qwen05", "qwen15") else "49,50,51,52,53,54",
         "numpy": "2.4.6",
         "tokenizers": "0.22.2",
         "onnxruntime": "1.24.4",

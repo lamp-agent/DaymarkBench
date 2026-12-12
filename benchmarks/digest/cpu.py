@@ -37,6 +37,16 @@ MODELS = {
             _WEIGHTS: "81513698aadae10741b830c5951185be0f6ca0b4429bc6317b309c8174c17dda",
         },
     ),
+    "qwen15": (
+        "onnx-community/Qwen2.5-1.5B-Instruct",
+        "d54957e3af1be04546436e874a60fe386041b244",
+        {
+            "config.json": "215eb99c4955b0c42ea9f6e0980d922c228950c5dbc09bde6dc451fbba4d21f3",
+            "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+            "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+            _WEIGHTS: "ee8364373c6fb35644c67fd8127cbee6c3d98ac889f8bb32ea4ac04a29650787",
+        },
+    ),
 }
 
 

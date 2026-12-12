@@ -36,7 +36,7 @@ def _encode(text, *, add_special_tokens):
 
 class DigestCPUTests(unittest.TestCase):
     def test_fixed_inventory(self):
-        self.assertEqual(set(cpu.MODELS), {"smol135", "smol360", "qwen05"})
+        self.assertEqual(set(cpu.MODELS), {"smol135", "smol360", "qwen05", "qwen15"})
         self.assertEqual(cpu.MODELS["smol135"], (small.MODEL, small.REVISION, small.FILES))
         for name, revision, files in cpu.MODELS.values():
             self.assertTrue(name.startswith("onnx-community/"))
@@ -44,6 +44,20 @@ class DigestCPUTests(unittest.TestCase):
             self.assertEqual(set(files), set(small.FILES))
             for checksum in files.values():
                 self.assertRegex(checksum, "^[a-f0-9]{64}$")
+
+    def test_qwen15_pinned_checkpoint(self):
+        name, revision, files = cpu.MODELS["qwen15"]
+        self.assertEqual(name, "onnx-community/Qwen2.5-1.5B-Instruct")
+        self.assertEqual(revision, "d54957e3af1be04546436e874a60fe386041b244")
+        self.assertEqual(
+            files,
+            {
+                "config.json": "215eb99c4955b0c42ea9f6e0980d922c228950c5dbc09bde6dc451fbba4d21f3",
+                "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+                "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+                "onnx/model_int8.onnx": "ee8364373c6fb35644c67fd8127cbee6c3d98ac889f8bb32ea4ac04a29650787",
+            },
+        )
 
     def _fixture(self, root, *, present=True, **extra):
         config = {

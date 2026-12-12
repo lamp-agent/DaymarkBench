@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from benchmarks.digest import cpu, inference, prompt
+from benchmarks.digest import cpu, inference, models, prompt
 from daymark.live.catalog import digest
 
 ACTIONS = ("wait", "set_am", "set_pm", "offer_am", "offer_pm", "ask")
@@ -52,7 +52,7 @@ def _meta(tag="smol135"):
         "intra_op_threads": "2",
         "inter_op_threads": "1",
         "format": "next-token-A-F",
-        "token_ids": "32,33,34,35,36,37" if tag == "qwen05" else "49,50,51,52,53,54",
+        "token_ids": "32,33,34,35,36,37" if tag in ("qwen05", "qwen15") else "49,50,51,52,53,54",
         "numpy": "2.4.6",
         "onnxruntime": "1.24.4",
         "tokenizers": "0.22.2",
@@ -158,6 +158,29 @@ class DigestArchiveTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.archive = inference.collect("smol135", _meta(), _equal)
+
+    def test_qwen15_shares_letters_but_requires_its_own_checkpoint(self):
+        self.assertEqual(models.TAGS, ("smol135", "smol360", "qwen05"))
+        meta = _meta("qwen15")
+        self.assertEqual(meta["token_ids"], _meta("qwen05")["token_ids"])
+        with patch.object(cpu, "load", side_effect=AssertionError("unexpected runtime")):
+            archive = inference.collect("qwen15", meta, _equal)
+            self.assertEqual(inference.verify(archive), archive)
+            self.assertEqual(archive["tag"], "qwen15")
+        get = Mock(side_effect=AssertionError("unexpected scoring"))
+        for field in (
+            "model",
+            "revision",
+            "model_sha256",
+            "config_sha256",
+            "tokenizer_sha256",
+            "tokenizer_config_sha256",
+            "token_ids",
+        ):
+            wrong = _meta("smol135" if field == "token_ids" else "qwen05")[field]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                inference.collect("qwen15", {**meta, field: wrong}, get)
+        get.assert_not_called()
 
     def test_duplicated_histories_are_evaluated_once_and_prefixes_are_distinct(self):
         seen = {}
