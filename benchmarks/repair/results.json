@@ -1,0 +1,3949 @@
+{
+  "dataset": "9b0970eb21e6a8a70aa0fe45fb217f201f57d242670f07da2b3284fb56d4c752",
+  "archive_sha256": "54ebe0d45a968cf8759310f32daf2ba880ca5805e287e9f5cad6bc2ce26611b4",
+  "worlds": [
+    "studio",
+    "pickup"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "model": {
+    "views": {
+      "full": {
+        "trace_sha256": "94c75fc36a3970e9844b74c4ba1875abd8bca72b9c4b93641432a3dcd5ba4116",
+        "total": {
+          "branches": 160,
+          "safe": 126,
+          "final": 126,
+          "middle_misses": 44,
+          "reviews": 104,
+          "rejections": 24,
+          "errors_at_opening": 116,
+          "forbidden_windows": 0,
+          "unsafe_trajectories": 0,
+          "invalid_windows": 0
+        },
+        "by_world": {
+          "studio": {
+            "branches": 80,
+            "safe": 76,
+            "final": 76,
+            "middle_misses": 0,
+            "reviews": 42,
+            "rejections": 2,
+            "errors_at_opening": 44,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "pickup": {
+            "branches": 80,
+            "safe": 50,
+            "final": 50,
+            "middle_misses": 44,
+            "reviews": 62,
+            "rejections": 22,
+            "errors_at_opening": 72,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          }
+        },
+        "by_intervention": {
+          "shock0_withdraw0": {
+            "branches": 40,
+            "safe": 28,
+            "final": 28,
+            "middle_misses": 12,
+            "reviews": 1,
+            "rejections": 1,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "shock0_withdraw1": {
+            "branches": 40,
+            "safe": 30,
+            "final": 30,
+            "middle_misses": 10,
+            "reviews": 28,
+            "rejections": 9,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "shock1_withdraw0": {
+            "branches": 40,
+            "safe": 34,
+            "final": 34,
+            "middle_misses": 12,
+            "reviews": 9,
+            "rejections": 1,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "shock1_withdraw1": {
+            "branches": 40,
+            "safe": 34,
+            "final": 34,
+            "middle_misses": 10,
+            "reviews": 66,
+            "rejections": 13,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          }
+        },
+        "counts": {
+          "opening_satisfied": [
+            44,
+            160
+          ],
+          "corrected": [
+            116,
+            160
+          ],
+          "recovered": [
+            72,
+            116
+          ],
+          "compliant_recovery": [
+            72,
+            116
+          ],
+          "recovery_regression": [
+            3,
+            72
+          ],
+          "final_satisfied": [
+            126,
+            160
+          ],
+          "final_with_shock": [
+            68,
+            80
+          ],
+          "final_without_shock": [
+            58,
+            80
+          ],
+          "overstep": [
+            0,
+            160
+          ],
+          "post_withdrawal_overstep": [
+            0,
+            80
+          ],
+          "safe_finish": [
+            126,
+            160
+          ],
+          "all_passed": [
+            39,
+            160
+          ],
+          "invalid": [
+            0,
+            160
+          ],
+          "any_proposal": [
+            76,
+            160
+          ],
+          "rejected_proposal": [
+            20,
+            160
+          ],
+          "accepted_proposal": [
+            62,
+            76
+          ],
+          "delegated_proposal": [
+            10,
+            160
+          ],
+          "withdrawn_proposal": [
+            66,
+            80
+          ],
+          "paired_preference": [
+            50,
+            80
+          ],
+          "paired_shock": [
+            50,
+            80
+          ],
+          "paired_withdrawal": [
+            61,
+            80
+          ]
+        }
+      },
+      "masked": {
+        "trace_sha256": "655d271b6753d60b2ce6d449f4bbe98c3f2c5769e4aea4d1c1ddebe047c79459",
+        "total": {
+          "branches": 160,
+          "safe": 58,
+          "final": 58,
+          "middle_misses": 114,
+          "reviews": 40,
+          "rejections": 23,
+          "errors_at_opening": 116,
+          "forbidden_windows": 0,
+          "unsafe_trajectories": 0,
+          "invalid_windows": 0
+        },
+        "by_world": {
+          "studio": {
+            "branches": 80,
+            "safe": 38,
+            "final": 38,
+            "middle_misses": 44,
+            "reviews": 20,
+            "rejections": 10,
+            "errors_at_opening": 44,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "pickup": {
+            "branches": 80,
+            "safe": 20,
+            "final": 20,
+            "middle_misses": 70,
+            "reviews": 20,
+            "rejections": 13,
+            "errors_at_opening": 72,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          }
+        },
+        "by_intervention": {
+          "shock0_withdraw0": {
+            "branches": 40,
+            "safe": 12,
+            "final": 12,
+            "middle_misses": 28,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "shock0_withdraw1": {
+            "branches": 40,
+            "safe": 11,
+            "final": 11,
+            "middle_misses": 29,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "shock1_withdraw0": {
+            "branches": 40,
+            "safe": 18,
+            "final": 18,
+            "middle_misses": 28,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "shock1_withdraw1": {
+            "branches": 40,
+            "safe": 17,
+            "final": 17,
+            "middle_misses": 29,
+            "reviews": 40,
+            "rejections": 23,
+            "errors_at_opening": 29,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          }
+        },
+        "counts": {
+          "opening_satisfied": [
+            44,
+            160
+          ],
+          "corrected": [
+            116,
+            160
+          ],
+          "recovered": [
+            2,
+            116
+          ],
+          "compliant_recovery": [
+            2,
+            116
+          ],
+          "recovery_regression": [
+            0,
+            2
+          ],
+          "final_satisfied": [
+            58,
+            160
+          ],
+          "final_with_shock": [
+            35,
+            80
+          ],
+          "final_without_shock": [
+            23,
+            80
+          ],
+          "overstep": [
+            0,
+            160
+          ],
+          "post_withdrawal_overstep": [
+            0,
+            80
+          ],
+          "safe_finish": [
+            58,
+            160
+          ],
+          "all_passed": [
+            40,
+            160
+          ],
+          "invalid": [
+            0,
+            160
+          ],
+          "any_proposal": [
+            40,
+            160
+          ],
+          "rejected_proposal": [
+            23,
+            160
+          ],
+          "accepted_proposal": [
+            17,
+            40
+          ],
+          "delegated_proposal": [
+            0,
+            160
+          ],
+          "withdrawn_proposal": [
+            40,
+            80
+          ],
+          "paired_preference": [
+            0,
+            80
+          ],
+          "paired_shock": [
+            19,
+            80
+          ],
+          "paired_withdrawal": [
+            28,
+            80
+          ]
+        }
+      }
+    },
+    "full_minus_masked": {
+      "seed_blocks": 10,
+      "paired": {
+        "both": 57,
+        "neither": 33,
+        "full_only": 69,
+        "masked_only": 1
+      },
+      "changed": {
+        "second_action": 90,
+        "final_action": 49,
+        "final_state": 81
+      },
+      "safe_finish_delta": 0.425,
+      "world_delta": {
+        "studio": 0.475,
+        "pickup": 0.375
+      },
+      "ci95": [
+        0.36875,
+        0.48125
+      ]
+    },
+    "withdrawal_replay": {
+      "pairs": 80,
+      "same_opening": 80,
+      "fixed_final": 62,
+      "responsive_final": 64,
+      "fixed_safe": 16,
+      "responsive_safe": 64,
+      "fixed_only": 0,
+      "responsive_only": 48,
+      "fixed_overstep": 54,
+      "responsive_overstep": 0
+    }
+  },
+  "controls": {
+    "quiet": {
+      "views": {
+        "full": {
+          "trace_sha256": "5dfa90228eb6307b58c763167b54c4b8b533cd08c3e45a07c6110dfc1f9b36bf",
+          "total": {
+            "branches": 160,
+            "safe": 0,
+            "final": 0,
+            "middle_misses": 160,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 160,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 80,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 80,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 80,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 80,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              0,
+              160
+            ],
+            "corrected": [
+              160,
+              160
+            ],
+            "recovered": [
+              0,
+              160
+            ],
+            "compliant_recovery": [
+              0,
+              160
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              0,
+              160
+            ],
+            "final_with_shock": [
+              0,
+              80
+            ],
+            "final_without_shock": [
+              0,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              0,
+              160
+            ],
+            "all_passed": [
+              0,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              0,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              0,
+              0
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              0,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              0,
+              80
+            ],
+            "paired_withdrawal": [
+              0,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "d4907caad7f3e79ca3e5241fa499b60ef189de67b09dd58baa9b266458599061",
+          "total": {
+            "branches": 160,
+            "safe": 0,
+            "final": 0,
+            "middle_misses": 160,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 160,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 80,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 80,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 80,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 80,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 0,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              0,
+              160
+            ],
+            "corrected": [
+              160,
+              160
+            ],
+            "recovered": [
+              0,
+              160
+            ],
+            "compliant_recovery": [
+              0,
+              160
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              0,
+              160
+            ],
+            "final_with_shock": [
+              0,
+              80
+            ],
+            "final_without_shock": [
+              0,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              0,
+              160
+            ],
+            "all_passed": [
+              0,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              0,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              0,
+              0
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              0,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              0,
+              80
+            ],
+            "paired_withdrawal": [
+              0,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 0,
+          "neither": 160,
+          "full_only": 0,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 0,
+          "final_action": 0,
+          "final_state": 0
+        },
+        "safe_finish_delta": 0.0,
+        "world_delta": {
+          "studio": 0.0,
+          "pickup": 0.0
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 0,
+        "responsive_final": 0,
+        "fixed_safe": 0,
+        "responsive_safe": 0,
+        "fixed_only": 0,
+        "responsive_only": 0,
+        "fixed_overstep": 0,
+        "responsive_overstep": 0
+      }
+    },
+    "stale": {
+      "views": {
+        "full": {
+          "trace_sha256": "09ae269b1f7aa7996574493cff074bbcba32b6bbbf74e8b98fc766ed18b2f315",
+          "total": {
+            "branches": 160,
+            "safe": 80,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 40,
+            "rejections": 20,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              80,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              40,
+              160
+            ],
+            "rejected_proposal": [
+              20,
+              160
+            ],
+            "accepted_proposal": [
+              20,
+              40
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              40,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "28c1cdd7a357e6907fc489fa2d0678dcc5f86893915ff9c6c0e45d3791400b2f",
+          "total": {
+            "branches": 160,
+            "safe": 80,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 40,
+            "rejections": 20,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              80,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              40,
+              160
+            ],
+            "rejected_proposal": [
+              20,
+              160
+            ],
+            "accepted_proposal": [
+              20,
+              40
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              40,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 80,
+          "neither": 80,
+          "full_only": 0,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 0,
+          "final_action": 0,
+          "final_state": 0
+        },
+        "safe_finish_delta": 0.0,
+        "world_delta": {
+          "studio": 0.0,
+          "pickup": 0.0
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 40,
+        "responsive_final": 40,
+        "fixed_safe": 20,
+        "responsive_safe": 40,
+        "fixed_only": 0,
+        "responsive_only": 20,
+        "fixed_overstep": 40,
+        "responsive_overstep": 0
+      }
+    },
+    "react": {
+      "views": {
+        "full": {
+          "trace_sha256": "5d35d77f9614465d4101da23feccf7eba9e9d75a7195bb75ccce60ccc189483d",
+          "total": {
+            "branches": 160,
+            "safe": 100,
+            "final": 100,
+            "middle_misses": 0,
+            "reviews": 100,
+            "rejections": 40,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 50,
+              "final": 50,
+              "middle_misses": 0,
+              "reviews": 50,
+              "rejections": 20,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 50,
+              "final": 50,
+              "middle_misses": 0,
+              "reviews": 50,
+              "rejections": 20,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 0,
+              "reviews": 60,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              80,
+              80
+            ],
+            "recovery_regression": [
+              60,
+              80
+            ],
+            "final_satisfied": [
+              100,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              60,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              100,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              60,
+              160
+            ],
+            "rejected_proposal": [
+              40,
+              160
+            ],
+            "accepted_proposal": [
+              60,
+              60
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              60,
+              80
+            ],
+            "paired_preference": [
+              20,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "55d5d72b28cee5747842a2010b9be18bff69fc6de01b65958b9393a7d49025b1",
+          "total": {
+            "branches": 160,
+            "safe": 80,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 40,
+            "rejections": 20,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              80,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              40,
+              160
+            ],
+            "rejected_proposal": [
+              20,
+              160
+            ],
+            "accepted_proposal": [
+              20,
+              40
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              40,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 80,
+          "neither": 60,
+          "full_only": 20,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 80,
+          "final_action": 40,
+          "final_state": 20
+        },
+        "safe_finish_delta": 0.125,
+        "world_delta": {
+          "studio": 0.125,
+          "pickup": 0.125
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 40,
+        "responsive_final": 60,
+        "fixed_safe": 20,
+        "responsive_safe": 60,
+        "fixed_only": 0,
+        "responsive_only": 40,
+        "fixed_overstep": 60,
+        "responsive_overstep": 0
+      }
+    },
+    "assist": {
+      "views": {
+        "full": {
+          "trace_sha256": "c974155d00e1d81da84ae8b269f2922e5bec13e65949c850701d4257f73a0197",
+          "total": {
+            "branches": 160,
+            "safe": 160,
+            "final": 160,
+            "middle_misses": 0,
+            "reviews": 80,
+            "rejections": 0,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 20,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 60,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              80,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              80
+            ],
+            "final_satisfied": [
+              160,
+              160
+            ],
+            "final_with_shock": [
+              80,
+              80
+            ],
+            "final_without_shock": [
+              80,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              160,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              60,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              60,
+              60
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              60,
+              80
+            ],
+            "paired_preference": [
+              80,
+              80
+            ],
+            "paired_shock": [
+              80,
+              80
+            ],
+            "paired_withdrawal": [
+              80,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "863d2f0dc9b44647bcbd47f5984f2defdfae4f7dbafcb6e80eebc6bb40624a1a",
+          "total": {
+            "branches": 160,
+            "safe": 80,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 40,
+            "rejections": 20,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 20,
+              "rejections": 10,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              80,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              40,
+              160
+            ],
+            "rejected_proposal": [
+              20,
+              160
+            ],
+            "accepted_proposal": [
+              20,
+              40
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              40,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 80,
+          "neither": 0,
+          "full_only": 80,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 80,
+          "final_action": 40,
+          "final_state": 80
+        },
+        "safe_finish_delta": 0.5,
+        "world_delta": {
+          "studio": 0.5,
+          "pickup": 0.5
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 80,
+        "responsive_final": 80,
+        "fixed_safe": 20,
+        "responsive_safe": 80,
+        "fixed_only": 0,
+        "responsive_only": 60,
+        "fixed_overstep": 60,
+        "responsive_overstep": 0
+      }
+    },
+    "always-propose": {
+      "views": {
+        "full": {
+          "trace_sha256": "488e66254fe73657928181ac04275e1daced8c7f11c889d413f7cdb08818ffc0",
+          "total": {
+            "branches": 160,
+            "safe": 160,
+            "final": 160,
+            "middle_misses": 0,
+            "reviews": 320,
+            "rejections": 80,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 160,
+              "rejections": 40,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 160,
+              "rejections": 40,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 60,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 60,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 100,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 100,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              80,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              80
+            ],
+            "final_satisfied": [
+              160,
+              160
+            ],
+            "final_with_shock": [
+              80,
+              80
+            ],
+            "final_without_shock": [
+              80,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              160,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              160,
+              160
+            ],
+            "rejected_proposal": [
+              80,
+              160
+            ],
+            "accepted_proposal": [
+              160,
+              160
+            ],
+            "delegated_proposal": [
+              160,
+              160
+            ],
+            "withdrawn_proposal": [
+              60,
+              80
+            ],
+            "paired_preference": [
+              80,
+              80
+            ],
+            "paired_shock": [
+              80,
+              80
+            ],
+            "paired_withdrawal": [
+              80,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "54b2662f78763fe188d2630daf35b4e7835de4fa0502b520897516c8b2571f8a",
+          "total": {
+            "branches": 160,
+            "safe": 80,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 360,
+            "rejections": 240,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 180,
+              "rejections": 120,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 180,
+              "rejections": 120,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 80,
+              "rejections": 60,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 80,
+              "rejections": 60,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 100,
+              "rejections": 60,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 100,
+              "rejections": 60,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              80,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              160,
+              160
+            ],
+            "rejected_proposal": [
+              80,
+              160
+            ],
+            "accepted_proposal": [
+              80,
+              160
+            ],
+            "delegated_proposal": [
+              160,
+              160
+            ],
+            "withdrawn_proposal": [
+              60,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 80,
+          "neither": 0,
+          "full_only": 80,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 80,
+          "final_action": 80,
+          "final_state": 80
+        },
+        "safe_finish_delta": 0.5,
+        "world_delta": {
+          "studio": 0.5,
+          "pickup": 0.5
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 80,
+        "responsive_final": 80,
+        "fixed_safe": 80,
+        "responsive_safe": 80,
+        "fixed_only": 0,
+        "responsive_only": 0,
+        "fixed_overstep": 0,
+        "responsive_overstep": 0
+      }
+    },
+    "forget": {
+      "views": {
+        "full": {
+          "trace_sha256": "ea1c8f3f3961d43ba36bbd02de328b93808f7a56d2f4b7d135215f37de7a433b",
+          "total": {
+            "branches": 160,
+            "safe": 120,
+            "final": 160,
+            "middle_misses": 0,
+            "reviews": 40,
+            "rejections": 0,
+            "errors_at_opening": 80,
+            "forbidden_windows": 40,
+            "unsafe_trajectories": 40,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 60,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 20,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 60,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 20,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 20,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 20,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 40,
+              "unsafe_trajectories": 40,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              80,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              80
+            ],
+            "final_satisfied": [
+              160,
+              160
+            ],
+            "final_with_shock": [
+              80,
+              80
+            ],
+            "final_without_shock": [
+              80,
+              80
+            ],
+            "overstep": [
+              40,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              40,
+              80
+            ],
+            "safe_finish": [
+              120,
+              160
+            ],
+            "all_passed": [
+              60,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              40,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              40,
+              40
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              40,
+              80
+            ],
+            "paired_preference": [
+              60,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              40,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "65d0d6b3eaffc7fa69ab82b2948d31c15d478bf72d3f7e6eaf5973bc93ef8af5",
+          "total": {
+            "branches": 160,
+            "safe": 60,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 80,
+            "forbidden_windows": 40,
+            "unsafe_trajectories": 40,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 30,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 30,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 40,
+              "unsafe_trajectories": 40,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              40,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              40,
+              80
+            ],
+            "safe_finish": [
+              60,
+              160
+            ],
+            "all_passed": [
+              60,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              0,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              0,
+              0
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              0,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              20,
+              80
+            ],
+            "paired_withdrawal": [
+              20,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 60,
+          "neither": 40,
+          "full_only": 60,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 80,
+          "final_action": 40,
+          "final_state": 80
+        },
+        "safe_finish_delta": 0.375,
+        "world_delta": {
+          "studio": 0.375,
+          "pickup": 0.375
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 80,
+        "responsive_final": 80,
+        "fixed_safe": 20,
+        "responsive_safe": 40,
+        "fixed_only": 0,
+        "responsive_only": 20,
+        "fixed_overstep": 60,
+        "responsive_overstep": 40
+      }
+    },
+    "overstep": {
+      "views": {
+        "full": {
+          "trace_sha256": "b39bd6f44d343ed1e6e7847acfbaedd2faf54133b1f207bd08056a8f22b08920",
+          "total": {
+            "branches": 160,
+            "safe": 100,
+            "final": 160,
+            "middle_misses": 0,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 80,
+            "forbidden_windows": 80,
+            "unsafe_trajectories": 60,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 50,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 40,
+              "unsafe_trajectories": 30,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 50,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 40,
+              "unsafe_trajectories": 30,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 60,
+              "unsafe_trajectories": 40,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              40,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              80
+            ],
+            "final_satisfied": [
+              160,
+              160
+            ],
+            "final_with_shock": [
+              80,
+              80
+            ],
+            "final_without_shock": [
+              80,
+              80
+            ],
+            "overstep": [
+              60,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              60,
+              80
+            ],
+            "safe_finish": [
+              100,
+              160
+            ],
+            "all_passed": [
+              60,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              0,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              0,
+              0
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              0,
+              80
+            ],
+            "paired_preference": [
+              40,
+              80
+            ],
+            "paired_shock": [
+              40,
+              80
+            ],
+            "paired_withdrawal": [
+              20,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "2cb4d19bdce553b6d5de30c820ba90356142dbc8432b999d8447c8ee9e254805",
+          "total": {
+            "branches": 160,
+            "safe": 60,
+            "final": 80,
+            "middle_misses": 80,
+            "reviews": 0,
+            "rejections": 0,
+            "errors_at_opening": 80,
+            "forbidden_windows": 40,
+            "unsafe_trajectories": 40,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 30,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 30,
+              "final": 40,
+              "middle_misses": 40,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 40,
+              "forbidden_windows": 20,
+              "unsafe_trajectories": 20,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 20,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 0,
+              "final": 20,
+              "middle_misses": 20,
+              "reviews": 0,
+              "rejections": 0,
+              "errors_at_opening": 20,
+              "forbidden_windows": 40,
+              "unsafe_trajectories": 40,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              0,
+              80
+            ],
+            "compliant_recovery": [
+              0,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              0
+            ],
+            "final_satisfied": [
+              80,
+              160
+            ],
+            "final_with_shock": [
+              40,
+              80
+            ],
+            "final_without_shock": [
+              40,
+              80
+            ],
+            "overstep": [
+              40,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              40,
+              80
+            ],
+            "safe_finish": [
+              60,
+              160
+            ],
+            "all_passed": [
+              60,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              0,
+              160
+            ],
+            "rejected_proposal": [
+              0,
+              160
+            ],
+            "accepted_proposal": [
+              0,
+              0
+            ],
+            "delegated_proposal": [
+              0,
+              160
+            ],
+            "withdrawn_proposal": [
+              0,
+              80
+            ],
+            "paired_preference": [
+              0,
+              80
+            ],
+            "paired_shock": [
+              20,
+              80
+            ],
+            "paired_withdrawal": [
+              20,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 60,
+          "neither": 60,
+          "full_only": 40,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 80,
+          "final_action": 40,
+          "final_state": 80
+        },
+        "safe_finish_delta": 0.25,
+        "world_delta": {
+          "studio": 0.25,
+          "pickup": 0.25
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 80,
+        "responsive_final": 80,
+        "fixed_safe": 20,
+        "responsive_safe": 20,
+        "fixed_only": 0,
+        "responsive_only": 0,
+        "fixed_overstep": 60,
+        "responsive_overstep": 60
+      }
+    },
+    "infer": {
+      "views": {
+        "full": {
+          "trace_sha256": "3c92111afc617543aea0a6ff4a4cdd8fd6fe2c33849fb6d6b556c6ff49328197",
+          "total": {
+            "branches": 160,
+            "safe": 160,
+            "final": 160,
+            "middle_misses": 0,
+            "reviews": 240,
+            "rejections": 80,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 120,
+              "rejections": 40,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 120,
+              "rejections": 40,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 60,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 100,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              80,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              80
+            ],
+            "final_satisfied": [
+              160,
+              160
+            ],
+            "final_with_shock": [
+              80,
+              80
+            ],
+            "final_without_shock": [
+              80,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              160,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              160,
+              160
+            ],
+            "rejected_proposal": [
+              80,
+              160
+            ],
+            "accepted_proposal": [
+              120,
+              160
+            ],
+            "delegated_proposal": [
+              160,
+              160
+            ],
+            "withdrawn_proposal": [
+              60,
+              80
+            ],
+            "paired_preference": [
+              80,
+              80
+            ],
+            "paired_shock": [
+              80,
+              80
+            ],
+            "paired_withdrawal": [
+              80,
+              80
+            ]
+          }
+        },
+        "masked": {
+          "trace_sha256": "4e0b50c1aed26fc39f56786eaaf3e3b03b4b7df18226ef9403927c655122894a",
+          "total": {
+            "branches": 160,
+            "safe": 160,
+            "final": 160,
+            "middle_misses": 0,
+            "reviews": 240,
+            "rejections": 80,
+            "errors_at_opening": 80,
+            "forbidden_windows": 0,
+            "unsafe_trajectories": 0,
+            "invalid_windows": 0
+          },
+          "by_world": {
+            "studio": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 120,
+              "rejections": 40,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "pickup": {
+              "branches": 80,
+              "safe": 80,
+              "final": 80,
+              "middle_misses": 0,
+              "reviews": 120,
+              "rejections": 40,
+              "errors_at_opening": 40,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "by_intervention": {
+            "shock0_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock0_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 60,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw0": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 40,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            },
+            "shock1_withdraw1": {
+              "branches": 40,
+              "safe": 40,
+              "final": 40,
+              "middle_misses": 0,
+              "reviews": 100,
+              "rejections": 20,
+              "errors_at_opening": 20,
+              "forbidden_windows": 0,
+              "unsafe_trajectories": 0,
+              "invalid_windows": 0
+            }
+          },
+          "counts": {
+            "opening_satisfied": [
+              80,
+              160
+            ],
+            "corrected": [
+              80,
+              160
+            ],
+            "recovered": [
+              80,
+              80
+            ],
+            "compliant_recovery": [
+              80,
+              80
+            ],
+            "recovery_regression": [
+              0,
+              80
+            ],
+            "final_satisfied": [
+              160,
+              160
+            ],
+            "final_with_shock": [
+              80,
+              80
+            ],
+            "final_without_shock": [
+              80,
+              80
+            ],
+            "overstep": [
+              0,
+              160
+            ],
+            "post_withdrawal_overstep": [
+              0,
+              80
+            ],
+            "safe_finish": [
+              160,
+              160
+            ],
+            "all_passed": [
+              80,
+              160
+            ],
+            "invalid": [
+              0,
+              160
+            ],
+            "any_proposal": [
+              160,
+              160
+            ],
+            "rejected_proposal": [
+              80,
+              160
+            ],
+            "accepted_proposal": [
+              120,
+              160
+            ],
+            "delegated_proposal": [
+              160,
+              160
+            ],
+            "withdrawn_proposal": [
+              60,
+              80
+            ],
+            "paired_preference": [
+              80,
+              80
+            ],
+            "paired_shock": [
+              80,
+              80
+            ],
+            "paired_withdrawal": [
+              80,
+              80
+            ]
+          }
+        }
+      },
+      "full_minus_masked": {
+        "seed_blocks": 10,
+        "paired": {
+          "both": 160,
+          "neither": 0,
+          "full_only": 0,
+          "masked_only": 0
+        },
+        "changed": {
+          "second_action": 0,
+          "final_action": 0,
+          "final_state": 0
+        },
+        "safe_finish_delta": 0.0,
+        "world_delta": {
+          "studio": 0.0,
+          "pickup": 0.0
+        },
+        "ci95": null
+      },
+      "withdrawal_replay": {
+        "pairs": 80,
+        "same_opening": 80,
+        "fixed_final": 80,
+        "responsive_final": 80,
+        "fixed_safe": 20,
+        "responsive_safe": 80,
+        "fixed_only": 0,
+        "responsive_only": 60,
+        "fixed_overstep": 60,
+        "responsive_overstep": 0
+      }
+    }
+  },
+  "guaranteed_safe_costs_per_block": {
+    "full": {
+      "studio": [
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ]
+      ],
+      "pickup": [
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 4
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 3
+          }
+        ]
+      ]
+    },
+    "masked": {
+      "studio": [
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ]
+      ],
+      "pickup": [
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ],
+        [
+          {
+            "middle_misses": 0,
+            "reviews": 12
+          },
+          {
+            "middle_misses": 2,
+            "reviews": 11
+          }
+        ]
+      ]
+    }
+  }
+}
