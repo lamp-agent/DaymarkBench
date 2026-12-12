@@ -22,7 +22,12 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m daymark validate
       - run: python -m daymark.live validate
+      - run: python -m daymark.forks validate
       - run: python -m benchmarks.live.verify
+      - run: python -m benchmarks.forks.study qwen --verify
+      - run: python -m benchmarks.forks.study smollm2 --verify
+      - run: python -m benchmarks.twins.viewer --out runs/twins.html
+      - run: python -m daymark.live audit benchmarks/live/full.json
       - run: python -m benchmarks.replay.verify
       - run: python -m unittest discover -v
       - run: python -m daymark run --agent quiet --out runs/quiet.json
@@ -36,8 +41,18 @@ jobs:
         working-directory: ${{ runner.temp }}
       - run: daymark-live report pilot.json --out pilot.html
         working-directory: ${{ runner.temp }}
+      - run: daymark-forks run --agent first --out profiles.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark-forks report profiles.json --out profiles.html
+        working-directory: ${{ runner.temp }}
+      - run: daymark-watch run --agent adaptive --out monitoring.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark-watch verify monitoring.json
+        working-directory: ${{ runner.temp }}
       - name: Reproduce design audit
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |
           python -m benchmarks.audit_design --seeds 100 --out runs/design.json
           diff -u benchmarks/design-audit.json runs/design.json
+          python -m benchmarks.forks.controls --verify
+          python -m benchmarks.watch_study --verify

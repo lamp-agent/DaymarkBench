@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>同品同价，换个人还准吗？ · DaymarkBench</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf5;--ink:#162f35;--faint:#496169;--line:#cbd7d1;
+      --green:#00675c;--rust:#a54a1a;--mint:#dfefe9;
+      --serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;
+      --mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;
+     font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{letter-spacing:-.035em;text-wrap:balance;line-height:1.2}
+h1{font:700 clamp(32px,4.6vw,57px)/1.2 var(--serif);margin:15px 0}
+@media(max-width:520px){:lang(zh) h1{font-size:clamp(23px,7.3vw,32px)}}
+h2{font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px}
+h3{font-size:17px}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2763ba;outline-offset:3px}
+button{cursor:pointer;border:0;color:inherit;background:none;font:inherit;padding:0}
+button:hover{background:#e8eee8}
+.wrap{width:min(1130px,92%);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,.brand,.line,nav,.legend,.switch,.switcher{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header .wrap,.line{justify-content:space-between}
+header .wrap{min-height:64px;padding:12px 0}
+.brand{font-weight:650;font-size:17px;gap:10px}
+.symbol{width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+nav a{font-size:13px;color:#deebe7;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.switch,.switcher{gap:2px;padding:3px;border-radius:6px;background:#e3ebe6}
+.switch{background:#304b50}
+.switch button,.switcher button{font-size:13px;font-weight:600;padding:4px 10px;min-height:32px;border-radius:4px}
+.switch button:hover{background:#47666b}
+.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.switcher button[aria-pressed=true]{background:var(--ink);color:white}
+#intro{padding:clamp(27px,4vw,50px) 0 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{font:600 13px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+.lead{max-width:950px;font-size:clamp(16px,1.55vw,19px);color:#344f55}
+.subtitle{max-width:920px;color:var(--faint)}
+section{padding:34px 0 38px}
+section+section{border-top:1px solid #aebfb9}
+.split{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(245px,1fr);gap:32px;align-items:start;margin-top:24px}
+.split>*{min-width:0}
+.small,summary,.legend,footer{font-size:14px;color:var(--faint)}
+.legend{gap:8px 20px;margin-bottom:10px}
+.key{display:inline-flex;gap:8px;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green)}
+.dot.other{border-radius:1px;transform:rotate(45deg);background:var(--paper);border:2px solid var(--rust)}
+.dot.number{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.dot.number.other{width:12px;height:12px;transform:translate(-50%,-50%) rotate(45deg)}
+.gridrow{display:grid;grid-template-columns:minmax(155px,1.7fr) minmax(90px,2fr) 60px 60px;
+         align-items:center;gap:15px;padding:9px 10px;width:100%;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+.gridrow[aria-pressed=true]{background:var(--mint);box-shadow:inset 3px 0 var(--green)}
+.gridrow .value{text-align:right}
+.value,.figure{font-weight:650;color:var(--green)}
+.reassigned{color:var(--rust)}
+.axis{font-size:12px;color:var(--faint);padding-top:0}
+.axis .value{font-weight:500}
+.track{position:relative;height:24px}
+.track i{position:absolute;top:0;bottom:0;width:1px;background:#bdcbc5}
+.track .join{position:absolute;top:calc(50% - 1.5px);height:3px;background:#708783}
+.ticks{display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);color:var(--faint)}
+.ticks span{width:0;display:flex;justify-content:center;white-space:nowrap;overflow-wrap:normal}
+#offerRows,#intervalRows{margin-bottom:8px}
+.focus{border-top:3px solid var(--green);padding-top:14px}
+.focus h3{margin-top:5px}
+.figure{font:700 clamp(34px,4vw,46px)/1.24 var(--serif);letter-spacing:-.04em}
+.unit{font-size:14px;color:var(--green);font-weight:500;margin-left:6px}
+.focus p+p{margin-top:9px}
+.focus .small{line-height:1.65}
+details{border-top:1px dashed #aebfb9;margin-top:20px;padding-top:11px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details p{font-size:14px;margin-top:8px;max-width:980px}
+#memory{background:#edf4ee}
+#memory .wrap{padding-top:34px;padding-bottom:36px}
+.plot{margin:26px 5px 0 40px;height:216px;position:relative}
+.plot .grid{position:absolute;width:100%;border-top:1px solid #c2d3ca}
+.plot .tick{position:absolute;right:calc(100% + 8px);font:12px var(--mono);transform:translateY(-50%);color:var(--faint)}
+.plot svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.plot .point{position:absolute;transform:translateX(-50%);font-size:14px;line-height:1.3;font-weight:650;padding:0 1px}
+.plot .shade{position:absolute;top:-9px;bottom:-10px;width:22%;background:#d8e9df}
+#budgets{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 5px 5px 40px;gap:0}
+#budgets button{font-weight:600;font-size:14px;min-height:37px;border-radius:4px}
+#budgets button[aria-pressed=true]{background:var(--green);color:white}
+#memoryFocus{min-height:180px}
+#memoryFocus .secondary{font-weight:700;color:var(--ink)}
+.cross-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:38px;margin-top:20px}
+table{width:100%;border-spacing:0;line-height:1.45;font-size:14px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--faint);font-size:13px;font-weight:600}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:500;color:var(--ink);font-size:14px}
+tbody tr:last-child{background:#eef1ec}
+td small{font:12px var(--mono);display:block;color:var(--faint)}
+caption{color:var(--faint);font-size:13px;text-align:left;margin-bottom:7px}
+.example{border-spacing:4px;font-size:17px;margin-bottom:12px;table-layout:fixed}
+.example th,.example td{text-align:center;border:none}
+.example tbody tr{background:transparent}
+.yes{color:var(--green);background:var(--mint);font-weight:700}
+.no{color:var(--rust);background:#f5e8d8}
+#crossLabel,#orientationLabel{font-size:14px;font-weight:600}
+#crossNumbers,#orientationNumbers{margin-top:12px}
+#crossNote{margin-top:14px}
+#orientation .gridrow{grid-template-columns:minmax(86px,1fr) minmax(140px,2fr) 135px}
+#orientation .track .base{width:2px;background:#536b69}
+#orientation .value small{display:block;font:12px var(--mono);color:var(--faint)}
+#orientationNumbers{margin-top:18px}
+.callout{font-size:15px;margin-top:18px;border-left:3px solid var(--rust);padding:0 14px}
+footer{background:#e8eae3;padding:32px 0 38px}
+footer h2{font-size:20px;color:var(--ink)}
+footer p+p{margin-top:10px}
+footer a{margin-right:16px}
+code{font:13px var(--mono)}
+[hidden]{display:none!important}
+@media(max-width:990px){
+ .split,.cross-grid{gap:22px}
+ .gridrow{grid-template-columns:146px minmax(92px,2fr) 53px 53px;gap:12px;font-size:13px}
+ .cross-grid{grid-template-columns:190px minmax(0,1fr)}
+ nav{order:3;width:100%;gap:8px 18px}
+ header .wrap{gap:8px}
+}
+@media(max-width:830px){
+ .split,.cross-grid{grid-template-columns:1fr}
+ .focus{border-top:1px solid var(--line);padding-top:10px}
+ .figure{font-size:34px}
+ .example{max-width:340px}
+ .cross-grid figure{display:flex;align-items:center;gap:16px}
+ .cross-grid figure p{max-width:50%}
+ .gridrow{grid-template-columns:minmax(142px,1fr) minmax(130px,2fr) 58px 58px}
+ #memoryFocus{min-height:0}
+}
+@media(max-width:620px){
+ body{font-size:15px}
+ .wrap{width:92%}
+ .brand{font-size:15px;gap:6px}
+ .switch button,.switcher button{padding:4px 7px}
+ nav{gap:4px 12px}
+ nav a{font-size:12px}
+ section{padding:24px 0}
+ #memory .wrap{padding-top:24px;padding-bottom:26px}
+ .gridrow,#orientation .gridrow{grid-template-columns:1fr auto auto;gap:4px 12px;padding:9px 8px}
+ .gridrow .track,.gridrow .ticks{grid-row:2;grid-column:1/-1;margin:0 12px}
+ .gridrow .track{height:13px}
+ .gridrow .value{font-size:13px}
+ .axis .ticks{margin-top:5px}
+ #orientation .gridrow .value{grid-column:2/-1}
+ #orientation .value small{display:inline;margin-left:5px}
+ .plot{height:190px;margin-left:34px}
+ .plot .point{font-size:12px}
+ #budgets{margin-left:34px}
+ .cross-grid figure{display:block}
+ .cross-grid figure p{max-width:none}
+ table{font-size:13px}
+ th,td{padding:8px 4px}
+ tbody th,th{font-size:12px}
+ td small{font-size:11px}
+ #orientationNumbers thead{display:none}
+ #orientationNumbers tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+ #orientationNumbers tbody th{grid-column:1/-1;font-weight:650;font-size:14px}
+ #orientationNumbers td,#orientationNumbers th{border:0;text-align:left;padding:4px 6px}
+ #orientationNumbers td::before{content:attr(data-label);display:block;color:var(--faint);font-size:12px}
+}
+@media print{
+ header,footer,#memory{background:white;color:var(--ink)}
+ .switch,nav{display:none}
+ section,table,.split{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span aria-hidden="true" class="symbol"></span>DaymarkBench</div>
+    <nav id="nav"></nav>
+    <div class="switch" role="group" aria-label="语言 / Language">
+      <button type="button" id="zh" lang="zh-CN" aria-pressed="true">中文</button>
+      <button type="button" id="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<main>
+  <noscript>请在本地启用 JavaScript 查看图表。 Enable JavaScript locally to view the charts.</noscript>
+  <div class="wrap" id="intro">
+    <p class="eyebrow" id="study"></p>
+    <h1 id="headline"></h1>
+    <p class="lead" id="lead"></p>
+  </div>
+  <section class="wrap" id="offers">
+    <div id="offerIntro"></div>
+    <div class="split">
+      <figure>
+        <div class="legend" id="offerLegend"></div>
+        <div id="offerRows"></div>
+        <p class="small" id="offerNote"></p>
+      </figure>
+      <aside id="offerFocus" class="focus" aria-live="polite"></aside>
+    </div>
+    <details><summary id="decomposition"></summary><p id="difference"></p></details>
+  </section>
+  <section id="memory">
+    <div class="wrap">
+      <div id="memoryIntro"></div>
+      <div class="split">
+        <figure>
+          <div id="memoryLegend" class="legend"></div>
+          <div class="plot" id="plot" aria-hidden="true"></div>
+          <div id="budgets"></div>
+        </figure>
+        <aside id="memoryFocus" class="focus" aria-live="polite"></aside>
+      </div>
+      <p class="small" id="memoryNote"></p>
+    </div>
+  </section>
+  <section class="wrap" id="crossings">
+    <div id="crossIntro"></div>
+    <div class="cross-grid">
+      <figure><div id="example"></div><p class="small" id="exampleNote"></p></figure>
+      <div>
+        <div class="line"><span id="crossLabel"></span>
+          <div class="switcher"><button id="rates"></button><button id="counts"></button></div>
+        </div>
+        <div id="crossNumbers"></div>
+        <p class="small" id="crossNote"></p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="orientation" hidden>
+    <div id="orientationIntro"></div>
+    <div class="split">
+      <figure><div id="intervalRows"></div><p class="small" id="intervalNote"></p></figure>
+      <aside class="focus" id="orientationFocus" aria-live="polite"></aside>
+    </div>
+    <p id="orientationLabel"></p>
+    <div id="orientationNumbers"></div>
+    <p class="callout" id="interpretation"></p>
+    <details><summary id="formulaTitle"></summary><p id="formula"></p></details>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2 id="methods"></h2>
+    <p id="caveats"></p>
+    <p id="uncertainty"></p>
+    <p id="credit"></p>
+    <p id="links"></p>
+    <p><code id="files"></code></p>
+  </div>
+</footer>
+<script type="application/json" id="data">__STUDIES__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("data").textContent);
+const {analysis,memory,crossings,orientation} = data;
+const budgets = [0,4,12,39];
+const models = ["demographics_gpt41_mini","text_gpt41_mini","json_gpt41","text_gemini_flash25","earlier_response"];
+let english=false, source="json_gpt41", budget=39, counts=false, direction="overall";
+const t = (zh,en) => english ? en : zh;
+const n = value => value.toLocaleString("en-US");
+const pc = value => (100*value).toFixed(2)+"%";
+const points = (value,digits=2) => (value>0?"+":"")+(100*value).toFixed(digits);
+const ci = (score,digits=2,unit="") => score.ci95 ?
+  "["+score.ci95.map(x=>(100*x).toFixed(digits)+unit).join(", ")+"]" : "—";
+const pp = () => t("个百分点","percentage points");
+const put = (id,text) => { get(id).textContent = text; };
+function el(tag,text,cls) {
+  const item = document.createElement(tag);
+  if (text != null) item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+}
+function names(key) {
+  return {
+    always_no:t("一律答否","Always no"),
+    demographics_gpt41_mini:"GPT-4.1 mini · "+t("人口信息","demographics"),
+    text_gpt41_mini:"GPT-4.1 mini · "+t("文字画像","text"),
+    json_gpt41:"GPT-4.1 · JSON",
+    text_gemini_flash25:"Gemini Flash 2.5 · "+t("文字画像","text"),
+    earlier_response:t("本人早期回答","Earlier human answer"),
+    specific:t("商品偏好模型","Product-specific model"),
+    additive:t("固定个人偏移","Additive control")
+  }[key];
+}
+function chapter(id,number,topic,title,description) {
+  get(id).replaceChildren(el("p",number+"  /  "+topic,"eyebrow"),el("h2",title),el("p",description,"subtitle"));
+}
+function legend(id) {
+  const items = [t("为本人做的预测","Assigned forecast"),t("换成他人的预测","Reassigned forecast")];
+  get(id).replaceChildren(...items.map((text,i)=>{
+    const key = el("span",null,"key");
+    key.append(el("i",null,i?"dot other":"dot"),text);
+    return key;
+  }));
+}
+function figure(value,unit) {
+  const item = el("p");
+  item.append(el("span",value,"figure"),el("span",unit,"unit"));
+  return item;
+}
+function select(id,index) {
+  [...get(id).children].filter(b=>b.tagName==="BUTTON").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+}
+function headings(labels,ticks) {
+  const row = el("div",null,"gridrow axis");
+  const axis = el("span",null,"ticks");
+  for (const tick of ticks) axis.append(el("span",tick+"%"));
+  row.append(el("span",labels[0]),axis);
+  for (const label of labels.slice(1)) row.append(el("span",label,"value"));
+  return row;
+}
+function place(parent,item,x) {
+  item.style.left=x+"%";
+  parent.append(item);
+  return item;
+}
+function track(a,b,mid=null) {
+  const line = el("span",null,"track");
+  line.setAttribute("aria-hidden","true");
+  for (let i=0;i<=4;i++) place(line,el("i",null,mid!==null && i===0?"base":null),i*25);
+  place(line,el("span",null,"join"),Math.min(a,b)).style.width=Math.abs(a-b)+"%";
+  if (mid===null) place(line,el("span",null,"dot number other"),b);
+  place(line,el("span",null,"dot number"),mid??a);
+  return line;
+}
+function table(headers,rows,caption) {
+  const tab = el("table");
+  if (caption) tab.append(el("caption",caption));
+  const head = tab.createTHead().insertRow();
+  for (const label of headers) {
+    const th = el("th",label);
+    th.scope="col";
+    head.append(th);
+  }
+  const body = tab.createTBody();
+  for (const row of rows) {
+    const line = body.insertRow();
+    row.forEach((item,i)=>{
+      const cell=el(i?"td":"th");
+      if (i===0) cell.scope="row";
+      cell.dataset.label=headers[i];
+      cell.append(item);
+      line.append(cell);
+    });
+  }
+  return tab;
+}
+function estimate(text,interval) {
+  const span=el("span",text,"value");
+  span.append(el("small",interval));
+  return span;
+}
+function drawOffer() {
+  const list = [...models,"always_no"];
+  const c = analysis.coverage;
+  chapter("offerIntro","01",t("同品同价","Matched offers"),
+    t("把预测交给另一个人，准确率下降多少？","How much accuracy is lost when forecasts change hands?"),
+    t("保持每个人的真实回答不变，换用同一商品、同一报价下其他人的预测。对所有可替换的预测取平均，再和为本人做的预测比较。",
+      "Keep each answer fixed. Average the accuracy of every other person’s forecast for the same product at the exact same price. Compare it with the forecast assigned to that person."));
+  legend("offerLegend");
+  const out=get("offerRows");
+  out.replaceChildren(headings([t("选择预测来源","Choose a forecast"),t("本人","Own"),t("换人","Other")],[50,60,70,80,90]));
+  for (const key of list) {
+    const {accuracy:a,other_person:b} = analysis.forecasts[key].scores;
+    const button=el("button",null,"gridrow");
+    const x=score=>(score.estimate-.5)*250;
+    button.append(el("span",names(key)),track(x(a),x(b)),el("span",pc(a.estimate),"value"),
+                  el("span",pc(b.estimate),"value reassigned"));
+    button.setAttribute("aria-label",names(key)+t("，本人 ",", own ")+pc(a.estimate)+t("，换人 ",", other ")+pc(b.estimate));
+    button.onclick=()=>{ source=key; focus(); };
+    out.append(button);
+  }
+  function focus() {
+    select("offerRows",list.indexOf(source));
+    const f=analysis.forecasts[source], s=f.scores;
+    const pairs=n(f.opposite_pairs), correct=pc(s.both_correct.estimate), reversed=pc(s.both_reversed.estimate);
+    const note=source==="earlier_response"?
+      t("这项参照直接使用同一个人对目标商品的早期回答。","This reference uses the same person’s earlier answer on the target product."):
+      source==="always_no"?t("固定回答与人无关，换人不改变预测。","A fixed answer is identical for everyone."):
+      t("使用原作者发布并填补缺失值的模型预测。","These model forecasts are from the authors’ released, imputed files.");
+    get("offerFocus").replaceChildren(el("div",t("换人前后的准确率差","Own minus reassigned"),"eyebrow"),
+      el("h3",names(source)),figure(points(s.identity_lift.estimate),pp()),
+      el("p",t("95% 区间 ","95% interval ")+ci(s.identity_lift),"small"),
+      el("p",t("在回答相反的 "+pairs+" 组配对中，两人都预测对的占 "+correct+"，两人都预测反的占 "+reversed+"。",
+        "Among "+pairs+" pairs who disagreed, both forecasts were right in "+correct+" and both were wrong in "+reversed+".")),
+      el("p",note,"small"));
+  }
+  focus();
+  put("offerNote",t(n(c.matched_offers)+" 种商品与价格组合。差值基于未舍入的原数计算。",n(c.matched_offers)+" product and price combinations. Differences use unrounded estimates."));
+  const d=analysis.text_minus_demographics_gpt41_mini;
+  put("decomposition",t("把人口信息换成文字画像后，GPT-4.1 mini 的变化有多少与本人有关？","How much of the GPT-4.1 mini text profile gain survives reassignment?"));
+  put("difference",t("使用文字画像后，本人准确率变化 "+points(d.accuracy.estimate)+" 个百分点，换人后仍有 "+points(d.other_person.estimate)+" 个百分点。两项变化相差 "+points(d.identity_lift.estimate)+" 个百分点，95% 区间 "+ci(d.identity_lift)+"。这是对发布文件的描述，不能据此认定因果关系。",
+    "Text profiles changed accuracy by "+points(d.accuracy.estimate)+" points for the intended person and "+points(d.other_person.estimate)+" after reassignment. The paired difference is "+points(d.identity_lift.estimate)+" points with a 95% interval of "+ci(d.identity_lift)+". These files alone cannot establish causation."));
+}
+function drawMemory() {
+  chapter("memoryIntro","02",t("记忆预算","History budget"),
+    t("再看几条早期回答，能多猜对多少？","How much do earlier answers help?"),
+    t("每次预测都排除目标商品。模型只看本人对其他商品的 0、4、12 或 39 条早期回答，在同一套商品价格模型上调整个人购买意愿。",
+      "Each prediction excludes the target product. A fixed offer model adjusts for willingness to say yes using 0, 4, 12 or 39 earlier answers about other products."));
+  legend("memoryLegend");
+  const plot=get("plot"), buttons=get("budgets");
+  plot.replaceChildren();
+  buttons.replaceChildren();
+  const shade=el("div",null,"shade");
+  plot.append(shade);
+  const x=i=>12.5+25*i, y=v=>(.78-v)*1000;
+  for (let value=68;value<=78;value+=2) {
+    const line=el("div",null,"grid");
+    line.style.top=y(value/100)+"%";
+    line.append(el("span",value+"%","tick"));
+    plot.append(line);
+  }
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 100 100");
+  svg.setAttribute("preserveAspectRatio","none");
+  plot.append(svg);
+  const scores=k=>memory.forecasts["earlier_"+k].scores;
+  for (const own of [false,true]) {
+    const values=budgets.map(k=>scores(k)[own?"accuracy":"other_person"].estimate);
+    const line=document.createElementNS(svg.namespaceURI,"polyline");
+    line.setAttribute("points",values.map((v,i)=>x(i)+","+y(v)).join(" "));
+    line.setAttribute("stroke",own?"#00675c":"#a54a1a");
+    line.setAttribute("fill","none");
+    line.setAttribute("stroke-width","2");
+    line.setAttribute("vector-effect","non-scaling-stroke");
+    if (!own) line.setAttribute("stroke-dasharray","5 3");
+    svg.append(line);
+    values.forEach((v,i)=>{
+      const dot=place(plot,el("span",null,"dot number"+(own?"":" other")),x(i));
+      dot.style.top=y(v)+"%";
+      const text=place(plot,el("span",pc(v),"point "+(own?"value":"reassigned")),x(i));
+      text.style.top="calc("+y(v)+"% + "+(own?"-27px":"10px")+")";
+    });
+  }
+  for(const k of budgets) {
+    const b=el("button",k+t(" 条",""));
+    b.setAttribute("aria-label",k+t(" 条历史，本人 "," prior answers, own ")+pc(scores(k).accuracy.estimate)+t("，换人 ",", other ")+pc(scores(k).other_person.estimate));
+    b.onclick=()=>{budget=k; focus();};
+    buttons.append(b);
+  }
+  function focus() {
+    const i=budgets.indexOf(budget), s=scores(budget);
+    select("budgets",i);
+    shade.style.left=x(i)-11+"%";
+    const gain=s.accuracy.estimate-scores(0).accuracy.estimate;
+    get("memoryFocus").replaceChildren(el("div",t("与 0 条历史相比","Compared with no history"),"eyebrow"),
+      el("h3",t("看过 "+budget+" 条后的准确率变化","Accuracy gain with "+budget+" prior answers")),
+      figure(points(gain),pp()),
+      el("p",t("固定在 "+budget+" 条历史时，本人与换人的准确率之差为 "+points(s.identity_lift.estimate)+" 个百分点，95% 区间 "+ci(s.identity_lift)+"。",
+        "With "+budget+" answers, assigning the right forecast makes a difference of "+points(s.identity_lift.estimate)+" points, 95% interval "+ci(s.identity_lift)+".")),
+      el("p",t("上面的增量比较两种历史长度。换人差值比较同一历史长度下的两种分配方式。",
+        "The first contrast changes the history length. The second changes the recipient at the same history length."),"small"));
+  }
+  focus();
+  put("memoryNote",t("四档等距展示。按人分五折，换人限定在同一测试折、同一商品和价格内。模型可直接读取同领域的结构化历史，不能用来推断检索成本，也不宜与前一节的画像模型直接排名。",
+    "The four budgets are equally spaced here. Reassignment stays within the same held-out participant fold and exact offer. This model gets structured, in-domain evidence. Retrieval costs and a common-input ranking against the profile models are outside this test."));
+}
+function drawCrossings() {
+  const c=crossings.coverage;
+  chapter("crossIntro","03",t("交叉反转","Reversals"),
+    t("两人选了相反的商品，能把四格都猜对吗？","Can a forecast get all four answers right?"),
+    t("每种商品对两个人的报价相同。只选甲要 X 不要 Y、乙要 Y 不要 X 的组合。共 "+n(c.people)+" 人参与 "+n(c.rectangles)+" 组反转，每个人可以反复出现。",
+      "Each product costs the same for both people. Keep cases where A takes X but refuses Y, and B does the reverse. The "+n(c.rectangles)+" reversals involve "+n(c.people)+" people, many appearing repeatedly."));
+  const yes=t("要","Yes"),no=t("不要","No");
+  const example=table([t("回答","Answer"),"X · $2","Y · $3.25"],
+    [[t("甲","A"),yes,no],[t("乙","B"),no,yes]],t("示意 · 虚构回答","Illustration · fictional answers"));
+  example.className="example";
+  for (const td of example.querySelectorAll("td")) td.className=td.textContent===yes?"yes":"no";
+  get("example").replaceChildren(example);
+  put("exampleNote",t("如果每人的分数只在共同商品评分上加一个固定值，使用同一阈值时，这四格最多答对三格。",
+    "Adding a constant per person to shared product scores with a common threshold can get at most three cells right here."));
+  put("crossLabel",t("四格全对与四格全反","All correct and all reversed"));
+  put("rates",t("占比","Rates"));
+  put("counts",t("组数","Counts"));
+  get("rates").onclick=()=>{counts=false; drawCrossings();};
+  get("counts").onclick=()=>{counts=true; drawCrossings();};
+  for (const id of ["rates","counts"]) get(id).setAttribute("aria-pressed",String(counts===(id==="counts")));
+  const rows=models.map(key=>{
+    const m=crossings.forecasts[key], s=m.scores;
+    const display=field=>counts?n(m[field]):pc(s[field].estimate);
+    return [names(key),display("all_correct"),display("all_reversed"),estimate(points(s.net.estimate,3),ci(s.net,3))];
+  });
+  const headers=[t("预测来源","Forecast"),t("全对","Correct"),t("全反","Reversed"),t("净差 · 95% 区间","Net · 95% interval")];
+  get("crossNumbers").replaceChildren(table(headers,rows));
+  put("crossNote",t("净差为全对率减去全反率，单位是百分点。四次独立抛硬币也有 6.25% 的概率全对，同时有相同概率全反，预期净差为零。",
+    "Net is the all-correct rate minus the fully reversed rate in percentage points. Four fair, independent guesses would get 6.25% fully correct and 6.25% fully reversed, for zero expected net."));
+}
+function drawOrientation() {
+  if (!orientation) return;
+  get("orientation").hidden=false;
+  const {overall,target_half:halves}=orientation;
+  const total=n(overall.rectangles);
+  chapter("orientationIntro","04",t("独立后续分析","Separate follow-up"),
+    t("只看相对偏好，能分清谁更偏向 X 吗？","Who leans more toward X relative to Y?"),
+    t("将商品分成 A、B 两组，每组 20 种。用一组的早期回答预测另一组，两个方向都做。同一测试折、同一目标组且同价的反转共 "+total+" 组。这里比较两人对 X 与 Y 的分差，方向正确得 1 分，平局得半分。",
+      "Split the products into two sets of 20. Use earlier answers on one set to predict the other, then reverse. The "+total+" reversals match on fold, target half and prices. Compare each person’s score gap between X and Y. A correct direction earns one point and a tie earns half."));
+  const comparisons=[
+    ["overall",t("合并","Combined"),overall],
+    ["1","A → B",halves["1"]],
+    ["0","B → A",halves["0"]]
+  ];
+  const list=get("intervalRows");
+  list.replaceChildren(headings([t("历史 → 目标","History → target"),t("方向得分 · 95% 区间","Score · 95% interval")],[50,54,58,62,66]));
+  for (const [id,label,group] of comparisons) {
+    const button=el("button",null,"gridrow");
+    const {estimate:v,ci95:limits}=group.forecasts.specific.orientation;
+    const x=rate=>(rate-.5)*625;
+    const [a,b]=limits??[v,v];
+    button.append(el("strong",label),track(x(a),x(b),x(v)),estimate(pc(v),ci(group.forecasts.specific.orientation,2,"%")));
+    button.onclick=()=>{direction=id;focus();};
+    list.append(button);
+  }
+  put("intervalNote",t("商品偏好模型的相对排序。以 50% 为基线，线段表示 95% 区间。选择方向查看三种预测。",
+    "Product-specific orientation with 95% intervals. The baseline is 50%. Select a direction to inspect all three forecasts."));
+  function focus() {
+    const index=comparisons.findIndex(([id])=>id===direction);
+    select("intervalRows",index);
+    const [,label,group]=comparisons[index];
+    const f=group.forecasts.specific, total=n(group.rectangles);
+    const ratio=pc(f.all_correct/group.rectangles);
+    get("orientationFocus").replaceChildren(el("div",label+" · "+total+t(" 组"," reversals"),"eyebrow"),
+      el("h3",t("商品偏好模型 · 方向得分","Product-specific orientation")),
+      figure(pc(f.orientation.estimate),""),
+      el("p",t("同一批反转，若按 0.5 阈值逐格判定，四格全对的只有 "+n(f.all_correct)+" 组（"+ratio+"）。",
+        "At a 0.5 decision threshold, all four answers were correct on "+n(f.all_correct)+" of these same reversals ("+ratio+").")),
+      el("p",t("相对顺序正确时，四个分数仍可能在阈值的同一侧。","The order can be right even when all four scores fall on one side of the threshold."),"small"));
+    put("orientationLabel",label+t(" · 每个方向按实际组数加权"," · Combined estimates weight reversals equally"));
+    const rows=["specific","additive","earlier_response"].map(key=>{
+      const m=group.forecasts[key];
+      return [names(key),estimate(pc(m.orientation.estimate),ci(m.orientation,2,"%")),n(m.wins),n(m.ties),n(m.losses),n(m.all_correct),n(m.all_reversed)];
+    });
+    get("orientationNumbers").replaceChildren(table([
+      t("预测来源","Forecast"),t("方向得分 · 95% 区间","Orientation · 95% interval"),
+      t("胜","Wins"),t("平","Ties"),t("负","Losses"),t("四格全对","All correct"),t("四格全反","All reversed")
+    ],rows));
+  }
+  focus();
+  const result=orientation.positive_by_plan ?
+    t("合并区间下限超过 50%，两个方向也都达到 50%，符合预先写下的判据。","The pooled lower bound exceeds 50% and both directions reach 50%, meeting the prespecified rule."):
+    t("结果未达到预先写下的判据，证据仍不充分。","The prespecified rule was not met. Evidence remains inconclusive.");
+  put("interpretation",result+t(" 这是在已分析过的同一批人和商品上开展的探索，仍需在新样本上验证。本人早期回答直接使用了目标商品的信息，仅作重测参照。",
+    " This is exploratory work on the same cohort and products. Replication is needed. Earlier human answers use the target products directly and serve as a retest reference."));
+  put("formulaTitle",t("排序的计算方式与预定方案","How the score works and the fixed plan"));
+  put("formula",t("令甲选 X、乙选 Y。计算 (甲X − 甲Y) − (乙X − 乙Y)。超过 10⁻⁹ 得 1 分，绝对值不超过 10⁻⁹ 得半分，其余得 0 分。固定个人偏移在相减时抵消，因此全部平局。商品偏好模型用岭回归为每个目标学习不同权重。改变分数尺度可能改变方向得分。训练时可以使用其他折的人对目标商品的早期回答，所以这里没有检验对全新商品的预测。方案版本 ",
+    "Let A choose X and B choose Y. Compute (AX − AY) − (BX − BY). Scores above 10⁻⁹ earn one point, absolute differences up to 10⁻⁹ earn half and others earn zero. A fixed personal offset cancels out, so it always ties. Ridge regression learns separate weights per target. Changing the score scale can change orientation. Training includes earlier answers on the targets from other folds. Performance on entirely new products remains unknown. Plan revision ")+orientation.plan_commit+".");
+}
+function draw() {
+  document.documentElement.lang=english?"en":"zh-CN";
+  get("zh").setAttribute("aria-pressed",String(!english));
+  get("en").setAttribute("aria-pressed",String(english));
+  const links=[["offers",t("同价换人","Swap forecasts")],["memory",t("记忆预算","History")],["crossings",t("四格反转","Reversals")]];
+  if (orientation) links.push(["orientation",t("相对排序","Orientation")]);
+  get("nav").replaceChildren(...links.map(([id,text],i)=>{
+    const a=el("a","0"+(i+1)+" "+text);
+    a.href="#"+id;
+    return a;
+  }));
+  put("study",t("Twin-2K-500  /  真人问卷研究","Twin-2K-500  /  Human survey study"));
+  const headline=t("同品同价，换个人还准吗？","Same offer, different person. Still accurate?");
+  document.title=headline+" · DaymarkBench";
+  put("headline",headline);
+  const c=analysis.coverage;
+  put("lead",t(n(c.people)+" 人，每人面对 "+c.products+" 种商品，共 "+n(c.input_rows)+" 次购买意愿回答。预测的准确率有多少来自对商品的了解，又有多少与具体的人有关？",
+    n(c.people)+" people answered questions about "+c.products+" products each. Across "+n(c.input_rows)+" stated choices, how much does matching a forecast to the right person matter?"));
+  drawOffer();
+  drawMemory();
+  drawCrossings();
+  drawOrientation();
+  put("methods",t("数据来源与解读边界","Sources and interpretation"));
+  put("caveats",t("以第 4 轮问卷中是否愿意购买为结果。两轮回答按第 4 轮题面匹配，无法独立确认早期实际展示的措辞和价格。预测来自已发布的插补文件，没有重新调用模型。这些分数只描述问卷选择，不能外推到真实购买或代理助理的表现。",
+    "Wave 4 stated choices are the outcomes. Both waves use Wave 4 wording in the release. Earlier displays and prices cannot be independently checked. The released, imputed model simulations were not rerun. These results cover survey choices alone and may not generalize to purchases or agent performance."));
+  put("uncertainty",t("95% 区间按受访者逐一剔除后用正态近似计算，固定商品、训练结果、预测和插补，未作多重比较校正。配对和反转会重复使用同一人，不能视作独立样本。各节输入和分母不同，请在各自的研究设计内比较。",
+    "Descriptive 95% normal intervals use a leave-one-participant-out jackknife. Products, fits, forecasts and imputation are fixed, with no multiple testing adjustment. Pairs and reversals reuse participants. Inputs and denominators differ between studies."));
+  put("credit","Twin-2K-500 · Olivier Toubia, George Z. Gui, Tianyi Peng, Daniel J. Merlau, Ang Li & Haozhe Chen · CC BY 4.0. "+t("DaymarkBench 重新匹配了商品与价格，调整了预测目标，计算了新统计量和基线。本页仅嵌入公开聚合结果。",
+    "DaymarkBench rematched offers, changed the target wave and computed new statistics and baselines. This review embeds public aggregates only."));
+  const refs=[
+    [t("原始论文","Paper"),"https://arxiv.org/abs/2505.17479"],
+    [t("数据版本","Data revision"),"https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500/tree/f883165a3026fde855dfd448e0cd16443ab257b6"],
+    [t("许可协议","License"),"https://creativecommons.org/licenses/by/4.0/"],
+    [t("复现说明","Reproduction"),"https://github.com/lamp-agent/DaymarkBench/tree/main/benchmarks/twins"]
+  ];
+  get("links").replaceChildren(...refs.map(([text,url])=>{
+    const a=el("a",text); a.href=url; a.rel="noopener noreferrer"; a.target="_blank"; return a;
+  }));
+  put("files",Object.keys(data).map(key=>key+".json").join("  /  "));
+}
+get("zh").onclick=()=>{english=false;draw();};
+get("en").onclick=()=>{english=true;draw();};
+draw();
+</script>
+</body>
+</html>

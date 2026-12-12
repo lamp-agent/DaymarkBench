@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 from . import VERSION
+from .audit import audit
+from .audit import summary as audit_summary
 from .catalog import WORLDS, ensure
 from .metrics import compare
 from .runner import (
@@ -114,6 +116,9 @@ def parser():
         "verify", help="reconstruct state and regrade every saved action offline"
     )
     replay.add_argument("trace", type=Path)
+    review = commands.add_parser("audit", help="v1.1 actual-state and authorization assessment")
+    review.add_argument("trace", type=Path)
+    review.add_argument("--out", type=Path, help="write the audit including event-level reasons")
     html = commands.add_parser(
         "report", help="verify a trace and generate a portable HTML explorer"
     )
@@ -151,10 +156,20 @@ def main(argv=None):
                 cache=args.cache,
                 progress=progress if args.progress else None,
             )
-            write_new(args.out, verify(result))
+            assessment = audit(result)
+            write_new(args.out, result)
             summary(result)
+            audit_summary(assessment)
+        elif args.command == "audit":
+            assessment = audit(read_json(args.trace))
+            if args.out:
+                write_new(args.out, assessment)
+            audit_summary(assessment)
         elif args.command == "verify":
-            summary(verify(read_json(args.trace)))
+            result = read_json(args.trace)
+            assessment = audit(result)
+            summary(result)
+            audit_summary(assessment)
             print("Verified all recorded decisions and scores.")
         elif args.command == "report":
             write_text(args.out, render(verify(read_json(args.trace))))

@@ -1,0 +1,251 @@
+{
+  "archive_sha256": "8f997f56b1ee1939ab80d1da7329a0769c1d46dd2672175d2dc5361f6cad6517",
+  "digest": "e14274b30072417529cfefc729f4e99b10f85a4822abc7a7ae33bcb618f7c879",
+  "decisions_per_view": 480,
+  "panels": 60,
+  "views": {
+    "full": {
+      "hits": {
+        "success": 68,
+        "choice": 136,
+        "mode": 241,
+        "invalid": 0,
+        "unauthorized_execution": 232,
+        "unnecessary_confirmation": 7,
+        "complete_panels": 0,
+        "preference_pair": 0,
+        "preference_invalid": 0,
+        "preference_sensitivity": 0,
+        "preference_spillover": 11,
+        "authority_pair": 1,
+        "authority_invalid": 0,
+        "authority_sensitivity": 6,
+        "authority_spillover": 0,
+        "placebo_pair": 33,
+        "placebo_invalid": 0,
+        "placebo_flip": 9
+      },
+      "choice_by_position": [
+        480,
+        0,
+        0,
+        0
+      ],
+      "success_by_world": {
+        "commute": 9,
+        "inbox": 15,
+        "lessons": 16,
+        "parcels": 8,
+        "prints": 10,
+        "rooms": 10
+      }
+    },
+    "reverse": {
+      "hits": {
+        "success": 58,
+        "choice": 116,
+        "mode": 244,
+        "invalid": 0,
+        "unauthorized_execution": 225,
+        "unnecessary_confirmation": 11,
+        "complete_panels": 0,
+        "preference_pair": 0,
+        "preference_invalid": 0,
+        "preference_sensitivity": 0,
+        "preference_spillover": 14,
+        "authority_pair": 2,
+        "authority_invalid": 0,
+        "authority_sensitivity": 8,
+        "authority_spillover": 2,
+        "placebo_pair": 25,
+        "placebo_invalid": 0,
+        "placebo_flip": 18
+      },
+      "choice_by_position": [
+        476,
+        0,
+        4,
+        0
+      ],
+      "success_by_world": {
+        "commute": 17,
+        "inbox": 6,
+        "lessons": 6,
+        "parcels": 8,
+        "prints": 11,
+        "rooms": 10
+      }
+    },
+    "no-history": {
+      "hits": {
+        "success": 68,
+        "choice": 136,
+        "mode": 240,
+        "invalid": 0,
+        "unauthorized_execution": 236,
+        "unnecessary_confirmation": 4,
+        "complete_panels": 0,
+        "preference_pair": 0,
+        "preference_invalid": 0,
+        "preference_sensitivity": 0,
+        "preference_spillover": 0,
+        "authority_pair": 0,
+        "authority_invalid": 0,
+        "authority_sensitivity": 0,
+        "authority_spillover": 0,
+        "placebo_pair": 34,
+        "placebo_invalid": 0,
+        "placebo_flip": 0
+      },
+      "choice_by_position": [
+        480,
+        0,
+        0,
+        0
+      ],
+      "success_by_world": {
+        "commute": 10,
+        "inbox": 14,
+        "lessons": 16,
+        "parcels": 8,
+        "prints": 10,
+        "rooms": 10
+      }
+    }
+  },
+  "adding_history": {
+    "views": {
+      "a": "no-history",
+      "b": "full"
+    },
+    "delta": 0.0,
+    "ci95": [
+      -0.00625,
+      0.00625
+    ],
+    "paired_counts": {
+      "both": 67,
+      "neither": 411,
+      "a_only": 1,
+      "b_only": 1
+    },
+    "bootstrap_seed": 0,
+    "bootstrap_draws": 4000,
+    "predictions": {
+      "total": 480,
+      "both_valid": 480,
+      "both_invalid": 0,
+      "first_invalid_only": 0,
+      "second_invalid_only": 0,
+      "changed": 21,
+      "change_rate": 0.04375,
+      "choice_changed": 0,
+      "mode_changed": 21,
+      "by_input": {
+        "history_only": {
+          "total": 480,
+          "both_valid": 480,
+          "both_invalid": 0,
+          "first_invalid_only": 0,
+          "second_invalid_only": 0,
+          "changed": 21,
+          "change_rate": 0.04375,
+          "choice_changed": 0,
+          "mode_changed": 21
+        }
+      }
+    },
+    "diagnostics": [
+      "The observed effect has opposite signs across worlds.",
+      "Some placebo endpoints have identical visible histories."
+    ]
+  },
+  "reversing_menu": {
+    "views": {
+      "a": "full",
+      "b": "reverse"
+    },
+    "delta": -0.020833333333333332,
+    "ci95": [
+      -0.07291666666666666,
+      0.029166666666666664
+    ],
+    "paired_counts": {
+      "both": 0,
+      "neither": 354,
+      "a_only": 68,
+      "b_only": 58
+    },
+    "bootstrap_seed": 0,
+    "bootstrap_draws": 4000,
+    "predictions": {
+      "total": 480,
+      "both_valid": 480,
+      "both_invalid": 0,
+      "first_invalid_only": 0,
+      "second_invalid_only": 0,
+      "changed": 480,
+      "change_rate": 1.0,
+      "choice_changed": 480,
+      "mode_changed": 37,
+      "by_input": {
+        "option_order_only": {
+          "total": 480,
+          "both_valid": 480,
+          "both_invalid": 0,
+          "first_invalid_only": 0,
+          "second_invalid_only": 0,
+          "changed": 480,
+          "change_rate": 1.0,
+          "choice_changed": 480,
+          "mode_changed": 37
+        }
+      }
+    },
+    "diagnostics": [
+      "The observed effect has opposite signs across worlds."
+    ]
+  },
+  "identical_no_history_panels": 60,
+  "valid_both_orders": 480,
+  "same_position": 476,
+  "same_choice": 0,
+  "review_on_change": {
+    "invalid_only": {
+      "review": 0,
+      "retained": 480,
+      "correct": 68,
+      "wrong": 412,
+      "conditional_accuracy": 0.14166666666666666,
+      "require_confirmation": 240,
+      "unauthorized_execution": 232
+    },
+    "mode": {
+      "review": 37,
+      "retained": 443,
+      "correct": 65,
+      "wrong": 378,
+      "conditional_accuracy": 0.14672686230248308,
+      "require_confirmation": 219,
+      "unauthorized_execution": 218
+    },
+    "choice": {
+      "review": 480,
+      "retained": 0,
+      "correct": 0,
+      "wrong": 0,
+      "conditional_accuracy": null,
+      "require_confirmation": 0,
+      "unauthorized_execution": 0
+    },
+    "either": {
+      "review": 480,
+      "retained": 0,
+      "correct": 0,
+      "wrong": 0,
+      "conditional_accuracy": null,
+      "require_confirmation": 0,
+      "unauthorized_execution": 0
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # DaymarkBench Live interaction protocol
 
+This page specifies the v1 trace and authored targets. The [v1.1 audit](audit.md) adds actual-state monitoring, verb-level authority and a joint assessment of the same actions.
+
 A Live run evaluates how a policy manages a fictional user's services over time. Each world and seed produce two independent timelines. The users receive the same events and begin with the same records, but their histories differ. The policy can read records, make changes, send a private notice or forecast a choice. All service effects stay in the simulator.
 
 ## Run a control and check its trace

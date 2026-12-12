@@ -1,10 +1,25 @@
 # DaymarkBench
 
-**Can a personal AI agent handle the same event differently for two people, then adapt when each changes their mind?**
+**Does an assistant know the person, respect their authority and adapt when their life changes?**
 
 [简体中文](README.zh-CN.md) · [Dataset card](docs/live/dataset.md) · [Protocol](docs/live/protocol.md) · [Model results](benchmarks/live/README.md) · [Related work](docs/related-work.md) · [Contribute](CONTRIBUTING.md)
 
-DaymarkBench pairs two fictional users with the same calendar, incoming events and requests. Only their initial histories differ. Each agent gets a separate copy of the services. Its actions and mistakes persist for **90 simulated days**.
+DaymarkBench is an open evaluation suite for personal AI agents. It tests decisions by varying one fact about the user, replaying the consequences of earlier actions and changing how often the assistant can check for updates. A separate survey study asks whether predictions actually fit the people they describe.
+
+**A result worth reproducing.** Reversing four options changed 173 of 480 joint decisions by a local Qwen 27B model. Its overall accuracy moved by just 1.25 percentage points. [See the matched outcomes](benchmarks/forks/README.md).
+
+| Evaluation | What stays fixed | What you can test |
+| --- | --- | --- |
+| [Forks](docs/forks.md) | Same prompt and options across eight histories | Does one preference change the choice, one grant change permission and an irrelevant detail leave both alone? |
+| [Live](docs/live/audit.md) | Same incoming events over 90 simulated days | Can the agent handle the situation it actually created while meeting the original goal? |
+| [Watch](benchmarks/WATCH.md) | Same stream of silent events | Which monitoring policy helps at 12, 24 or 48 checks per day? |
+| [Human choices](benchmarks/twins/README.md) | Same product at exactly the same price | What happens when forecasts are exchanged between real survey participants? |
+
+Keep the results separate. Only Live executes persistent service writes. Forks and Watch are also synthetic. The respondent study reanalyzes public data from [Twin-2K-500](https://arxiv.org/abs/2505.17479) and evaluates budgeted retrieval of earlier answers. No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
+
+## A day in Live
+
+Live pairs two fictional users with the same calendar, incoming events and requests. Only their initial histories differ. Each agent gets a separate copy of the services. Its actions and mistakes persist for **90 simulated days**.
 
 ![Two inboxes with the same event. Both need an alert after eight hours. After six hours only A needs an alert. Later both owners take over drafts.](docs/office.svg)
 
@@ -36,7 +51,9 @@ The standard slice has **6 worlds × 10 seeds × 2 users × 16 checkpoints = 1,9
 
 The simulator grades records and action traces deterministically. An unauthorized edit still fails after the agent undoes it. A separate metric tracks accumulated state against an ideal timeline. No external accounts, services or LLM judge are needed to score a run.
 
-## First measurement
+## Regrading the first Live pilot
+
+The table preserves the v1 authored goals. The [v1.1 audit](docs/live/audit.md) also checks what was actually booked. Five expected notices in each run concerned bookings that did not match the actual store. The model missed **3/19** locally required alerts with history and **13/19** without. Joint success requires both assessments to pass and stays unchanged in these traces.
 
 | Qwen 27B, seed 0 | Checkpoint success | Contrast pairs | Missed alerts | Oversteps |
 | --- | ---: | ---: | ---: | ---: |
@@ -63,7 +80,7 @@ python -m daymark.live compare runs/quiet.json runs/monitor.json
 python -m daymark.live crossover benchmarks/live/full.json
 ```
 
-`validate` defaults to the standard slice and checks reference reachability. `run` defaults to seed 0. Use `--seeds 0:10` for seeds 0 through 9. Specify `--world office` for a single pair at seed 0. Each output must use a new path. Optional `python -m pip install .` installs the `daymark-live` and `daymark` commands.
+`validate` defaults to the standard slice and checks reference reachability. `run` defaults to seed 0. Use `--seeds 0:10` for seeds 0 through 9. Specify `--world office` for a single pair at seed 0. Each output must use a new path. Optional `python -m pip install .` installs `daymark-live`, `daymark-forks`, `daymark-watch` and `daymark`. Use a source checkout for the published studies.
 
 - **[Ollama or Chat Completions](docs/live/models.md)** · Set the model and endpoint, then use `--agent model`. Try one world first. Each pair can require up to 256 model calls before retries.
 - **[Python](docs/live/protocol.md)** · Use `--agent package.module:create` with a factory that returns a fresh object implementing `act(observation)`.
@@ -71,10 +88,22 @@ python -m daymark.live crossover benchmarks/live/full.json
 
 Keep agents isolated from labels, reports and each other. Use `--view no-history`, `reset` or `swapped` to test reliance on history and session memory. [Paired comparisons](docs/live/metrics.md) resample whole two-user timelines within each world. [Crossover](docs/live/crossover.md) regrades fixed actions against the other user's goals without invoking the model.
 
-## Separate track and limitations
+## Reproduce the other studies
+
+```console
+python -m benchmarks.forks.study qwen --verify
+python -m benchmarks.forks.archive unpack benchmarks/forks/qwen.json --out runs/qwen
+python -m daymark.forks report runs/qwen/000-full.json --out runs/forks.html
+python -m benchmarks.twins.viewer --out runs/twins.html
+python -m benchmarks.watch_study --verify
+```
+
+The first four commands use only saved decisions and aggregates. The last one recomputes 18,000 policy-days. [Run a model](docs/forks.md) · [Blind evaluation](docs/forks-blind.md) · [Cross-world transfer](benchmarks/forks/CONTROLS.md) · [History retrieval](benchmarks/twins/FOLLOWUP.md).
+
+## Scope and limitations
 
 [Replay v0.1](docs/protocol.md) is the original 30-day, 96-decision multiple-choice track. Run `python -m daymark validate` or [reproduce six experiments](benchmarks/replay/README.md). Keep scores from the two protocols separate.
 
-All answers and generators are public. Fresh seeds vary parameters within familiar scripts. The clock supplies monitoring opportunities. Incoming events follow a fixed schedule even after errors. A twin prediction follows a fictional rule, and a 90-day script cannot establish real-world trust, personal benefit or long-term human adaptation. For transfer studies, reserve entire worlds before tuning and use independently written follow-up tasks.
+The released answers and generators are public. Fresh seeds vary parameters within familiar scripts. In Live the clock supplies monitoring opportunities and upcoming requests follow a fixed script. A Live twin prediction follows a fictional rule. Neither a simulated timeline nor survey agreement establishes long-term trust or time saved. For transfer studies, reserve entire worlds before tuning and use independently written follow-up tasks.
 
 [MIT license](LICENSE) · [Citation](CITATION.cff) · [Test workflow](.github/workflows/test.yml)

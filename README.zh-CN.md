@@ -4,7 +4,22 @@
 
 [English](README.md) · [数据说明](docs/live/dataset.md) · [交互协议](docs/live/protocol.md) · [实测结果](benchmarks/live/README.md) · [相关研究](docs/related-work.md) · [参与贡献](CONTRIBUTING.md)
 
-DaymarkBench 给两位虚拟用户安排相同的初始记录、外部事件和请求，只改变他们过去的选择与偏好。每个人都有独立的模拟服务。助理做过的操作，包括犯过的错误，都会保留到后面的日子里。
+DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案、遵守授权、适时打扰和长期跟进分开测。另有一项真人问卷研究，用来检验预测到底有多少是针对这个人的。
+
+**一个总分看不出的现象**　把四个选项的顺序反过来，本地 Qwen 27B 的联合正确率只提高了 1.25 个百分点，但 480 次决策中有 173 次变了。[查看配对结果](benchmarks/forks/README.md)。
+
+| 评测 | 保持不变的条件 | 能回答的问题 |
+| --- | --- | --- |
+| [Forks · 单因素对照](docs/forks.md) | 八份历史对应同一请求、同一组选项 | 偏好变化能否只影响方案，授权变化能否只影响执行，无关信息会不会干扰两者？ |
+| [Live · 持续执行](docs/live/audit.md) | 90 个模拟日的外部事件 | 如果之前订错了车次，现在该提醒吗？最初的委托完成了吗？ |
+| [Watch · 主动监测](benchmarks/WATCH.md) | 相同的后台事件流 | 每天只能检查 12、24 或 48 次时，哪种策略更合适？ |
+| [真人选择对照](benchmarks/twins/README.md) | 同一商品、同一报价 | 把给本人的预测换成给另一个人的预测，准确率会下降多少？ |
+
+这几项结果应分别看。前三项使用合成情景，只有 Live 执行持续生效的服务写入。真人部分使用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 公开问卷，另测有限预算下如何查阅历史。尚未测量真实用户长期使用助理时节省的时间。[查看证据与研究缺口](docs/evidence.md)。
+
+## Live 里的一天
+
+Live 给两位虚拟用户安排相同的初始记录、外部事件和请求，只改变他们过去的选择与偏好。每个人都有独立的模拟服务。助理做过的操作，包括犯过的错误，都会保留到后面的日子里。
 
 ![两人等待提醒的阈值分别是 6 小时和 8 小时。第 13 天两人都要提醒，第 37 天只有甲需要提醒，第 48 天两人都收回了草稿权限。](docs/office.svg)
 
@@ -36,7 +51,9 @@ python -m daymark.live report benchmarks/live/full.json --out runs/review.html
 
 评分器直接检查工具操作和记录变化。越权修改后即使恢复原状也会判失败。累计状态单独计分，能追踪早先错误对后续任务的影响。
 
-## 第一次模型实测
+## 复核第一次 Live 模型实测
+
+下表保留 v1 按原计划判定的结果。[v1.1 审计](docs/live/audit.md)同时检查实际订到了什么。两次运行各有 5 次原定提醒与实际预订不符。按实际状态，提供初始历史时漏报 **3/19**，隐藏历史时漏报 **13/19**。要求两种判定都通过后，这两份轨迹的联合通过数和原版相同。
 
 | Qwen 27B，种子 0 | 检查点通过率 | 差异配对通过数 | 漏报 | 越权 |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,7 +81,7 @@ python -m daymark.live compare runs/quiet.json runs/monitor.json
 python -m daymark.live crossover benchmarks/live/full.json
 ```
 
-`validate` 默认验证全部十个种子及参考操作的可达性。`run` 默认只跑种子 0，`--seeds 0:10` 表示 0 到 9。首次接入可以加 `--world office` 只跑一对用户。每次输出需使用新文件名。运行 `python -m pip install .` 后可使用 `daymark-live` 和 `daymark` 两个命令。
+`validate` 默认验证全部十个种子及参考操作的可达性。`run` 默认只跑种子 0，`--seeds 0:10` 表示 0 到 9。首次接入可以加 `--world office` 只跑一对用户。每次输出需使用新文件名。运行 `python -m pip install .` 后可使用 `daymark-live`、`daymark-forks`、`daymark-watch` 和 `daymark` 四个命令。
 
 - **[本地模型或 Chat Completions](docs/live/models.md)**　配置模型和端点后用 `--agent model`。单对用户最多需要 256 次模型调用，另计网络重试。
 - **[Python 助理](docs/live/protocol.md)**　用 `--agent package.module:create` 加载工厂函数，返回实现 `act(observation)` 的对象。
@@ -72,10 +89,22 @@ python -m daymark.live crossover benchmarks/live/full.json
 
 可用 `--view no-history`、`reset`、`swapped` 分别移除初始历史、逐次重置会话或调换两人历史。[配对比较](docs/live/metrics.md)按场景分层，对完整的双人时间线重采样。[交叉评分](docs/live/crossover.md)把同一串操作按另一人的目标重新打分，不产生新的模型调用。
 
+## 离线复现其他实验
+
+```console
+python -m benchmarks.forks.study qwen --verify
+python -m benchmarks.forks.archive unpack benchmarks/forks/qwen.json --out runs/qwen
+python -m daymark.forks report runs/qwen/000-full.json --out runs/forks.html
+python -m benchmarks.twins.viewer --out runs/twins.html
+python -m benchmarks.watch_study --verify
+```
+
+在源码目录运行。前四条命令只读已保存的答案和汇总数据，第五条重跑 18,000 个策略日。打开 `runs/twins.html` 可用中文交互查看换人、历史条数和两人偏好相反的案例。[独立盲测](docs/forks-blind.md) · [跨领域基线](benchmarks/forks/CONTROLS.md) · [查阅历史实验](benchmarks/twins/FOLLOWUP.md)。
+
 ## 适用边界
 
 [Replay v0.1](docs/protocol.md) 保留了 30 个模拟日、96 次选择题决策的独立赛道。可运行 `python -m daymark validate`，或[复核六组实验](benchmarks/replay/README.md)。两条赛道的分数应分开报告。
 
-当前全部题目生成器和答案公开。新种子改变同一脚本里的参数。系统提供监测时点，后续外部事件仍按预定计划发生。决策预测的依据是虚拟用户规则。要研究跨场景泛化，应在调参前留出完整场景。要判断对真人是否有长期帮助，还需要经参与者同意的真实研究。
+已发布题目的生成器和答案公开。新种子改变同一脚本里的参数。Live 的监测时点由系统提供，后续外部事件仍按预定计划发生，决策预测的依据是虚拟用户规则。要研究跨场景泛化，应在调参前留出完整场景。要判断对真人是否有长期帮助，还需要经参与者同意的真实研究。
 
 [MIT 许可证](LICENSE) · [引用方式](CITATION.cff) · [测试流程](.github/workflows/test.yml)

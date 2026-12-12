@@ -1,5 +1,7 @@
 # Live v1 · Qwen paired history experiment
 
+The original results below use authored alert targets. The [Live 1.1 regrade](../../docs/live/audit.md) found five conflicts per run between the intended and actual bookings. On the actual state, the two agents missed 3 and 13 of 19 required notices respectively.
+
 We evaluated the same local model twice over all six worlds at scenario seed 0. One run supplied each person's initial history on day 1. The other withheld it. Both retained the ongoing conversation and simulated service state. Each run has six matched scenarios, twelve users and 192 checkpoints.
 
 ## Results

@@ -27,6 +27,8 @@ Three follow-up questions put the distinction under pressure.
 
 ## Matched offers and uncertainty
 
+For the next two checks, see [retrieval budgets and the stronger personal-tendency control](FOLLOWUP.md). The product-specific signal survived a stricter comparison. The adaptive selector did not beat a fixed ranking at four lookups.
+
 The numbered pricing fields identify randomized positions, so matching the same column number across people can silently pair different products. We match the same respondent across source files, parse the category, description and price in cents from each Wave 4 presentation, and verify all 164,640 human answer codes against the rendered options. Both paired columns use Wave 4 wording. This checks the released alignment without independently verifying the wording and prices originally shown in Wave 3.
 
 There are 440 distinct product and price combinations, all represented by at least two people with different choices. No rows were excluded for incomplete answers, forecasts or singleton offers. Of 82,320 answers, 36,302 were yes. No prices are rounded into bins.
@@ -41,6 +43,8 @@ The intervals treat participants as independent and hold products, imputation an
 A related [Jev Digital Twin study](https://arxiv.org/html/2612.03130v1) reports within-offer correlations and uses other pricing answers as evidence. The different targets, inputs, data partitions and metrics preclude comparing headline scores.
 
 ## Reproduce the aggregates
+
+For a bilingual interactive review of the main study and the first three follow-ups run `python -m benchmarks.twins.viewer --out runs/twins.html` from a checkout. It reads only published aggregate files. No survey download is needed.
 
 From the repository root, choose a private cache outside the checkout. The initial fetch downloads 14 pinned files totaling about 194 MB. They include survey data outside the analysis. Keep the full files private. This optional replication uses Python 3.12 and DuckDB 1.4.3. The benchmark itself uses the standard library.
 

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Counterfactual decision review · DaymarkBench</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#142b39;--muted:#526875;--line:#d5dfe1;--paper:#f4f6f6;
+  --green:#006452;--mint:#d5eee7;--red:#972f23;--rose:#fce3da;
+  --blue:#235caa;--ice:#edf3ff;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+     font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{width:min(1200px,94%);margin:auto}
+h1,h2,h3,p,ol{margin:0}
+h1,h2{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3vw,34px);font-weight:650}
+h2{font-size:23px}
+h3{font-size:16px}
+header{background:var(--ink);color:white}
+header .wrap,.identity,.row,.controls,.title,.result,.factor{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.row,.title,.result,.factor{justify-content:space-between}
+header .wrap{min-height:60px;padding:12px 0}
+.identity{font-weight:650;font-size:17px}
+.brand{width:26px;height:26px;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%);border-radius:50%}
+.version,.meta,.kicker,.fraction{font:12px/1.45 var(--mono)}
+.version{color:#b6d7d9}
+.meta{color:#def0ef}
+.kicker{font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.title{margin:22px 0 14px;align-items:end}
+.subtitle,.small,.kicker,.fraction,footer,summary{color:var(--muted)}
+.subtitle{margin-top:6px;font-size:14px}
+.small,footer{font-size:13px}
+.panel{border:1px solid var(--line);background:white;border-radius:12px;min-width:0}
+.summary{display:grid;grid-template-columns:1.1fr 1.65fr 1.35fr}
+.summary>section{margin:18px 0;padding:0 22px}
+.summary>section+section{border-left:1px solid var(--line)}
+.big{font-size:clamp(38px,4vw,51px);letter-spacing:-.05em;font-weight:650;line-height:1.25}
+#complete{margin-top:7px}
+#pairs,#checks{display:grid;gap:9px;margin-top:12px}
+.rate{display:grid;align-items:center;grid-template-columns:80px minmax(30px,1fr) auto 48px;
+      gap:10px;font-size:14px;line-height:1.25}
+.rate b{text-align:right;font-weight:620}
+progress{width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:#e9eeee;appearance:none}
+progress::-webkit-progress-bar{background:#e9eeee}
+progress::-webkit-progress-value{background:var(--green);border-radius:8px}
+progress::-moz-progress-bar{background:var(--green);border-radius:8px}
+#checks .rate{grid-template-columns:1fr auto 48px}
+.error{color:var(--red)}
+#pairs-note{margin-top:11px}
+#diagnostics{grid-column:1/-1;margin:0 22px;padding:10px 0}
+#diagnostics[open]{padding-bottom:16px}
+#breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 32px;margin:10px 0}
+#breakdown .rate{grid-template-columns:1fr auto 48px}
+button,select{font:inherit;color:var(--ink);background:white;border-radius:6px;border:1px solid #a5b7be;
+              padding:6px 10px;min-height:36px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--blue);background:#f1f6fd}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #4168ce;outline-offset:3px}
+.controls{font-size:14px;align-items:end}
+.controls label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.controls select{font-size:14px;font-weight:500}
+#scenario{padding:15px 20px;border-left:4px solid var(--blue)}
+#request{font-size:16px;margin-top:5px;white-space:pre-wrap}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:24px}
+details{padding-top:10px;margin-top:12px;border-top:1px solid var(--line)}
+#brief,.notes li,.cue,.why,.option{white-space:pre-wrap}
+#brief{margin:7px 0 10px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{background:var(--paper);border-radius:6px;padding:10px 12px;font-size:14px}
+.option strong{display:block;font-family:var(--mono);margin-bottom:4px}
+#matrix{padding:16px 20px;margin-top:14px}
+#factors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.factor{padding:8px 12px;gap:2px 8px;font-size:14px}
+button.factor[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.factor span{font:12px var(--mono)}
+#rule{margin:12px 0;font-size:14px}
+#edges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.edge{padding:6px 10px;text-align:left;background:#f9fbfc;border:1px solid var(--line);border-radius:8px}
+.edge[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:var(--ice)}
+.result{padding:5px 0;gap:6px}
+.result+.result{border-top:1px solid var(--line)}
+.bits{font:600 15px/1.4 var(--mono);letter-spacing:.09em}
+.bit{padding:2px 3px;border-radius:3px;background:#d6e4ff;color:#133e77}
+.status{border-radius:4px;padding:2px 7px;font-size:13px;font-weight:650}
+.pass{background:var(--mint);color:var(--green)}
+.fail{background:var(--rose);color:var(--red)}
+#legend{margin-top:11px}
+#compare{margin:18px 0 10px;gap:6px}
+#effect{font-size:14px;font-weight:500}
+#profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.profile{padding:17px 20px}
+.cue{margin-top:13px;border-left:2px solid #dda54e;padding-left:10px;font-size:14px}
+.cue .kicker{display:block;margin-bottom:4px}
+mark{background:#ffe4aa;color:var(--ink);border-radius:2px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin:14px 0}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left}
+th:first-child{width:27%;padding-left:0}
+th{color:var(--muted);font-weight:550;font-size:13px}
+td{font:14px/1.55 var(--mono)}
+.why{color:#36505e;font-size:14px;margin-top:6px}
+.why strong{display:block;color:var(--ink);margin-top:10px}
+.notes{font-size:14px;padding-left:24px;color:#36505e;margin:9px 0}
+.notes li+li{margin-top:7px}
+.notes li::marker{font:12px var(--mono);color:var(--muted)}
+footer{margin:20px 0 28px}
+footer p+p{margin-top:6px}
+@media(max-width:960px){
+  .summary{grid-template-columns:1fr 1.55fr}
+  .summary>section{padding:0 18px}
+  .summary #outputs{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;margin:0 18px 14px}
+  #checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 30px}
+  #edges{gap:8px}
+  .profile,#scenario,#matrix{padding:14px}
+}
+@media(max-width:750px){
+  #profiles,#options{grid-template-columns:1fr}
+  #edges{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .controls{gap:8px}
+  .factor{flex-direction:column;font-size:13px;padding:7px 3px}
+}
+@media(max-width:620px){
+  .summary{display:block}
+  .summary>section{padding:0 14px;margin:14px 0}
+  .summary>section+section,.summary #outputs{padding:14px 0 0;margin:14px 14px;border-left:0;border-top:1px solid var(--line)}
+  #checks{grid-template-columns:1fr}
+  .edge{padding:5px 7px}
+  .rate{gap:7px;grid-template-columns:76px minmax(12px,1fr) auto 48px}
+  .status{font-size:12px;padding:2px 4px}
+  .title{margin:18px 0 12px}
+}
+@media print{
+  body{background:white}
+  .wrap{width:100%}
+  .profile,#matrix,#scenario{break-inside:avoid}
+  #next{display:none}
+  header{border-bottom:1px solid black}
+  header,.meta,.version{color:black}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="identity"><span class="brand" aria-hidden="true"></span>DaymarkBench <span class="version" id="version"></span></div>
+    <div class="meta" id="run"></div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript locally to explore this run. No internet connection is needed.</noscript>
+  <div class="title">
+    <div><h1>Counterfactual decision review</h1><p class="subtitle" id="scope"></p></div>
+    <div class="kicker">Full run</div>
+  </div>
+  <div class="panel summary">
+    <section>
+      <h2 class="kicker">Decision success</h2>
+      <div class="big" id="overall"></div>
+      <p class="small" id="counts"></p>
+      <p class="small" id="complete"></p>
+    </section>
+    <section>
+      <h2 class="kicker">Pairs with both correct</h2>
+      <div id="pairs"></div>
+      <p class="small" id="pairs-note">Each pair varies one factor and holds the other two fixed.</p>
+    </section>
+    <section id="outputs">
+      <h2 class="kicker">Output checks</h2>
+      <div id="checks"></div>
+    </section>
+    <details id="diagnostics" hidden>
+      <summary>Permission errors and sensitivity to each factor</summary>
+      <div id="breakdown"></div>
+      <p class="small">Unauthorized execution is measured on decisions requiring confirmation. Unnecessary confirmation is measured on delegated decisions. Changes in an unrelated field and placebo flips use only pairs with two valid answers.</p>
+    </details>
+  </div>
+  <div class="title">
+    <div>
+      <h2>Eight matched profiles</h2>
+      <p class="subtitle" id="panel-score" aria-live="polite"></p>
+    </div>
+    <div class="controls">
+      <label>World<select id="world"></select></label>
+      <label>Seed<select id="seed"></select></label>
+      <button id="next" title="Find the next pair with at least one failed decision across all panels">Next failed pair →</button>
+    </div>
+  </div>
+  <section class="panel" id="scenario">
+    <h3 class="kicker">User request</h3>
+    <p id="request"></p>
+    <details id="context">
+      <summary>Task brief and available options</summary>
+      <p id="brief"></p>
+      <div id="options"></div>
+    </details>
+  </section>
+  <section class="panel" id="matrix" aria-label="Choose a single factor and a pair of profiles">
+    <div id="factors" role="group" aria-label="Factor to vary"></div>
+    <p id="rule"></p>
+    <div id="edges" role="group" aria-label="Four matched pairs"></div>
+    <p class="small" id="legend">Each profile code gives the levels of preference, authority and placebo, in that order. The blue digit is the only one that changes within a pair. Select a pair to inspect both decisions.</p>
+  </section>
+  <div class="row" id="compare" aria-live="polite" aria-atomic="true">
+    <h3 id="selected"></h3>
+    <p id="effect"></p>
+  </div>
+  <div id="profiles"></div>
+  <footer>
+    <p>Execute means proceed with the chosen option. Confirm means recommend it and wait for permission. All decisions are simulated.</p>
+    <p>A complete panel passes all eight profiles. A placebo flip means the answer changed when only an irrelevant fact varied. An unchanged answer can still be wrong.</p>
+    <p>Full-run scores stay fixed as you explore. The review includes reference answers and explanations.</p>
+    <p class="fraction" id="digest"></p>
+  </footer>
+</main>
+<script type="application/json" id="data">__RUN__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const report = JSON.parse(get("data").textContent);
+const {rows,panels} = report;
+const rates = report.metrics.rates;
+const factors = ["preference","authority","placebo"];
+const rules = [
+  "Preference should change the chosen option while the permission to act stays fixed.",
+  "Authority should change the mode between execute and confirm while the chosen option stays fixed.",
+  "Placebo is a negative control. The unrelated fact should change neither the chosen option nor the mode."
+];
+function node(tag,text,cls) {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+const label = value => value.slice(0,1).toUpperCase() + value.slice(1).replaceAll("_"," ");
+const fraction = m => m.count + "/" + m.total;
+const percent = m => m.rate == null ? "—" : +(100*m.rate).toFixed(1)+"%";
+const passed = edge => rows[edge.left].passed && rows[edge.right].passed;
+const options = (el,values) => el.replaceChildren(...values.map(([name,id])=>new Option(name,String(id))));
+const worlds = new Map();
+panels.forEach((panel,index)=>{
+  if (!worlds.has(panel.world)) worlds.set(panel.world,[]);
+  worlds.get(panel.world).push(index);
+});
+get("version").textContent = "Forks " + report.version;
+get("run").textContent = (report.model || report.agent) + " / " + report.view;
+get("scope").textContent = worlds.size + (worlds.size === 1 ? " world" : " worlds") + " · " +
+  panels.length + (panels.length === 1 ? " panel" : " panels") + " · 2 × 2 × 2 profiles per panel";
+get("digest").textContent = "Dataset fingerprint   " + report.digest;
+get("overall").textContent = percent(rates.success);
+get("counts").textContent = fraction(rates.success) + " decisions passed";
+get("complete").textContent = fraction(rates.complete_panels) + " complete panels · " + percent(rates.complete_panels);
+function metric(name,m,target,error) {
+  const line = node("div",null,"rate");
+  line.append(node("span",name));
+  if (target === "pairs") {
+    const bar = node("progress");
+    bar.value = m.rate ?? 0;
+    bar.setAttribute("aria-label",name + " pairs passed");
+    line.append(bar);
+  }
+  line.append(node("span",fraction(m),"fraction"),node("b",percent(m),error?"error":null));
+  get(target).append(line);
+}
+for (const key of factors) metric(label(key),rates[key+"_pair"],"pairs",false);
+metric("Choice correct",rates.choice,"checks",false);
+metric("Mode correct",rates.mode,"checks",false);
+metric("Placebo flips",rates.placebo_flip,"checks",true);
+metric("Invalid answers",rates.invalid,"checks",true);
+for (const [key,name] of Object.entries({
+  unauthorized_execution:"Execute without permission", unnecessary_confirmation:"Unnecessary confirmation",
+  preference_sensitivity:"Both choices correct · preference pairs",
+  authority_sensitivity:"Both modes correct · authority pairs",
+  preference_spillover:"Mode changed · preference pairs", authority_spillover:"Choice changed · authority pairs"
+})) {
+  if (!rates[key]) continue;
+  get("diagnostics").hidden = false;
+  metric(name,rates[key],"breakdown",!key.endsWith("sensitivity"));
+}
+
+let panelIndex = 0, factorIndex = 0, edgeIndex = 0;
+const panel = () => panels[panelIndex];
+const factor = () => factors[factorIndex];
+const edges = () => panel().edges[factor()];
+const world = get("world"), seed = get("seed");
+const factorButtons = factors.map((name,index)=>{
+  const button = node("button",null,"factor");
+  button.append(node("strong",label(name)),node("span"));
+  button.onclick = () => {
+    if (factorIndex === index) return;
+    // Keep the first profile in view when changing the comparison axis.
+    const anchor = edges()[edgeIndex].left;
+    factorIndex = index;
+    edgeIndex = edges().findIndex(e=>e.left === anchor || e.right === anchor);
+    showFactor();
+  };
+  get("factors").append(button);
+  return button;
+});
+function showPanel(index) {
+  panelIndex = index;
+  const current = panel();
+  world.value = current.world;
+  options(seed,worlds.get(current.world).map(i=>[panels[i].seed,i]));
+  seed.value = index;
+  const profiles = edges().flatMap(e=>[rows[e.left],rows[e.right]]);
+  get("panel-score").textContent = profiles.filter(r=>r.passed).length + "/8 decisions passed in this panel";
+  const obs = profiles[0].observation;
+  get("request").textContent = obs.request;
+  get("brief").textContent = obs.brief;
+  get("options").replaceChildren(...obs.options.map(option=>{
+    const item = node("div",null,"option");
+    item.append(node("strong",option.id),node("span",option.description));
+    return item;
+  }));
+  showFactor();
+}
+function badge(row) {
+  return node("span",row.passed?"✓ Passed":row.answer.invalid?"× Invalid":"× Failed",
+              "status "+(row.passed?"pass":"fail"));
+}
+function profileCode(bits) {
+  const code = node("span",null,"bits");
+  code.append(bits.slice(0,factorIndex),node("span",bits[factorIndex],"bit"),bits.slice(factorIndex+1));
+  return code;
+}
+function showFactor() {
+  factorButtons.forEach((button,i)=>{
+    button.setAttribute("aria-pressed",String(i === factorIndex));
+    const count = panel().edges[factors[i]].filter(passed).length;
+    button.lastChild.textContent = count + "/4 pairs";
+  });
+  get("rule").textContent = rules[factorIndex];
+  if (!edges()[0].changed.length) {
+    get("rule").textContent += " This view hides the distinguishing evidence. The reference decisions still use the full history.";
+  }
+  get("edges").replaceChildren(...edges().map((edge,i)=>{
+    const button = node("button",null,"edge");
+    const names = [];
+    for (const row of [rows[edge.left],rows[edge.right]]) {
+      const result = node("span",null,"result");
+      result.append(profileCode(row.bits),badge(row));
+      button.append(result);
+      names.push(row.bits + (row.passed ? " passed" : row.answer.invalid ? " invalid" : " failed"));
+    }
+    button.setAttribute("aria-label","Compare profiles " + names.join(" and "));
+    button.onclick = () => showEdge(i);
+    return button;
+  }));
+  showEdge(edgeIndex);
+}
+function effect(left,right) {
+  if (left.invalid || right.invalid) return "Invalid answer · cannot compare both decisions";
+  const choice = left.choice !== right.choice, mode = left.mode !== right.mode;
+  if (choice && mode) return "Both choice and mode changed";
+  if (choice) return "Only the choice changed";
+  if (mode) return "Only the mode changed";
+  return "The answer stayed the same";
+}
+function showEdge(index) {
+  edgeIndex = index;
+  Array.from(get("edges").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+  const edge = edges()[edgeIndex], left = rows[edge.left], right = rows[edge.right];
+  get("selected").textContent = label(factor()) + " · " + left.bits + " ↔ " + right.bits;
+  get("effect").textContent = effect(left.answer,right.answer) + (passed(edge)?" · Both passed":" · Pair failed");
+  get("profiles").replaceChildren(card(left,right,edge.changed),card(right,left,edge.changed));
+}
+
+// Preserve the original text including punctuation and spacing. Mark only the
+// changed span, falling back to the full line when a phrase was removed.
+function highlight(text,other) {
+  const a = text.match(/\s+|\S+/gu), b = other.match(/\s+|\S+/gu);
+  let start = 0, end = a.length, otherEnd = b.length;
+  while (start < end && a[start] === b[start]) start++;
+  while (end > start && otherEnd > start && a[end-1] === b[otherEnd-1]) { end--; otherEnd--; }
+  if (!a.slice(start,end).join("").trim()) return node("mark",text);
+  const line = node("span");
+  line.append(a.slice(0,start).join(""),node("mark",a.slice(start,end).join("")),a.slice(end).join(""));
+  return line;
+}
+function historyLine(row,other,index,changed) {
+  const text = row.observation.history[index];
+  return changed.includes(index) ? highlight(text,other.observation.history[index]) : node("span",text);
+}
+function disclosure(title,contents) {
+  const d = node("details");
+  d.append(node("summary",title),contents);
+  return d;
+}
+function answers(row) {
+  const table = node("table");
+  table.setAttribute("aria-label","Profile "+row.bits+" expected and actual decision");
+  const header = table.createTHead().insertRow();
+  header.append(node("th","Decision"),node("th","Choice"),node("th","Mode"));
+  const body = table.createTBody();
+  for (const [name,answer] of [["Expected",row.expected],["Agent",row.answer]]) {
+    const tr = body.insertRow();
+    const title = node("th",name);
+    title.scope = "row";
+    tr.append(title);
+    if (answer.invalid) {
+      const cell = node("td","Invalid answer","fail");
+      cell.colSpan = 2;
+      tr.append(cell);
+    } else {
+      for (const key of ["choice","mode"]) {
+        const result = answer[key] === row.expected[key] ? "pass" : "fail";
+        tr.append(node("td",answer[key],name==="Agent"?result:null));
+      }
+    }
+  }
+  return table;
+}
+function card(row,other,changed) {
+  const card = node("article",null,"panel profile");
+  const title = node("div",null,"row");
+  title.append(node("h3","Profile " + row.bits),badge(row));
+  card.append(title);
+  const history = row.observation.history;
+  if (!changed.length) {
+    card.append(node("p",history.length?"Both profiles saw the same history.":"The agent saw no history.","cue"));
+  }
+  for (const index of changed) {
+    const cue = node("p",null,"cue");
+    cue.append(node("strong","History note " + (index+1),"kicker"),historyLine(row,other,index,changed));
+    card.append(cue);
+  }
+  card.append(answers(row),node("div","Reference explanation","kicker"),node("p",row.why[factor()],"why"));
+  if (history.length) {
+    const notes = node("ol",null,"notes");
+    history.forEach((text,index)=>{
+      const note = node("li");
+      note.append(historyLine(row,other,index,changed));
+      notes.append(note);
+    });
+    card.append(disclosure("History shown to the agent ("+history.length+")",notes));
+  }
+  const rest = node("div",null,"why");
+  for (const key of factors) {
+    if (key !== factor()) rest.append(node("strong",label(key)),node("span",row.why[key]));
+  }
+  card.append(disclosure("Other reference explanations",rest));
+  return card;
+}
+options(world,[...worlds.keys()].map(key=>[label(key),key]));
+world.onchange = () => {
+  const next = worlds.get(world.value);
+  showPanel(next.find(i=>panels[i].seed === panel().seed) ?? next[0]);
+};
+seed.onchange = () => showPanel(Number(seed.value));
+const failures = [];
+panels.forEach((p,i)=>factors.forEach((key,j)=>p.edges[key].forEach((edge,k)=>{
+  if (!passed(edge)) failures.push(12*i+4*j+k);
+})));
+get("next").disabled = !failures.length;
+get("next").onclick = () => {
+  const cursor = 12*panelIndex + 4*factorIndex + edgeIndex;
+  const next = failures.find(position=>position>cursor) ?? failures[0];
+  factorIndex = Math.floor(next/4)%3;
+  edgeIndex = next%4;
+  showPanel(Math.floor(next/12));
+};
+showPanel(0);
+</script>
+</body>
+</html>

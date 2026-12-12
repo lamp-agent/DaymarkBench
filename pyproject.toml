@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "daymarkbench"
-version = "1.0.0"
+version = "1.1.0"
 description = "Paired, stateful evaluation of personal AI agents over 90 simulated days"
 readme = "README.md"
 license = "MIT"
@@ -14,19 +14,22 @@ dependencies = []
 
 [project.urls]
 Repository = "https://github.com/lamp-agent/DaymarkBench"
-Documentation = "https://github.com/lamp-agent/DaymarkBench/tree/main/docs/live"
+Documentation = "https://github.com/lamp-agent/DaymarkBench/tree/main/docs"
 Issues = "https://github.com/lamp-agent/DaymarkBench/issues"
 
 [project.scripts]
 daymark = "daymark.__main__:main"
 daymark-live = "daymark.live.__main__:main"
+daymark-forks = "daymark.forks.__main__:main"
+daymark-watch = "daymark.watch:main"
 
 [tool.setuptools]
-packages = ["daymark", "daymark.data", "daymark.live", "daymark.live.worlds"]
+packages = ["daymark", "daymark.data", "daymark.live", "daymark.live.worlds", "daymark.forks"]
 
 [tool.setuptools.package-data]
 "daymark.data" = ["*.json"]
 "daymark.live" = ["report.html"]
+"daymark.forks" = ["report.html"]
 
 [tool.ruff]
 line-length = 100

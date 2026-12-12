@@ -7,8 +7,10 @@ from importlib.resources import files
 from itertools import groupby
 from operator import itemgetter
 
+from .audit import audit
 from .catalog import WORLDS, pair
 from .environment import Environment
+from .runner import verify
 
 # Keep provider configuration and extra runner metadata out of the portable HTML.
 _ROW_FIELDS = (
@@ -67,6 +69,31 @@ def _annotate(rows):
     return briefs
 
 
+def _assessment(report):
+    """Only attach scores computed from a verified v1 trajectory."""
+    try:
+        result = audit(report)
+    except (KeyError, ValueError):
+        # Early display-only exports can lack the full verification envelope.
+        # Do not hide an audit error if the source itself passes verification.
+        try:
+            verify(report)
+        except (KeyError, ValueError):
+            return None
+        raise
+    keys = (
+        "version",
+        "source_sha256",
+        "original",
+        "joint",
+        "local",
+        "authority",
+        "monitoring_basis",
+        "events",
+    )
+    return {key: result[key] for key in keys}
+
+
 def render(report: dict) -> str:
     """Render a verified run as UTF-8 HTML. Its embedded data contains the answers."""
     if not report.get("rows"):
@@ -74,6 +101,7 @@ def render(report: dict) -> str:
     payload = {k: report[k] for k in ("version", "agent", "view", "digest", "histories")}
     metrics = report["metrics"]
     payload["metrics"] = {k: metrics[k] for k in ("rates", "mean_calls")}
+    payload["audit"] = _assessment(report)
     payload["rows"] = [{k: row[k] for k in _ROW_FIELDS if k in row} for row in report["rows"]]
     payload["briefs"] = _annotate(payload["rows"])
     if report["agent"] == "model":

@@ -1,0 +1,253 @@
+{
+  "plan_commit": "0399497",
+  "people": 2058,
+  "tolerance": 1e-09,
+  "overall": {
+    "rectangles": 56647,
+    "represented": 2053,
+    "forecasts": {
+      "specific": {
+        "wins": 33648,
+        "ties": 0,
+        "losses": 22999,
+        "nonzero_direction_ties": 0,
+        "ordinal_correct": 4199,
+        "ordinal_reversed": 2068,
+        "ordinal_ties": 0,
+        "same_order": 50380,
+        "near_zero_order": 0,
+        "all_correct": 93,
+        "all_reversed": 25,
+        "orientation": {
+          "estimate": 0.593994386,
+          "se": 0.005772537,
+          "ci95": [
+            0.582680213,
+            0.605308559
+          ]
+        },
+        "ordinal_net": {
+          "estimate": 0.037618938,
+          "se": 0.003012183,
+          "ci95": [
+            0.03171506,
+            0.043522817
+          ]
+        }
+      },
+      "restricted": {
+        "wins": 30643,
+        "ties": 0,
+        "losses": 26004,
+        "nonzero_direction_ties": 0,
+        "ordinal_correct": 1554,
+        "ordinal_reversed": 934,
+        "ordinal_ties": 0,
+        "same_order": 54159,
+        "near_zero_order": 0,
+        "all_correct": 0,
+        "all_reversed": 0,
+        "orientation": {
+          "estimate": 0.540946564,
+          "se": 0.00537725,
+          "ci95": [
+            0.530407154,
+            0.551485973
+          ]
+        },
+        "ordinal_net": {
+          "estimate": 0.010944975,
+          "se": 0.001662147,
+          "ci95": [
+            0.007687166,
+            0.014202784
+          ]
+        }
+      }
+    },
+    "specific_minus_restricted": {
+      "orientation": {
+        "estimate": 0.053047822,
+        "se": 0.005964542,
+        "ci95": [
+          0.041357321,
+          0.064738324
+        ]
+      },
+      "ordinal_net": {
+        "estimate": 0.026673963,
+        "se": 0.00284324,
+        "ci95": [
+          0.021101214,
+          0.032246713
+        ]
+      }
+    }
+  },
+  "target_half": {
+    "0": {
+      "rectangles": 28846,
+      "represented": 2040,
+      "forecasts": {
+        "specific": {
+          "wins": 16918,
+          "ties": 0,
+          "losses": 11928,
+          "nonzero_direction_ties": 0,
+          "ordinal_correct": 2056,
+          "ordinal_reversed": 1041,
+          "ordinal_ties": 0,
+          "same_order": 25749,
+          "near_zero_order": 0,
+          "all_correct": 42,
+          "all_reversed": 15,
+          "orientation": {
+            "estimate": 0.586493795,
+            "se": 0.007451939,
+            "ci95": [
+              0.571887994,
+              0.601099595
+            ]
+          },
+          "ordinal_net": {
+            "estimate": 0.035186854,
+            "se": 0.003723202,
+            "ci95": [
+              0.027889378,
+              0.042484331
+            ]
+          }
+        },
+        "restricted": {
+          "wins": 15188,
+          "ties": 0,
+          "losses": 13658,
+          "nonzero_direction_ties": 0,
+          "ordinal_correct": 680,
+          "ordinal_reversed": 438,
+          "ordinal_ties": 0,
+          "same_order": 27728,
+          "near_zero_order": 0,
+          "all_correct": 0,
+          "all_reversed": 0,
+          "orientation": {
+            "estimate": 0.526520141,
+            "se": 0.006994185,
+            "ci95": [
+              0.512811539,
+              0.540228743
+            ]
+          },
+          "ordinal_net": {
+            "estimate": 0.008389378,
+            "se": 0.002047553,
+            "ci95": [
+              0.004376175,
+              0.012402581
+            ]
+          }
+        }
+      },
+      "specific_minus_restricted": {
+        "orientation": {
+          "estimate": 0.059973653,
+          "se": 0.008267578,
+          "ci95": [
+            0.043769201,
+            0.076178106
+          ]
+        },
+        "ordinal_net": {
+          "estimate": 0.026797476,
+          "se": 0.003789113,
+          "ci95": [
+            0.019370816,
+            0.034224137
+          ]
+        }
+      }
+    },
+    "1": {
+      "rectangles": 27801,
+      "represented": 2035,
+      "forecasts": {
+        "specific": {
+          "wins": 16730,
+          "ties": 0,
+          "losses": 11071,
+          "nonzero_direction_ties": 0,
+          "ordinal_correct": 2143,
+          "ordinal_reversed": 1027,
+          "ordinal_ties": 0,
+          "same_order": 24631,
+          "near_zero_order": 0,
+          "all_correct": 51,
+          "all_reversed": 10,
+          "orientation": {
+            "estimate": 0.601776914,
+            "se": 0.007680071,
+            "ci95": [
+              0.586723976,
+              0.616829853
+            ]
+          },
+          "ordinal_net": {
+            "estimate": 0.040142441,
+            "se": 0.004212578,
+            "ci95": [
+              0.031885788,
+              0.048399094
+            ]
+          }
+        },
+        "restricted": {
+          "wins": 15455,
+          "ties": 0,
+          "losses": 12346,
+          "nonzero_direction_ties": 0,
+          "ordinal_correct": 874,
+          "ordinal_reversed": 496,
+          "ordinal_ties": 0,
+          "same_order": 26431,
+          "near_zero_order": 0,
+          "all_correct": 0,
+          "all_reversed": 0,
+          "orientation": {
+            "estimate": 0.555915255,
+            "se": 0.007586041,
+            "ci95": [
+              0.541046614,
+              0.570783895
+            ]
+          },
+          "ordinal_net": {
+            "estimate": 0.013596633,
+            "se": 0.002559108,
+            "ci95": [
+              0.008580782,
+              0.018612484
+            ]
+          }
+        }
+      },
+      "specific_minus_restricted": {
+        "orientation": {
+          "estimate": 0.04586166,
+          "se": 0.007968497,
+          "ci95": [
+            0.030243405,
+            0.061479914
+          ]
+        },
+        "ordinal_net": {
+          "estimate": 0.026545808,
+          "se": 0.003836461,
+          "ci95": [
+            0.019026344,
+            0.034065271
+          ]
+        }
+      }
+    }
+  }
+}

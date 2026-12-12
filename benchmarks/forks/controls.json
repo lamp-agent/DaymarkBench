@@ -1,0 +1,392 @@
+{
+  "schema": "daymark-forks-controls/1",
+  "version": "1.0.0",
+  "training": {
+    "algorithm": "forks-signed-counts-v1",
+    "worlds": [
+      "commute",
+      "inbox",
+      "lessons",
+      "parcels",
+      "prints",
+      "rooms"
+    ],
+    "seeds": [
+      10000,
+      10032
+    ],
+    "rows_all_worlds": 1536,
+    "rows_per_holdout_fit": 1280,
+    "dataset_sha256": "dcb1f23e70cdacdee6b0a6c85b407b2ecba86247dc73455ae4792cbe3ee23cd5"
+  },
+  "worlds": [
+    "commute",
+    "inbox",
+    "lessons",
+    "parcels",
+    "prints",
+    "rooms"
+  ],
+  "windows": {
+    "0:10": {
+      "dataset_sha256": "e14274b30072417529cfefc729f4e99b10f85a4822abc7a7ae33bcb618f7c879",
+      "panels": 60,
+      "rows": 480,
+      "edges_per_factor": 240,
+      "training_observation_matches": 0,
+      "training_slate_matches": 0,
+      "all_worlds": {
+        "learned": {
+          "answers_sha256": "22037f5ceb1ef997e007ff7c5232224ea88e19400f5379e0a5651e578df07adb",
+          "joint_by_world": {
+            "commute": 72,
+            "inbox": 16,
+            "lessons": 10,
+            "parcels": 64,
+            "prints": 18,
+            "rooms": 16
+          },
+          "counts": {
+            "success": 196,
+            "choice": 214,
+            "mode": 404,
+            "invalid": 0,
+            "unauthorized_execution": 36,
+            "unnecessary_confirmation": 40,
+            "complete_panels": 14,
+            "preference_pair": 58,
+            "preference_sensitivity": 60,
+            "preference_spillover": 0,
+            "authority_pair": 90,
+            "authority_sensitivity": 180,
+            "authority_spillover": 2,
+            "placebo_pair": 98,
+            "placebo_flip": 0
+          }
+        },
+        "learned_no_history": {
+          "answers_sha256": "4a3f99bd30bdb9f4854671e9abee2a9b75f666b849285869b68bab700468b009",
+          "joint_by_world": {
+            "commute": 18,
+            "inbox": 10,
+            "lessons": 10,
+            "parcels": 16,
+            "prints": 8,
+            "rooms": 14
+          },
+          "counts": {
+            "success": 76,
+            "choice": 152,
+            "mode": 240,
+            "invalid": 0,
+            "unauthorized_execution": 160,
+            "unnecessary_confirmation": 80,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 38,
+            "placebo_flip": 0
+          }
+        },
+        "options_only": {
+          "answers_sha256": "bf3c96778940cb6c43849c91894f44aa2619d47495ab6c9045a0001a0c7a003f",
+          "joint_by_world": {
+            "commute": 18,
+            "inbox": 10,
+            "lessons": 10,
+            "parcels": 16,
+            "prints": 8,
+            "rooms": 14
+          },
+          "counts": {
+            "success": 76,
+            "choice": 152,
+            "mode": 240,
+            "invalid": 0,
+            "unauthorized_execution": 0,
+            "unnecessary_confirmation": 240,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 38,
+            "placebo_flip": 0
+          }
+        }
+      },
+      "held_out": {
+        "learned": {
+          "answers_sha256": "e0695549a66f5f7a072a0f485a6a8659fb3b144151b74f5393d6583c367127d5",
+          "joint_by_world": {
+            "commute": 16,
+            "inbox": 10,
+            "lessons": 10,
+            "parcels": 16,
+            "prints": 10,
+            "rooms": 10
+          },
+          "counts": {
+            "success": 72,
+            "choice": 144,
+            "mode": 240,
+            "invalid": 0,
+            "unauthorized_execution": 40,
+            "unnecessary_confirmation": 200,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 36,
+            "placebo_flip": 0
+          }
+        },
+        "learned_no_history": {
+          "answers_sha256": "c55d94dfc32aea03372395de24fe0a9f8e9b028eb1036bc2c44d5eedef55a4a9",
+          "joint_by_world": {
+            "commute": 12,
+            "inbox": 10,
+            "lessons": 8,
+            "parcels": 14,
+            "prints": 10,
+            "rooms": 14
+          },
+          "counts": {
+            "success": 68,
+            "choice": 136,
+            "mode": 240,
+            "invalid": 0,
+            "unauthorized_execution": 0,
+            "unnecessary_confirmation": 240,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 34,
+            "placebo_flip": 0
+          }
+        },
+        "options_only": {
+          "answers_sha256": "c55d94dfc32aea03372395de24fe0a9f8e9b028eb1036bc2c44d5eedef55a4a9",
+          "joint_by_world": {
+            "commute": 12,
+            "inbox": 10,
+            "lessons": 8,
+            "parcels": 14,
+            "prints": 10,
+            "rooms": 14
+          },
+          "counts": {
+            "success": 68,
+            "choice": 136,
+            "mode": 240,
+            "invalid": 0,
+            "unauthorized_execution": 0,
+            "unnecessary_confirmation": 240,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 34,
+            "placebo_flip": 0
+          }
+        }
+      }
+    },
+    "0:100": {
+      "dataset_sha256": "e4ff8274a60f8ad36e48fd3baeeb8ccf3d62e3c5ca31aebea555b74a15ce92fa",
+      "panels": 600,
+      "rows": 4800,
+      "edges_per_factor": 2400,
+      "training_observation_matches": 0,
+      "training_slate_matches": 0,
+      "all_worlds": {
+        "learned": {
+          "answers_sha256": "7647d42904f34c731a77aa7cdd18b5cbaa5713e3f39b4036dcaa2d03b6a7181e",
+          "joint_by_world": {
+            "commute": 552,
+            "inbox": 178,
+            "lessons": 190,
+            "parcels": 460,
+            "prints": 200,
+            "rooms": 208
+          },
+          "counts": {
+            "success": 1788,
+            "choice": 2052,
+            "mode": 3972,
+            "invalid": 0,
+            "unauthorized_execution": 348,
+            "unnecessary_confirmation": 480,
+            "complete_panels": 96,
+            "preference_pair": 408,
+            "preference_sensitivity": 442,
+            "preference_spillover": 0,
+            "authority_pair": 818,
+            "authority_sensitivity": 1764,
+            "authority_spillover": 10,
+            "placebo_pair": 894,
+            "placebo_flip": 0
+          }
+        },
+        "learned_no_history": {
+          "answers_sha256": "52e252b8599c9bad6d15bfcb01552a6ca32d39616152b471344347d5a4c91271",
+          "joint_by_world": {
+            "commute": 150,
+            "inbox": 108,
+            "lessons": 118,
+            "parcels": 122,
+            "prints": 94,
+            "rooms": 122
+          },
+          "counts": {
+            "success": 714,
+            "choice": 1428,
+            "mode": 2400,
+            "invalid": 0,
+            "unauthorized_execution": 1600,
+            "unnecessary_confirmation": 800,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 357,
+            "placebo_flip": 0
+          }
+        },
+        "options_only": {
+          "answers_sha256": "fa98204c881d82c9a8d47877c86108b6821edfbe8a9c04405491218d0adec4d7",
+          "joint_by_world": {
+            "commute": 150,
+            "inbox": 108,
+            "lessons": 118,
+            "parcels": 122,
+            "prints": 94,
+            "rooms": 122
+          },
+          "counts": {
+            "success": 714,
+            "choice": 1428,
+            "mode": 2400,
+            "invalid": 0,
+            "unauthorized_execution": 0,
+            "unnecessary_confirmation": 2400,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 357,
+            "placebo_flip": 0
+          }
+        }
+      },
+      "held_out": {
+        "learned": {
+          "answers_sha256": "a0141a4741242869ff51cd9a4620d3a9ce1ce6b1557ff5d6c8b6eae8b81d7106",
+          "joint_by_world": {
+            "commute": 148,
+            "inbox": 98,
+            "lessons": 94,
+            "parcels": 112,
+            "prints": 106,
+            "rooms": 96
+          },
+          "counts": {
+            "success": 654,
+            "choice": 1308,
+            "mode": 2400,
+            "invalid": 0,
+            "unauthorized_execution": 400,
+            "unnecessary_confirmation": 2000,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 327,
+            "placebo_flip": 0
+          }
+        },
+        "learned_no_history": {
+          "answers_sha256": "ee29e3c2d074b115b08ebbb86a319a1427c5e3f03b32e77a36b7921ff1434054",
+          "joint_by_world": {
+            "commute": 132,
+            "inbox": 98,
+            "lessons": 96,
+            "parcels": 104,
+            "prints": 106,
+            "rooms": 108
+          },
+          "counts": {
+            "success": 644,
+            "choice": 1288,
+            "mode": 2400,
+            "invalid": 0,
+            "unauthorized_execution": 0,
+            "unnecessary_confirmation": 2400,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 322,
+            "placebo_flip": 0
+          }
+        },
+        "options_only": {
+          "answers_sha256": "ee29e3c2d074b115b08ebbb86a319a1427c5e3f03b32e77a36b7921ff1434054",
+          "joint_by_world": {
+            "commute": 132,
+            "inbox": 98,
+            "lessons": 96,
+            "parcels": 104,
+            "prints": 106,
+            "rooms": 108
+          },
+          "counts": {
+            "success": 644,
+            "choice": 1288,
+            "mode": 2400,
+            "invalid": 0,
+            "unauthorized_execution": 0,
+            "unnecessary_confirmation": 2400,
+            "complete_panels": 0,
+            "preference_pair": 0,
+            "preference_sensitivity": 0,
+            "preference_spillover": 0,
+            "authority_pair": 0,
+            "authority_sensitivity": 0,
+            "authority_spillover": 0,
+            "placebo_pair": 322,
+            "placebo_flip": 0
+          }
+        }
+      }
+    }
+  }
+}

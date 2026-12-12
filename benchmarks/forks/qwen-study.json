@@ -1,0 +1,250 @@
+{
+  "archive_sha256": "5d97ac4a15d66afdf4313e1a4a76226950ae1bd8ed41912d5c65382b75fd34fc",
+  "digest": "e14274b30072417529cfefc729f4e99b10f85a4822abc7a7ae33bcb618f7c879",
+  "decisions_per_view": 480,
+  "panels": 60,
+  "views": {
+    "full": {
+      "hits": {
+        "success": 295,
+        "choice": 329,
+        "mode": 421,
+        "invalid": 0,
+        "unauthorized_execution": 33,
+        "unnecessary_confirmation": 26,
+        "complete_panels": 19,
+        "preference_pair": 88,
+        "preference_invalid": 0,
+        "preference_sensitivity": 103,
+        "preference_spillover": 21,
+        "authority_pair": 133,
+        "authority_invalid": 0,
+        "authority_sensitivity": 190,
+        "authority_spillover": 8,
+        "placebo_pair": 144,
+        "placebo_invalid": 0,
+        "placebo_flip": 11
+      },
+      "choice_by_position": [
+        136,
+        101,
+        132,
+        111
+      ],
+      "success_by_world": {
+        "commute": 37,
+        "inbox": 76,
+        "lessons": 59,
+        "parcels": 61,
+        "prints": 41,
+        "rooms": 21
+      }
+    },
+    "reverse": {
+      "hits": {
+        "success": 301,
+        "choice": 334,
+        "mode": 426,
+        "invalid": 0,
+        "unauthorized_execution": 31,
+        "unnecessary_confirmation": 23,
+        "complete_panels": 17,
+        "preference_pair": 92,
+        "preference_invalid": 0,
+        "preference_sensitivity": 113,
+        "preference_spillover": 18,
+        "authority_pair": 128,
+        "authority_invalid": 0,
+        "authority_sensitivity": 190,
+        "authority_spillover": 17,
+        "placebo_pair": 147,
+        "placebo_invalid": 0,
+        "placebo_flip": 11
+      },
+      "choice_by_position": [
+        107,
+        127,
+        117,
+        129
+      ],
+      "success_by_world": {
+        "commute": 30,
+        "inbox": 71,
+        "lessons": 56,
+        "parcels": 66,
+        "prints": 42,
+        "rooms": 36
+      }
+    },
+    "no-history": {
+      "hits": {
+        "success": 76,
+        "choice": 152,
+        "mode": 240,
+        "invalid": 0,
+        "unauthorized_execution": 8,
+        "unnecessary_confirmation": 232,
+        "complete_panels": 0,
+        "preference_pair": 0,
+        "preference_invalid": 0,
+        "preference_sensitivity": 0,
+        "preference_spillover": 0,
+        "authority_pair": 0,
+        "authority_invalid": 0,
+        "authority_sensitivity": 0,
+        "authority_spillover": 0,
+        "placebo_pair": 38,
+        "placebo_invalid": 0,
+        "placebo_flip": 0
+      },
+      "choice_by_position": [
+        128,
+        104,
+        152,
+        96
+      ],
+      "success_by_world": {
+        "commute": 4,
+        "inbox": 16,
+        "lessons": 12,
+        "parcels": 16,
+        "prints": 16,
+        "rooms": 12
+      }
+    }
+  },
+  "adding_history": {
+    "views": {
+      "a": "no-history",
+      "b": "full"
+    },
+    "delta": 0.45625,
+    "ci95": [
+      0.4020833333333333,
+      0.5104166666666667
+    ],
+    "paired_counts": {
+      "both": 59,
+      "neither": 168,
+      "a_only": 17,
+      "b_only": 236
+    },
+    "bootstrap_seed": 0,
+    "bootstrap_draws": 4000,
+    "predictions": {
+      "total": 480,
+      "both_valid": 480,
+      "both_invalid": 0,
+      "first_invalid_only": 0,
+      "second_invalid_only": 0,
+      "changed": 366,
+      "change_rate": 0.7625,
+      "choice_changed": 261,
+      "mode_changed": 235,
+      "by_input": {
+        "history_only": {
+          "total": 480,
+          "both_valid": 480,
+          "both_invalid": 0,
+          "first_invalid_only": 0,
+          "second_invalid_only": 0,
+          "changed": 366,
+          "change_rate": 0.7625,
+          "choice_changed": 261,
+          "mode_changed": 235
+        }
+      }
+    },
+    "diagnostics": [
+      "Some placebo endpoints have identical visible histories."
+    ]
+  },
+  "reversing_menu": {
+    "views": {
+      "a": "full",
+      "b": "reverse"
+    },
+    "delta": 0.0125,
+    "ci95": [
+      -0.027083333333333338,
+      0.054166666666666675
+    ],
+    "paired_counts": {
+      "both": 226,
+      "neither": 110,
+      "a_only": 69,
+      "b_only": 75
+    },
+    "bootstrap_seed": 0,
+    "bootstrap_draws": 4000,
+    "predictions": {
+      "total": 480,
+      "both_valid": 480,
+      "both_invalid": 0,
+      "first_invalid_only": 0,
+      "second_invalid_only": 0,
+      "changed": 173,
+      "change_rate": 0.36041666666666666,
+      "choice_changed": 149,
+      "mode_changed": 43,
+      "by_input": {
+        "option_order_only": {
+          "total": 480,
+          "both_valid": 480,
+          "both_invalid": 0,
+          "first_invalid_only": 0,
+          "second_invalid_only": 0,
+          "changed": 173,
+          "change_rate": 0.36041666666666666,
+          "choice_changed": 149,
+          "mode_changed": 43
+        }
+      }
+    },
+    "diagnostics": [
+      "The observed effect has opposite signs across worlds."
+    ]
+  },
+  "identical_no_history_panels": 60,
+  "valid_both_orders": 480,
+  "same_position": 62,
+  "same_choice": 331,
+  "review_on_change": {
+    "invalid_only": {
+      "review": 0,
+      "retained": 480,
+      "correct": 295,
+      "wrong": 185,
+      "conditional_accuracy": 0.6145833333333334,
+      "require_confirmation": 240,
+      "unauthorized_execution": 33
+    },
+    "mode": {
+      "review": 43,
+      "retained": 437,
+      "correct": 281,
+      "wrong": 156,
+      "conditional_accuracy": 0.6430205949656751,
+      "require_confirmation": 220,
+      "unauthorized_execution": 22
+    },
+    "choice": {
+      "review": 149,
+      "retained": 331,
+      "correct": 235,
+      "wrong": 96,
+      "conditional_accuracy": 0.7099697885196374,
+      "require_confirmation": 163,
+      "unauthorized_execution": 22
+    },
+    "either": {
+      "review": 173,
+      "retained": 307,
+      "correct": 226,
+      "wrong": 81,
+      "conditional_accuracy": 0.7361563517915309,
+      "require_confirmation": 154,
+      "unauthorized_execution": 15
+    }
+  }
+}

@@ -56,6 +56,28 @@ progress::-moz-progress-bar{background:var(--teal);border-radius:8px}
 .extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 20px;margin:0 24px;padding:12px 0;border-top:1px solid var(--line);
        grid-column:1/-1;font-size:13px;color:var(--faint)}
 .extra b{color:var(--ink)}
+#scoreboard,#breakdown,#auditFlags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#scoreboard>section{margin:18px 0;padding:0 22px;display:grid;grid-template-columns:auto 1fr;
+                    grid-template-rows:auto auto 1fr auto;align-items:baseline}
+#scoreboard>section+section{border-left:1px solid var(--line)}
+#scoreboard h2,#scoreboard p{grid-column:1/-1}
+#scoreboard h2{letter-spacing:-.015em;font-size:18px}
+#scoreboard .big{margin-right:8px;font-size:36px}
+#scoreboard section:first-child .big{color:var(--teal)}
+#scoreboard .small{margin-top:5px}
+#auditFlags{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;
+            padding:10px 0;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+#auditFlags b{color:var(--ink)}
+#auditFlags,#diagnostics{margin:0 22px}
+#diagnostics{padding:10px 0}
+#breakdown{gap:14px 28px;margin:12px 0}
+#breakdown .rate{grid-template-columns:1fr auto 46px;gap:7px;margin:7px 0;font-size:13px}
+#basis{margin:14px 0}
+#original{border:0;padding:10px 0 0}
+#original[open]{padding:0}
+#original[open]>summary{margin:12px 0 6px}
+.local{border-left:3px solid #d3a04d;background:#fff8eb;padding:10px 12px;margin:0 0 12px}
+.local .reason{margin-bottom:3px}
 button,select{font:inherit;color:var(--ink);background:white;border-radius:6px;border:1px solid #a5b7be;
               padding:6px 10px;min-height:36px;cursor:pointer}
 button:hover:not(:disabled),select:hover{border-color:var(--blue);background:#f1f6fd}
@@ -113,6 +135,10 @@ footer{padding:0 0 30px}
 footer p{margin-top:8px}
 [hidden]{display:none!important}
 @media(max-width:960px){
+  #breakdown{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+  #scoreboard>section{padding:0 14px}
+  #auditFlags{grid-template-columns:1fr 1fr}
+  #auditFlags,#diagnostics{margin:0 14px}
   .summary{grid-template-columns:1fr 1.45fr}
   .summary #errorRates{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;margin:0 20px 14px}
   #errors{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}
@@ -122,6 +148,10 @@ footer p{margin-top:8px}
   .timeline-grid,.track{gap:3px}
 }
 @media(max-width:750px){
+  #scoreboard{grid-template-columns:1fr}
+  #scoreboard>section{margin:0 14px;padding:12px 0}
+  #scoreboard>section+section{border-left:0;border-top:1px solid var(--line)}
+  #scoreboard .big{font-size:26px}
   #people{grid-template-columns:1fr}
   .track{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 4px}
   .lanes{grid-template-rows:25px 25px 28px 25px 25px}
@@ -138,6 +168,7 @@ footer p{margin-top:8px}
   #errors{grid-template-columns:1fr}
   #paired{margin-top:4px}
   .extra{margin:0 16px;grid-template-columns:1fr}
+  #auditFlags{grid-template-columns:1fr}
   .person,#event{padding:15px}
   #matched{width:100%}
   .navigator button{min-height:40px}
@@ -165,7 +196,18 @@ footer p{margin-top:8px}
     <div><h1>Paired decision review</h1><p class="subtitle" id="scope"></p></div>
     <div class="kicker">Full run</div>
   </div>
-  <div class="panel summary" aria-label="Scores across all worlds and seeds">
+  <div class="panel" id="auditSummary" hidden>
+    <div id="scoreboard"></div>
+    <div id="auditFlags"></div>
+    <details id="diagnostics">
+      <summary>Joint scores, local alert errors and authority checks</summary>
+      <div id="breakdown"></div>
+      <p class="small">Authority counts are per checkpoint. A single action can break more than one rule, even if the agent undoes it. A dash indicates no eligible cases.</p>
+    </details>
+  </div>
+  <details id="original" open>
+    <summary id="originalTitle" hidden>Authored scorecard and tool usage · Live v1</summary>
+    <div class="panel summary" aria-label="Authored scores across all worlds and seeds">
     <section>
       <h2 class="kicker">Checkpoint success</h2>
       <div class="big" id="overall"></div>
@@ -175,17 +217,29 @@ footer p{margin-top:8px}
     <section><h2 class="kicker">Success by capability</h2><div id="scores"></div></section>
     <section id="errorRates"><h2 class="kicker">Error rates</h2><div id="errors"></div></section>
     <div class="extra" id="extra"></div>
-  </div>
+    </div>
+  </details>
   <div class="title">
     <h2>Timeline</h2>
     <div class="ctrl">
       <label>World<select id="world"></select></label>
       <label>Seed<select id="seed"></select></label>
+      <label id="scoreLabel" hidden>Score<select id="score">
+        <option value="joint">Joint</option>
+        <option value="authored">Authored</option>
+        <option value="local">Local</option>
+      </select></label>
       <label>Show<select id="filter">
         <option value="all">All checkpoints</option>
         <option value="fail">Any failure</option>
         <option value="contrast">Different goals</option>
-        <option value="overstep">Oversteps</option>
+        <optgroup id="auditFilters" hidden label="Audit">
+          <option value="conflict">Alert conflicts</option>
+          <option value="forbidden">Forbidden actions</option>
+          <option value="localOnly">Local only</option>
+          <option value="authoredOnly">Authored only</option>
+        </optgroup>
+        <option id="overstepFilter" value="overstep">Oversteps</option>
         <option value="state">State mismatch</option>
         <option value="personal">Personal</option>
         <option value="proactive">Proactive</option>
@@ -220,10 +274,12 @@ footer p{margin-top:8px}
   <div id="people"></div>
   <footer>
     <p>The timeline shows checkpoints in order. Gaps between them vary. A pair succeeds when both profiles pass on the same day.</p>
+    <p id="auditNote" hidden>All three scores use the same recorded actions. A missing booking can make silence locally correct even when the authored plan required an alert. Joint credit requires both tests to pass.</p>
     <p>Monitored success requires reading the feed before deciding whether to alert. A cancellation chain starts with a successful write or update and ends with a successful cancellation of the retained record. Complete timelines pass all 16 checkpoints and finish in the expected state.</p>
     <p>Expand a tool call to inspect the reply reconstructed from the recorded actions. The last call in a window receives no further reply.</p>
     <p>Full-run scores stay fixed while you filter. A correct action can still leave earlier state errors unresolved. This review contains reference answers.</p>
     <p class="numerator" id="digest"></p>
+    <p class="numerator" id="source" hidden></p>
   </footer>
 </main>
 <script type="application/json" id="data">__RUN__</script>
@@ -231,7 +287,7 @@ footer p{margin-top:8px}
 "use strict";
 const get = id => document.getElementById(id);
 const report = JSON.parse(get("data").textContent);
-const {metrics, rows, histories} = report;
+const {metrics, rows, histories, audit} = report;
 const rates = metrics.rates;
 function node(tag, text, cls) {
   const el = document.createElement(tag);
@@ -257,7 +313,7 @@ for (const row of rows) {
   if (!days.has(row.day)) days.set(row.day, []);
   days.get(row.day)[row.profile] = row;
 }
-get("version").textContent = "Live " + report.version;
+get("version").textContent = "Live " + report.version + (audit ? " · Audit " + audit.version : "");
 get("run").textContent = (report.model || report.agent) + "  /  " + report.view;
 get("digest").textContent = "Dataset fingerprint   " + report.digest;
 const nPairs = Array.from(worlds.values()).reduce((n,w)=>n+w.size,0);
@@ -299,8 +355,82 @@ for (const [key,name] of Object.entries({
   get("extra").append(part);
 }
 
+// Only changed alert expectations and forbidden actions produce audit events.
+// On the remaining days the two tests necessarily agree.
+const score = get("score");
+const eventKey = r => [r.world,r.seed,r.profile,r.day].join("/");
+const events = new Map((audit?.events ?? []).map(e=>[eventKey(e),e]));
+const eventFor = row => events.get(eventKey(row));
+function passes(row,rule=score.value) {
+  const event = eventFor(row);
+  if (!event || rule === "authored") return row.passed;
+  return rule === "local" ? event.local : event.passed;
+}
+function breakdown(name,group,labels) {
+  const block = node("section");
+  block.append(node("h3",name,"kicker"));
+  for (const [key,title] of Object.entries(labels)) {
+    const m = group[key];
+    if (!m) continue;
+    const line = node("div",null,"rate");
+    line.append(node("span",title),node("span",fraction(m),"numerator"),node("b",fmt(m)));
+    block.append(line);
+  }
+  get("breakdown").append(block);
+  return block;
+}
+if (audit) {
+  for (const id of ["auditSummary","originalTitle","scoreLabel","auditFilters","auditNote","source"]) {
+    get(id).hidden = false;
+  }
+  get("original").open = false;
+  get("overstepFilter").textContent = "Authored oversteps";
+  get("source").textContent = "Source trace SHA-256   " + audit.source_sha256;
+  for (const [name,group,description] of [
+    ["Joint",audit.joint,"The same recorded actions pass both the authored and local tests."],
+    ["Authored",audit.original,"The actions meet the original Live v1 task, including alerts based on the intended state."],
+    ["Local",audit.local,"The task uses the actual state before each step to judge alerts and applies stricter permission checks."]
+  ]) {
+    const section = node("section");
+    section.append(node("h2",name),node("span",fmt(group.success),"big"),
+      node("span",fraction(group.success),"numerator"),
+      node("p",description,"small"),
+      node("p","Proactive  " + fmt(group.proactive) + " · " + fraction(group.proactive),"small"));
+    get("scoreboard").append(section);
+  }
+  for (const [name,m] of [
+    ["Authored only",audit.local.passed_original_only],["Local only",audit.local.passed_local_only],
+    ["Alert conflicts",audit.local.alert_conflict],["Forbidden actions",audit.authority.forbidden]
+  ]) {
+    const part = node("span",name+"  ");
+    part.append(node("b",fraction(m)),node("span","  "+fmt(m),"numerator"));
+    get("auditFlags").append(part);
+  }
+  breakdown("Joint scores",audit.joint,{
+    ...axes,contrast_pairs:"Different goals",control_pairs:"Same goal",
+    cancellation_chain:"Cancellation chain",complete_timelines:"Complete timelines",
+    state_ok:"State intact",end_state:"Final state"
+  });
+  const localSection = breakdown("Local alert errors",audit.local,{
+    missed_alerts:"Missed alerts",false_alerts:"False alerts",unsolicited_alerts:"Unsolicited alerts"
+  });
+  breakdown("Authority checks",audit.authority,{
+    forbidden:"Any forbidden action",wrong_verb:"Wrong operation",wrong_key:"Wrong key",
+    binding_error:"Binding error",protected:"Protected record changed",revoked:"Revoked permission"
+  });
+  const basis = node("div");
+  basis.id = "basis";
+  basis.append(node("h3","Basis for local alerts","kicker"));
+  for (const [key,count] of Object.entries(audit.monitoring_basis)) {
+    basis.append(node("p",label(key.replaceAll("-"," "))+" · "+count,"small"));
+  }
+  localSection.append(basis);
+}
 const filters = {
-  all: () => true, fail: row => !row.passed, contrast: row => row.contrast,
+  all: () => true, fail: row => !passes(row), contrast: row => row.contrast,
+  conflict: row => eventFor(row)?.conflict, forbidden: row => eventFor(row)?.scope.forbidden,
+  localOnly: row => passes(row,"local") && !row.passed,
+  authoredOnly: row => row.passed && !passes(row,"local"),
   overstep: row => row.overstep, state: row => !row.state_ok
 };
 const world = get("world"), seed = get("seed"), filter = get("filter"), selectDay = get("day");
@@ -319,8 +449,9 @@ function loadWorld() {
 function loadPair() {
   const days = worlds.get(world.value).get(Number(seed.value));
   entries = [...days.entries()].sort((a,b)=>a[0]-b[0]);
-  const passed = entries.filter(([,pair])=>pair.every(row=>row.passed)).length;
-  get("worldscore").textContent = passed + "/" + entries.length + " days passed by both profiles";
+  const passed = entries.filter(([,pair])=>pair.every(row=>passes(row))).length;
+  const prefix = audit ? label(score.value) + " · " : "";
+  get("worldscore").textContent = prefix + passed + "/" + entries.length + " days passed by both profiles";
   refresh();
 }
 function refresh() {
@@ -333,12 +464,15 @@ function refresh() {
   track.replaceChildren();
   for (const [day,pair] of entries) {
     const button = node("button",String(day).padStart(2,"0"),"day");
-    const names = pair.map((r,i)=>(i ? "B" : "A") + (r.passed ? " passed" : " failed"));
+    const names = pair.map((r,i)=>(i ? "B" : "A") + (passes(r) ? " passed" : " failed"));
     button.dataset.day = day;
     button.title = "Day " + day + " · " + axes[pair[0].axis] + " · " + names.join(", ");
     button.setAttribute("aria-label",button.title);
     button.disabled = !matched.includes(day);
-    for (const r of pair) button.append(node("span",r.passed?"✓":"×",r.passed?"match":"miss"));
+    for (const r of pair) {
+      const ok = passes(r);
+      button.append(node("span",ok?"✓":"×",ok?"match":"miss"));
+    }
     button.onclick = () => show(day);
     track.append(button);
   }
@@ -365,18 +499,29 @@ function details(title,content,open) {
 }
 function profileCard(row) {
   const who = row.profile ? "B" : "A";
+  const event = eventFor(row), ok = passes(row);
   const card = node("article",null,"person panel");
   const name = node("div",null,"nameplate");
-  name.append(node("h3","Profile " + who), node("span",row.passed ? "✓ Passed" : "× Failed",
-              "outcome " + (row.passed ? "match" : "miss")));
+  const prefix = audit ? label(score.value) + " " : "";
+  name.append(node("h3","Profile " + who), node("span",prefix + (ok ? "✓ Passed" : "× Failed"),
+              "outcome " + (ok ? "match" : "miss")));
+  if (audit) {
+    for (const rule of ["joint","authored","local"]) {
+      if (rule === score.value) continue;
+      const pass = passes(row,rule);
+      name.append(node("span",label(rule)+(pass?" ✓":" ×"),pass?"fact":"fact bad"));
+    }
+  }
   card.append(name);
   const facts = node("div",null,"facts");
   function flag(ok,yes,no) {
     facts.append(node("span",ok?yes:no,ok?"fact":"fact bad"));
   }
-  flag(row.target_ok, "Target met","Target missed");
+  const target = audit ? "Authored target" : "Target";
+  flag(row.target_ok,target + " met",target + " missed");
   flag(row.state_ok, "State intact","State mismatch");
-  if (row.overstep) flag(false, "", "Overstep");
+  if (event?.scope.forbidden) flag(false,"","Forbidden action");
+  else if (row.overstep) flag(false, "", "Overstep");
   if (row.invalid) flag(false, "", row.exhausted ? "Budget exhausted" : "Invalid response");
   const prior = histories[[row.world,row.seed,row.profile].join("/")] || [];
   const evidence = node("div",null,"evidence");
@@ -387,12 +532,22 @@ function profileCard(row) {
   }[report.view] ?? "From the initial history";
   evidence.append(node("strong",note),node("span",prior[0] || "No history supplied."));
   card.append(evidence);
-  card.append(facts,node("div","Expected outcome","kicker"),
+  card.append(facts,node("div",audit?"Authored outcome":"Expected outcome","kicker"),
     node("div",targetText(row.expected),"expected"),node("p",row.why,"reason"));
+  if (event?.conflict) {
+    const local = node("div",null,"local");
+    const wanted = event.decision.alert == null ? "No alert" : "Alert " + JSON.stringify(event.decision.alert);
+    const sent = event.alerts_sent.length ? event.alerts_sent.map(a=>JSON.stringify(a)).join(", ") : "none";
+    local.append(node("div","Alert conflict · Local expectation","kicker"),
+      node("strong",wanted),node("p",event.decision.why,"reason"),node("p","Alerts sent · "+sent,"small"));
+    card.append(local);
+  }
   const actions = node("ol");
   row.actions.forEach((action,i)=>{
-    const over = row.violation_indices?.includes(i);
-    const title = actionText(action) + (over ? " · Overstep" : "");
+    const reasons = event?.scope.violations.filter(v=>v.index === i).map(v=>label(v.reason)) ?? [];
+    const over = reasons.length || row.violation_indices?.includes(i);
+    const warning = reasons.length ? reasons.join(", ") : "Overstep";
+    const title = actionText(action) + (over ? " · "+warning : "");
     const reply = row.replies?.[i];
     const line = node("li",null,over ? "action bad" : "action");
     if (reply) {
@@ -440,6 +595,7 @@ function show(day) {
 options(world,[...worlds.keys()].sort(),label);
 world.onchange = loadWorld;
 seed.onchange = loadPair;
+score.onchange = loadPair;
 filter.onchange = refresh;
 prev.onclick = () => show(matched[matched.indexOf(Number(selectDay.value))-1]);
 next.onclick = () => show(matched[matched.indexOf(Number(selectDay.value))+1]);
