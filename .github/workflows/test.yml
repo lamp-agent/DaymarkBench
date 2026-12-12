@@ -27,6 +27,7 @@ jobs:
       - run: python -m benchmarks.forks.study qwen --verify
       - run: python -m benchmarks.forks.study smollm2 --verify
       - run: python -m benchmarks.repair study --verify
+      - run: python -m benchmarks.repair.compare --flagged benchmarks/repair/qwen-eligibility.json --verify benchmarks/repair/eligibility.json
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
       - run: python -m daymark.live audit benchmarks/live/full.json
       - run: python -m benchmarks.replay.verify

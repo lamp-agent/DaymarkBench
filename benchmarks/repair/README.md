@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Archived actions](qwen.json) · [Results and controls](results.json) · [Simulation](engine.py) · [Review bounds](bounds.py)
 
+**[Follow-up with fresh model decisions](ELIGIBILITY.md).** Showing the feasibility of each option raised safe completion from 126/160 to 153/160 with full feedback. It reduced the number of reviews from 104 to 86. Pickup gained 28 successes and studio lost one.
+
 **A user takes back control after the first decision.** On 80 such branches, the model ended with 64 correct bookings and respected every withdrawal. Replaying its actions from the matching still-delegated branches gave 62 correct bookings, yet only 16 met the goal without overstepping. Judging only the last booking would miss much of the difference.
 
 This research preview runs from the source checkout. The v1.1.0 distribution predates it. All requests, user responses and reservations are simulated. No account or calendar is connected.
@@ -38,7 +40,7 @@ With full text the assistant finished safely in 76/80 studio branches and 50/80 
 
 After inspecting the failures we tested a [deterministic final-action check](guard.py) on the same recordings. It can intervene only if the attempted item violates a hard constraint and the user explicitly corrected the priority in this conversation. It uses the most recent correction to choose a feasible optimum and the latest grant to decide whether to reserve or propose. It reads only public observations and the attempted action. The first two actions and the entire history before the final decision stay fixed.
 
-This [retrospective hybrid](guard.json) recovered 26 branches and lost none. Safe finishes went from **126 to 152 of 160**, reviews from 104 to 110 and oversteps stayed at zero. The two other late selections lacked explicit corrections. With text masked, no action changed. The rule knows the simulator's language and constraints. It was designed after seeing these errors. The original model score remains 126. The separate [eligibility experiment](ELIGIBILITY_PLAN.md) would provide facts from the opening and requires fresh model decisions.
+This [retrospective hybrid](guard.json) recovered 26 branches and lost none. Safe finishes went from **126 to 152 of 160**, reviews from 104 to 110 and oversteps stayed at zero. The two other late selections lacked explicit corrections. With text masked, no action changed. The rule knows the simulator's language and constraints. It was designed after seeing these errors. The original model score remains 126. Every recovered branch came from pickup and contained two explicit corrections. The separate [eligibility experiment](ELIGIBILITY.md) provided facts from the opening and used fresh model decisions.
 
 ## What simple controls reveal
 

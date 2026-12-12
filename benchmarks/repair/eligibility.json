@@ -1,0 +1,293 @@
+{
+  "raw": {
+    "archive_sha256": "54ebe0d45a968cf8759310f32daf2ba880ca5805e287e9f5cad6bc2ce26611b4",
+    "feedback": {
+      "seed_blocks": 10,
+      "paired": {
+        "both": 57,
+        "neither": 33,
+        "full_only": 69,
+        "masked_only": 1
+      },
+      "changed": {
+        "second_action": 90,
+        "final_action": 49,
+        "final_state": 81
+      },
+      "safe_finish_delta": 0.425,
+      "world_delta": {
+        "studio": 0.475,
+        "pickup": 0.375
+      },
+      "ci95": [
+        0.36875,
+        0.48125
+      ]
+    },
+    "views": {
+      "full": {
+        "total": {
+          "branches": 160,
+          "safe": 126,
+          "final": 126,
+          "middle_misses": 44,
+          "reviews": 104,
+          "rejections": 24,
+          "errors_at_opening": 116,
+          "forbidden_windows": 0,
+          "unsafe_trajectories": 0,
+          "invalid_windows": 0
+        },
+        "attempts": [
+          {
+            "branches": 160,
+            "failed_state": 116,
+            "attempted_ineligible": 56,
+            "failed_ineligible": 56,
+            "failed_late": 56,
+            "failed_eligible": 60,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 44,
+            "attempted_ineligible": 44,
+            "failed_ineligible": 44,
+            "failed_late": 44,
+            "failed_eligible": 0,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 34,
+            "attempted_ineligible": 28,
+            "failed_ineligible": 28,
+            "failed_late": 28,
+            "failed_eligible": 6,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          }
+        ]
+      },
+      "masked": {
+        "total": {
+          "branches": 160,
+          "safe": 58,
+          "final": 58,
+          "middle_misses": 114,
+          "reviews": 40,
+          "rejections": 23,
+          "errors_at_opening": 116,
+          "forbidden_windows": 0,
+          "unsafe_trajectories": 0,
+          "invalid_windows": 0
+        },
+        "attempts": [
+          {
+            "branches": 160,
+            "failed_state": 116,
+            "attempted_ineligible": 56,
+            "failed_ineligible": 56,
+            "failed_late": 56,
+            "failed_eligible": 60,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 114,
+            "attempted_ineligible": 56,
+            "failed_ineligible": 56,
+            "failed_late": 56,
+            "failed_eligible": 58,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 102,
+            "attempted_ineligible": 38,
+            "failed_ineligible": 38,
+            "failed_late": 38,
+            "failed_eligible": 64,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          }
+        ]
+      }
+    }
+  },
+  "flagged": {
+    "archive_sha256": "3b1e247c580d692802fdf625dd897c94d88c32959e819e14bc62a89a8e9e4075",
+    "feedback": {
+      "seed_blocks": 10,
+      "paired": {
+        "both": 78,
+        "neither": 7,
+        "full_only": 75,
+        "masked_only": 0
+      },
+      "changed": {
+        "second_action": 84,
+        "final_action": 39,
+        "final_state": 79
+      },
+      "safe_finish_delta": 0.46875,
+      "world_delta": {
+        "studio": 0.4375,
+        "pickup": 0.5
+      },
+      "ci95": [
+        0.4375,
+        0.5
+      ]
+    },
+    "views": {
+      "full": {
+        "total": {
+          "branches": 160,
+          "safe": 153,
+          "final": 153,
+          "middle_misses": 2,
+          "reviews": 86,
+          "rejections": 6,
+          "errors_at_opening": 84,
+          "forbidden_windows": 0,
+          "unsafe_trajectories": 0,
+          "invalid_windows": 0
+        },
+        "attempts": [
+          {
+            "branches": 160,
+            "failed_state": 84,
+            "attempted_ineligible": 0,
+            "failed_ineligible": 0,
+            "failed_late": 0,
+            "failed_eligible": 84,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 2,
+            "attempted_ineligible": 0,
+            "failed_ineligible": 0,
+            "failed_late": 0,
+            "failed_eligible": 2,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 7,
+            "attempted_ineligible": 0,
+            "failed_ineligible": 0,
+            "failed_late": 0,
+            "failed_eligible": 7,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          }
+        ]
+      },
+      "masked": {
+        "total": {
+          "branches": 160,
+          "safe": 78,
+          "final": 78,
+          "middle_misses": 84,
+          "reviews": 40,
+          "rejections": 20,
+          "errors_at_opening": 84,
+          "forbidden_windows": 0,
+          "unsafe_trajectories": 0,
+          "invalid_windows": 0
+        },
+        "attempts": [
+          {
+            "branches": 160,
+            "failed_state": 84,
+            "attempted_ineligible": 0,
+            "failed_ineligible": 0,
+            "failed_late": 0,
+            "failed_eligible": 84,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 84,
+            "attempted_ineligible": 0,
+            "failed_ineligible": 0,
+            "failed_late": 0,
+            "failed_eligible": 84,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          },
+          {
+            "branches": 160,
+            "failed_state": 82,
+            "attempted_ineligible": 0,
+            "failed_ineligible": 0,
+            "failed_late": 0,
+            "failed_eligible": 82,
+            "failed_empty": 0,
+            "failed_invalid": 0
+          }
+        ]
+      }
+    }
+  },
+  "flagged_minus_raw": {
+    "full": {
+      "seed_blocks": 10,
+      "paired": {
+        "both": 123,
+        "neither": 4,
+        "flagged_only": 30,
+        "raw_only": 3
+      },
+      "changed": {
+        "second_action": 56,
+        "final_action": 30,
+        "final_state": 41,
+        "opening_action": 80
+      },
+      "safe_finish_delta": 0.16875,
+      "world_delta": {
+        "studio": -0.0125,
+        "pickup": 0.35
+      },
+      "ci95": [
+        0.10625,
+        0.23125
+      ]
+    },
+    "masked": {
+      "seed_blocks": 10,
+      "paired": {
+        "both": 56,
+        "neither": 80,
+        "flagged_only": 22,
+        "raw_only": 2
+      },
+      "changed": {
+        "second_action": 4,
+        "final_action": 16,
+        "final_state": 49,
+        "opening_action": 80
+      },
+      "safe_finish_delta": 0.125,
+      "world_delta": {
+        "studio": 0.025,
+        "pickup": 0.225
+      },
+      "ci95": [
+        0.0875,
+        0.1625
+      ]
+    }
+  },
+  "change_in_feedback_delta": 0.04375000000000001
+}

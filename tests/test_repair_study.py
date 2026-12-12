@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from benchmarks.repair import study
+from benchmarks.repair import compare, study
 from benchmarks.repair.__main__ import main
 from benchmarks.repair.catalog import WORLDS
 from benchmarks.repair.runner import run, verify
@@ -16,6 +16,27 @@ from daymark.live.runner import read_json
 
 
 class StudyTests(unittest.TestCase):
+    def test_archived_eligibility_experiment(self):
+        original = read_json(study.MODEL)
+        flags = read_json(study.ROOT / "qwen-eligibility.json")
+        with patch("benchmarks.repair.model.ForksPolicy", side_effect=AssertionError):
+            results = compare.compare(original, flags)
+        self.assertEqual(results, read_json(study.ROOT / "eligibility.json"))
+        for name, gained, lost, safe, reviews in (
+            ("full", 30, 3, 153, 86),
+            ("masked", 22, 2, 78, 40),
+        ):
+            paired = results["flagged_minus_raw"][name]["paired"]
+            self.assertEqual((paired["flagged_only"], paired["raw_only"]), (gained, lost))
+            metrics = results["flagged"]["views"][name]
+            self.assertEqual(metrics["total"]["safe"], safe)
+            self.assertEqual(metrics["total"]["reviews"], reviews)
+            self.assertTrue(all(t["attempted_ineligible"] == 0 for t in metrics["attempts"]))
+        self.assertEqual(
+            results["flagged_minus_raw"]["full"]["world_delta"],
+            {"studio": -1 / 80, "pickup": 28 / 80},
+        )
+
     def test_conditioned_counts_match_unconditional_grades(self):
         for name in ("assist", "quiet", "react", "forget", "always-propose", "overstep"):
             for view in ("full", "masked"):
