@@ -1,0 +1,210 @@
+{
+  "version": "1.0.0",
+  "coverage": {
+    "input_rows": 82320,
+    "input_people": 2058,
+    "products": 40,
+    "rectangles": 583774,
+    "people": 2055,
+    "person_pairs": 317583,
+    "product_pairs": 780,
+    "offer_pairs": 56720
+  },
+  "forecasts": {
+    "earlier_response": {
+      "all_correct": 158990,
+      "all_reversed": 1584,
+      "predicted_crossings": 160574,
+      "scores": {
+        "all_correct": {
+          "estimate": 0.272348546,
+          "se": 0.006034228,
+          "ci95": [
+            0.260521458,
+            0.284175633
+          ]
+        },
+        "all_reversed": {
+          "estimate": 0.002713379,
+          "se": 0.000187979,
+          "ci95": [
+            0.00234494,
+            0.003081817
+          ]
+        },
+        "predicted_crossings": {
+          "estimate": 0.275061925,
+          "se": 0.005935001,
+          "ci95": [
+            0.263429323,
+            0.286694527
+          ]
+        },
+        "net": {
+          "estimate": 0.269635167,
+          "se": 0.00613761,
+          "ci95": [
+            0.257605451,
+            0.281664883
+          ]
+        }
+      }
+    },
+    "demographics_gpt41_mini": {
+      "all_correct": 6192,
+      "all_reversed": 5840,
+      "predicted_crossings": 12032,
+      "scores": {
+        "all_correct": {
+          "estimate": 0.010606844,
+          "se": 0.000569853,
+          "ci95": [
+            0.009489933,
+            0.011723756
+          ]
+        },
+        "all_reversed": {
+          "estimate": 0.010003871,
+          "se": 0.0004781,
+          "ci95": [
+            0.009066795,
+            0.010940948
+          ]
+        },
+        "predicted_crossings": {
+          "estimate": 0.020610716,
+          "se": 0.000743172,
+          "ci95": [
+            0.019154098,
+            0.022067334
+          ]
+        },
+        "net": {
+          "estimate": 0.000602973,
+          "se": 0.000744526,
+          "ci95": [
+            -0.000856298,
+            0.002062244
+          ]
+        }
+      }
+    },
+    "json_gpt41": {
+      "all_correct": 3434,
+      "all_reversed": 2125,
+      "predicted_crossings": 5559,
+      "scores": {
+        "all_correct": {
+          "estimate": 0.005882413,
+          "se": 0.000406301,
+          "ci95": [
+            0.005086064,
+            0.006678763
+          ]
+        },
+        "all_reversed": {
+          "estimate": 0.003640107,
+          "se": 0.000238388,
+          "ci95": [
+            0.003172866,
+            0.004107348
+          ]
+        },
+        "predicted_crossings": {
+          "estimate": 0.009522521,
+          "se": 0.000457548,
+          "ci95": [
+            0.008625727,
+            0.010419315
+          ]
+        },
+        "net": {
+          "estimate": 0.002242306,
+          "se": 0.00048422,
+          "ci95": [
+            0.001293236,
+            0.003191377
+          ]
+        }
+      }
+    },
+    "text_gemini_flash25": {
+      "all_correct": 4305,
+      "all_reversed": 3586,
+      "predicted_crossings": 7891,
+      "scores": {
+        "all_correct": {
+          "estimate": 0.007374429,
+          "se": 0.000458917,
+          "ci95": [
+            0.006474951,
+            0.008273907
+          ]
+        },
+        "all_reversed": {
+          "estimate": 0.006142788,
+          "se": 0.000359466,
+          "ci95": [
+            0.005438235,
+            0.006847341
+          ]
+        },
+        "predicted_crossings": {
+          "estimate": 0.013517217,
+          "se": 0.000591613,
+          "ci95": [
+            0.012357657,
+            0.014676778
+          ]
+        },
+        "net": {
+          "estimate": 0.001231641,
+          "se": 0.000574139,
+          "ci95": [
+            0.000106328,
+            0.002356954
+          ]
+        }
+      }
+    },
+    "text_gpt41_mini": {
+      "all_correct": 8064,
+      "all_reversed": 5443,
+      "predicted_crossings": 13507,
+      "scores": {
+        "all_correct": {
+          "estimate": 0.013813565,
+          "se": 0.000629248,
+          "ci95": [
+            0.012580239,
+            0.015046891
+          ]
+        },
+        "all_reversed": {
+          "estimate": 0.009323814,
+          "se": 0.000442125,
+          "ci95": [
+            0.008457248,
+            0.010190379
+          ]
+        },
+        "predicted_crossings": {
+          "estimate": 0.023137379,
+          "se": 0.000685276,
+          "ci95": [
+            0.021794237,
+            0.02448052
+          ]
+        },
+        "net": {
+          "estimate": 0.004489751,
+          "se": 0.000844542,
+          "ci95": [
+            0.002834449,
+            0.006145053
+          ]
+        }
+      }
+    }
+  }
+}

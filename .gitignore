@@ -12,6 +12,12 @@ build/
 .pytest_cache/
 .ruff_cache/
 runs/
+*.parquet
+private.json
+questions.jsonl
+answers.jsonl
+benchmarks/twins/*.csv
+benchmarks/twins/cache/
 .DS_Store
 .idea/
 .vscode/

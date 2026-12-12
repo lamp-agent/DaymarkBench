@@ -1,0 +1,63 @@
+{
+  "dataset": "LLM-Digital-Twin/Twin-2K-500",
+  "revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "license": "CC-BY-4.0",
+  "files": {
+    "demographics.csv": {
+      "path": "LLM_simulation_results/llm_simulations_all_specifications/Demographics Only - GPT4.1-mini/csv_comparison/csv_formatted/responses_llm_imputed_formatted.csv",
+      "sha256": "1401bb536f85a84ab9a1f601c6b083bc7f5e763219cad73f31416c595b46b7df"
+    },
+    "json_gpt.csv": {
+      "path": "LLM_simulation_results/llm_simulations_all_specifications/JSON Persona - GPT4.1/csv_comparison/csv_formatted/responses_llm_imputed_formatted.csv",
+      "sha256": "c80a3a2c3b8a3e7e96b3f7c7c29eaf3a6f661c6fdd3e0efbee0a71e6e7dc45da"
+    },
+    "mini.csv": {
+      "path": "LLM_simulation_results/GPT4.1-mini-simulation-llm-vs-human/responses_llm_imputed_formatted.csv",
+      "sha256": "22937217115db30c064489125e39ceb0539c461b678400d8b3e0827962e5436c"
+    },
+    "text_gemini.csv": {
+      "path": "LLM_simulation_results/llm_simulations_all_specifications/Text Persona - Gemini-Flash2.5/csv_comparison/csv_formatted/responses_llm_imputed_formatted.csv",
+      "sha256": "4d1940db53710f2aa7a43fa91a500297b3dd0de917953d490c0a140d34b6335e"
+    },
+    "text_mini.csv": {
+      "path": "LLM_simulation_results/llm_simulations_all_specifications/Text Persona - GPT4.1-mini/csv_comparison/csv_formatted/responses_llm_imputed_formatted.csv",
+      "sha256": "22937217115db30c064489125e39ceb0539c461b678400d8b3e0827962e5436c"
+    },
+    "wave1.csv": {
+      "path": "LLM_simulation_results/GPT4.1-mini-simulation-llm-vs-human/responses_wave1_3_formatted.csv",
+      "sha256": "9481ceb03edeae4aac3a93079554c1e34b9e8f2ca23bd6e8e98572a14d186887"
+    },
+    "wave4.csv": {
+      "path": "LLM_simulation_results/GPT4.1-mini-simulation-llm-vs-human/responses_wave4_formatted.csv",
+      "sha256": "ace9258a2029f36283a61b6066aa8c9d59458fedefaac0afcbbe7797f4a3aaea"
+    },
+    "wave_persona_chunk_001.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_001.parquet",
+      "sha256": "dd92be4ac50d3476dc0166f7b6b2fdb07ff6e167c379f62d1b7730905135753b"
+    },
+    "wave_persona_chunk_002.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_002.parquet",
+      "sha256": "77ed5561e0f02e07237437b1ce88a409f02a02839e7400ad392bc24193469bf1"
+    },
+    "wave_persona_chunk_003.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_003.parquet",
+      "sha256": "c856865424fea528c928c4dd5e29efb0c69a8fb7bf79d5d17443e321c1083bd9"
+    },
+    "wave_persona_chunk_004.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_004.parquet",
+      "sha256": "3c88d726d7b5f8bda1e950c5ef00e757bef2abebfbdce144f9c81d7c4ff36f33"
+    },
+    "wave_persona_chunk_005.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_005.parquet",
+      "sha256": "2b8d46f79c9e25e58aae266397e46d572bda27f42c4b18fadc8f110f3ad833d7"
+    },
+    "wave_persona_chunk_006.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_006.parquet",
+      "sha256": "f7e7a94a900596d7682f389ccab5c3bee3a85737d9fb08828937ce4c45c90abe"
+    },
+    "wave_persona_chunk_007.parquet": {
+      "path": "wave_split/chunks/wave_persona_chunk_007.parquet",
+      "sha256": "919910a97d84fc8b437d380dba8aebea3430436e382419a9874a0485109bf296"
+    }
+  }
+}

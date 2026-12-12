@@ -1,0 +1,599 @@
+{
+  "version": "1.0.0",
+  "coverage": {
+    "input_rows": 82320,
+    "incomplete": 0,
+    "singletons": 0,
+    "matched_rows": 82320,
+    "people": 2058,
+    "products": 40,
+    "matched_offers": 440,
+    "matched_offer_strata": 2200,
+    "offers_with_disagreement": 2182,
+    "later_yes": 36302
+  },
+  "forecasts": {
+    "always_no": {
+      "confusion": {
+        "tn": 46018,
+        "fp": 0,
+        "fn": 36302,
+        "tp": 0
+      },
+      "correct": 46018,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 0,
+      "both_reversed_pairs": 0,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.559013605,
+          "se": 0.003808619,
+          "ci95": [
+            0.551548713,
+            0.566478498
+          ]
+        },
+        "other_person": {
+          "estimate": 0.559013605,
+          "se": 0.003808619,
+          "ci95": [
+            0.551548713,
+            0.566478498
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "earlier_response": {
+      "confusion": {
+        "tn": 39818,
+        "fp": 6200,
+        "fn": 7061,
+        "tp": 29241
+      },
+      "correct": 69059,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 318488,
+      "both_reversed_pairs": 21855,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.838909135,
+          "se": 0.002227319,
+          "ci95": [
+            0.834543589,
+            0.843274681
+          ]
+        },
+        "other_person": {
+          "estimate": 0.64568649,
+          "se": 0.002454216,
+          "ci95": [
+            0.640876228,
+            0.650496753
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.193222645,
+          "se": 0.002357762,
+          "ci95": [
+            0.188601432,
+            0.197843858
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.583856716,
+          "se": 0.004833835,
+          "ci95": [
+            0.574382399,
+            0.593331033
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.040064896,
+          "se": 0.001052192,
+          "ci95": [
+            0.038002599,
+            0.042127192
+          ]
+        }
+      }
+    },
+    "demographics_gpt41_mini": {
+      "confusion": {
+        "tn": 18149,
+        "fp": 27869,
+        "fn": 6016,
+        "tp": 30286
+      },
+      "correct": 48435,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 83987,
+      "both_reversed_pairs": 73059,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.588374636,
+          "se": 0.003090811,
+          "ci95": [
+            0.582316647,
+            0.594432624
+          ]
+        },
+        "other_person": {
+          "estimate": 0.581348692,
+          "se": 0.002556837,
+          "ci95": [
+            0.576337291,
+            0.586360093
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.007025944,
+          "se": 0.001764347,
+          "ci95": [
+            0.003567823,
+            0.010484064
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.153966159,
+          "se": 0.003315326,
+          "ci95": [
+            0.147468121,
+            0.160464197
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.133932794,
+          "se": 0.002636649,
+          "ci95": [
+            0.128764962,
+            0.139100627
+          ]
+        }
+      }
+    },
+    "earlier_0": {
+      "confusion": {
+        "tn": 36608,
+        "fp": 9410,
+        "fn": 12546,
+        "tp": 23756
+      },
+      "correct": 60364,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 0,
+      "both_reversed_pairs": 0,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.733284742,
+          "se": 0.002456539,
+          "ci95": [
+            0.728469926,
+            0.738099559
+          ]
+        },
+        "other_person": {
+          "estimate": 0.733284742,
+          "se": 0.002456539,
+          "ci95": [
+            0.728469926,
+            0.738099559
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "earlier_12": {
+      "confusion": {
+        "tn": 38026,
+        "fp": 7992,
+        "fn": 11740,
+        "tp": 24562
+      },
+      "correct": 62588,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 126292,
+      "both_reversed_pairs": 37967,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.760301263,
+          "se": 0.002319046,
+          "ci95": [
+            0.755755933,
+            0.764846594
+          ]
+        },
+        "other_person": {
+          "estimate": 0.702651084,
+          "se": 0.002468009,
+          "ci95": [
+            0.697813786,
+            0.707488383
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.057650179,
+          "se": 0.002274276,
+          "ci95": [
+            0.053192598,
+            0.06210776
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.231520285,
+          "se": 0.005483834,
+          "ci95": [
+            0.22077197,
+            0.242268599
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.069601643,
+          "se": 0.001586304,
+          "ci95": [
+            0.066492486,
+            0.072710799
+          ]
+        }
+      }
+    },
+    "earlier_39": {
+      "confusion": {
+        "tn": 38263,
+        "fp": 7755,
+        "fn": 11216,
+        "tp": 25086
+      },
+      "correct": 63349,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 150419,
+      "both_reversed_pairs": 36969,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.769545675,
+          "se": 0.002279766,
+          "ci95": [
+            0.765077334,
+            0.774014017
+          ]
+        },
+        "other_person": {
+          "estimate": 0.695564213,
+          "se": 0.002539526,
+          "ci95": [
+            0.690586742,
+            0.700541683
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.073981463,
+          "se": 0.00255183,
+          "ci95": [
+            0.068979875,
+            0.07898305
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.275750243,
+          "se": 0.006136335,
+          "ci95": [
+            0.263723027,
+            0.287777459
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.067772095,
+          "se": 0.001441656,
+          "ci95": [
+            0.06494645,
+            0.07059774
+          ]
+        }
+      }
+    },
+    "earlier_4": {
+      "confusion": {
+        "tn": 37674,
+        "fp": 8344,
+        "fn": 12302,
+        "tp": 24000
+      },
+      "correct": 61674,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 90850,
+      "both_reversed_pairs": 36066,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.749198251,
+          "se": 0.002386296,
+          "ci95": [
+            0.74452111,
+            0.753875391
+          ]
+        },
+        "other_person": {
+          "estimate": 0.713474822,
+          "se": 0.002374052,
+          "ci95": [
+            0.708821679,
+            0.718127964
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.035723429,
+          "se": 0.001749657,
+          "ci95": [
+            0.032294102,
+            0.039152756
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.166547508,
+          "se": 0.004086595,
+          "ci95": [
+            0.158537781,
+            0.174557234
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.066116702,
+          "se": 0.001724258,
+          "ci95": [
+            0.062737158,
+            0.069496247
+          ]
+        }
+      }
+    },
+    "json_gpt41": {
+      "confusion": {
+        "tn": 35448,
+        "fp": 10570,
+        "fn": 12761,
+        "tp": 23541
+      },
+      "correct": 58989,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 66878,
+      "both_reversed_pairs": 48718,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.716581633,
+          "se": 0.002592329,
+          "ci95": [
+            0.711500668,
+            0.721662597
+          ]
+        },
+        "other_person": {
+          "estimate": 0.704875507,
+          "se": 0.002266289,
+          "ci95": [
+            0.700433579,
+            0.709317434
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.011706126,
+          "se": 0.001454313,
+          "ci95": [
+            0.008855672,
+            0.01455658
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.122601698,
+          "se": 0.003120758,
+          "ci95": [
+            0.116485012,
+            0.128718383
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.089310528,
+          "se": 0.002154906,
+          "ci95": [
+            0.085086913,
+            0.093534144
+          ]
+        }
+      }
+    },
+    "text_gemini_flash25": {
+      "confusion": {
+        "tn": 25764,
+        "fp": 20254,
+        "fn": 6958,
+        "tp": 29344
+      },
+      "correct": 55108,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 67402,
+      "both_reversed_pairs": 50610,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.669436346,
+          "se": 0.002553089,
+          "ci95": [
+            0.664432292,
+            0.6744404
+          ]
+        },
+        "other_person": {
+          "estimate": 0.658671921,
+          "se": 0.002227422,
+          "ci95": [
+            0.654306174,
+            0.663037668
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.010764425,
+          "se": 0.001348723,
+          "ci95": [
+            0.008120927,
+            0.013407923
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.123562302,
+          "se": 0.002815759,
+          "ci95": [
+            0.118043415,
+            0.129081189
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.092778969,
+          "se": 0.002138964,
+          "ci95": [
+            0.0885866,
+            0.096971338
+          ]
+        }
+      }
+    },
+    "text_gpt41_mini": {
+      "confusion": {
+        "tn": 38157,
+        "fp": 7861,
+        "fn": 19412,
+        "tp": 16890
+      },
+      "correct": 55047,
+      "opposite_pairs": 545490,
+      "both_correct_pairs": 76184,
+      "both_reversed_pairs": 57446,
+      "scores": {
+        "accuracy": {
+          "estimate": 0.668695335,
+          "se": 0.00247576,
+          "ci95": [
+            0.663842846,
+            0.673547825
+          ]
+        },
+        "other_person": {
+          "estimate": 0.656141234,
+          "se": 0.002197626,
+          "ci95": [
+            0.651833888,
+            0.660448581
+          ]
+        },
+        "identity_lift": {
+          "estimate": 0.012554101,
+          "se": 0.001274365,
+          "ci95": [
+            0.010056346,
+            0.015051856
+          ]
+        },
+        "both_correct": {
+          "estimate": 0.139661589,
+          "se": 0.002393804,
+          "ci95": [
+            0.134969733,
+            0.144353444
+          ]
+        },
+        "both_reversed": {
+          "estimate": 0.105310821,
+          "se": 0.001963129,
+          "ci95": [
+            0.101463088,
+            0.109158555
+          ]
+        }
+      }
+    }
+  },
+  "text_minus_demographics_gpt41_mini": {
+    "accuracy": {
+      "estimate": 0.0803207,
+      "se": 0.004267684,
+      "ci95": [
+        0.071956039,
+        0.08868536
+      ]
+    },
+    "other_person": {
+      "estimate": 0.074792542,
+      "se": 0.00365754,
+      "ci95": [
+        0.067623763,
+        0.081961321
+      ]
+    },
+    "identity_lift": {
+      "estimate": 0.005528157,
+      "se": 0.002048811,
+      "ci95": [
+        0.001512487,
+        0.009543827
+      ]
+    },
+    "both_correct": {
+      "estimate": -0.01430457,
+      "se": 0.004107973,
+      "ci95": [
+        -0.022356197,
+        -0.006252943
+      ]
+    },
+    "both_reversed": {
+      "estimate": -0.028621973,
+      "se": 0.003235174,
+      "ci95": [
+        -0.034962914,
+        -0.022281032
+      ]
+    }
+  }
+}
