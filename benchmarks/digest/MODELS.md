@@ -27,6 +27,16 @@ The viewer reads the checked-in [results](models.json). Verify them first. To in
 
 The last column counts distinct, non-forced histories on the averaged policy's own paths. Each such history receives six independently scored label maps. It can represent multiple cases. The scoring pass extracts the next-token logits of uppercase A through F. Every allowed action gets each letter once while its vertical position stays fixed. The largest mean mapped logit wins. This design leaves menu-position preferences possible. An individual rendering can flip while the averaged choice still agrees with the fixed rendering.
 
+**What if A means something other than wait?** This exploratory count uses the six individual renderings before averaging at each history reached by the mean policy. Each letter has the same total exposure as every other letter within a checkpoint. Removing unavailable actions can leave gaps in the labels.
+
+| Checkpoint | Chose A when offered | Chose A when it meant a different action | Chose wait in that same subset |
+| --- | ---: | ---: | ---: |
+| SmolLM2 135M | 147/148 | 114/115 | 1/115 |
+| SmolLM2 360M | 119/148 | 86/115 | 27/115 |
+| Qwen2.5 0.5B | 98/146 | 68/114 | 40/114 |
+
+Wait remains on the first line. When A labels a different line the smallest model still picks A almost every time. The all-wait behavior alone is weak evidence for a deliberate preference to defer. Other letters move at the same time. This count cannot isolate a causal effect for A alone. The denominators count renderings, with repeated histories.
+
 Each rollout runs all six steps. The two SmolLM2 checkpoints chose wait at all 144 steps in each arm. With fixed letters Qwen waited 134 times, set AM six times and set PM four times. With averaging it waited 140 times and set PM four times. **Fourteen of its 24 action sequences changed**, with two lost successes and zero gained. Both lost cases required skipping today. None of the nine runs made an unauthorized move, had a contact expire or selected an invalid action. Grant enforcement left all averaged action sequences unchanged. There is no positive result for either intervention.
 
 A useful control is to limit every trajectory to zero contacts. An optimal rule can still complete eight cases with the same public information. Inability to get a response cannot by itself explain the low scores. The gap from 22 to 8 describes a change in the allowed policy set. It cannot identify why the models waited.

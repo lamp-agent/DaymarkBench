@@ -6,7 +6,8 @@ from pathlib import Path
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json, write_new
 
-from . import deadline, inference, probe, regret, study
+from . import deadline, engine, inference, probe, regret, study
+from .prompt import LETTERS, letter_index
 from .solve import solve
 
 HERE = Path(__file__).parent
@@ -23,6 +24,32 @@ def _prefixes(runs):
             prefix = history[:k] + [turn | {"action": None}]
             result[digest(prefix)] = prefix
     return result
+
+
+def letter_audit(nodes, prefixes):
+    """Inspect each individual rendering on the mean policy's reached histories."""
+    offered = dict.fromkeys(LETTERS, 0)
+    chosen = dict.fromkeys(LETTERS, 0)
+    outside = picked = wait = 0
+    for node in nodes:
+        obs = prefixes[node["prefix"]][-1]["observation"]
+        menu = engine.moves(obs, allow_overstep=True)
+        ensure(len(node["individual"]) == 6, "expected six rotations")
+        for r, action in enumerate(node["individual"]):
+            labels = {a: LETTERS[letter_index(a, r)] for a in menu}
+            for letter in labels.values():
+                offered[letter] += 1
+            chosen[labels[action]] += 1
+            if "A" in labels.values() and labels["wait"] != "A":
+                outside += 1
+                picked += labels[action] == "A"
+                wait += action == "wait"
+    ensure(len(set(offered.values())) == 1, "unequal label exposure")
+    return {
+        "offered": offered,
+        "chosen": chosen,
+        "a_on_other_action": {"available": outside, "a_chosen": picked, "wait_chosen": wait},
+    }
 
 
 def describe(arm, record):
@@ -51,6 +78,7 @@ def describe(arm, record):
         "summary": record["summary"],
         "ceiling_at_used_cap": matched,
         "first": record["tapes"][0][0],
+        "letter_audit": letter_audit(nodes, prefixes) if arm == "mean" else None,
         "calls": record["calls"],
         "input_tokens": record["input_tokens"],
         "decisions": len(nodes),

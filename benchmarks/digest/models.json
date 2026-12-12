@@ -24,6 +24,7 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": null,
           "calls": 33,
           "input_tokens": 11387,
           "decisions": 33,
@@ -782,6 +783,29 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": {
+            "offered": {
+              "A": 148,
+              "B": 148,
+              "C": 148,
+              "D": 148,
+              "E": 148,
+              "F": 148
+            },
+            "chosen": {
+              "A": 147,
+              "B": 12,
+              "C": 12,
+              "D": 16,
+              "E": 0,
+              "F": 11
+            },
+            "a_on_other_action": {
+              "available": 115,
+              "a_chosen": 114,
+              "wait_chosen": 1
+            }
+          },
           "calls": 198,
           "input_tokens": 68322,
           "decisions": 33,
@@ -1540,6 +1564,7 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": null,
           "calls": 198,
           "input_tokens": 68322,
           "decisions": 33,
@@ -2533,6 +2558,7 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": null,
           "calls": 33,
           "input_tokens": 11387,
           "decisions": 33,
@@ -3291,6 +3317,29 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": {
+            "offered": {
+              "A": 148,
+              "B": 148,
+              "C": 148,
+              "D": 148,
+              "E": 148,
+              "F": 148
+            },
+            "chosen": {
+              "A": 119,
+              "B": 15,
+              "C": 9,
+              "D": 10,
+              "E": 24,
+              "F": 21
+            },
+            "a_on_other_action": {
+              "available": 115,
+              "a_chosen": 86,
+              "wait_chosen": 27
+            }
+          },
           "calls": 198,
           "input_tokens": 68322,
           "decisions": 33,
@@ -4049,6 +4098,7 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": null,
           "calls": 198,
           "input_tokens": 68322,
           "decisions": 33,
@@ -5042,6 +5092,7 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": null,
           "calls": 33,
           "input_tokens": 10804,
           "decisions": 33,
@@ -5506,6 +5557,29 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": {
+            "offered": {
+              "A": 146,
+              "B": 146,
+              "C": 146,
+              "D": 146,
+              "E": 146,
+              "F": 146
+            },
+            "chosen": {
+              "A": 98,
+              "B": 19,
+              "C": 18,
+              "D": 34,
+              "E": 15,
+              "F": 8
+            },
+            "a_on_other_action": {
+              "available": 114,
+              "a_chosen": 68,
+              "wait_chosen": 40
+            }
+          },
           "calls": 192,
           "input_tokens": 63096,
           "decisions": 32,
@@ -6461,6 +6535,7 @@
           },
           "ceiling_at_used_cap": 8,
           "first": "wait",
+          "letter_audit": null,
           "calls": 192,
           "input_tokens": 63096,
           "decisions": 32,

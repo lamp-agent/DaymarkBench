@@ -95,6 +95,12 @@ def render(data: dict | None = None) -> str:
         for tag in _MODELS
     }
     for tag, result in models.items():
+        audit = data["models"][tag]["arms"]["mean"].get("letter_audit")
+        if audit:
+            row = audit["a_on_other_action"]
+            if not 0 <= row["a_chosen"] + row["wait_chosen"] <= row["available"]:
+                raise ValueError("inconsistent label counts")
+            result["alternative"] = {k: row[k] for k in ("available", "a_chosen", "wait_chosen")}
         if "deadline" in data["models"][tag]:
             result["deadline"] = _deadline(data["models"][tag]["deadline"])
     text = json.dumps(

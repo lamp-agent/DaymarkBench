@@ -185,7 +185,7 @@ footer p+p{margin-top:8px}
     </div>
     <p class="small" id="definition"></p>
     <div id="armRows" role="group" aria-labelledby="compareTitle"></div>
-    <div aria-live="polite"><p id="effect"></p><p id="agreement" class="small"></p></div>
+    <div aria-live="polite"><p id="effect"></p><p id="agreement" class="small"></p><p id="alternative"></p></div>
     <details><summary id="whyTitle"></summary><p id="labels"></p><p id="authority"></p><p id="method"></p></details>
   </section>
   <section>
@@ -307,6 +307,11 @@ function checkpoint(key) {
   const agreement=mean.unanimous+"/"+mean.decisions;
   put("agreement",t("轮换平均实际遇到的决策点中，六种字母分配都选中同一动作的有 "+agreement+" 个。每条不同的公开历史只计一次，同一决定可能影响多条路径。",
     "The six letter mappings agreed on one action at "+agreement+" decision points reached by Rotated mean. Each distinct public history counts once and can cover several paths."));
+  const alt=models[tag].alternative;
+  put("alternative",alt?t(
+    "如果 A 代表其他动作呢？在 "+alt.available+" 次这样的单独打分中，模型选了 "+alt.a_chosen+" 次 A，选了 "+alt.wait_chosen+" 次等待。这里统计取平均之前的选择。",
+    "When A labeled another action, the model picked A "+alt.a_chosen+" times and wait "+alt.wait_chosen+" times in "+alt.available+" individual renderings before averaging."
+  ):"");
   selectArm(method);
   drawDeadline();
 }

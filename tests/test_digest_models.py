@@ -33,6 +33,24 @@ class MatchedCPUTests(TestCase):
                 used.update(prompts)
             self.assertEqual(used, set(record["records"]))
 
+    def test_balanced_exposure_and_non_wait_A(self):
+        counts = {
+            "smol135": (148, 147, 115, 114, 1),
+            "smol360": (148, 119, 115, 86, 27),
+            "qwen05": (146, 98, 114, 68, 40),
+        }
+        for tag, (exposed, chosen, alternative, picked, wait) in counts.items():
+            mean = self.models[tag]["arms"]["mean"]
+            audit = mean["letter_audit"]
+            self.assertEqual(audit["offered"], dict.fromkeys("ABCDEF", exposed))
+            self.assertEqual(audit["chosen"]["A"], chosen)
+            self.assertEqual(sum(audit["chosen"].values()), 6 * mean["decisions"])
+            self.assertEqual(
+                audit["a_on_other_action"],
+                {"available": alternative, "a_chosen": picked, "wait_chosen": wait},
+            )
+            self.assertEqual(alternative, exposed - mean["decisions"])
+
     def test_qwen_reversal(self):
         q = self.models["qwen05"]
         self.assertEqual(
