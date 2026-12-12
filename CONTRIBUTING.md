@@ -21,6 +21,10 @@ Start with one concrete case where the right decision changes for a different us
 - Link a repeat to an earlier day using `revisit_of` when the same three option keys keep their meaning. Have a second person solve each timeline without seeing labels.
 - Avoid depending on earlier predicted actions. Add all required state changes to the public events.
 
+## Digest policy submissions
+
+Use the [Digest example](examples/digest.py) to implement a deterministic `choose(history)` in a local module. Include the source revision, module, cap, condition and canonical JSON output from `python -m benchmarks.digest.evaluate`. The [replay command](benchmarks/digest/README.md) checks all actions against common public histories. Report costs alongside safe completion, including expirations and oversteps. Disclose whether you inspected the answers before writing the policy.
+
 ## Local checks
 
 ```console

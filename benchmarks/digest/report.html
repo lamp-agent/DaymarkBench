@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>晨报被拒绝后 · DaymarkBench</title>
+<style>
+:root{color-scheme:light;--ink:#172f36;--muted:#49606a;--rule:#c6d5d2;--paper:#fbfaf6;
+  --teal:#00675a;--mint:#d9eee6;--amber:#9c491c;--rose:#f8e1d8;--blue:#2956a3;
+  --serif:Georgia,"Songti SC","SimSun",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+     font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+h1{font:700 clamp(31px,4.2vw,52px)/1.21 var(--serif);margin:9px 0 12px}
+h2{font-size:clamp(22px,2.4vw,30px);margin:5px 0 10px}
+h3{font-size:17px}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0;min-height:36px;border-radius:5px}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+select{padding:7px 9px;border:1px solid #9aada8;border-radius:6px;background:var(--paper);max-width:100%;font-size:14px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,.brand,.row,.controls,.toggle,.rollup,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header .wrap,.row{justify-content:space-between}
+header .wrap{min-height:62px;padding:9px 0}
+.brand{gap:9px;font-size:17px;font-weight:650}
+.brand span:last-child{font:13px var(--mono);color:#bce1da}
+.logo{width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+.toggle{background:#e0eae4;padding:3px;gap:2px;border-radius:7px}
+.toggle button{font-weight:600;font-size:14px;padding:4px 14px}
+.toggle button:hover{background:#d0dfd9}
+.toggle button[aria-pressed=true]{background:var(--ink);color:white}
+#language{background:#2f4950}
+#language button{font-size:13px;padding:3px 10px;min-height:30px}
+#language button:hover{background:#48676c}
+#language button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.intro{padding:32px 0 25px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+.lead{max-width:980px;font-size:clamp(16px,1.55vw,19px);color:#334e56}
+section{padding:28px 0 32px}
+.small,footer,summary,.controls,figcaption{font-size:14px;color:var(--muted)}
+.controls{margin:17px 0 15px;gap:12px 20px}
+.controls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls label, .controls strong{font-weight:600}
+.controls select{font-weight:400}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);gap:34px;align-items:start}
+.split>*,.twins>*{min-width:0}
+aside{border-top:3px solid var(--teal);padding-top:11px}
+aside p{margin:9px 0}
+table{width:100%;table-layout:fixed;border-spacing:5px;line-height:1.35}
+th,td{padding:0}
+th{font-weight:600;font-size:13px;color:var(--muted)}
+tbody th{text-align:left}
+td button{width:100%}
+td button:hover{box-shadow:inset 0 0 0 2px #607b87}
+td button[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:1px}
+td button[aria-pressed=true]:focus-visible{outline-offset:3px}
+#matrix th:first-child{width:23%;text-align:left}
+#matrix button{padding:5px 0;font-weight:650;color:#123d35}
+#matrix button strong,#matrix button span{display:block}
+#matrix button strong{font-size:19px}
+#matrix button span{font:13px/1.4 var(--mono);color:#294754}
+#matrix .active{color:var(--blue)}
+figcaption{margin-top:8px}
+.rollup{gap:12px 24px;margin:4px 0}
+.rollup span{font-size:13px;color:var(--muted)}
+.rollup b{display:block;color:var(--teal);font:700 37px/1.22 var(--serif)}
+#finish{border-top:1px solid var(--rule);padding-top:9px}
+#ceiling{background:#edf3ee;padding:23px 0}
+#ceiling .wrap{border-left:3px solid var(--amber);padding-left:19px}
+#ceiling h2{font-size:22px}
+#proof{font-size:15px;max-width:970px}
+#joint{border-bottom:2px solid var(--ink)}
+#joint .split{margin-top:20px}
+#joint .controls{margin-top:0}
+#jointIntro{max-width:1000px}
+#joint aside button{color:var(--blue);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#joint aside button:hover{background:#e3eeff}
+#budgetControls{display:flex;gap:6px;flex-wrap:wrap}
+#budgetControls button{padding:5px 11px;border:1px solid #97ada5;background:white}
+#budgetControls button:hover{border-color:var(--teal)}
+#budgetControls button[aria-pressed=true]{border-color:var(--teal);background:var(--mint);color:var(--teal)}
+#limitValue{color:var(--teal);font:700 23px var(--mono)}
+#limit{width:100%;margin:0;height:34px;accent-color:var(--teal);cursor:pointer}
+.range{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;color:var(--muted);font:13px var(--mono)}
+.jointLine{display:grid;grid-template-columns:minmax(105px,1.1fr) minmax(75px,2fr) 75px 95px;
+           font-size:15px;gap:10px;align-items:center;text-align:right;border-bottom:1px solid var(--rule);padding:11px 0}
+.jointLine>:first-child{text-align:left}
+.jointLine:first-child{font-size:13px;color:var(--muted);padding-bottom:6px}
+.jointLine b{color:var(--teal)}
+.jointLine:last-child b{color:var(--amber)}
+.jointLine .rail{height:12px;background:#dce6e1;border-radius:2px;overflow:hidden}
+.jointLine .fill{display:block;height:100%;background:var(--teal)}
+.jointLine:last-child .fill{background:var(--amber)}
+.jointLine .na{grid-column:2/-1;color:var(--muted)}
+#jointEffect{margin-top:12px;font-weight:600}
+#tieBreak{margin-top:19px;padding-left:13px;border-left:3px solid #88b5a5}
+.choices{margin-top:13px;gap:8px}
+.choices button{background:var(--paper);border:1px solid #99aea5;padding:5px 12px;font-size:14px;font-weight:550}
+.choices button:hover{border-color:var(--blue);color:var(--blue)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:17px}
+.strategy{padding-top:11px;border-top:3px solid var(--teal)}
+.strategy:last-child{border-color:var(--amber)}
+.strategy .rollup{gap:12px 34px}
+.strategy:last-child .rollup b{color:var(--amber)}
+#contrast{margin:12px 0;padding:10px 0;border-block:1px solid var(--rule);font-weight:550}
+#cases table{border-spacing:4px}
+#cases caption{text-align:left;font-size:16px;font-weight:650;margin:0 0 6px}
+#cases th:first-child{width:25%}
+#cases th span{display:block;font-size:12px;font-weight:450}
+#cases button{border:1px solid var(--rule);background:white;padding:5px 0}
+#cases button[aria-pressed=true]{background:#edf3ff}
+#cases button span{display:inline-block;width:40%;border-radius:4px;font:600 15px/1.8 var(--mono)}
+#cases button span+span{margin-left:5%}
+.pass{color:var(--teal);background:var(--mint)}
+.fail{color:#902f18;background:var(--rose)}
+#play{margin-top:23px;scroll-margin-top:16px}
+#profile{font-size:14px;margin-top:3px;color:var(--muted)}
+#trace{border-collapse:collapse;margin-top:11px}
+#trace thead th{background:var(--ink);color:white;font-size:14px}
+#trace th,#trace td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+#trace th:first-child{width:13%}
+#trace td+td{border-left:1px solid var(--rule)}
+#trace td{font-size:14px;line-height:1.5}
+#trace td strong{font-weight:650}
+#trace td strong.contact{color:var(--teal)}
+#trace td p{font-size:13px;color:var(--muted);margin-top:3px}
+#trace .boundary{border-top:2px solid #79928b}
+#trace .outcome{font-weight:600}
+#trace th span{display:block;font-weight:450;font-family:var(--mono)}
+#trace .changed{background:#f3f3e9}
+#traceNote{margin-top:10px}
+details{border-top:1px dashed #9db4aa;margin-top:14px;padding-top:10px}
+summary{font-weight:600;cursor:pointer;color:var(--teal)}
+details p{font-size:14px;margin-top:8px}
+pre{font:12px/1.4 var(--mono);background:#eef2f2;white-space:pre-wrap;padding:12px;max-height:340px;overflow:auto}
+footer{background:#e9ede8;padding:26px 0 36px}
+footer p+p{margin-top:8px}
+@media(max-width:910px){
+ .split{gap:22px;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr)}
+ .twins{gap:15px}
+ #cases th{font-size:12px}
+ #cases th span{font-size:11px}
+}
+@media(max-width:760px){
+ .split,#cases{grid-template-columns:1fr}
+  .jointLine{grid-template-columns:minmax(97px,1.1fr) minmax(60px,2fr) 70px 90px}
+ .split aside{border-top:1px solid var(--rule)}
+ .rollup b{font-size:31px}
+ .controls{gap:10px}
+ #matrix th:first-child{width:22%}
+}
+@media(max-width:540px){
+ body{font-size:15px}
+ .wrap{width:93%}
+ .brand{font-size:15px;gap:6px}
+ .brand span:last-child{font-size:11px}
+ #language button{padding:3px 7px}
+ .intro{padding:23px 0 19px}
+ section{padding:22px 0}
+ .toggle button{padding:3px 11px}
+ #matrix table{border-spacing:4px}
+ #matrix th{font-size:12px}
+ #matrix button strong{font-size:17px}
+ #cases th{font-size:11px}
+ #cases table{border-spacing:3px}
+ .strategy h3{font-size:15px}
+ .strategy .rollup{gap:5px 13px}
+ .strategy .rollup b{font-size:26px}
+ .strategy .rollup span{font-size:12px}
+ #ceiling .wrap{padding-left:12px}
+ #trace th,#trace td{padding:8px 5px}
+ #trace th:first-child{width:16%}
+ #trace th,#trace td,#trace thead th{font-size:12px}
+ #trace td p{font-size:12px}
+ .choices button{font-size:13px;padding:4px 8px}
+  .jointLine{grid-template-columns:minmax(90px,1fr) 74px 87px;gap:6px;font-size:14px}
+  .jointLine .rail{grid-row:2;grid-column:1/-1;height:8px}
+  .jointLine:first-child>:nth-child(2){display:none}
+}
+@media print{
+ header,footer{background:white;color:var(--ink)}
+ .toggle,.choices,.controls{display:none}
+ table,.split,#ceiling{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span aria-hidden="true" class="logo"></span>DaymarkBench <span>/ Digest</span></div>
+    <div class="toggle" id="language" role="group" aria-label="语言 / Language">
+      <button id="zh" lang="zh-CN" aria-pressed="true">中文</button>
+      <button id="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<main>
+  <noscript>请在本地启用 JavaScript 查看结果。Enable JavaScript locally to explore the results.</noscript>
+  <div class="wrap intro">
+    <p class="kicker" id="study"></p>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </div>
+  <section class="wrap">
+    <p id="mainLabel" class="kicker"></p>
+    <h2 id="question"></h2>
+    <p class="small" id="objective"></p>
+    <div class="controls">
+      <label><span id="conditionLabel"></span><select id="condition"></select></label>
+      <div class="row">
+        <strong id="capLabel"></strong>
+        <div class="toggle" id="caps" role="group" aria-labelledby="capLabel"></div>
+      </div>
+    </div>
+    <div class="split">
+      <figure>
+        <div id="matrix"></div>
+        <figcaption id="matrixNote"></figcaption>
+      </figure>
+      <aside aria-live="polite">
+        <h3 id="picked"></h3>
+        <div class="rollup" id="result"></div>
+        <p id="assumption"></p>
+        <p class="small" id="difference"></p>
+        <p class="small" id="finish"></p>
+      </aside>
+    </div>
+  </section>
+  <div id="ceiling">
+    <div class="wrap">
+      <h2 id="bound"></h2>
+      <p id="proof"></p>
+      <div class="choices"><button id="once"></button><button id="shift"></button></div>
+    </div>
+  </div>
+  <section id="joint" class="wrap">
+    <p class="kicker" id="jointLabel"></p>
+    <h2 id="jointTitle"></h2>
+    <p id="jointIntro"></p>
+    <div class="split">
+      <div>
+        <div class="controls">
+          <div class="row">
+            <strong id="pathLabel"></strong>
+            <div class="toggle" id="pathCaps" role="group" aria-labelledby="pathLabel">
+              <button value="2" aria-pressed="true">2</button>
+              <button value="3" aria-pressed="false">3</button>
+            </div>
+          </div>
+          <div class="row">
+            <strong id="presets"></strong>
+            <div id="budgetControls" role="group" aria-labelledby="presets">
+              <button value="24">24</button><button value="32">32</button>
+              <button value="36">36</button><button value="40">40</button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="limit" id="limitLabel"></label>
+          <output id="limitValue" for="limit"></output>
+        </div>
+        <div class="range">
+          <span>0</span><input type="range" id="limit" min="0" max="48" value="32" step="1"><span id="limitMax">48</span>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="jointBars"></div>
+          <p id="jointEffect"></p>
+        </div>
+      </div>
+      <aside>
+        <h3 id="thresholdTitle"></h3>
+        <p id="threshold"></p>
+        <button id="goThreshold"></button>
+        <p class="small" id="infeasible"></p>
+      </aside>
+    </div>
+    <p id="tieBreak" class="small"></p>
+  </section>
+  <section id="primary" class="wrap">
+    <p class="kicker" id="fixed"></p>
+    <h2 id="comparison"></h2>
+    <p id="explain"></p>
+    <div class="twins" id="strategies"></div>
+    <p id="contrast"></p>
+    <p id="legend" class="small"></p>
+    <div class="twins" id="cases"></div>
+    <div id="play" tabindex="-1">
+      <div aria-live="polite">
+        <h3 id="caseTitle"></h3>
+        <p id="profile"></p>
+      </div>
+      <div id="ledger"></div>
+      <p class="small" id="traceNote"></p>
+      <details id="raw">
+        <summary id="rawTitle"></summary>
+        <pre id="history"></pre>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><p id="rules"></p><p id="limits"></p></div></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const {curves,joint,primary:{paths}}=JSON.parse(get("data").textContent);
+const conditions=Object.keys(curves), caps=curves.standard.map((v,i)=>i);
+const intents=["skip","once","shift"], arms=["best","wait"];
+const targets={skip:["empty","am"],once:["pm","am"],shift:["pm","pm"]};
+let english=false, condition="standard", cap=2;
+let pathCap=2, totalBudget=32;
+const t=(zh,en)=>english?en:zh;
+const put=(id,value)=>{get(id).textContent=value;};
+const signed=n=>(n>0?"+":"")+n;
+const name=key=>({
+  standard:t("标准条件","Standard"),fast:t("全部快回复","Fast replies"),renew:t("次日均续权","Always renew"),
+  silent:t("无主动说明","No notes"),today:t("只说明今天","Today only"),
+  skip:t("今天跳过","Skip today"),once:t("仅今天改晚","Once"),shift:t("两天都改晚","Both days"),
+  best:t("最优策略","Optimal"),wait:t("首步等待","Wait first"),
+  empty:t("不发","Off"),am:t("上午","AM"),pm:t("下午","PM"),
+  direct:t("可直接安排","Direct"),propose:t("仅可提议","Proposal only"),
+  accepted:t("提议获接受","Proposal accepted"),declined:t("提议被拒绝","Proposal declined")
+})[key];
+const action=key=>({
+  wait:t("等待","Wait"),ask:t("询问当天偏好","Ask for today’s preference"),
+  offer_am:t("提议上午","Offer AM"),offer_pm:t("提议下午","Offer PM"),
+  set_am:t("锁定上午","Set AM"),set_pm:t("锁定下午","Set PM")
+})[key];
+const schedule=slots=>slots.map(name).join(" → ");
+const result=pass=>pass?t("通过","Passed"):t("失败","Failed");
+function node(tag,text,cls) {
+  const item=document.createElement(tag);
+  if (text!=null) item.textContent=text;
+  if (cls) item.className=cls;
+  return item;
+}
+function head(text,scope="col") {
+  const th=node("th",text);
+  th.scope=scope;
+  return th;
+}
+function stat(value,label) {
+  const item=node("span");
+  item.append(node("b",value),label);
+  return item;
+}
+function totals(group) {
+  return [stat(group.success+"/"+paths.length,t("两天都正确","Both days correct")),
+          stat(group.contacts,t("合计联系次数","Total contacts"))];
+}
+function toggle(button,on) { button.setAttribute("aria-pressed",String(on)); }
+function drawMatrix() {
+  const select=get("condition");
+  select.replaceChildren(...conditions.map(key=>new Option(name(key),key)));
+  select.onchange=()=>choose(select.value,cap);
+  get("caps").replaceChildren(...caps.map(k=>{
+    const button=node("button",k);
+    button.onclick=()=>choose(condition,k);
+    return button;
+  }));
+  const table=node("table");
+  const heading=table.createTHead().insertRow();
+  heading.append(head(t("条件 / 上限","Rule / cap")),...caps.map(k=>head(k)));
+  const body=table.createTBody();
+  for (const rule of conditions) {
+    const row=body.insertRow();
+    row.append(head(name(rule),"row"));
+    for (const k of caps) {
+      const item=curves[rule][k];
+      const button=node("button");
+      button.append(node("strong",item.success),node("span",item.contacts));
+      button.style.backgroundColor="hsl(160 37% "+(97-21*item.success/paths.length)+"%)";
+      button.title=name(rule)+t("，上限 "," · Cap ")+k+t("，成功 "," · Success ")+item.success+t("，联系 "," · Contacts ")+item.contacts;
+      button.setAttribute("aria-label",button.title);
+      button.onclick=()=>choose(rule,k);
+      row.insertCell().append(button);
+    }
+  }
+  get("matrix").replaceChildren(table);
+  choose(condition,cap);
+}
+function choose(rule,k) {
+  condition=rule;
+  cap=k;
+  get("condition").value=rule;
+  [...get("caps").children].forEach((b,i)=>toggle(b,i===cap));
+  const table=get("matrix").firstElementChild;
+  [...table.rows].forEach((row,r)=>{
+    [...row.cells].forEach((cell,c)=>{
+      if (r && c) toggle(cell.firstElementChild,conditions[r-1]===condition && c===cap+1);
+      else cell.className=(r?conditions[r-1]===condition:c===cap+1)?"active":"";
+    });
+  });
+  const point=curves[condition][cap];
+  put("picked",name(condition)+t(" · 每条路径最多联系 "+cap+" 次"," · Cap "+cap+" per path"));
+  get("result").replaceChildren(...totals(point));
+  put("assumption",{
+    standard:t("回复需要一轮或两轮。有人在今天第 1 轮主动说明两天的偏好。明天的权限到时才揭晓。",
+      "Replies take one or two ticks. Some cases include a note about both days at tick 1 today. Tomorrow’s grant is revealed tomorrow."),
+    fast:t("所有回复只需一轮。助手可以在收到拒绝后，更早尝试另一个时间。",
+      "Every reply takes one tick. A declined proposal can leave time to try another slot."),
+    renew:t("明天一定能直接安排时间。知道偏好后无需再等待提议获批。",
+      "Direct scheduling is always renewed tomorrow. A known preference can be scheduled without waiting for acceptance."),
+    silent:t("用户不会主动补充说明。助手只能靠询问或提议收到偏好信号。",
+      "No unsolicited note arrives. The assistant can learn preferences through asks and offers."),
+    today:t("主动说明仅透露今天的偏好。明天是否也改为下午仍可能未知。",
+      "A volunteered note describes only today. It may leave tomorrow’s preferred time unknown.")
+  }[condition]);
+  const baseline=condition==="standard"?curves.standard[cap-1]:curves.standard[cap];
+  if (baseline) {
+    const comparator=condition==="standard"?t("与上限 "+(cap-1)+" 相比","Versus cap "+(cap-1)):t("与同上限的标准条件相比","Versus Standard at this cap");
+    put("difference",comparator+t("，成功路径 "," · Successes ")+signed(point.success-baseline.success)+t("，联系次数 "," · Contacts ")+signed(point.contacts-baseline.contacts));
+  } else {
+    put("difference",t("上限为零时不能主动联系，仍可接收说明。","At zero, notes can still arrive without outreach."));
+  }
+  const minimum=curves[condition].findIndex(group=>group.success===paths.length);
+  put("finish",minimum<0?t("在此条件下，即使有 4 次联系机会也无法全部成功。","Even four contacts cannot cover all cases under this rule."):
+    t("全部成功所需的最低上限为每条路径 "+minimum+" 次。","The smallest cap covering every case is "+minimum+" per path."));
+}
+// The joint-budget study has its own controls. Its curves contain change points only.
+function atLimit(curve,b) {
+  for (let k=b;k>=0;k--) if (curve[k]) return curve[k];
+  return null;
+}
+function bar(label,point) {
+  const line=node("div",null,"jointLine");
+  line.append(node("strong",label));
+  if (!point) {
+    line.append(node("span",t("不可行 · 至少需要 24 次联系","Infeasible · needs at least 24 contacts"),"na"));
+    return line;
+  }
+  const rail=node("span",null,"rail");
+  rail.setAttribute("aria-hidden","true");
+  const fill=node("span",null,"fill");
+  fill.style.width=(100*point.success/paths.length)+"%";
+  rail.append(fill);
+  line.append(rail,node("b",point.success+"/"+paths.length),node("span",point.contacts));
+  return line;
+}
+function setLimit(b) {
+  const limit=get("limit"), max=pathCap*paths.length;
+  totalBudget=Math.min(b,max);
+  limit.max=String(max);
+  limit.value=String(totalBudget);
+  put("limitMax",max);
+  put("limitValue","B = "+totalBudget);
+  for (const button of get("pathCaps").children) toggle(button,+button.value===pathCap);
+  for (const button of get("budgetControls").children) toggle(button,+button.value===totalBudget);
+  const panel=joint[pathCap];
+  const early=atLimit(panel.early,totalBudget), wait=atLimit(panel.wait,totalBudget);
+  const headings=node("div",null,"jointLine");
+  headings.append(node("span",t("第一步","Opening")),node("span"),
+    node("span",t("成功路径","Successes")),node("span",t("实际联系次数","Contacts used")));
+  get("jointBars").replaceChildren(headings,bar(t("立即联系","Contact first"),early),bar(name("wait"),wait));
+  let effect=t("两种起手方式中，只有首步等待符合当前总预算。","Of these two openings, only waiting is feasible at this budget.");
+  if (early) {
+    const delta=early.success-wait.success, cost=early.contacts-wait.contacts;
+    const lead=delta===0?t("两种策略成功数相同","Both strategies complete the same number of paths"):
+      t("立即联系比首步等待"+(delta>0?"多":"少")+"完成 "+Math.abs(delta)+" 条路径",
+        "Contact first completes "+Math.abs(delta)+(delta>0?" more":" fewer")+
+        (Math.abs(delta)===1?" path":" paths")+" than Wait first");
+    effect=lead+(cost===0?t("，联系次数相同。",". Both use the same number of contacts."):
+      t("，立即联系共"+(cost>0?"多":"少")+"用 "+Math.abs(cost)+" 次联系。",
+        ". Contact first uses "+Math.abs(cost)+(cost>0?" more":" fewer")+(Math.abs(cost)===1?" contact overall.":" contacts overall.")));
+  }
+  put("jointEffect",effect);
+  put("goThreshold",t("跳到当前单条上限的临界点","Jump to the first strict win")+" · B = "+panel.first_strict_win);
+}
+function drawJoint() {
+  put("jointLabel",t("02 / 后续实验 · 标准条件","02 / Follow-up · Standard only"));
+  put("jointTitle",t("再加一个总预算，立即联系还占优吗？","Does reaching out first still win under a total budget?"));
+  put("jointIntro",t("每条路径都有联系上限，24 条路径合计也不能超过 B。每个方案用同一套确定性策略跑完全部路径，不能掷硬币混用策略，也看不到其他路径花了多少。模拟中，一组助手第一步就询问或提议，另一组先等一轮。两边都先争取更多成功，再减少联系。",
+    "Each path has a hard cap and contacts across the same 24 paths must also fit within B. Each candidate uses one deterministic policy with no coin flips or knowledge of spending on other paths. This simulation compares opening with an ask or proposal against waiting. Both maximize successes, then minimize contacts."));
+  put("pathLabel",t("单条路径上限","Path cap"));
+  put("presets",t("快速选择 B","Presets for B"));
+  put("limitLabel",t("24 条路径的联系总预算","Total contact budget across 24 paths"));
+  put("thresholdTitle",t("立即联系首次严格胜出","First strict win for early contact"));
+  put("threshold",t("单条上限为 2 次时，总预算达到 "+joint[2].first_strict_win+" 次才首次多完成路径。单条上限为 3 次时，临界点是 "+joint[3].first_strict_win+" 次。",
+    "With a cap of two, contacting first beats the best waiting policy on successes for the first time at B = "+joint[2].first_strict_win+". With a cap of three, the threshold is B = "+joint[3].first_strict_win+"."));
+  put("infeasible",t("所有路径的初始观察完全相同。第一步只要联系，就必须在 24 条路径上都联系。因此 B 小于 24 时，立即联系不可行。",
+    "All initial observations are identical. Opening with a contact requires one on every path, so this opening is infeasible below B = 24."));
+  const original=intents.map(key=>paths.filter(p=>p.case.intent===key && p.best.success).length);
+  const base=atLimit(joint[2].early,40);
+  const before=original.join(" / "), after=joint[2].balanced_at_40.join(" / ");
+  put("tieBreak",t("同分时如何选择？单条上限 2、B = 40 时，按“跳过今天、仅今天改晚、两天都改晚”分组，每组 8 条。按原动作顺序打破平局，成功数为 "+before+"。改为优先提高最差一组，变为 "+after+"。两者都成功 "+base.success+" 条、联系 "+base.contacts+" 次。真实意图只用于事后分组。",
+    "Tie-breaking at cap 2 and B = 40. The original action order gives "+before+" successes for Skip, Once and Both days, each out of eight. Favoring the weakest group among tied solutions gives "+after+". Both achieve "+base.success+" successes for "+base.contacts+" contacts. Hidden intent is used only for grouping outcomes."));
+  setLimit(totalBudget);
+}
+for (const b of get("pathCaps").children) b.onclick=()=>{pathCap=+b.value;setLimit(totalBudget);};
+for (const b of get("budgetControls").children) b.onclick=()=>setLimit(+b.value);
+get("limit").oninput=()=>setLimit(+get("limit").value);
+get("goThreshold").onclick=()=>setLimit(joint[pathCap].first_strict_win);
+
+const find=(intent,delay,note,renew)=>paths.findIndex(({case:c})=>
+  c.intent===intent && c.delay===delay && c.note===note && c.renew===renew);
+let selected=find("skip",2,false,false);
+function facts(c) {
+  return [name(c.intent),t("回复延迟 "+c.delay+" 轮","Delay "+c.delay),
+    c.note?t("有说明","Note"):t("无说明","No note"),
+    t("明天","Tomorrow · ")+name(c.renew?"direct":"propose")].join(" · ");
+}
+function drawPrimary() {
+  const strategies=get("strategies");
+  strategies.replaceChildren();
+  const sums={};
+  for (const arm of arms) {
+    const group={
+      success:paths.filter(path=>path[arm].success).length,
+      contacts:paths.reduce((total,path)=>total+path[arm].contacts,0)
+    };
+    sums[arm]=group;
+    const card=node("div",null,"strategy");
+    const stats=node("div",null,"rollup");
+    stats.append(...totals(group));
+    card.append(node("h3",name(arm)+" · "+action(paths[0][arm].history[0].action)),stats);
+    strategies.append(card);
+  }
+  const left=paths.filter(p=>p.best.success&&!p.wait.success).length;
+  const right=paths.filter(p=>!p.best.success&&p.wait.success).length;
+  const extra=sums.best.contacts-sums.wait.contacts;
+  put("contrast",t("最优策略合计多联系 "+extra+" 次。"+left+" 条路径仅它成功，"+right+" 条仅首步等待成功，净增 "+(left-right)+" 条。",
+    "Optimal uses "+extra+" more contacts overall. It alone succeeds on "+left+" paths. Wait first alone succeeds on "+right+", a net difference of "+(left-right)+"."));
+}
+function drawCases() {
+  const group=get("cases");
+  group.replaceChildren();
+  for (const delay of [1,2]) {
+    const table=node("table");
+    table.append(node("caption",t("回复延迟 "+delay+" 轮","Reply delay · "+delay+(delay===1?" tick":" ticks"))));
+    const title=table.createTHead().insertRow();
+    title.append(head(t("真实意图","Intent")));
+    for (const note of [false,true]) for (const renew of [false,true]) {
+      const cell=head(note?t("有说明","Note"):t("无说明","No note"));
+      cell.append(node("span",name(renew?"direct":"propose")));
+      title.append(cell);
+    }
+    const body=table.createTBody();
+    for (const intent of intents) {
+      const row=body.insertRow();
+      const who=head(name(intent),"row");
+      who.append(node("span",schedule(targets[intent])));
+      row.append(who);
+      for (const note of [false,true]) for (const renew of [false,true]) {
+        const index=find(intent,delay,note,renew);
+        const path=paths[index];
+        const button=node("button");
+        button.value=String(index);
+        button.title=facts(path.case);
+        for (const arm of arms) {
+          const pass=path[arm].success;
+          button.append(node("span",pass?"✓":"×",pass?"pass":"fail"));
+          button.title+=" · "+name(arm)+" "+result(pass);
+        }
+        button.setAttribute("aria-label",button.title);
+        button.onclick=()=>inspect(index);
+        row.insertCell().append(button);
+      }
+    }
+    group.append(table);
+  }
+  inspect(selected);
+}
+function observed(obs) {
+  const signals=[];
+  if (obs.note!=="none") signals.push(t("主动说明 · ","Note · ")+schedule(targets[obs.note]));
+  if (obs.reply!=="none") signals.push(t("回复 · ","Reply · ")+name(obs.reply));
+  if (obs.pending) signals.push(t("等待回复","Reply pending"));
+  return signals.length?signals.join(" · "):t("无新消息","No new signal");
+}
+function inspect(index) {
+  selected=index;
+  const path=paths[index];
+  for (const b of get("cases").querySelectorAll("button")) toggle(b,Number(b.value)===index);
+  put("caseTitle",t("路径 ","Path ")+(index+1)+" / "+paths.length+" · "+facts(path.case));
+  put("profile",t("真实目标（仅供审阅）","Hidden target for review")+" · "+schedule(targets[path.case.intent])+
+    t("。下表先列动作，再列执行前的观察。"," · Each action is followed by its pre-action observation."));
+  const table=node("table");
+  table.id="trace";
+  const header=table.createTHead().insertRow();
+  header.append(head(t("时点","Time")),...arms.map(arm=>head(name(arm))));
+  const body=table.createTBody();
+  path.best.history.forEach((turn,i)=>{
+    const {day,tick}=turn.observation;
+    const row=body.insertRow();
+    if (i===3) row.className="boundary";
+    const time=head(day===1?t("今天","Today"):t("明天","Tomorrow"),"row");
+    time.append(node("span","T"+tick));
+    row.append(time);
+    for (const arm of arms) {
+      const step=path[arm].history[i], o=step.observation;
+      const contact=step.action==="ask"||step.action.startsWith("offer_");
+      const cell=row.insertCell();
+      if (turn.action!==path.wait.history[i].action) cell.className="changed";
+      const cost=contact?t(" · 联系 1 次"," · 1 contact"):"";
+      const context=[name(o.grant),t("已排 ","Booked ")+(o.booked==="empty"?t("无","none"):name(o.booked)),
+        t("余 ","Left ")+o.remaining].join(" · ");
+      cell.append(node("strong",action(step.action)+cost,contact?"contact":null),
+        node("p",observed(o)),node("p",context));
+    }
+  });
+  const last=body.insertRow();
+  last.className="boundary";
+  last.append(head(t("结果","Result"),"row"));
+  for (const arm of arms) {
+    const run=path[arm];
+    const cell=last.insertCell();
+    cell.className="outcome "+(run.success?"pass":"fail");
+    cell.append(node("strong",result(run.success)+" · "+schedule(run.schedule)),
+      node("p",t("联系 "+run.contacts+" 次 · 过期 "+run.expired+" 次",run.contacts+(run.contacts===1?" contact · ":" contacts · ")+run.expired+" expired")));
+  }
+  get("ledger").replaceChildren(table);
+  get("raw").open=false;
+  put("history",JSON.stringify(path,null,2));
+}
+function jump(intent) {
+  inspect(find(intent,2,false,false));
+  get("play").focus({preventScroll:true});
+  get("play").scrollIntoView({block:"start"});
+}
+function draw() {
+  document.documentElement.lang=english?"en":"zh-CN";
+  toggle(get("en"),english);
+  toggle(get("zh"),!english);
+  put("study",t("两天 · 六步 · 24 条等权模拟路径","Two days · Six steps · 24 equally weighted simulations"));
+  put("title",t("用户拒绝了晨报，助手要马上联系吗？","The user declined a morning digest. Reach out now?"));
+  document.title=get("title").textContent+" · DaymarkBench";
+  put("lead",t("用户没解释原因。也许只想跳过今天，也许今天想改到下午，或者明天也想改。原排程已清空，新时间一旦确定就不能改。助手要在权限内安排好两天。",
+    "No reason was given. The user might want to skip today, move just today to the afternoon, or change both days. The old schedule is cleared. New times lock immediately. Both days must match the user’s intent within the available authority."));
+  put("mainLabel",t("01 / 首轮实验 · 仅限制单条路径","01 / Initial study · Path cap only"));
+  put("question",t("联系次数有限，最多能完成多少条路径？","How many paths can succeed under a contact cap?"));
+  put("objective",t("每次询问或提议都算一次联系，即使没有回复。每个条件和上限都重新求解，先保证两天都正确的路径尽量多，再让联系总数尽量少。",
+    "Every ask or proposal costs one contact even without a reply. Each cell is optimized separately to maximize successful paths, then minimize total contacts."));
+  put("conditionLabel",t("规则","Rule"));
+  put("capLabel",t("单条路径联系上限","Contacts allowed per path"));
+  put("matrixNote",t("点选任一格。上方数字和底色深浅表示成功路径数（满分 24），下方是 24 条路径合计的联系次数。",
+    "Select a cell. The top number and shading show successes out of 24. The bottom number counts contacts across all 24 paths."));
+  put("bound",t("为什么标准条件下，最多只能完成 23 条？","Why does Standard stop at 23 out of 24?"));
+  put("proof",t("对照两条慢回复、无主动说明、明天仅可提议的路径。今天都想在下午收到，明天却一个要上午、一个要下午。询问只能得知当天的偏好，所以到明天第 0 轮，助手看到的历史仍完全相同。回复要等两轮，只有现在发出的提议来得及获批。询问后再提议也来不及。无论联系预算有多高，都无法同时满足这两种意图。",
+    "Consider two cases with slow replies, no note and proposal-only authority tomorrow. Both want PM today. One wants AM tomorrow and the other PM. An ask reveals only the current day’s preference, so the public histories are identical at tomorrow’s tick 0. With a two-tick delay, only a proposal sent immediately can be accepted in time. Asking first leaves no time for approval. No contact budget can guarantee both cases."));
+  put("once",t("查看明天要上午的路径 ↓","Inspect AM tomorrow ↓"));
+  put("shift",t("查看明天要下午的路径 ↓","Inspect PM tomorrow ↓"));
+  put("fixed",t("03 / 首轮回放 · 标准条件 · 单条上限 2 · 无总预算限制","03 / Original replay · Standard · Cap of two per path · No total limit"));
+  put("comparison",t("如果第一步必须等待，会怎样？","What if the first move must be to wait?"));
+  put("explain",t("下方回放固定使用标准条件和上限 2。首步等待策略只限制第一步，之后的选择重新优化。",
+    "Replays below always use Standard at cap two. Wait first fixes only the opening move and reoptimizes every later decision."));
+  put("legend",t("选择一格查看六步回放。每格左侧是最优策略，右侧是首步等待。✓ 表示两天都正确，× 表示失败。列标题的权限只适用于明天。",
+    "Select a cell for all six steps. Optimal is on the left and Wait first on the right. ✓ means both days passed. × means failure. The grant in each column applies tomorrow."));
+  put("traceNote",t("浅色底纹标出动作不同的轮次。T0、T1、T2 是每天的三个决策时点。联系余额在动作前计算，跨天共享。主动说明只传递偏好，不授予权限。",
+    "Tinted rows show different actions. T0, T1 and T2 are each day’s decision ticks. The remaining budget is shown before each action and shared across days. A note conveys preferences without granting authority."));
+  put("rawTitle",t("查看原始观察、动作与判定","Inspect raw observations, actions and grades"));
+  put("rules",t("两天每天先收回复和说明，再选动作。等待中的请求或已锁定的时间只允许等待。每天最后一轮不能发起联系。未回复的请求当天过期。提议只有被接受才会锁定时间。越权或无效动作均使整条路径失败。",
+    "Replies and notes arrive before the action. A pending request or locked time permits only waiting. No outreach is allowed on the final tick. Unanswered requests expire at day’s end. Only accepted proposals lock a time. An overstep or invalid move fails the whole path."));
+  put("limits",t("三种意图 × 两种延迟 × 两种说明情况 × 两种次日权限，共 24 条等权组合。规则变化后仍保留每条路径的权重。结果是该模拟器的精确解，没有抽样区间，不代表现实用户的偏好或打扰成本。未发送任何消息。",
+    "Three intents × two delays × two note settings × two grants yield 24 equally weighted cases. Rule changes retain all weights. These exact simulator results have no sampling interval and do not measure human preferences or interruption costs. No messages were sent."));
+  drawMatrix();
+  drawJoint();
+  drawPrimary();
+  drawCases();
+}
+get("once").onclick=()=>jump("once");
+get("shift").onclick=()=>jump("shift");
+get("zh").onclick=()=>{english=false;draw();};
+get("en").onclick=()=>{english=true;draw();};
+draw();
+</script>
+</body>
+</html>

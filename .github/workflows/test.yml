@@ -30,6 +30,10 @@ jobs:
       - run: python -m benchmarks.repair.compare --flagged benchmarks/repair/qwen-eligibility.json --verify benchmarks/repair/eligibility.json
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
       - run: python -m benchmarks.recheck.viewer --out runs/review.html
+      - run: python -m benchmarks.digest --verify
+      - run: python -m benchmarks.digest.viewer --out runs/digest.html
+      - run: python -m benchmarks.digest.evaluate --agent examples.digest:choose --cap 2 --out runs/policy.json
+      - run: python -m benchmarks.digest.evaluate --verify runs/policy.json
       - run: python -m daymark.live audit benchmarks/live/full.json
       - run: python -m benchmarks.replay.verify
       - run: python -m unittest discover -v
@@ -59,3 +63,5 @@ jobs:
           diff -u benchmarks/design-audit.json runs/design.json
           python -m benchmarks.forks.controls --verify
           python -m benchmarks.watch_study --verify
+          python -m benchmarks.digest.budget --verify
+          python -m benchmarks.digest.sensitivity --verify

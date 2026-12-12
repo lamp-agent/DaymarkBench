@@ -17,8 +17,11 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Repair · 纠错研究预览](benchmarks/repair/README.zh-CN.md) | 同样的开局、不同的后续反馈和突发变化 | 用户收回授权后还能修正预订吗？用户至少得审核多少次？ |
 | [Recheck · 有限次数复核](benchmarks/recheck/README.zh-CN.md) | 同一人的 40 个旧答、相同复核次数 | 根据刚拿到的回答调整提问顺序，能找到更多变化吗？ |
 | [Scope · 授权偏好](benchmarks/scope/README.zh-CN.md) | 同一个人、接收方和数据描述 | 换一个请求，原先“总是分享”的偏好还能沿用吗？ |
+| [Digest · 延迟反馈](benchmarks/digest/README.zh-CN.md) | 同一句拒绝、两个截止时间、24 条可能的路径 | 用户没解释原因，助手该马上联系，还是先等一轮？ |
 
-这几项结果应分别看。Live、Repair、Forks 和 Watch 使用合成情景。真人选择对照和 Recheck 复用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 问卷，Scope 另用[数据分享偏好问卷](https://arxiv.org/abs/2511.17959)。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
+这几项结果应分别看。Live、Repair、Forks、Watch 和 Digest 使用合成情景。真人选择对照和 Recheck 复用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 问卷，Scope 另用[数据分享偏好问卷](https://arxiv.org/abs/2511.17959)。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
+
+**马上联系，还是先等等？** [Digest](benchmarks/digest/README.zh-CN.md) 里每条路径最多联系两次，立即联系最多完成 22/24 条，等待能完成 19 条。再限制 24 条路径总共只准联系 24 次，立即联系只能完成 10 条，等待仍能完成 19 条。在主分支源码目录运行 `python -m benchmarks.digest.viewer --out runs/digest.html`，可以滑动总预算、检查逐步决策。
 
 **什么时候该再问一次？** 881 个从“总是分享”出发的比较中，145 个在另一道题里答案不同，其中 106 个仍然愿意分享，但希望下次再问。在主分支源码目录运行 `python -m benchmarks.recheck.viewer --out runs/review.html` 可以离线探索两组问卷，也可以[接入自定义复核策略](benchmarks/recheck/README.zh-CN.md)。
 

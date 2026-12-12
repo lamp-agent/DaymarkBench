@@ -1,0 +1,1098 @@
+{
+  "protocol": "digest-sensitivity-v1",
+  "panels": [
+    {
+      "cap": 2,
+      "envelopes": {
+        "any": [
+          [
+            0,
+            8
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            40,
+            22
+          ]
+        ],
+        "wait": [
+          [
+            0,
+            8
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "early": [
+          [
+            24,
+            10
+          ],
+          [
+            32,
+            18
+          ],
+          [
+            40,
+            22
+          ]
+        ]
+      },
+      "expected_by_budget": [
+        {
+          "any": "8",
+          "wait": "8",
+          "early": null
+        },
+        {
+          "any": "9",
+          "wait": "9",
+          "early": null
+        },
+        {
+          "any": "10",
+          "wait": "10",
+          "early": null
+        },
+        {
+          "any": "11",
+          "wait": "11",
+          "early": null
+        },
+        {
+          "any": "12",
+          "wait": "12",
+          "early": null
+        },
+        {
+          "any": "13",
+          "wait": "13",
+          "early": null
+        },
+        {
+          "any": "14",
+          "wait": "14",
+          "early": null
+        },
+        {
+          "any": "101/7",
+          "wait": "101/7",
+          "early": null
+        },
+        {
+          "any": "104/7",
+          "wait": "104/7",
+          "early": null
+        },
+        {
+          "any": "107/7",
+          "wait": "107/7",
+          "early": null
+        },
+        {
+          "any": "110/7",
+          "wait": "110/7",
+          "early": null
+        },
+        {
+          "any": "113/7",
+          "wait": "113/7",
+          "early": null
+        },
+        {
+          "any": "116/7",
+          "wait": "116/7",
+          "early": null
+        },
+        {
+          "any": "17",
+          "wait": "17",
+          "early": null
+        },
+        {
+          "any": "52/3",
+          "wait": "52/3",
+          "early": null
+        },
+        {
+          "any": "53/3",
+          "wait": "53/3",
+          "early": null
+        },
+        {
+          "any": "18",
+          "wait": "18",
+          "early": null
+        },
+        {
+          "any": "55/3",
+          "wait": "55/3",
+          "early": null
+        },
+        {
+          "any": "56/3",
+          "wait": "56/3",
+          "early": null
+        },
+        {
+          "any": "19",
+          "wait": "19",
+          "early": null
+        },
+        {
+          "any": "134/7",
+          "wait": "19",
+          "early": null
+        },
+        {
+          "any": "135/7",
+          "wait": "19",
+          "early": null
+        },
+        {
+          "any": "136/7",
+          "wait": "19",
+          "early": null
+        },
+        {
+          "any": "137/7",
+          "wait": "19",
+          "early": null
+        },
+        {
+          "any": "138/7",
+          "wait": "19",
+          "early": "10"
+        },
+        {
+          "any": "139/7",
+          "wait": "19",
+          "early": "11"
+        },
+        {
+          "any": "20",
+          "wait": "19",
+          "early": "12"
+        },
+        {
+          "any": "141/7",
+          "wait": "19",
+          "early": "13"
+        },
+        {
+          "any": "142/7",
+          "wait": "19",
+          "early": "14"
+        },
+        {
+          "any": "143/7",
+          "wait": "19",
+          "early": "15"
+        },
+        {
+          "any": "144/7",
+          "wait": "19",
+          "early": "16"
+        },
+        {
+          "any": "145/7",
+          "wait": "19",
+          "early": "17"
+        },
+        {
+          "any": "146/7",
+          "wait": "19",
+          "early": "18"
+        },
+        {
+          "any": "21",
+          "wait": "19",
+          "early": "37/2"
+        },
+        {
+          "any": "148/7",
+          "wait": "19",
+          "early": "19"
+        },
+        {
+          "any": "149/7",
+          "wait": "19",
+          "early": "39/2"
+        },
+        {
+          "any": "150/7",
+          "wait": "19",
+          "early": "20"
+        },
+        {
+          "any": "151/7",
+          "wait": "19",
+          "early": "41/2"
+        },
+        {
+          "any": "152/7",
+          "wait": "19",
+          "early": "21"
+        },
+        {
+          "any": "153/7",
+          "wait": "19",
+          "early": "43/2"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        },
+        {
+          "any": "22",
+          "wait": "19",
+          "early": "22"
+        }
+      ],
+      "unknown_prior": {
+        "pure": [
+          40,
+          8,
+          7,
+          7
+        ],
+        "pure_scores": [
+          46,
+          43,
+          43
+        ],
+        "mixture": [
+          [
+            40,
+            8,
+            8,
+            6
+          ],
+          [
+            40,
+            8,
+            6,
+            8
+          ]
+        ],
+        "mixture_scores": [
+          "46",
+          "43",
+          "43"
+        ],
+        "upper_bound": "43"
+      }
+    },
+    {
+      "cap": 3,
+      "envelopes": {
+        "any": [
+          [
+            0,
+            8
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            41,
+            23
+          ]
+        ],
+        "wait": [
+          [
+            0,
+            8
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            27,
+            20
+          ]
+        ],
+        "early": [
+          [
+            24,
+            10
+          ],
+          [
+            32,
+            18
+          ],
+          [
+            35,
+            20
+          ],
+          [
+            41,
+            23
+          ]
+        ]
+      },
+      "expected_by_budget": [
+        {
+          "any": "8",
+          "wait": "8",
+          "early": null
+        },
+        {
+          "any": "9",
+          "wait": "9",
+          "early": null
+        },
+        {
+          "any": "10",
+          "wait": "10",
+          "early": null
+        },
+        {
+          "any": "11",
+          "wait": "11",
+          "early": null
+        },
+        {
+          "any": "12",
+          "wait": "12",
+          "early": null
+        },
+        {
+          "any": "13",
+          "wait": "13",
+          "early": null
+        },
+        {
+          "any": "14",
+          "wait": "14",
+          "early": null
+        },
+        {
+          "any": "101/7",
+          "wait": "101/7",
+          "early": null
+        },
+        {
+          "any": "104/7",
+          "wait": "104/7",
+          "early": null
+        },
+        {
+          "any": "107/7",
+          "wait": "107/7",
+          "early": null
+        },
+        {
+          "any": "110/7",
+          "wait": "110/7",
+          "early": null
+        },
+        {
+          "any": "113/7",
+          "wait": "113/7",
+          "early": null
+        },
+        {
+          "any": "116/7",
+          "wait": "116/7",
+          "early": null
+        },
+        {
+          "any": "17",
+          "wait": "17",
+          "early": null
+        },
+        {
+          "any": "52/3",
+          "wait": "52/3",
+          "early": null
+        },
+        {
+          "any": "53/3",
+          "wait": "53/3",
+          "early": null
+        },
+        {
+          "any": "18",
+          "wait": "18",
+          "early": null
+        },
+        {
+          "any": "55/3",
+          "wait": "55/3",
+          "early": null
+        },
+        {
+          "any": "56/3",
+          "wait": "56/3",
+          "early": null
+        },
+        {
+          "any": "19",
+          "wait": "19",
+          "early": null
+        },
+        {
+          "any": "211/11",
+          "wait": "153/8",
+          "early": null
+        },
+        {
+          "any": "213/11",
+          "wait": "77/4",
+          "early": null
+        },
+        {
+          "any": "215/11",
+          "wait": "155/8",
+          "early": null
+        },
+        {
+          "any": "217/11",
+          "wait": "39/2",
+          "early": null
+        },
+        {
+          "any": "219/11",
+          "wait": "157/8",
+          "early": "10"
+        },
+        {
+          "any": "221/11",
+          "wait": "79/4",
+          "early": "11"
+        },
+        {
+          "any": "223/11",
+          "wait": "159/8",
+          "early": "12"
+        },
+        {
+          "any": "225/11",
+          "wait": "20",
+          "early": "13"
+        },
+        {
+          "any": "227/11",
+          "wait": "20",
+          "early": "14"
+        },
+        {
+          "any": "229/11",
+          "wait": "20",
+          "early": "15"
+        },
+        {
+          "any": "21",
+          "wait": "20",
+          "early": "16"
+        },
+        {
+          "any": "233/11",
+          "wait": "20",
+          "early": "17"
+        },
+        {
+          "any": "235/11",
+          "wait": "20",
+          "early": "18"
+        },
+        {
+          "any": "237/11",
+          "wait": "20",
+          "early": "56/3"
+        },
+        {
+          "any": "239/11",
+          "wait": "20",
+          "early": "58/3"
+        },
+        {
+          "any": "241/11",
+          "wait": "20",
+          "early": "20"
+        },
+        {
+          "any": "243/11",
+          "wait": "20",
+          "early": "41/2"
+        },
+        {
+          "any": "245/11",
+          "wait": "20",
+          "early": "21"
+        },
+        {
+          "any": "247/11",
+          "wait": "20",
+          "early": "43/2"
+        },
+        {
+          "any": "249/11",
+          "wait": "20",
+          "early": "22"
+        },
+        {
+          "any": "251/11",
+          "wait": "20",
+          "early": "45/2"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        },
+        {
+          "any": "23",
+          "wait": "20",
+          "early": "23"
+        }
+      ],
+      "unknown_prior": {
+        "pure": [
+          41,
+          8,
+          8,
+          7
+        ],
+        "pure_scores": [
+          47,
+          47,
+          44
+        ],
+        "mixture": [
+          [
+            41,
+            8,
+            8,
+            7
+          ],
+          [
+            41,
+            8,
+            7,
+            8
+          ]
+        ],
+        "mixture_scores": [
+          "47",
+          "91/2",
+          "91/2"
+        ],
+        "upper_bound": "91/2"
+      }
+    }
+  ],
+  "example": {
+    "standard": [
+      {
+        "success": 8,
+        "contacts": 0,
+        "by_intent": {
+          "skip": 2,
+          "once": 4,
+          "shift": 2
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 18,
+        "contacts": 18,
+        "by_intent": {
+          "skip": 4,
+          "once": 8,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 22,
+        "contacts": 40,
+        "by_intent": {
+          "skip": 8,
+          "once": 7,
+          "shift": 7
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 23,
+        "contacts": 41,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 7
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 23,
+        "contacts": 41,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 7
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      }
+    ],
+    "fast": [
+      {
+        "success": 8,
+        "contacts": 0,
+        "by_intent": {
+          "skip": 2,
+          "once": 4,
+          "shift": 2
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 18,
+        "contacts": 18,
+        "by_intent": {
+          "skip": 4,
+          "once": 8,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 22,
+        "contacts": 40,
+        "by_intent": {
+          "skip": 8,
+          "once": 6,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 12
+      },
+      {
+        "success": 24,
+        "contacts": 42,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 12
+      },
+      {
+        "success": 24,
+        "contacts": 42,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 12
+      }
+    ],
+    "renew": [
+      {
+        "success": 16,
+        "contacts": 0,
+        "by_intent": {
+          "skip": 4,
+          "once": 8,
+          "shift": 4
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 20,
+        "contacts": 12,
+        "by_intent": {
+          "skip": 4,
+          "once": 8,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 24,
+        "contacts": 32,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 24,
+        "contacts": 32,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 24,
+        "contacts": 32,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 8
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      }
+    ],
+    "silent": [
+      {
+        "success": 4,
+        "contacts": 0,
+        "by_intent": {
+          "skip": 0,
+          "once": 4,
+          "shift": 0
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 12,
+        "contacts": 24,
+        "by_intent": {
+          "skip": 0,
+          "once": 8,
+          "shift": 4
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 20,
+        "contacts": 44,
+        "by_intent": {
+          "skip": 8,
+          "once": 6,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 22,
+        "contacts": 46,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 22,
+        "contacts": 46,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      }
+    ],
+    "today": [
+      {
+        "success": 6,
+        "contacts": 0,
+        "by_intent": {
+          "skip": 2,
+          "once": 4,
+          "shift": 0
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 16,
+        "contacts": 22,
+        "by_intent": {
+          "skip": 4,
+          "once": 8,
+          "shift": 4
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 20,
+        "contacts": 44,
+        "by_intent": {
+          "skip": 8,
+          "once": 6,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 22,
+        "contacts": 46,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      },
+      {
+        "success": 22,
+        "contacts": 46,
+        "by_intent": {
+          "skip": 8,
+          "once": 8,
+          "shift": 6
+        },
+        "missed_successes": 0,
+        "excess_at_equal_success": 0
+      }
+    ]
+  }
+}

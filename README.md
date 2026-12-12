@@ -17,8 +17,11 @@ DaymarkBench is an open evaluation suite for personal AI agents. It tests decisi
 | [Repair · research preview](benchmarks/repair/README.md) | Same opening, then user feedback and possible cancellation | Can the assistant correct a mistake after the user takes back control? How many proposals must the user review? |
 | [Recheck · survey replay](benchmarks/recheck/README.md) | Same 40 stored decisions and limited review budget | Does using the last answer to choose the next question find more changes? |
 | [Scope · survey analysis](benchmarks/scope/README.md) | Same respondent, recipient and data description | Does a preference to share without asking carry to another request? |
+| [Digest · delayed feedback](benchmarks/digest/README.md) | One refusal, two deadlines and 24 possible histories | When does contacting the user immediately beat waiting? |
 
-Keep the results separate. Live, Forks, Watch and Repair are synthetic. Human choices and Recheck reuse the same [Twin-2K-500](https://arxiv.org/abs/2505.17479) cohort. Scope analyzes a separate [permission survey](https://arxiv.org/abs/2511.17959). No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
+Keep the results separate. Live, Forks, Watch, Repair and Digest are synthetic. Human choices and Recheck reuse the same [Twin-2K-500](https://arxiv.org/abs/2505.17479) cohort. Scope analyzes a separate [permission survey](https://arxiv.org/abs/2511.17959). No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
+
+**Contact the user immediately or wait?** In [Digest](benchmarks/digest/README.md), with two contacts per path, the best immediate policy completes 22 of 24 paths and waiting completes 19. Add a combined limit of 24 contacts and the immediate strategy can complete only 10, while waiting still gets 19. Explore the limits offline with `python -m benchmarks.digest.viewer --out runs/digest.html` from the main branch.
 
 **When should an assistant ask again?** Across 881 comparisons starting with “always share”, 145 answers differed for another request. Even when current willingness stayed positive, 106 answers called for another check next time. From the main branch run `python -m benchmarks.recheck.viewer --out runs/review.html` for an offline bilingual report. The [custom policy interface](benchmarks/recheck/README.md) supports new sequential review strategies.
 
