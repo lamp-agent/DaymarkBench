@@ -42,6 +42,10 @@ The following artifacts address specific gaps in the original comparison. Their 
 
 ## What would support stronger claims
 
+Two offline studies now test parts of this agenda with observed survey answers. [Recheck](../benchmarks/recheck/README.md) lets the assistant decide which recorded retest answer to reveal next, including the option to branch on prior feedback. [Scope](../benchmarks/scope/README.md) matches responses to distinct requests for the same recipient and data description in [Wu et al.](https://arxiv.org/abs/2511.17959). Neither dataset records people working with a Daymark agent.
+
+Related interactive research makes that distinction important. [Ask2Decide](https://arxiv.org/html/2611.13015v1) reports that human operators often omitted a correcting fact after an erroneous plan. [OQA](https://arxiv.org/abs/2608.19202) studies optimal question selection over finite attributes. Recheck measures discoveries against an existing panel and a hindsight limit. Its hindsight count does not establish how many changes an optimal policy with incomplete information could find.
+
 The following experiments would connect the findings across protocols. The specific scenarios and human outcomes proposed below remain unverified.
 
 1. **Isolate a preference.** Start both runs from the same state. Change only the delay threshold in the history and present an identical notice between the two thresholds. Include notices above both thresholds and below both. Rerun the policy independently on both sides. Report correct changes, failures to change and unnecessary changes on controls. Check that unrelated bookings, reminder times and permissions remain intact.

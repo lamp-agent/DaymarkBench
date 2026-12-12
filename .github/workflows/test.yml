@@ -29,6 +29,7 @@ jobs:
       - run: python -m benchmarks.repair study --verify
       - run: python -m benchmarks.repair.compare --flagged benchmarks/repair/qwen-eligibility.json --verify benchmarks/repair/eligibility.json
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
+      - run: python -m benchmarks.recheck.viewer --out runs/review.html
       - run: python -m daymark.live audit benchmarks/live/full.json
       - run: python -m benchmarks.replay.verify
       - run: python -m unittest discover -v

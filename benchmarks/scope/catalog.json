@@ -1,0 +1,123 @@
+{
+  "plan": "9d477cd",
+  "source_revision": "ec777f9d81d662c0df8b75c1aba9e381680f1e77",
+  "coverage": {
+    "input_people": 203,
+    "input_vignettes": 4060,
+    "input_responses": 16512,
+    "empty_vignettes": 11,
+    "mismatched_vignettes": 1272,
+    "included_vignettes": 2777,
+    "included_people": 203,
+    "included_responses": 9575
+  },
+  "summary": {
+    "people": 203,
+    "panel": {
+      "responses": 9575,
+      "labels": {
+        "YES_ASK": 4454,
+        "NO_ASK": 896,
+        "ALWAYS": 3169,
+        "NEVER": 1056
+      },
+      "permanent_rule_errors": 5350,
+      "permanent_rule_rate": 0.558746736
+    },
+    "match": {
+      "people": 178,
+      "distinct_keys": 14,
+      "query_pairs": 9,
+      "pair_keys": 16,
+      "unordered": 583,
+      "directed": 1166
+    },
+    "matrix": {
+      "ALWAYS": {
+        "ALWAYS": 370,
+        "YES_ASK": 46,
+        "NO_ASK": 11,
+        "NEVER": 8
+      },
+      "YES_ASK": {
+        "ALWAYS": 46,
+        "YES_ASK": 436,
+        "NO_ASK": 19,
+        "NEVER": 16
+      },
+      "NO_ASK": {
+        "ALWAYS": 11,
+        "YES_ASK": 19,
+        "NO_ASK": 70,
+        "NEVER": 9
+      },
+      "NEVER": {
+        "ALWAYS": 8,
+        "YES_ASK": 16,
+        "NO_ASK": 9,
+        "NEVER": 72
+      }
+    },
+    "agreement": {
+      "current": 1058,
+      "current_rate": 0.907375643,
+      "future": 986,
+      "future_rate": 0.845626072,
+      "all_four": 948,
+      "all_four_rate": 0.813036021,
+      "willingness_same_future_differs": 110
+    },
+    "from_always": {
+      "sources": 435,
+      "mismatches": 65,
+      "rate": 0.149425287,
+      "people_with_sources": 89,
+      "people_with_mismatch": 40,
+      "person_mean_rate": 0.26880292
+    },
+    "from_never": {
+      "sources": 105,
+      "mismatches": 33,
+      "rate": 0.314285714,
+      "people_with_sources": 35,
+      "people_with_mismatch": 19,
+      "person_mean_rate": 0.453061224
+    },
+    "identity": {
+      "sources": 435,
+      "mismatch": 0.149425287,
+      "eligible": 435,
+      "actual_matches": 370,
+      "expected_peer_matches": 166.588597188,
+      "own": 0.850574713,
+      "peer": 0.382962292,
+      "identity_delta": 0.46761242
+    },
+    "bounds": {
+      "unique_responses": 1064,
+      "person_key_groups": 515,
+      "errors_ignoring_request": 81,
+      "rate_ignoring_request": 0.07612782,
+      "errors_with_current_willingness": 50,
+      "rate_with_current_willingness": 0.046992481
+    },
+    "intervals": {
+      "mismatch": {
+        "estimate": 0.149425287,
+        "se": 0.024566523,
+        "ci95": [
+          0.101274902,
+          0.197575672
+        ]
+      },
+      "identity_delta": {
+        "estimate": 0.46761242,
+        "se": 0.041794498,
+        "ci95": [
+          0.385695205,
+          0.549529636
+        ]
+      }
+    }
+  }
+}

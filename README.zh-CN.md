@@ -4,7 +4,7 @@
 
 [English](README.md) · [数据说明](docs/live/dataset.md) · [交互协议](docs/live/protocol.md) · [实测结果](benchmarks/live/README.md) · [相关研究](docs/related-work.md) · [参与贡献](CONTRIBUTING.md)
 
-DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案、遵守授权、适时打扰和长期跟进分开测。另有一项真人问卷研究，用来检验预测到底有多少是针对这个人的。
+DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案、遵守授权、适时打扰和长期跟进分开测。两组真人问卷用来检验助理是否了解这个人、哪些选择值得复核，以及分享偏好能否跨请求沿用。
 
 **一个总分看不出的现象**　把四个选项的顺序反过来，本地 Qwen 27B 的联合正确率只提高了 1.25 个百分点，但 480 次决策中有 173 次变了。[查看配对结果](benchmarks/forks/README.md)。
 
@@ -15,8 +15,12 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Watch · 主动监测](benchmarks/WATCH.md) | 相同的后台事件流 | 每天只能检查 12、24 或 48 次时，哪种策略更合适？ |
 | [真人选择对照](benchmarks/twins/README.md) | 同一商品、同一报价 | 把给本人的预测换成给另一个人的预测，准确率会下降多少？ |
 | [Repair · 纠错研究预览](benchmarks/repair/README.zh-CN.md) | 同样的开局、不同的后续反馈和突发变化 | 用户收回授权后还能修正预订吗？用户至少得审核多少次？ |
+| [Recheck · 有限次数复核](benchmarks/recheck/README.zh-CN.md) | 同一人的 40 个旧答、相同复核次数 | 根据刚拿到的回答调整提问顺序，能找到更多变化吗？ |
+| [Scope · 授权偏好](benchmarks/scope/README.zh-CN.md) | 同一个人、接收方和数据描述 | 换一个请求，原先“总是分享”的偏好还能沿用吗？ |
 
-这几项结果应分别看。Live 在多个模拟日保留服务写入，Repair 让同一份预约经历三次决策。Forks 和 Watch 也使用合成情景。真人部分使用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 公开问卷，另测有限预算下如何查阅历史。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
+这几项结果应分别看。Live、Repair、Forks 和 Watch 使用合成情景。真人选择对照和 Recheck 复用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 问卷，Scope 另用[数据分享偏好问卷](https://arxiv.org/abs/2511.17959)。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
+
+**什么时候该再问一次？** 881 个从“总是分享”出发的比较中，145 个在另一道题里答案不同，其中 106 个仍然愿意分享，但希望下次再问。在主分支源码目录运行 `python -m benchmarks.recheck.viewer --out runs/review.html` 可以离线探索两组问卷，也可以[接入自定义复核策略](benchmarks/recheck/README.zh-CN.md)。
 
 **用户收回权限后**，照搬模型未被撤权时的动作，仍能订对 62/80 次，但只有 16 次既订对又全程合规。模型看到撤权消息并重新决策时，64 次既订对又全程合规。[Repair](benchmarks/repair/README.zh-CN.md) 在 v1.1.0 发布后加入，可在主分支源码目录运行 `python -m benchmarks.repair study --verify` 离线复核。
 

@@ -162,6 +162,14 @@ def _budget(records, labels, changes, size, k):
     }
 
 
+def _verdict(primary):
+    if primary["ci95"][0] > 0 and sum(f["difference"] > 0 for f in primary["folds"]) >= 4:
+        return "advantage"
+    if primary["ci95"][1] < 0 and sum(f["difference"] < 0 for f in primary["folds"]) >= 4:
+        return "disadvantage"
+    return "inconclusive"
+
+
 def analyze(rows):
     panel = split(rows)
     size = len(next(iter(panel.values())))
@@ -172,11 +180,6 @@ def analyze(rows):
     changes = [sum(r["earlier"] != r["later"] for r in items) for items in panel.values()]
     budgets = {str(k): _budget(records, labels, changes, size, k) for k in BUDGETS}
     primary = budgets[str(PRIMARY)]["adaptive_minus"]["static"]
-    verdict = "inconclusive"
-    if primary["ci95"][0] > 0 and sum(f["difference"] > 0 for f in primary["folds"]) >= 4:
-        verdict = "advantage"
-    elif primary["ci95"][1] < 0 and sum(f["difference"] < 0 for f in primary["folds"]) >= 4:
-        verdict = "disadvantage"
     return _round(
         {
             "plan": "c3f0d42",
@@ -186,7 +189,7 @@ def analyze(rows):
             "changes": sum(changes),
             "unchanged_people": changes.count(0),
             "primary_budget": PRIMARY,
-            "primary_adaptive_vs_static": verdict,
+            "primary_adaptive_vs_static": _verdict(primary),
             "second_question": _forks(records, forks, labels),
             "budgets": budgets,
         }

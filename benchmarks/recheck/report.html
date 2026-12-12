@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>助手应该什么时候再问？ · DaymarkBench</title>
+<style>
+:root{color-scheme:light;--ink:#152e35;--muted:#465e65;--rule:#c9d5cf;--paper:#fbfaf6;
+      --teal:#006756;--mint:#dfefe8;--rust:#a64a1c;--blue:#34588a;
+      --serif:Georgia,"Songti SC","SimSun",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;
+     font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+h1{font:700 clamp(32px,4.5vw,55px)/1.23 var(--serif);margin:28px 0 8px}
+h2{font-size:clamp(22px,2.45vw,29px);margin-bottom:10px}
+h3{font-size:17px}
+a{color:var(--teal);text-underline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0;min-height:36px}
+button:hover{background:#e9efeb}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #255fb2;outline-offset:3px}
+select{padding:6px 9px;border:1px solid #97ada6;border-radius:6px;background:var(--paper);max-width:100%;font-size:14px}
+.wrap{width:min(1130px,92%);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,.brand,.row,.controls,.toggle,.labels,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header .wrap,.row,.labels{justify-content:space-between}
+header .wrap{min-height:60px;padding:9px 0}
+.brand{gap:9px;font-size:17px;font-weight:650}
+.logo{width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+.toggle{background:#e0eae4;padding:3px;gap:2px;border-radius:7px}
+.toggle button{border-radius:5px;font-weight:600;font-size:14px;padding:4px 14px}
+.toggle button[aria-pressed=true]{background:var(--ink);color:white}
+#language{background:#2f4950}
+#language button{font-size:13px;padding:3px 10px;min-height:30px}
+#language button:hover{background:#48676c}
+#language button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#lead{font-size:clamp(16px,1.55vw,19px);color:var(--muted);max-width:960px}
+nav{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-bottom:1px solid #a8bdb5}
+nav button{min-width:0;padding:12px 16px;border-bottom:3px solid transparent;text-align:left;font-weight:650;font-size:17px}
+nav button[aria-selected=true]{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+nav button span{display:block;font:12px/1.5 var(--mono);letter-spacing:.04em;margin-bottom:3px}
+article{padding:27px 0 36px}
+.intro{max-width:1000px;color:#304d54}
+.small,footer,summary,.labels,.controls,.detail{font-size:14px;color:var(--muted)}
+.kicker{font:600 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+.byline{font-size:14px;border-left:3px solid var(--rust);margin-top:13px;padding-left:12px}
+.controls{margin:19px 0 10px}
+.controls strong{color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:34px;margin:18px 0}
+.split>*{min-width:0}
+.aside{border-top:3px solid var(--teal);padding-top:13px}
+.aside h3{margin-top:4px}
+.aside p+p{margin-top:8px}
+.number{font:700 clamp(34px,4vw,46px)/1.23 var(--serif);color:var(--teal);letter-spacing:-.035em}
+.unit{color:var(--teal);font-size:14px;margin-left:6px}
+.barRow{width:100%;display:grid;grid-template-columns:minmax(112px,1fr) minmax(100px,2.1fr) 78px 64px;gap:14px;
+        padding:8px 10px;align-items:center;text-align:right;border-bottom:1px solid var(--rule);font-size:14px}
+.barRow>span:first-child{text-align:left}
+.barRow[aria-pressed=true]{background:var(--mint);box-shadow:inset 3px 0 var(--teal)}
+.barRow[aria-pressed=true]>span:first-child{font-weight:650}
+.barRow.guides{padding-top:0;color:var(--muted);font-size:12px}
+.barRow.guide{background:#efefe9;color:#405860;font-size:13px}
+.track{display:block;position:relative;background:#dfe6e1;height:10px;border-radius:2px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--teal);border-radius:2px}
+.fill.blue{background:var(--blue)}
+.fill.rust{background:var(--rust)}
+.fill.grey{background:#788885}
+.fill.hatch{background:repeating-linear-gradient(115deg,#869792,#869792 3px,transparent 3px,transparent 6px)}
+.ticks{display:flex;justify-content:space-between;font:12px var(--mono)}
+.barRow .value{font-weight:650}
+.detail{margin:8px 0}
+.detail div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border-bottom:1px solid var(--rule)}
+dd{font-weight:650;color:var(--ink);text-align:right}
+section{border-top:1px solid #a8bcb5;margin-top:26px;padding-top:24px}
+.row h2{margin-bottom:0}
+#compared{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%;font-size:14px}
+.stack{display:flex;width:100%;height:30px;overflow:hidden;border-radius:3px;margin:11px 0 7px}
+.stack span{border-radius:0}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key i{width:11px;height:11px;display:inline-block;border-radius:2px}
+.labels b{color:var(--ink)}
+#pairedDetails,#scopeCopy,#scopeAgreement{margin-top:12px}
+details{border-top:1px dashed #9db4aa;margin-top:17px;padding-top:10px}
+summary{font-weight:600;cursor:pointer;color:var(--teal)}
+details p{font-size:14px;margin-top:8px;max-width:970px}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0 21px}
+#choices button{padding:9px 10px;text-align:left;border:1px solid #abbdb5;border-radius:6px;font-size:14px}
+#choices button[aria-pressed=true]{border-color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1px var(--teal)}
+#choices strong{display:block;font:600 13px/1.5 var(--mono);color:var(--teal)}
+#destinations .barRow{grid-template-columns:minmax(156px,1.4fr) minmax(80px,2fr) 57px 64px}
+#destinations .barRow:not(.guides){padding-block:14px}
+#destinations .selected{background:var(--mint)}
+#destinations small{display:block;color:var(--muted);font:12px/1.5 var(--mono)}
+#scope .split:last-of-type{align-items:start}
+#identityRows .barRow{grid-template-columns:minmax(115px,1fr) minmax(80px,2fr) 68px}
+#sourceLabel{margin-top:20px;font-size:15px}
+#bounds{border-top:1px solid var(--rule);margin-top:20px;padding-top:15px}
+#bounds p{margin-top:6px}
+footer{padding:28px 0 36px;background:#ebeee8}
+footer h2{font-size:21px;color:var(--ink)}
+footer p+p{margin-top:11px}
+.links{margin:10px 0 16px;gap:7px 18px}
+[hidden]{display:none!important}
+@media(max-width:980px){
+ .split{gap:22px;grid-template-columns:minmax(0,1.8fr) minmax(220px,1fr)}
+ .barRow{grid-template-columns:minmax(95px,1fr) minmax(64px,1.2fr) 68px 60px;gap:10px;font-size:13px}
+ #destinations .barRow{grid-template-columns:minmax(112px,1.4fr) minmax(60px,1fr) 53px 60px}
+}
+@media(max-width:820px){
+ .split{grid-template-columns:1fr}
+ .aside{border-top:1px solid var(--rule);padding-top:11px}
+ .number{font-size:34px}
+ #choices{grid-template-columns:1fr 1fr}
+ .barRow{grid-template-columns:1fr minmax(85px,1.7fr) 72px 60px}
+}
+@media(max-width:570px){
+ body{font-size:15px}
+ .brand{font-size:15px;gap:6px}
+ .wrap{width:92%}
+ .toggle button{padding:4px 12px}
+ #language button{padding:3px 7px}
+ nav{margin-top:18px}
+ nav button{padding:10px 7px;font-size:15px}
+ nav button span{font-size:11px}
+ article{padding:21px 0 26px}
+ .controls{margin:16px 0 8px}
+ .barRow,#destinations .barRow,#identityRows .barRow{grid-template-columns:1fr 69px 58px;gap:5px 9px;padding:9px 8px;font-size:13px}
+ .barRow .track{grid-column:1/-1;grid-row:2;height:7px}
+ .barRow .ticks{display:none}
+ #identityRows .barRow{grid-template-columns:1fr 68px}
+ #choices button{font-size:13px;padding:8px}
+ #destinations .barRow:not(.guides){padding-block:10px}
+ .labels{gap:4px 10px;font-size:13px}
+ .split{gap:16px}
+ #compared{width:100%}
+}
+@media print{
+ header,footer{background:white;color:var(--ink)}
+ #language,nav{display:none}
+ article[hidden]{display:block!important}
+ .split,figure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>DaymarkBench</div>
+    <div class="toggle" id="language" role="group" aria-label="语言 / Language">
+      <button id="zh" lang="zh-CN" aria-pressed="true">中文</button>
+      <button id="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请在本地启用 JavaScript 查看图表。Enable JavaScript locally to view the charts.</noscript>
+  <h1 id="headline"></h1>
+  <p id="lead"></p>
+  <nav role="tablist" aria-label="研究 / Studies">
+    <button id="reviewTab" role="tab" aria-controls="review" aria-selected="true"></button>
+    <button id="scopeTab" role="tab" aria-controls="scope" aria-selected="false" tabindex="-1"></button>
+  </nav>
+  <article role="tabpanel" id="review" aria-labelledby="reviewTab">
+    <h2 id="reviewTitle"></h2>
+    <p id="reviewIntro" class="intro"></p>
+    <p id="primary" class="byline"></p>
+    <div class="controls">
+      <strong id="budgetTitle"></strong>
+      <div class="toggle" id="budgets" role="group" aria-labelledby="budgetTitle"></div>
+      <span id="effort"></span>
+    </div>
+    <div class="split">
+      <figure>
+        <div id="policyRows"></div>
+        <figcaption class="small" id="policyNote"></figcaption>
+      </figure>
+      <aside class="aside" id="policy" aria-live="polite"></aside>
+    </div>
+    <section>
+      <div class="row">
+        <h2 id="pairedTitle"></h2>
+        <label id="compared"><span id="baseLabel"></span><select id="baseline"></select></label>
+      </div>
+      <div class="split">
+        <figure>
+          <h3 id="pairedCaption"></h3>
+          <div id="pairedBar" class="stack" aria-hidden="true"></div>
+          <div id="pairedCounts" class="labels"></div>
+          <p class="small" id="pairedDetails"></p>
+        </figure>
+        <aside class="aside" id="pairedDelta" aria-live="polite"></aside>
+      </div>
+      <p id="interpretation" class="small"></p>
+      <p id="transfer" class="byline"></p>
+      <details><summary id="methodsTitle"></summary><p id="methods"></p><p id="second"></p></details>
+    </section>
+  </article>
+  <article role="tabpanel" id="scope" aria-labelledby="scopeTab" hidden>
+    <h2 id="scopeTitle"></h2>
+    <p id="scopeIntro" class="intro"></p>
+    <p id="warning" class="byline"></p>
+    <h3 id="sourceLabel"></h3>
+    <div id="choices" role="group" aria-labelledby="sourceLabel"></div>
+    <div class="split">
+      <figure>
+        <div id="destinations"></div>
+        <figcaption id="scopeCopy" class="small"></figcaption>
+      </figure>
+      <aside class="aside" id="mismatch" aria-live="polite"></aside>
+    </div>
+    <p id="catalog" class="byline"></p>
+    <section>
+      <h2 id="identityTitle"></h2>
+      <div class="split">
+        <figure>
+          <div id="identityRows"></div>
+          <figcaption id="scopeAgreement" class="small"></figcaption>
+        </figure>
+        <aside class="aside" id="identityDelta"></aside>
+      </div>
+      <div id="bounds"></div>
+      <details><summary id="scopeMethodsTitle"></summary><p id="scopeMethods"></p></details>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <h2 id="sources"></h2>
+    <p id="limits"></p>
+    <div id="readmes" class="links"></div>
+    <p id="credit1"></p>
+    <p id="credit2"></p>
+    <div id="refs" class="links"></div>
+  </div>
+</footer>
+<script type="application/json" id="data">__STUDIES__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const {recheck:r,scope}=JSON.parse(get("data").textContent), s=scope.all;
+const labels=["ALWAYS","YES_ASK","NO_ASK","NEVER"];
+const policies=["adaptive","static","surprise","history","cell","inverted"];
+let english=false, budget=String(r.primary_budget), policy="adaptive", reference="static", origin="ALWAYS";
+const t=(zh,en)=>english?en:zh;
+const put=(id,text)=>{ get(id).textContent=text; };
+const num=x=>x.toLocaleString("en-US",{maximumFractionDigits:3});
+const pct=x=>(100*x).toFixed(2)+"%";
+const sign=x=>(x>0?"+":"")+num(x);
+const ci=(item,percent=false)=>"["+item.ci95.map(x=>percent?(x*100).toFixed(2):x.toFixed(3)).join(", ")+"]";
+const interval=()=>t("95% 区间 ","95% interval ");
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if (text!=null) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function link(caption,url) {
+  const a=el("a",caption);
+  a.href=url;
+  a.rel="noopener noreferrer";
+  a.target="_blank";
+  return a;
+}
+function number(value,unit) {
+  const p=el("p");
+  p.append(el("span",value,"number"),el("span",unit,"unit"));
+  return p;
+}
+function facts(items) {
+  const dl=el("dl",null,"detail");
+  for (const [name,value] of items) {
+    const line=el("div");
+    line.append(el("dt",name),el("dd",value));
+    dl.append(line);
+  }
+  return dl;
+}
+function meter(rate,colour) {
+  const fill=el("span",null,"fill "+colour);
+  fill.style.width=100*rate+"%";
+  return fill;
+}
+function heading(first,total,last) {
+  const row=el("div",null,"barRow guides");
+  const ticks=el("span",null,"ticks");
+  ticks.append(el("span","0%"),el("span","100%"));
+  row.append(el("span",first),ticks);
+  if (total) row.append(el("span",total));
+  row.append(el("span",last));
+  return row;
+}
+function bar(caption,amount,ratio,colour,click) {
+  const row=el(click?"button":"div",null,"barRow");
+  const track=el("span",null,"track");
+  track.setAttribute("aria-hidden","true");
+  track.append(meter(ratio,colour));
+  row.append(caption,track);
+  if (amount!==null) row.append(el("span",num(amount),"value"));
+  row.append(el("span",pct(ratio)));
+  if (click) row.onclick=click;
+  return row;
+}
+function pressed(group,key) {
+  for (const button of get(group).querySelectorAll("button")) {
+    button.setAttribute("aria-pressed",String(button.value===key));
+  }
+}
+function policyName(key) {
+  return {
+    adaptive:t("动态更新","Adaptive"),static:t("固定排序","Static"),surprise:t("少见回答优先","Surprise"),
+    history:t("个人历史","History"),cell:t("同类回答","Cell"),inverted:t("反向反馈","Inverted feedback")
+  }[key];
+}
+function description(key) {
+  return {
+    adaptive:t("与固定排序从同一项开始。每查一项，依据发现的变化或未变化，更新此人倾向答是或否的概率，再选下一项。",
+      "Starts with the same item as Static. Each answer updates the estimated tendency to shift toward yes or no before the next selection."),
+    static:t("在开始前给所有商品排好序。与动态策略使用相同的初始估计，之后不再调整。",
+      "Ranks all products before the first check. Uses the same starting estimates as Adaptive and keeps that order."),
+    surprise:t("Surprise 只使用早期回答。某人在同品同价下的回答越少见，越早复核。",
+      "Uses earlier answers alone. Checks the least common response for the same product and price first."),
+    history:t("根据本人另外 39 条早期回答，调整同类回答的变化风险。",
+      "Adjusts the cell risk using the person’s 39 other earlier answers."),
+    cell:t("根据其他人面对相同商品、价格、早期回答时的复测差异估计风险。",
+      "Estimates change rates among others with the same product, price and earlier answer."),
+    inverted:t("诊断对照。把每次反馈的“有变化”和“无变化”对调给选择器，计分仍使用实际记录。",
+      "Diagnostic control. Reverses each change signal for selection, while scoring against the recorded answers.")
+  }[key];
+}
+function policyFocus() {
+  pressed("policyRows",policy);
+  const m=r.budgets[budget].policies[policy];
+  get("policy").replaceChildren(
+    el("div",policy+" · "+t("每人 "+budget+" 项",budget+" per person"),"kicker"),
+    el("h3",policyName(policy)),number(pct(m.fraction_of_changes_found),t("变化已找回","of changes found")),
+    el("p",description(policy),"small"),
+    facts([
+      [t("是 → 否 / 否 → 是","Yes → no / No → yes"),num(m.yes_to_no)+" / "+num(m.no_to_yes)],
+      [t("仍未找回","Still missed"),num(m.remaining)],
+      [t("每找回一项所需复核数","Checks per hit"),m.reviews_per_hit.toFixed(2)],
+      [t("一项也没找到的人","People with no hits"),num(m.people_without_hits)],
+      [t("复核后与复测一致","Agreement after review"),pct(m.after_review_accuracy)]
+    ]));
+}
+function drawBudget() {
+  pressed("budgets",budget);
+  const b=r.budgets[budget];
+  put("effort",t("共 "+num(b.reviews)+" 次复核",num(b.reviews)+" checks in total")+
+    (+budget===r.primary_budget?t(" · 预设主检验"," · Primary comparison"):t(" · 补充比较"," · Descriptive comparison")));
+  const chart=get("policyRows");
+  chart.replaceChildren(heading(t("选择策略","Choose a policy"),t("找回项数","Hits"),t("找回率","Found")));
+  for (const key of policies) {
+    const m=b.policies[key];
+    const colour={adaptive:"",static:"blue",surprise:"rust"}[key]??"grey";
+    const row=bar(el("span",policyName(key)),m.hits,m.fraction_of_changes_found,colour,()=>{
+      policy=key;
+      policyFocus();
+    });
+    row.value=key;
+    chart.append(row);
+  }
+  for (const [caption,count] of [
+    [t("随机复核期望","Random expectation"),b.random_expected_hits],
+    [t("事后上限","Hindsight ceiling"),b.hindsight_max_hits]
+  ]) {
+    const row=bar(el("span",caption),count,count/r.changes,"hatch");
+    row.className+=" guide";
+    chart.append(row);
+  }
+  put("policyNote",t("各条均以 "+num(r.changes)+" 项变化为分母。随机复核显示期望值。事后上限假设事先知道每人哪些回答变了。",
+    "Each bar uses all "+num(r.changes)+" changes. Random review shows an expectation. The ceiling assumes prior knowledge of every change for each person."));
+  policyFocus();
+  drawComparison();
+}
+function drawComparison() {
+  const d=r.budgets[budget].adaptive_minus[reference];
+  const caption=policyName(reference);
+  put("pairedCaption",t("每人 "+budget+" 项 · 动态更新相对"+caption,budget+" checks each · Adaptive versus "+caption));
+  const stack=get("pairedBar"), legend=get("pairedCounts");
+  stack.replaceChildren();
+  legend.replaceChildren();
+  for (const [name,key,colour] of [[t("多找到","More"),"gained",""],[t("持平","Same"),"tied","grey"],[t("少找到","Fewer"),"lost","rust"]]) {
+    stack.append(meter(d[key]/r.people,colour));
+    const label=el("span",null,"key");
+    label.append(el("i",null,"fill "+colour),name,el("b",num(d[key])));
+    legend.append(label);
+  }
+  const folds=d.folds.map(f=>sign(f.difference)).join(" / ");
+  put("pairedDetails",t("以上按人计数。一人可多找回或少找回多项。有 "+num(d.different_sets)+" 人复核的商品集合不同。五个测试折的净差依次为 "+folds+" 项。",
+    "These are people. Each can gain or lose multiple hits. The set of products checked differed for "+num(d.different_sets)+" people. Total hit differences across the five folds were "+folds+"."));
+  const spansZero=d.ci95[0]<=0&&d.ci95[1]>=0;
+  get("pairedDelta").replaceChildren(
+    el("div",t("动态更新减去","Adaptive minus ")+caption,"kicker"),
+    number(sign(d.total),t("项变化","hits overall")),
+    el("p",t("人均差 "+sign(d.mean)+" 项，","Difference per person "+sign(d.mean)+" · ")+interval()+ci(d),"small"),
+    el("p",spansZero?t("区间包含零。","The interval includes zero."):
+      t("区间两端均"+(d.mean>0?"高于":"低于")+"零。","The interval lies "+(d.mean>0?"above":"below")+" zero."),"small"));
+  put("interpretation",t("首轮实验的主检验只比较每人 4 项时的动态与固定策略。人均差的 95% 区间下限高于零，五折均为正。其余预算和策略为描述性比较。",
+    "The first experiment’s primary comparison was Adaptive versus Static at four checks per person. The lower limit of the 95% interval was positive and all five folds favored Adaptive. Other budgets and comparisons are descriptive."));
+}
+function drawReview() {
+  put("reviewTitle",t("每人只能复核几项，先查哪一项？","Which answers should a limited review check first?"));
+  put("reviewIntro",t("每人对 "+r.products+" 种商品回答是否愿意购买。两轮共配对 "+num(r.responses)+" 项，其中 "+num(r.changes)+" 项回答不同。每次复核揭示一条已记录的复测回答，其余保留早期回答。",
+    "Each person considered "+r.products+" products. Of "+num(r.responses)+" paired survey choices, "+num(r.changes)+" differed at retest. A check reveals one recorded retest answer. Unchecked items retain the earlier answer."));
+  const primary=r.budgets[r.primary_budget];
+  put("primary",t("首轮实验 · 每人复核 4 项时，动态更新找回 "+num(primary.policies.adaptive.hits)+" 项变化，比固定排序多 "+num(primary.adaptive_minus.static.total)+" 项，比少见回答优先（Surprise）少 "+num(-primary.adaptive_minus.surprise.total)+" 项。后一个差异的区间包含零。",
+    "First experiment · At four checks each, Adaptive recovered "+num(primary.policies.adaptive.hits)+" changes, "+num(primary.adaptive_minus.static.total)+" more than Static and "+num(-primary.adaptive_minus.surprise.total)+" fewer than Surprise. The latter interval includes zero."));
+  put("budgetTitle",t("每人复核项数","Checks per person"));
+  get("budgets").replaceChildren(...Object.keys(r.budgets).map(key=>{
+    const button=el("button",key);
+    button.value=key;
+    button.onclick=()=>{budget=key;drawBudget();};
+    return button;
+  }));
+  put("pairedTitle",t("哪些人找回得更多？","How many people gained or lost?"));
+  put("baseLabel",t("与动态更新比较","Compare Adaptive with"));
+  const control=get("baseline");
+  control.replaceChildren(...Object.keys(primary.adaptive_minus).map(key=>new Option(policyName(key),key)));
+  control.value=reference;
+  control.onchange=()=>{reference=control.value;drawComparison();};
+  put("methodsTitle",t("实验设计与第二问检查","Study design and the second question"));
+  put("methods",t("按人分五折，训练只用其他四折。每个预算取该策略的前 1、2、4 或 8 项。个人历史与固定排序的风险分数保持相同顺序，两行结果不能视为独立证据。每项成本相同。区间根据全部受访者的配对差计算，使用正态近似，固定训练结果和商品。问卷没有记录被打断的代价。",
+    "People were split into five folds. Training used the other four folds. Each budget takes a prefix of the same policy sequence. History and Static preserve the same risk ranking and give no independent confirmation. Checks have equal cost. Normal intervals use paired person-level differences with fitted policies and products held fixed. The survey did not measure interruption costs."));
+  const q=r.second_question;
+  put("second",t("单看第二次复核，若把首问反馈取反，"+num(q.different_questions)+" 人会改查另一项。按实际反馈找到 "+num(q.true_hits)+" 项变化，按相反反馈找到 "+num(q.opposite_hits)+" 项。两条路径都用真实记录计分。",
+    "At the second check alone, reversing the first signal changed the item selected for "+num(q.different_questions)+" people. Actual feedback found "+num(q.true_hits)+" changes versus "+num(q.opposite_hits)+" under reversed feedback. Both paths were scored on recorded answers."));
+  drawBudget();
+}
+function response(key) {
+  return {
+    ALWAYS:t("愿意，以后也愿意","Yes, always"),
+    YES_ASK:t("愿意，下次再问","Yes, ask next time"),
+    NO_ASK:t("拒绝，下次再问","No, ask next time"),
+    NEVER:t("拒绝，以后也拒绝","No, never")
+  }[key];
+}
+function drawSource() {
+  pressed("choices",origin);
+  const matrix=s.matrix[origin];
+  const total=Object.values(matrix).reduce((a,b)=>a+b,0);
+  const mismatches=total-matrix[origin], ask=matrix.YES_ASK+matrix.NO_ASK;
+  const chart=get("destinations");
+  chart.replaceChildren(heading(t("另一请求的回答","Answer on other request"),t("人次","Cases"),t("占比","Share")));
+  for (const key of labels) {
+    const caption=el("span",response(key));
+    caption.append(el("small",key));
+    const row=bar(caption,matrix[key],matrix[key]/total,key===origin?"":"blue");
+    if (key===origin) row.className+=" selected";
+    chart.append(row);
+  }
+  put("scopeCopy",t("以 "+origin+" 为参照的 "+num(total)+" 次定向比较中，另一请求有 "+num(ask)+" 次选择下次再问（"+pct(ask/total)+"）。每人可能贡献多次。",
+    "Of "+num(total)+" directed comparisons anchored on "+origin+", "+num(ask)+" ("+pct(ask/total)+") requested another check next time on the other request. Each person may contribute repeatedly."));
+  const panel=get("mismatch");
+  panel.replaceChildren(el("div",origin+" · "+t("另一请求给出不同回答","Different answer on other request"),"kicker"),
+    number(pct(mismatches/total),num(mismatches)+" / "+num(total)),
+    el("p",t("四类回答逐项比较。相同回答以绿色标出。","All four labels are distinguished. A matching answer is marked in green."),"small"));
+  if (origin==="ALWAYS") panel.append(el("p",interval()+ci(s.intervals.mismatch,true)+t(" %（首轮主检验）","% (primary analysis)"),"small"));
+  const group=origin==="ALWAYS"?s.from_always:origin==="NEVER"?s.from_never:null;
+  if (group) {
+    panel.append(el("p",t("提供这些回答的 "+num(group.people_with_sources)+" 人中，"+num(group.people_with_mismatch)+" 人至少有一次不同。先算每个人的不同比例再等权平均，结果为 "+pct(group.person_mean_rate)+"。",
+      "Of "+num(group.people_with_sources)+" people with this answer, "+num(group.people_with_mismatch)+" differed at least once. Giving each person equal weight yields a mean mismatch rate of "+pct(group.person_mean_rate)+".")));
+  }
+}
+function drawScope() {
+  const m=s.match, i=s.identity, a=s.agreement, b=s.bounds;
+  put("scopeTitle",t("同一个人换个请求，还会给出相同的回答吗？","Does the same person give the same answer on another request?"));
+  put("scopeIntro",t("只配对同一个人在不同请求下、完整回答键完全相同的记录，包括接收应用和数据描述。共 "+num(m.distinct_keys)+" 个重复键，"+num(m.unordered)+" 对回答。每对都从两端各看一次，得到 "+num(m.directed)+" 次定向比较。",
+    "Match the same person across distinct requests with exactly the same complete response key, including receiving app and data description. The "+num(m.distinct_keys)+" repeated keys yield "+num(m.unordered)+" pairs. Counting both directions gives "+num(m.directed)+" comparisons."));
+  put("warning",t("这些是问卷里的情境选择。两个请求没有时间先后，回答不同不表示授权发生了变化。预测不能授予任何数据访问权。",
+    "These are survey vignettes with no time order. Different answers do not establish a change in authorization. A forecast cannot grant access to data."));
+  put("sourceLabel",t("选择一端的回答，查看另一端的分布","Choose an answer on one request to see the distribution on the other"));
+  get("choices").replaceChildren(...labels.map(key=>{
+    const button=el("button");
+    button.value=key;
+    button.append(el("strong",key),response(key));
+    button.onclick=()=>{origin=key;drawSource();};
+    return button;
+  }));
+  drawSource();
+  put("identityTitle",t("固定以 ALWAYS 为参照，换人后还一样吗？","Holding ALWAYS fixed, how much does the person matter?"));
+  get("identityRows").replaceChildren(
+    heading(t("另一端也回答 ALWAYS","Also ALWAYS on the other request"),null,t("一致率","Match")),
+    bar(el("span",t("同一人实际回答","Same person")),null,i.own,""),
+    bar(el("span",t("换人期望","Reassigned expectation")),null,i.peer,"blue"));
+  put("scopeAgreement",t("两边均限于 "+num(i.eligible)+" 次可换人的比较。在相同的有序请求对与完整键内，实际一致 "+num(i.actual_matches)+" 次。另一端换成等概率的其他受访者，期望一致 "+num(i.expected_peer_matches)+" 次。",
+    "Both arms use "+num(i.eligible)+" eligible cases. There were "+num(i.actual_matches)+" actual matches. Reassigning the other answer uniformly among peers within each ordered request pair and complete key yields "+num(i.expected_peer_matches)+" expected matches."));
+  get("identityDelta").replaceChildren(el("div",t("同人减去换人","Same person minus reassigned"),"kicker"),
+    number("+"+(i.identity_delta*100).toFixed(2),t("个百分点","percentage points")),
+    el("p",interval()+ci(s.intervals.identity_delta,true),"small"),
+    el("p",t("差异可能反映个人总体分享意愿。请勿据此沿用授权。","This gap may reflect a general tendency to share. It cannot justify reusing permission."),"small"));
+  get("bounds").replaceChildren(
+    el("h3",t("忽略具体请求，最多能猜对多少未来偏好？","How accurate could a request-blind rule be about future preferences?")),
+    el("p",t("在重复键下的 "+num(b.unique_responses)+" 条去重回答中，即使事后为每个人和每个键挑选最常见的未来偏好，也至少错 "+num(b.errors_ignoring_request)+" 条（"+pct(b.rate_ignoring_request)+"），正确率上限为 "+pct(1-b.rate_ignoring_request)+"。",
+      "Across "+num(b.unique_responses)+" distinct responses on repeated keys, even a hindsight majority rule for each person and key misses at least "+num(b.errors_ignoring_request)+" ("+pct(b.rate_ignoring_request)+"). Accuracy is bounded above by "+pct(1-b.rate_ignoring_request)+".")),
+    el("p",t("额外知道当次是否同意，仍至少错 "+num(b.errors_with_current_willingness)+" 条（"+pct(b.rate_with_current_willingness)+"），正确率上限为 "+pct(1-b.rate_with_current_willingness)+"。未来偏好分为分享、再问和拒绝三类。",
+      "Adding current willingness still leaves at least "+num(b.errors_with_current_willingness)+" errors ("+pct(b.rate_with_current_willingness)+"), capping accuracy at "+pct(1-b.rate_with_current_willingness)+". Future preferences are share, ask or decline."),"small"));
+  put("scopeMethodsTitle",t("三个不同分母与区间算法","Three denominators and uncertainty"));
+  put("scopeMethods",t("全部 "+num(s.panel.responses)+" 条问卷回答中，把当次同意或拒绝直接当成永久选择，会错 "+num(s.panel.permanent_rule_errors)+" 条。定向比较中的当次意愿一致率为 "+pct(a.current_rate)+"，未来偏好一致率为 "+pct(a.future_rate)+"，其中 "+num(a.willingness_same_future_differs)+" 次当次意愿相同、未来偏好不同。上限计算只用重复键下去重的回答。95% 区间按人逐一剔除，重新匹配后作正态近似。",
+    "Across all "+num(s.panel.responses)+" answers, treating the current decision as permanent gives "+num(s.panel.permanent_rule_errors)+" errors. In directed matches, current willingness agrees in "+pct(a.current_rate)+" and future preference in "+pct(a.future_rate)+". In "+num(a.willingness_same_future_differs)+" cases current willingness agrees but future preference differs. Bounds use distinct responses on repeated keys. Descriptive 95% intervals use a participant jackknife with rematching and a normal approximation."));
+}
+const tabs=[get("reviewTab"),get("scopeTab")];
+function show(index) {
+  tabs.forEach((button,i)=>{
+    button.setAttribute("aria-selected",String(i===index));
+    button.tabIndex=i===index?0:-1;
+    get(i?"scope":"review").hidden=i!==index;
+  });
+}
+tabs.forEach((button,index)=>{
+  button.onclick=()=>show(index);
+  button.onkeydown=e=>{
+    if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+    e.preventDefault();
+    const target=e.key==="Home"?0:e.key==="End"?1:1-index;
+    show(target);
+    tabs[target].focus();
+  };
+});
+function draw() {
+  document.documentElement.lang=english?"en":"zh-CN";
+  get("zh").setAttribute("aria-pressed",String(!english));
+  get("en").setAttribute("aria-pressed",String(english));
+  const title=t("助手应该什么时候再问？","When should an assistant ask again?");
+  put("headline",title);
+  document.title=title+" · DaymarkBench";
+  put("lead",t("旧回答可能与复测不同，同一个人也可能因请求而异。两项独立问卷研究分别检验这两种情况。",
+    "A remembered answer can differ at retest. The same person may also answer differently across requests. Two independent surveys examine these questions."));
+  tabs[0].replaceChildren(el("span","01 / RECHECK · "+num(r.people)+t(" 人"," people")),t("哪些回答优先复核？","Review earlier answers"));
+  tabs[1].replaceChildren(el("span","02 / SCOPE · "+num(s.people)+t(" 人"," people")),t("授权偏好能否沿用？","Compare sharing preferences"));
+  drawReview();
+  drawScope();
+  put("sources",t("来源、限制与后续分析","Sources, limits and follow-ups"));
+  put("limits",t("图表只使用首轮实验发布的聚合数据。复核顺序是模拟的，授权偏好来自情境问卷。两项研究都无法证明询问的因果效果，也没有执行购买或数据共享。本页不代表原作者的立场，也不构成对任何商业产品的背书。",
+    "Charts use only the first studies’ published aggregates. Review order is simulated and sharing preferences come from vignettes. Neither study establishes a causal effect of asking. No purchase or sharing was performed. This independent analysis implies no endorsement by the original authors or of any commercial product."));
+  const base="https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/";
+  get("readmes").replaceChildren(
+    link(t("Recheck · 方法与后续实验","Recheck · Methods and follow-up"),base+"recheck/README.md"),
+    link(t("Scope · 方法与清单核验","Scope · Methods and catalog check"),base+"scope/README.md"));
+  put("credit1","Twin-2K-500 · Olivier Toubia, George Z. Gui, Tianyi Peng, Daniel J. Merlau, Ang Li & Haozhe Chen · CC BY 4.0. "+t("匹配两轮问卷，模拟选择性复核，重新计算汇总统计。","We aligned two survey waves, simulated selective review and recomputed aggregate statistics."));
+  put("credit2","Towards Automating Data Access Permissions in AI Agents · © 2026 Yuhao Wu, Ke Yang, Franziska Roesner, Tadayoshi Kohno, Ning Zhang & Umar Iqbal · CC BY 4.0. "+t("匹配请求的完整回答键，对回答重新编码并汇总。","We matched exact response keys across requests, recoded answers and computed aggregate statistics."));
+  get("refs").replaceChildren(
+    link(t("购买意愿数据","Pricing survey"),"https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500/tree/f883165a3026fde855dfd448e0cd16443ab257b6"),
+    link(t("分享偏好论文","Sharing study"),"https://doi.org/10.1109/SP63933.2026.00018"),
+    link(t("分享偏好数据","Sharing survey"),"https://github.com/llm-platform-security/ai-agent-permissions/tree/ec777f9d81d662c0df8b75c1aba9e381680f1e77"),
+    link("CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"));
+  get("transfer").replaceChildren(t("后续实验另以 Surprise 为起点。每人 4 项时，动态更新找回 3,104 项，固定排序找回 3,083 项，人均差的区间包含零。",
+    "A follow-up started from Surprise. With four checks each, updating found 3,104 changes versus 3,083 for the fixed order. The per-person interval includes zero.")," ",link(t("查看后续实验","Read the follow-up"),base+"recheck/README.md"));
+  get("catalog").replaceChildren(t("首轮实验中，以 ALWAYS 为参照时有 145 / 881 次不同。后续要求两端都与普通数据清单完全匹配，得到 65 / 435 次不同（14.94%）。",
+    "In the first study, 145 of 881 ALWAYS comparisons differed. Requiring both sides to exactly match the regular data catalog left 65 mismatches in 435 comparisons (14.94%).")," ",link(t("查看清单核验","Read the catalog check"),base+"scope/README.md"));
+}
+get("zh").onclick=()=>{english=false;draw();};
+get("en").onclick=()=>{english=true;draw();};
+draw();
+</script>
+</body>
+</html>
