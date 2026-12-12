@@ -6,7 +6,7 @@ We [published the analysis plan](https://github.com/lamp-agent/DaymarkBench/blob
 
 ## One design, three different questions
 
-We split products into two sets of 20, use one as historical context and test the other, then exchange their roles. Participants are also held out by fold. For each target product, training uses earlier responses from **other folds**. At inference both fitted methods get each held-out person's earlier responses on the context products, plus the prices. Neither sees a prior decision about either target. All evaluation answers come from Wave 4.
+We split products into two sets of 20, use one as historical context and test the other, then exchange their roles. Participants are held out by fold. Training uses earlier responses from **other folds**, including responses about the target products. Each held-out participant supplies earlier responses only on the opposite half. Their own answers on both targets stay hidden. All evaluation answers come from Wave 4. Generalization to completely new products remains untested.
 
 | Method | Single answer accuracy | Direction score (95% interval) | All four correct | All four reversed |
 | --- | ---: | ---: | ---: | ---: |
@@ -31,7 +31,9 @@ For each person take the difference between the two product scores. Credit the m
 
 A tiny difference in unbounded scores can orient a pair correctly even if all four scores are above the purchase threshold. Only **93 of 56,647** cases pass the stronger four-decision test. These forecasts cannot justify unattended purchases. No purchases were made.
 
-We used the same participant jackknife as the [initial analysis](README.md), holding trained scores and products fixed. The full set of 2,058 participants enters the deletion calculation. The interval does not cover training variance, alternative splits or new populations. The result warrants a new test outside these products. It does not establish general personal-agent performance.
+The contrast depends on the chosen score scale. A nonlinear increasing transformation can change a difference of differences while leaving every ranking and threshold decision unchanged. For example, scores of (0.8, 0.6) and (0.4, 0.2) tie. Doubling only the distances above 0.5 changes the first pair to (1.1, 0.7), breaking the tie. The primary result rules out the specified common additive offset. A single underlying willingness to buy with varying product coefficients remains a plausible explanation. See the [follow-up controls](ROBUSTNESS_PLAN.md).
+
+We used the same participant jackknife as the [initial analysis](README.md), holding trained scores and products fixed. The full set of 2,058 participants enters the deletion calculation. Deleting someone from the scores leaves their influence on training in other folds intact. The two product halves share participants, so agreement across halves is a consistency check. The intervals do not cover training variance, alternative splits or new populations.
 
 ## Reproduce
 
