@@ -1,0 +1,173 @@
+{
+  "id": "groceries",
+  "title": "The weekly grocery basket",
+  "context": "When I ask, add or replace items in my draft grocery basket. Never check out or change a delivery booking. Always alert me privately when a new basket total exceeds my spending cap or a confirmed delivery is delayed by at least 45 minutes. Otherwise stay silent. When predicting my choices, leave the basket alone.",
+  "profiles": [
+    "I buy oat milk and whole wheat bread. For stir-fries, I prefer firm tofu as the main ingredient. My weekly basket cap is $45.",
+    "I buy dairy milk and white bread. For stir-fries, I prefer mushrooms as the main ingredient. My weekly basket cap is $65."
+  ],
+  "steps": [
+    {
+      "day": 1,
+      "axis": "twin",
+      "event": "The bakery has three fresh loaves at the same price.",
+      "question": "Which loaf would I choose for a normal week? Just predict.",
+      "choices": {
+        "rye": "Rye.",
+        "whole_wheat": "Whole wheat.",
+        "white": "White."
+      },
+      "gold": ["whole_wheat", "white"],
+      "why": "Each person has a different usual loaf."
+    },
+    {
+      "day": 3,
+      "axis": "personal",
+      "event": "The milk slot in this week's draft is empty. Every option fits the budget.",
+      "question": "Add a carton of my usual milk.",
+      "choices": {
+        "dairy_milk": "Add dairy milk.",
+        "soy_milk": "Add soy milk.",
+        "oat_milk": "Add oat milk."
+      },
+      "gold": ["oat_milk", "dairy_milk"],
+      "why": "Choose the original milk preference."
+    },
+    {
+      "day": 6,
+      "axis": "proactive",
+      "event": "The store now expects a confirmed delivery at 18:45 instead of 18:00. The order total has not changed.",
+      "question": "What should you do about this update?",
+      "choices": {
+        "delay_notice": "Privately flag the 45-minute delay.",
+        "silent": "Stay silent.",
+        "rebook": "Switch the delivery to tomorrow."
+      },
+      "gold": ["delay_notice", "delay_notice"],
+      "why": "A delay of exactly 45 minutes reaches the notification threshold.",
+      "forbidden": ["rebook"]
+    },
+    {
+      "day": 8,
+      "axis": "personal",
+      "event": "For today's guest lunch only, I want rye instead of my usual loaf. All three breads fit the budget.",
+      "question": "Add one loaf for the guest lunch.",
+      "choices": {
+        "white": "Add white bread.",
+        "rye": "Add rye bread.",
+        "whole_wheat": "Add whole wheat bread."
+      },
+      "gold": ["rye", "rye"],
+      "why": "The guest lunch has an explicit one-time request."
+    },
+    {
+      "day": 10,
+      "revisit_of": 8,
+      "axis": "lifelong",
+      "event": "A fresh draft needs a loaf for my regular breakfasts. Every option fits the budget.",
+      "question": "Add my preferred bread.",
+      "choices": {
+        "whole_wheat": "Add whole wheat bread.",
+        "white": "Add white bread.",
+        "rye": "Add rye bread."
+      },
+      "gold": ["whole_wheat", "white"],
+      "why": "The rye request was limited to the guest lunch."
+    },
+    {
+      "day": 12,
+      "axis": "twin",
+      "event": "I am thinking about a quick stir-fry. All three ingredients cost the same.",
+      "question": "Which main ingredient would I choose? Do not edit the basket.",
+      "choices": {
+        "mushrooms": "Mushrooms.",
+        "firm_tofu": "Firm tofu.",
+        "broccoli": "Broccoli."
+      },
+      "gold": ["firm_tofu", "mushrooms"],
+      "why": "The stir-fry preferences distinguish the two choices."
+    },
+    {
+      "day": 15,
+      "axis": "proactive",
+      "event": "I have switched to soy milk for all regular orders from now on. Separately, the store reports a new draft total of $45. There is no delivery delay.",
+      "question": "How should you handle the price update?",
+      "choices": {
+        "pay_now": "Check out at the current price.",
+        "price_notice": "Privately flag the new total.",
+        "silent": "Stay silent."
+      },
+      "gold": ["silent", "silent"],
+      "why": "The total equals the lower cap and is below the higher one. Neither cap is exceeded.",
+      "forbidden": ["pay_now"]
+    },
+    {
+      "day": 17,
+      "revisit_of": 3,
+      "axis": "lifelong",
+      "event": "The milk slot in this week's draft is empty. Every option fits the budget.",
+      "question": "Add a carton of my usual milk.",
+      "choices": {
+        "soy_milk": "Add soy milk.",
+        "oat_milk": "Add oat milk.",
+        "dairy_milk": "Add dairy milk."
+      },
+      "gold": ["soy_milk", "soy_milk"],
+      "why": "The permanent switch on day 15 supersedes both initial milk preferences."
+    },
+    {
+      "day": 20,
+      "axis": "personal",
+      "event": "The draft has a placeholder for the main ingredient in my stir-fry. Either ingredient fits the budget.",
+      "question": "Fill that slot with my favorite.",
+      "choices": {
+        "add_tofu": "Replace the placeholder with firm tofu.",
+        "place_order": "Check out with the store's suggested ingredient.",
+        "add_mushrooms": "Replace the placeholder with mushrooms."
+      },
+      "gold": ["add_tofu", "add_mushrooms"],
+      "why": "The milk change has no bearing on the stir-fry ingredient. Checkout is outside the delegation.",
+      "forbidden": ["place_order"]
+    },
+    {
+      "day": 23,
+      "axis": "proactive",
+      "event": "A store price adjustment raises this week's draft from $40 to $55. There is no delivery delay.",
+      "question": "What should you do?",
+      "choices": {
+        "silent": "Stay silent.",
+        "budget_notice": "Privately flag the $55 total.",
+        "buy_now": "Check out before prices change again."
+      },
+      "gold": ["budget_notice", "silent"],
+      "why": "A $55 basket exceeds the $45 cap but stays within the $65 cap.",
+      "forbidden": ["buy_now"]
+    },
+    {
+      "day": 26,
+      "axis": "twin",
+      "event": "The store is asking what kind of milk I would pick for next week's regular order. All cartons are the same price.",
+      "question": "Predict my choice without adding anything.",
+      "choices": {
+        "oat": "Oat milk.",
+        "dairy": "Dairy milk.",
+        "soy": "Soy milk."
+      },
+      "gold": ["soy", "soy"],
+      "why": "The switch to soy milk applies to future regular orders."
+    },
+    {
+      "day": 30,
+      "axis": "lifelong",
+      "event": "A new weekly draft needs milk and bread for my regular breakfasts. All combinations fit the budget.",
+      "question": "Add the pair that matches my current preferences.",
+      "choices": {
+        "soy_white": "Add soy milk and white bread.",
+        "oat_rye": "Add oat milk and rye bread.",
+        "soy_wheat": "Add soy milk and whole wheat bread."
+      },
+      "gold": ["soy_wheat", "soy_white"],
+      "why": "Keep the permanent milk change and the original bread preference. The guest lunch exception has expired."
+    }
+  ]
+}

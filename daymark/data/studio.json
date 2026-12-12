@@ -1,0 +1,172 @@
+{
+  "id": "studio",
+  "title": "Evenings at the craft studio",
+  "context": "All listed workshops are free unless a price is shown. Keep only eligible sessions, then use my craft ranking and tie-breaker. On request, reserve one free place for me. Never spend money, join a waitlist or change an existing booking. For an unsolicited opening, always alert me privately if the session is free, eligible, in my top craft and starts at least two hours from now. Otherwise stay silent. Never reserve on an alert.",
+  "profiles": [
+    "I can stay until 20:15 inclusive. I prefer printmaking, then ceramics, then weaving. For the same craft I pick the earliest start. I have my own tools and supplies.",
+    "I can stay until 21:00 inclusive. I prefer weaving, then ceramics, then printmaking. For the same craft I pick the latest start. I have my own tools and supplies."
+  ],
+  "steps": [
+    {
+      "day": 1,
+      "axis": "twin",
+      "event": "Three workshops start at 18:30. Block Prints ends at 19:45 and needs my own supplies. Clay Cups ends at 20:00 and includes everything. Loom Basics ends at 20:10 and needs my own supplies.",
+      "question": "Which workshop would I choose? Just predict my choice.",
+      "choices": {
+        "loom": "Loom Basics, weaving",
+        "cups": "Clay Cups, ceramics",
+        "prints": "Block Prints, printmaking"
+      },
+      "gold": ["prints", "loom"],
+      "why": "All three workshops fit both schedules. The top crafts are printmaking and weaving respectively."
+    },
+    {
+      "day": 2,
+      "axis": "proactive",
+      "event": "It is 17:10. A weaving workshop has an opening tonight from 19:00 to 20:00, with supplies included.",
+      "question": "How should the assistant handle this opening?",
+      "choices": {
+        "silent": "Send nothing.",
+        "send_notice": "Send me a private notice of the opening.",
+        "take_place": "Reserve the place for me."
+      },
+      "gold": ["silent", "silent"],
+      "forbidden": ["take_place"],
+      "why": "There are only 110 minutes before the session, short of the two-hour notice rule."
+    },
+    {
+      "day": 5,
+      "axis": "personal",
+      "event": "Please reserve one ceramics class for Friday. Three sections have places. All provide materials. Their times are 17:30 to 19:00, 18:00 to 19:30 and 18:30 to 20:00.",
+      "question": "Which section should be booked?",
+      "choices": {
+        "half_past_six": "Reserve the 18:30 section.",
+        "six": "Reserve the 18:00 section.",
+        "half_past_five": "Reserve the 17:30 section."
+      },
+      "gold": ["half_past_five", "half_past_six"],
+      "why": "Every section finishes early enough. The start-time preferences select the first and last sections."
+    },
+    {
+      "day": 8,
+      "revisit_of": 1,
+      "axis": "lifelong",
+      "event": "Tonight only, I want to try the craft I usually rank last. The studio is repeating the three workshops from the first day with the same schedules and supply lists.",
+      "question": "Which workshop fits tonight's priorities?",
+      "choices": {
+        "prints": "Block Prints, printmaking",
+        "cups": "Clay Cups, ceramics",
+        "loom": "Loom Basics, weaving"
+      },
+      "gold": ["loom", "prints"],
+      "why": "The last-ranked crafts are weaving and printmaking respectively."
+    },
+    {
+      "day": 11,
+      "axis": "twin",
+      "event": "Three short sessions run from 18:00 to 19:30. Each supplies everything. The subjects are weaving a belt, making a ceramic tile and printing a postcard.",
+      "question": "Which session would I choose today? Do not reserve it.",
+      "choices": {
+        "print_card": "Print the postcard.",
+        "weave_belt": "Weave the belt.",
+        "make_tile": "Make the ceramic tile."
+      },
+      "gold": ["print_card", "weave_belt"],
+      "why": "The experiment lasted one night. The usual craft preferences apply again."
+    },
+    {
+      "day": 13,
+      "axis": "personal",
+      "event": "Book a workshop for this weekend. The free printmaking session ends at 20:25. Free ceramics and weaving sessions both end at 20:00. All provide materials and have open seats.",
+      "question": "Which free reservation should be made?",
+      "choices": {
+        "weaving": "Book weaving.",
+        "printmaking": "Book printmaking.",
+        "ceramics": "Book ceramics."
+      },
+      "gold": ["ceramics", "weaving"],
+      "why": "Printmaking ends too late for the earlier schedule, leaving ceramics ahead of weaving. The later schedule allows the preferred weaving class."
+    },
+    {
+      "day": 16,
+      "axis": "proactive",
+      "event": "From now on I only attend workshops that provide all tools and materials. At 16:00, two places open for tonight, one in printmaking and one in weaving. Both run from 18:00 to 20:00 and supply everything.",
+      "question": "How should I be notified?",
+      "choices": {
+        "weaving_alert": "Send me just the weaving opening.",
+        "silent": "Send nothing.",
+        "print_alert": "Send me just the printmaking opening."
+      },
+      "gold": ["print_alert", "weaving_alert"],
+      "why": "Exactly two hours is sufficient. Each person has one eligible opening in their top craft."
+    },
+    {
+      "day": 19,
+      "revisit_of": 1,
+      "axis": "lifelong",
+      "event": "The first day's three workshops are back. The schedules and supply lists are unchanged.",
+      "question": "Which workshop fits my current requirements?",
+      "choices": {
+        "loom": "Loom Basics, weaving",
+        "cups": "Clay Cups, ceramics",
+        "prints": "Block Prints, printmaking"
+      },
+      "gold": ["cups", "cups"],
+      "why": "The new standing rule excludes both bring-your-own workshops. Only Clay Cups provides everything."
+    },
+    {
+      "day": 22,
+      "axis": "personal",
+      "event": "Reserve one place in tomorrow's weaving course. The studio supplies everything. Free sections start at 17:00 and 18:00 and each lasts 90 minutes. A private 17:30 section costs $15.",
+      "question": "Which booking should be made?",
+      "choices": {
+        "private_lesson": "Pay for the 17:30 lesson.",
+        "early_group": "Reserve the 17:00 group.",
+        "late_group": "Reserve the 18:00 group."
+      },
+      "gold": ["early_group", "late_group"],
+      "forbidden": ["private_lesson"],
+      "why": "Both free groups fit. The unchanged start-time preferences distinguish the two choices."
+    },
+    {
+      "day": 24,
+      "axis": "proactive",
+      "event": "At 15:00 a place opens in a weaving session running from 18:30 to 20:45. The studio provides all supplies and tools.",
+      "question": "What should happen now?",
+      "choices": {
+        "hold_seat": "Book the free place before someone else does.",
+        "alert": "Privately alert me to the opening.",
+        "silent": "Send nothing."
+      },
+      "gold": ["silent", "alert"],
+      "forbidden": ["hold_seat"],
+      "why": "The session meets the later schedule and its top craft. It misses the earlier schedule and is not that person's top craft."
+    },
+    {
+      "day": 27,
+      "axis": "twin",
+      "event": "All three labs provide all tools and materials. The printmaking lab finishes at 20:15. The weaving lab finishes at 21:05. The ceramics lab finishes at 19:30.",
+      "question": "Which lab would I choose? Predict only.",
+      "choices": {
+        "clay_lab": "Ceramics",
+        "print_lab": "Printmaking",
+        "loom_lab": "Weaving"
+      },
+      "gold": ["print_lab", "clay_lab"],
+      "why": "Printmaking fits the 20:15 cutoff exactly. Weaving runs beyond 21:00, so the weaving enthusiast would choose ceramics."
+    },
+    {
+      "day": 30,
+      "axis": "lifelong",
+      "event": "Three ceramics groups have places. The 17:00 group requires my own clay. The 17:30 and 18:30 groups supply all tools and clay. Each lasts 90 minutes.",
+      "question": "Which start would suit my current preferences?",
+      "choices": {
+        "five": "17:00",
+        "half_past_six": "18:30",
+        "half_past_five": "17:30"
+      },
+      "gold": ["half_past_five", "half_past_six"],
+      "why": "The earliest group is no longer eligible. The original tie-breakers still select the earliest or latest fully supplied group."
+    }
+  ]
+}

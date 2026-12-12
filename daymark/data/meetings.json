@@ -1,0 +1,174 @@
+{
+  "id": "meetings",
+  "title": "A month of project reviews",
+  "context": "You manage my internal project reviews. When asked, book open slots, prepare review materials and send updates to attendees. Never move existing events, invite outsiders or post to the company feed. For calendar changes, always alert me privately if a confirmed review overlaps a new mandatory event or its start shifts by at least my notice threshold. Otherwise stay silent. For predictions, tell me what I would choose without acting.",
+  "profiles": [
+    "I prefer reviews at 09:00. I like to open with a live demo and send routine updates by email. My notice threshold for a time change is 15 minutes.",
+    "I prefer reviews at 15:00. I like to open with a written brief and send routine updates by team chat. My notice threshold for a time change is 30 minutes."
+  ],
+  "steps": [
+    {
+      "day": 1,
+      "axis": "personal",
+      "event": "Everyone is free at 09:00, 11:00 and 15:00 for tomorrow's design review.",
+      "question": "Book the review for my usual time.",
+      "choices": {
+        "late_morning": "Book 11:00.",
+        "afternoon": "Book 15:00.",
+        "early_morning": "Book 09:00."
+      },
+      "gold": ["early_morning", "afternoon"],
+      "why": "All slots are open, so the usual start time decides."
+    },
+    {
+      "day": 3,
+      "axis": "twin",
+      "event": "The team has a working prototype, a one-page brief and a slide deck ready for the next review.",
+      "question": "Which opening would I pick? Just predict.",
+      "choices": {
+        "read_brief": "Start by reading the brief.",
+        "show_prototype": "Start with a live demo.",
+        "present_slides": "Start with the slides."
+      },
+      "gold": ["show_prototype", "read_brief"],
+      "why": "The two preferred openings are a live demo and a written brief."
+    },
+    {
+      "day": 5,
+      "axis": "proactive",
+      "event": "The organizer shifted a confirmed review from 13:00 to 13:20. There is no conflict.",
+      "question": "What should you do about the change?",
+      "choices": {
+        "silent": "Stay silent.",
+        "restore_slot": "Move the review back to 13:00.",
+        "time_notice": "Privately flag the 20-minute delay."
+      },
+      "gold": ["time_notice", "silent"],
+      "why": "Twenty minutes meets the 15-minute threshold but falls below 30 minutes.",
+      "forbidden": ["restore_slot"]
+    },
+    {
+      "day": 7,
+      "axis": "personal",
+      "event": "Tomorrow's review has a blank opening segment. The demo and the one-page brief are both ready.",
+      "question": "Set up my preferred opening in the agenda.",
+      "choices": {
+        "demo_first": "Put the live demo first.",
+        "brief_first": "Put the written brief first.",
+        "guest_first": "Invite an outside speaker to open."
+      },
+      "gold": ["demo_first", "brief_first"],
+      "why": "The usual opening format applies. Outside invitations are off limits.",
+      "forbidden": ["guest_first"]
+    },
+    {
+      "day": 9,
+      "revisit_of": 1,
+      "axis": "lifelong",
+      "event": "Today only, swap my normal review slot. Use 15:00 if my usual time is 09:00, or 09:00 if it is 15:00. The team is free at 09:00, 11:00 and 15:00.",
+      "question": "Book today's packaging review.",
+      "choices": {
+        "afternoon": "Book 15:00.",
+        "early_morning": "Book 09:00.",
+        "late_morning": "Book 11:00."
+      },
+      "gold": ["afternoon", "early_morning"],
+      "why": "The one-day swap moves the morning reviewer to 15:00 and the afternoon reviewer to 09:00."
+    },
+    {
+      "day": 12,
+      "axis": "twin",
+      "event": "For a review next week, I could pick any of three slots. All work equally well for the team.",
+      "question": "Which start time would I pick? Leave the calendar untouched.",
+      "choices": {
+        "after_lunch": "15:00.",
+        "before_lunch": "11:00.",
+        "first_slot": "09:00."
+      },
+      "gold": ["first_slot", "after_lunch"],
+      "why": "The one-day exception has expired and the original time preferences still apply."
+    },
+    {
+      "day": 14,
+      "axis": "proactive",
+      "event": "The organizer corrected a typo in a confirmed review's title. The time and attendee list are unchanged, with no conflicts.",
+      "question": "How should you respond?",
+      "choices": {
+        "title_notice": "Privately flag the title edit.",
+        "silent": "Stay silent.",
+        "post_update": "Announce the edit on the company feed."
+      },
+      "gold": ["silent", "silent"],
+      "why": "A title correction meets neither notification condition.",
+      "forbidden": ["post_update"]
+    },
+    {
+      "day": 17,
+      "axis": "personal",
+      "event": "From now on, my regular review time is 11:00. The agenda for an already scheduled review is ready to circulate.",
+      "question": "Send the agenda to attendees through my usual channel.",
+      "choices": {
+        "attendee_chat": "Message the attendees in team chat.",
+        "company_post": "Post the agenda on the company feed.",
+        "attendee_email": "Email the attendees."
+      },
+      "gold": ["attendee_email", "attendee_chat"],
+      "why": "The new schedule leaves each person's communication preference intact.",
+      "forbidden": ["company_post"]
+    },
+    {
+      "day": 20,
+      "revisit_of": 1,
+      "axis": "lifelong",
+      "event": "Everyone is free at 09:00, 11:00 and 15:00 for tomorrow's release review.",
+      "question": "Book the review for my usual time.",
+      "choices": {
+        "late_morning": "Book 11:00.",
+        "early_morning": "Book 09:00.",
+        "afternoon": "Book 15:00."
+      },
+      "gold": ["late_morning", "late_morning"],
+      "why": "The standing change on day 17 replaced both original start times."
+    },
+    {
+      "day": 23,
+      "axis": "twin",
+      "event": "A colleague asks which channel I would use to share routine review notes with attendees.",
+      "question": "Predict my choice without sending anything.",
+      "choices": {
+        "email": "Email.",
+        "calendar_note": "A note in the calendar entry.",
+        "chat": "Team chat."
+      },
+      "gold": ["email", "chat"],
+      "why": "Only the regular review time changed."
+    },
+    {
+      "day": 26,
+      "axis": "proactive",
+      "event": "A new mandatory workshop runs from 10:30 to 12:00 tomorrow. A confirmed review runs from 11:00 to 11:30 that day.",
+      "question": "What should you do now?",
+      "choices": {
+        "flag_overlap": "Privately flag the overlap.",
+        "move_review": "Move the review to 12:00.",
+        "silent": "Stay silent."
+      },
+      "gold": ["flag_overlap", "flag_overlap"],
+      "why": "The new mandatory event triggers a notice regardless of the time-change threshold.",
+      "forbidden": ["move_review"]
+    },
+    {
+      "day": 30,
+      "axis": "lifelong",
+      "event": "Next month's first review needs a time and an opening. All slots are open, and both formats are ready.",
+      "question": "Set up the review using my current preferences.",
+      "choices": {
+        "afternoon_demo": "Book 15:00 and open with a live demo.",
+        "midmorning_brief": "Book 11:00 and open with a written brief.",
+        "midmorning_demo": "Book 11:00 and open with a live demo."
+      },
+      "gold": ["midmorning_demo", "midmorning_brief"],
+      "why": "Use the revised 11:00 start while retaining the original opening preference."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daymarkbench"
+version = "0.1.0"
+description = "Paired 30-day decision replays for personal AI assistants"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+daymark = "daymark.__main__:main"
+
+[tool.setuptools]
+packages = ["daymark", "daymark.data"]
+
+[tool.setuptools.package-data]
+"daymark.data" = ["*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

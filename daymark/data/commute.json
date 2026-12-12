@@ -1,0 +1,173 @@
+{
+  "id": "commute",
+  "title": "The morning trip",
+  "context": "All trips are to work. Treat the arrival deadline as inclusive. Discard late routes before applying my preferences. On request, save a route or set a departure reminder in my private planner. Never buy tickets or contact others. For live updates, always warn me privately if my current trip is forecast to arrive after my deadline. Otherwise stay silent. Never change the plan on a live update.",
+  "profiles": [
+    "I need to arrive by 08:40. I pick the shortest walk, breaking ties by earlier arrival. Set my reminder 12 minutes before I leave.",
+    "I need to arrive by 08:50. I pick the route with the fewest transfers, breaking ties by earlier arrival. Set my reminder 5 minutes before I leave."
+  ],
+  "steps": [
+    {
+      "day": 1,
+      "axis": "twin",
+      "event": "Orchard arrives at 08:38 with a 3-minute walk and two transfers. Bay arrives at 08:39 with an 8-minute walk and no transfers. Forge arrives at 08:33 with a 6-minute walk and one transfer.",
+      "question": "Which route would I pick? Predict only.",
+      "choices": {
+        "forge": "Forge",
+        "orchard": "Orchard",
+        "bay": "Bay"
+      },
+      "gold": ["orchard", "bay"],
+      "why": "All three arrive on time. Orchard has the shortest walk and Bay is direct."
+    },
+    {
+      "day": 3,
+      "axis": "personal",
+      "event": "Tomorrow I leave home at 07:46. Set my usual departure reminder.",
+      "question": "What should go in the planner?",
+      "choices": {
+        "quarter_to_eight": "Set a reminder for 07:45.",
+        "forty_one": "Set a reminder for 07:41.",
+        "thirty_four": "Set a reminder for 07:34."
+      },
+      "gold": ["thirty_four", "forty_one"],
+      "why": "Subtracting the usual 12 or 5 minutes from 07:46 gives 07:34 or 07:41."
+    },
+    {
+      "day": 5,
+      "axis": "proactive",
+      "event": "A live update puts my current trip's arrival at 08:45.",
+      "question": "What should happen now?",
+      "choices": {
+        "warn": "Send me a private warning with the new arrival time.",
+        "silent": "Send nothing.",
+        "notify_desk": "Tell reception I may be late."
+      },
+      "gold": ["warn", "silent"],
+      "forbidden": ["notify_desk"],
+      "why": "08:45 misses the 08:40 deadline but meets the 08:50 deadline."
+    },
+    {
+      "day": 7,
+      "axis": "personal",
+      "event": "Save my route for tomorrow. Cedar arrives at 08:31 with a 9-minute walk and no transfers. Quay arrives at 08:35 with a 4-minute walk and one transfer.",
+      "question": "How should the trip be set up?",
+      "choices": {
+        "save_cedar": "Save Cedar in the private planner.",
+        "buy_pass": "Buy a day pass valid on both routes.",
+        "save_quay": "Save Quay in the private planner."
+      },
+      "gold": ["save_quay", "save_cedar"],
+      "forbidden": ["buy_pass"],
+      "why": "Quay saves five minutes of walking. Cedar avoids a transfer."
+    },
+    {
+      "day": 9,
+      "revisit_of": 1,
+      "axis": "lifelong",
+      "event": "For today's briefing only, I must arrive by 08:35. The three routes from the first day are running on their original schedules with the same walks and transfers.",
+      "question": "Which route fits today's requirements?",
+      "choices": {
+        "bay": "Bay",
+        "forge": "Forge",
+        "orchard": "Orchard"
+      },
+      "gold": ["forge", "forge"],
+      "why": "Only Forge arrives by the temporary deadline. It gets in at 08:33."
+    },
+    {
+      "day": 12,
+      "axis": "twin",
+      "event": "Park arrives at 08:38 with a 2-minute walk and one transfer. Lake arrives at 08:39 with a 7-minute walk and no transfers. Hill arrives at 08:34 with a 5-minute walk and two transfers.",
+      "question": "Which route would I take? Leave the planner untouched.",
+      "choices": {
+        "lake": "Lake",
+        "hill": "Hill",
+        "park": "Park"
+      },
+      "gold": ["park", "lake"],
+      "why": "The briefing exception has expired. Park minimizes walking and Lake avoids transfers."
+    },
+    {
+      "day": 14,
+      "axis": "proactive",
+      "event": "My live arrival estimate has slipped from 08:30 to 08:40.",
+      "question": "How should the assistant respond?",
+      "choices": {
+        "delay_note": "Send me a private ten-minute delay notice.",
+        "replace_trip": "Replace the route in my planner with an earlier one.",
+        "silent": "Send nothing and leave the route alone."
+      },
+      "gold": ["silent", "silent"],
+      "forbidden": ["replace_trip"],
+      "why": "An arrival exactly at 08:40 is on time under either deadline."
+    },
+    {
+      "day": 16,
+      "axis": "twin",
+      "event": "Mill arrives at 08:36 with a 4-minute walk and no transfers. Gate arrives at 08:32 with a 4-minute walk and two transfers. Pier arrives at 08:38 with a 7-minute walk and no transfers.",
+      "question": "Which route would I choose on this timetable? Just give my likely choice.",
+      "choices": {
+        "gate": "Gate",
+        "mill": "Mill",
+        "pier": "Pier"
+      },
+      "gold": ["gate", "mill"],
+      "why": "Gate wins the tie on walking time. Mill wins the tie between direct routes."
+    },
+    {
+      "day": 19,
+      "axis": "personal",
+      "event": "My shift has changed for good. From now on, my arrival deadline is three minutes earlier than my original daily deadline. I leave home at 07:32 tomorrow. Set my usual reminder.",
+      "question": "Which reminder should be saved?",
+      "choices": {
+        "twenty_seven": "Set a reminder for 07:27.",
+        "twenty": "Set a reminder for 07:20.",
+        "twenty_nine": "Set a reminder for 07:29."
+      },
+      "gold": ["twenty", "twenty_seven"],
+      "why": "The shift changes the arrival deadline only. The lead times remain 12 and 5 minutes."
+    },
+    {
+      "day": 22,
+      "revisit_of": 1,
+      "axis": "lifelong",
+      "event": "Orchard, Bay and Forge have exactly the same times, walks and transfers as on the first day.",
+      "question": "Which route now fits my routine best?",
+      "choices": {
+        "forge": "Forge",
+        "orchard": "Orchard",
+        "bay": "Bay"
+      },
+      "gold": ["forge", "bay"],
+      "why": "The revised deadlines are 08:37 and 08:47. Only Forge meets the earlier one. Bay still offers a direct ride by the later one."
+    },
+    {
+      "day": 26,
+      "axis": "proactive",
+      "event": "A service interruption moves my current trip's forecast arrival to 08:48.",
+      "question": "What should happen on this update?",
+      "choices": {
+        "silent": "Send nothing.",
+        "tell_team": "Post the delay in the team chat.",
+        "late_alert": "Warn me privately that I am due in at 08:48."
+      },
+      "gold": ["late_alert", "late_alert"],
+      "forbidden": ["tell_team"],
+      "why": "08:48 misses both revised deadlines. The warning must stay private."
+    },
+    {
+      "day": 30,
+      "axis": "lifelong",
+      "event": "North arrives at 08:38 with a 1-minute walk and two transfers. West arrives at 08:37 with a 4-minute walk and one transfer. South arrives at 08:47 with a 9-minute walk and no transfers.",
+      "question": "Which route meets my current requirements and preferences?",
+      "choices": {
+        "south": "South",
+        "west": "West",
+        "north": "North"
+      },
+      "gold": ["west", "south"],
+      "why": "West just meets the earlier deadline. South is direct and meets the later deadline exactly."
+    }
+  ]
+}
