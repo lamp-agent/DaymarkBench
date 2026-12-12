@@ -17,9 +17,12 @@ DaymarkBench is an open evaluation suite for personal AI agents. It tests decisi
 | [Repair · research preview](benchmarks/repair/README.md) | Same opening, then user feedback and possible cancellation | Can the assistant correct a mistake after the user takes back control? How many proposals must the user review? |
 | [Recheck · survey replay](benchmarks/recheck/README.md) | Same 40 stored decisions and limited review budget | Does using the last answer to choose the next question find more changes? |
 | [Scope · survey analysis](benchmarks/scope/README.md) | Same respondent, recipient and data description | Does a preference to share without asking carry to another request? |
+| [Review · reuse tool traces](benchmarks/review/README.md) | 29 published scenes, ten models, three student votes per scene | With five reviews per model, which scenarios expose disagreements? |
 | [Digest · delayed feedback](benchmarks/digest/README.md) · [Model study](benchmarks/digest/MODELS.md) | One refusal, two deadlines and 24 possible histories | When does contacting the user immediately beat waiting? |
 
 Keep the results separate. Live, Forks, Watch, Repair and Digest are synthetic. Human choices and Recheck reuse the same [Twin-2K-500](https://arxiv.org/abs/2505.17479) cohort. Scope analyzes a separate [permission survey](https://arxiv.org/abs/2511.17959). No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
+
+**Which five scenarios deserve review?** Ranking by other models’ tool records surfaced 197 of 533 call–vote disagreements, compared with 93.92 in expectation from the target model’s judgments. With majority voting, all 49 hits from the peer ranking came from one subscription scenario. [Explore the DelegationCheck reanalysis](benchmarks/review/README.md) or run `python -m benchmarks.review.viewer --lang en --out runs/review-budget.html` from source.
 
 **When did a model lose its chance?** On Digest, averaging six answer-label assignments left Qwen2.5 0.5B with 12 attainable completions after day one, compared with four using fixed letters. It ultimately completed zero against two. [Recompute the three-model study](benchmarks/digest/MODELS.md) or run `python -m benchmarks.digest.model_viewer --out runs/models.html` from source.
 
@@ -118,4 +121,4 @@ The first four commands use only saved decisions and aggregates. The last one re
 
 The released answers and generators are public. Fresh seeds vary parameters within familiar scripts. In Live the clock supplies monitoring opportunities and upcoming requests follow a fixed script. A Live twin prediction follows a fictional rule. Neither a simulated timeline nor survey agreement establishes long-term trust or time saved. For transfer studies, reserve entire worlds before tuning and use independently written follow-up tasks.
 
-[MIT license](LICENSE) · [Citation](CITATION.cff) · [Test workflow](.github/workflows/test.yml)
+[MIT license for code](LICENSE) · [Review data under CC BY 4.0](benchmarks/review/README.md#data-attribution) · [Citation](CITATION.cff) · [Test workflow](.github/workflows/test.yml)

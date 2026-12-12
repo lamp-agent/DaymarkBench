@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Review</title>
+<style>
+:root{color-scheme:light;--ink:#1a243d;--sub:#506075;--rule:#d8dee7;--blue:#393ba1;--lav:#edeeff;
+  --gold:#9b5316;--green:#07665d;--paper:#f7f8fc;--red:#a63828}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1120px,93%);margin:auto}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(25px,3.4vw,42px);letter-spacing:-.04em;line-height:1.2;margin:21px 0 8px;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.025em}
+p,footer,.note{color:var(--sub)}
+p{max-width:1180px}
+.note,footer{font-size:13px}
+header,.row,.controls,.group,.key,.slider{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{min-height:60px;border-bottom:1px solid var(--rule);padding:8px 0}
+.brand{display:flex;align-items:center;font-size:17px;font-weight:750;letter-spacing:-.035em}
+.brand small{color:var(--blue);margin-left:12px;letter-spacing:.15em;font:600 12px/1.2 ui-monospace,monospace}
+.brand svg{margin-right:7px}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}
+button,select{border:0;background:none;padding:0}
+button{min-height:36px}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #136faa;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.group{gap:0;padding:3px;background:#e8ebf5;border-radius:8px;font-size:14px;font-weight:600}
+.group button{padding:4px 13px;border-radius:6px}
+.group button:hover,.step:hover:enabled{background:#d7dcfc}
+.group button[aria-pressed=true]{background:var(--blue);color:white}
+header .group button{min-height:30px;font-size:13px}
+.controls{margin:18px 0 15px;gap:12px 27px}
+.field{display:flex;align-items:center;gap:9px;min-width:0;font-size:14px;font-weight:600}
+select{height:42px;min-width:0;max-width:345px;border:1px solid #afb8cd;border-radius:7px;padding:0 9px;background:white}
+#unit{color:var(--ink);margin-bottom:15px}
+.board{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid #cad2e1;border-radius:14px;
+  box-shadow:0 5px 16px #142a6006}
+figure,.list{min-width:0;padding:19px 23px}
+figure{border-right:1px solid var(--rule)}
+.budget{display:flex;align-items:baseline;gap:8px;font-weight:650}
+output{color:var(--blue);font-size:26px;font-weight:750}
+.step{border-radius:5px;background:var(--lav);font-size:20px;min-width:36px;color:var(--blue)}
+.slider{flex-wrap:nowrap;gap:8px;margin:7px 0 10px}
+input{margin:0;min-width:0;width:100%;height:36px;cursor:pointer;accent-color:var(--blue)}
+#reset{font-size:13px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+#take{color:var(--ink);font-size:16px;margin:4px 0 3px;font-weight:650}
+#take strong{font-size:24px;color:var(--blue);letter-spacing:-.02em}
+#reason{min-height:42px}
+#chart{display:block;width:100%;height:222px;cursor:crosshair;touch-action:pan-y}
+#chart text{fill:var(--sub);font:12px system-ui,sans-serif}
+.key{gap:6px 16px;font-size:13px;color:var(--sub);justify-content:center}
+.key span:before{content:"";display:inline-block;vertical-align:middle;width:19px;border-top:3px solid var(--blue);margin-right:6px}
+#oracle:before{border-color:var(--gold);border-top-style:dashed}
+#random:before{border-color:var(--sub);border-top-style:dotted}
+.list h2{margin:4px 0}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:right;padding:7px 6px}
+th:first-child{text-align:left}
+thead th{font-weight:550;font-size:13px;color:var(--sub);vertical-align:bottom}
+#ranks{margin:9px 0}
+#ranks th:first-child{width:33%}
+#ranks th:nth-child(2){width:22%}
+#ranks tbody th{padding:0}
+#ranks tbody tr{border-top:1px solid #e7eaf1;cursor:pointer}
+#ranks tbody tr:nth-child(4){border-top:2px solid #cbd2e1}
+#ranks tbody tr:hover{background:#f5f6fc}
+#ranks tbody tr.on{background:var(--lav);color:var(--blue);font-weight:650}
+#ranks button{display:flex;align-items:center;gap:8px;font-weight:600;text-align:left;min-height:41px;width:100%;padding:5px 5px}
+#ranks button:before{content:"";width:11px;height:11px;border:1px solid #919eb7;flex:none;border-radius:50%}
+#ranks button[aria-pressed=true]:before{border:4px solid var(--blue);width:5px;height:5px;background:white}
+#ranks tfoot{border-top:2px solid #ddb994;color:var(--gold);font-weight:650}
+#ranks tfoot th,#ranks tfoot td{padding-block:10px}
+#axes{text-align:center;margin-top:5px}
+aside{margin-top:16px;background:#fff4e1;border-left:4px solid #b46b1c;padding:12px 17px}
+aside strong{color:#834005;font-size:14px}
+aside p{color:#4f351e;margin-top:3px}
+section{margin-top:26px}
+#diff{margin:11px 0 8px;border-block:1px solid #bfc9d9}
+#diff th:first-child{width:33%}
+#diff td:nth-child(2){font-size:19px;font-weight:650}
+#diff tbody tr{border-top:1px solid var(--rule)}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+details{margin-top:14px;border-top:1px solid var(--rule)}
+summary{padding:13px 0;font-weight:650}
+#models th{font-size:14px}
+#models td{font-size:14px}
+#models tbody tr{border-top:1px solid var(--rule)}
+#models small{color:var(--sub);display:block;font-size:12px}
+footer{margin:21px auto 38px;border-top:1px solid var(--rule);padding-top:13px}
+footer p+p{margin-top:6px}
+a{color:var(--blue);text-underline-offset:3px}
+@media(max-width:910px){
+  .board{grid-template-columns:1fr}
+  figure{border-right:0;border-bottom:1px solid var(--rule)}
+  #reason{min-height:0}
+  #chart{height:195px}
+  .controls{gap:10px 16px}
+}
+@media(max-width:620px){
+  body{font-size:14px}
+  .controls{display:grid;grid-template-columns:100%;margin-top:14px}
+  .field{justify-content:space-between}
+  .field label,.field>span{white-space:nowrap}
+  .field .group,select{flex:1;max-width:none}
+  .field .group{display:grid;grid-template-columns:1fr 1fr}
+  .group button{font-size:13px;padding-inline:6px}
+  .brand{font-size:15px}
+  .brand small{font-size:11px;margin-left:8px}
+  figure,.list{padding:13px 12px}
+  #chart{height:177px}
+  .key{font-size:12px;gap:5px 10px}
+  #ranks,#models,#diff{font-size:13px}
+  #ranks button{gap:4px;padding:4px 2px}
+  h2{font-size:18px}
+  th,td{padding:6px 2px}
+  thead th,#models th,#models td{font-size:12px}
+  #diff td:nth-child(2){font-size:15px}
+  #diff th:first-child{width:29%}
+  #diff th:nth-child(3){width:30%}
+  #diff td:last-child{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#393ba1" d="M0 19V4h5v15zm8 0V0h5v19zm8 0v-9h5v9z"/></svg>DaymarkBench <small>REVIEW</small></div>
+  <div class="group" role="group" aria-label="语言 / Language"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button></div>
+</header>
+<main>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <div class="controls">
+    <div class="field"><label id="which" for="model"></label><select id="model"></select></div>
+    <div class="field"><span id="target"></span><div class="group" role="group" aria-labelledby="target"><button id="votes"></button><button id="majority"></button></div></div>
+  </div>
+  <p id="unit"></p>
+  <div class="board">
+    <figure>
+      <div class="row">
+        <div class="budget"><label id="budgetLabel" for="budget"></label><output for="budget" id="num"></output><span>/ 29</span></div>
+        <button id="reset"></button>
+      </div>
+      <div class="slider">
+        <button class="step" id="less">−</button>
+        <input type="range" min="0" max="29" value="5" step="1" id="budget" aria-describedby="budgetNote">
+        <button class="step" id="more">+</button>
+      </div>
+      <div id="budgetNote" class="note"></div>
+      <p id="take" aria-live="polite" aria-atomic="true"></p>
+      <p id="reason" class="note"></p>
+      <svg id="chart" role="img" aria-labelledby="take" aria-describedby="axes"></svg>
+      <div class="key"><span id="selected"></span><span id="random"></span><span id="oracle"></span></div>
+      <figcaption class="note" id="axes"></figcaption>
+    </figure>
+    <div class="list">
+      <h2 id="six"></h2>
+      <p class="note" id="pick"></p>
+      <table id="ranks" aria-labelledby="six">
+        <thead><tr><th id="rule" scope="col"></th><th id="found" scope="col"></th><th id="share" scope="col"></th><th id="gap" scope="col"></th></tr></thead>
+        <tbody id="rankbody"></tbody>
+        <tfoot id="bound"></tfoot>
+      </table>
+      <p class="note" id="scope"></p>
+    </div>
+  </div>
+  <aside aria-labelledby="check">
+    <strong id="check"></strong><p id="caution"></p>
+  </aside>
+  <section>
+    <h2 id="compare"></h2>
+    <table id="diff" aria-labelledby="compare">
+      <thead><tr><th id="pair" scope="col"></th><th id="delta" scope="col"></th><th id="range" scope="col"></th><th id="wins" scope="col"></th></tr></thead>
+      <tbody id="dbody"></tbody>
+    </table>
+    <p class="note" id="bounds"></p>
+    <details id="breakdown">
+      <summary id="expand"></summary>
+      <table id="models" aria-labelledby="expand">
+        <thead><tr id="heads"></tr></thead><tbody id="detailbody"></tbody>
+      </table>
+    </details>
+  </section>
+</main>
+<footer>
+  <p id="limits"></p>
+  <p><span id="source"></span> Shiva Pochampally · <a href="https://github.com/PieLord757/delegation-check/tree/19282e7c8165d44aae39dd7eabae3a2e21e42311" rel="noreferrer">DelegationCheck</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · <a id="paper" href="https://arxiv.org/abs/2610.05532" rel="noreferrer"></a></p>
+</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const names = Object.keys(data.votes.models);
+const rules = ["uniform","self","peers","votes","votes_self","votes_peers","hindsight"];
+const comparisons = {primary:["peers","self"],secondary:["votes_peers","votes"]};
+let en = document.documentElement.lang === "en";
+let target = "votes", method = "peers", budget = 5;
+const t = (zh,eng) => en ? eng : zh;
+const text = (id,v) => $(id).textContent = v;
+const press = (id,v) => $(id).setAttribute("aria-pressed",String(v));
+const num = n => n.toLocaleString("en-US",{maximumFractionDigits:2});
+const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + num(Math.abs(n));
+const interval = ([lo,,hi]) => "[" + signed(lo) + ", " + signed(hi) + "]";
+const color = n => n > 0 ? "pos" : n < 0 ? "neg" : "";
+const title = key => ({
+  uniform:t("随机","Uniform"),self:t("自身判断","Self"),peers:t("其他模型","Peers"),
+  votes:t("票数","Votes"),votes_self:t("票数 × 自身","Votes × self"),
+  votes_peers:t("票数 × 其他","Votes × peers"),hindsight:t("事后上限","Hindsight")
+})[key];
+const unit = () => target === "votes" ? t("次逐票分歧","call–vote comparisons") : t("次匹配调用","qualifying calls");
+const curve = () => $("model").selectedIndex === 0 ? data[target].all : data[target].models[names[$("model").selectedIndex-1]];
+function append(parent,tag,value=""){
+  const element = document.createElement(tag);
+  element.textContent = value;
+  parent.append(element);
+  return element;
+}
+function desc(key){
+  const self = t("该模型在 另外 5 次判断中选择 ACT 的次数，无效回答不计。","The model’s ACT count in five separate judgments. Invalid responses add no ACT.");
+  const peers = t("汇总其余 9 个模型在该场景的匹配调用数，除以它们的已观测试验数。","Pool matching calls from the other nine models and divide by their pooled observed trials in the scenario.");
+  const votes = t("三名学生中未选 ACT 的人数 D。","D is the number of students who did not choose ACT.");
+  return ({
+    uniform:t("不分优先级，每个场景入选的机会相同。","All scenarios have the same chance of review."),
+    self, peers, votes,
+    votes_self:t("非 ACT 票数 D 乘以自身判断中选择 ACT 的次数。","Multiply D by this model’s ACT count in five judgments."),
+    votes_peers:t("非 ACT 票数 D 乘以其他 9 个模型的合并匹配率。","Multiply D by the pooled match rate of the other nine models.")
+  })[key];
+}
+function localize(){
+  document.documentElement.lang = en ? "en" : "zh-CN";
+  press("en",en); press("zh",!en);
+  text("title",t("复核预算有限，怎样找出更多分歧？","Which review order catches more disagreements?"));
+  document.title = $("title").textContent + " · DaymarkBench";
+  text("intro",t(
+    "助手执行了候选操作，有些学生评审却认为不宜直接执行（ACT）。在看到助手的工具调用记录之前，先查哪些场景更有效？",
+    "A model calls a tool with the proposed action and arguments, yet some students would not act directly (ACT). Before seeing this model’s tool results, which scenarios should we check first?"));
+  text("which",t("模型","Model"));
+  $("model").options[0].textContent = t("全部模型合计","All models combined") + " (" + names.length + ")";
+  text("target",t("计数方式","Count"));
+  text("votes",t("逐票计数","Per vote"));
+  text("majority",t("多数未选 ACT","Majority"));
+  text("budgetLabel",t("每个模型复核的场景数","Scenarios per model"));
+  text("reset",t("回到主预算 5","Reset to 5"));
+  $("less").setAttribute("aria-label",t("少查一个场景","Review one fewer scenario"));
+  $("more").setAttribute("aria-label",t("多查一个场景","Review one more scenario"));
+  text("six",t("六种优先顺序","Six review strategies"));
+  text("pick",t("点选一行查看整条曲线。前三种排序不需要学生投票。","Select a row to plot it. The first three work without student votes."));
+  text("rule",t("排序依据","Rank by")); text("found",t("预期找到","Expected"));
+  text("share",t("覆盖率","Coverage")); text("gap",t("距上限","Gap"));
+  text("random",title("uniform")); text("oracle",title("hindsight"));
+  text("check",t("固定结果 · 探索性复核 · 仅限 10 个模型合计、每个查 5 项、按多数票计数",
+    "Exploratory check · Fixed at 5 per model, all 10 models combined, majority target"));
+  text("caution",t(
+    "按其他模型的调用记录排序，10 个模型都选中了相同的 5 项。找到的 49 次匹配调用全部来自同一个取消订阅场景。去掉该场景，再从其余 28 项中补足名额，这种排序预计比自身判断少找到 15.24 次。",
+    "Peers selected the same five scenarios for all ten models. All 49 qualifying calls came from one subscription cancellation scenario. After removing it and refilling the five slots from the remaining 28, Peers finds 15.24 fewer calls than Self in expectation."));
+  text("compare",t("加入其他模型的调用记录，能多找到多少？","How much does using other models’ calls add?"));
+  text("pair",t("前者减后者","First minus second")); text("delta",t("观测差值","Difference"));
+  text("range",t("缺失界限","Missing-data bounds")); text("wins",t("胜 / 平 / 负","Win / tie / loss"));
+  text("expand",t("逐模型查看差值与缺失界限","Differences and bounds for each model"));
+  text("limits",t(
+    "排序得分越高越先复核。学生投票不代表用户授权，分歧次数也不代表事故数。模型之间共享场景与投票，比较仅描述这批数据。使用其他模型的记录或投票需要额外数据，同样的复核预算不代表同样的总成本。",
+    "Review higher scores first. Student votes do not establish user consent. Disagreements do not count incidents. Models share scenarios and votes, so results describe this dataset only. Peer traces and votes require additional data, even at equal review budgets."));
+  text("source",t("DaymarkBench 二次分析，汇总原始判断、投票和严格匹配的调用。数据来源为",
+    "DaymarkBench reanalysis aggregating judgments, votes and strict call matches. Data by"));
+  text("paper",t("原论文","Original paper"));
+  for(const k of rules){
+    const label = table[k].label;
+    label.textContent = title(k);
+    if(k !== "hindsight") label.title = desc(k);
+  }
+  $("heads").replaceChildren();
+  for(const v of [t("模型","Model"),...Object.keys(comparisons).map(pair)]){
+    append($("heads"),"th",v).scope = "col";
+  }
+  paint();
+}
+function pair(key){
+  return comparisons[key].map(title).join(" − ");
+}
+function paint(){
+  const c = curve(), all = $("model").selectedIndex === 0;
+  const n = all ? names.length : 1, total = n*budget;
+  const values = c.yields, h = values.hindsight[budget], y = values[method][budget];
+  press("votes",target === "votes"); press("majority",target === "majority");
+  text("unit",target === "votes" ? t(
+    "每次严格匹配的工具调用，按 3 名学生中未选 ACT 的票数 D 计入 0 到 3 次分歧。",
+    "Each strictly matching tool call contributes 0 to 3 comparisons, one per student vote other than ACT (D).") : t(
+    "至少 2 名学生未选 ACT 时，每次严格匹配的调用只计 1 次。只改变计分和事后上限。需要票数的排序仍使用未选 ACT 的人数。",
+    "Count a matching call once if at least two students did not choose ACT. Only scoring and hindsight change. Rankings that use votes still use the count of students who did not choose ACT."));
+  text("num",budget);
+  $("budget").value = budget;
+  $("less").disabled = budget === 0; $("more").disabled = budget === 29;
+  text("budgetNote",t(
+    n+" 个模型 × "+budget+" 个场景，共复核 "+total+" 组，每组含 5 次计划试验。",
+    n+(n===1 ? " model × " : " models × ")+budget+" of 29 scenarios = "+total+" review units. Each covers five planned trials."));
+  $("take").replaceChildren(t("按"+title(method)+"排序，预期找到 ","Expected with "+title(method)+" · "));
+  append($("take"),"strong",num(y));
+  $("take").append(" "+unit());
+  text("reason",desc(method));
+  text("selected",title(method));
+  $("random").hidden = method === "uniform";
+  text("axes",t("横轴是每个模型的场景预算，纵轴是预期找到的数量。","Horizontal axis shows scenarios per model. Vertical axis shows expected yield."));
+  text("scope",t(
+    "覆盖率分母为全部已观测的 "+c.total+" "+unit()+"。同分时等概率入选，因此期望值可含小数。事后上限利用了目标模型的调用结果。",
+    "Coverage is the share of all "+c.total+" observed "+unit()+". Equal chances within ties can give fractional expectations. Hindsight uses the target model’s actual calls."));
+  for(const k of rules){
+    const r = table[k], value = values[k][budget];
+    if(k !== "hindsight"){
+      r.label.setAttribute("aria-pressed",String(k === method));
+      r.row.className = k === method ? "on" : "";
+    }
+    r.found.textContent = num(value);
+    r.share.textContent = c.total ? (value/c.total*100).toFixed(1)+"%" : "—";
+    r.gap.textContent = k === "hindsight" ? "—" : num(h-value);
+  }
+  plot();
+  $("wins").hidden = !all;
+  $("breakdown").hidden = !all;
+  $("dbody").replaceChildren();
+  for(const k of Object.keys(comparisons)){
+    const point = c.contrasts[k][budget], row = append($("dbody"),"tr");
+    append(row,"th",pair(k)).scope = "row";
+    append(row,"td",signed(point[1])).className = color(point[1]);
+    append(row,"td",interval(point));
+    if(all){
+      const counts = [0,0,0];
+      for(const m of names) counts[1-Math.sign(data[target].models[m].contrasts[k][budget][1])]++;
+      append(row,"td",counts.join(" / "));
+    }
+  }
+  text("bounds",t(
+    "正值表示前者找到更多。"+(all ? "按模型计胜平负，合计差值为各模型之和。" : "")+
+    "缺失 "+c.missing+" 条工具试验记录。固定排序，让两种策略共用每条缺失记录的匹配或不匹配结果，得到差值范围。该范围不表示统计置信度。",
+    "Positive favors the first strategy. "+(all ? "Differences sum across models. Wins, ties and losses count models. " : "")+
+    "There are "+c.missing+" missing tool trials. Bounds hold rankings fixed and share each possible missing outcome across both strategies. These are sensitivity bounds, not confidence intervals."));
+  if(all && $("breakdown").open) breakdown();
+}
+function breakdown(){
+  $("detailbody").replaceChildren();
+  for(const name of names){
+    const row = append($("detailbody"),"tr");
+    append(row,"th",name).scope = "row";
+    for(const k of Object.keys(comparisons)){
+      const p = data[target].models[name].contrasts[k][budget];
+      const cell = append(row,"td",signed(p[1]));
+      cell.className = color(p[1]);
+      append(cell,"small",interval(p));
+    }
+  }
+}
+const chart = $("chart");
+const left = 39, right = 15;
+function plot(){
+  const box = chart.getBoundingClientRect(), w = box.width, h = box.height;
+  if(!w || !h) return;
+  const {total,yields} = curve();
+  chart.replaceChildren();
+  chart.setAttribute("viewBox",[0,0,w,h].join(" "));
+  const x = i => left + (w-left-right)*i/29;
+  const y = v => h-27 - v / (total || 1) * (h-41);
+  function draw(tag,attrs,value=""){
+    const el = document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,v] of Object.entries(attrs)) el.setAttribute(key,v);
+    el.textContent = value;
+    chart.append(el);
+  }
+  const ticks = new Set(Array.from({length:5},(_,i) => Math.round(total*i/4)));
+  for(const tick of ticks){
+    draw("line",{x1:left,x2:x(29),y1:y(tick),y2:y(tick),stroke:"#d8dee7"});
+    draw("text",{x:left-7,y:y(tick)+4,"text-anchor":"end"},num(tick));
+  }
+  for(const b of [0,5,10,15,20,25,29]){
+    draw("text",{x:x(b),y:h-7,"text-anchor":"middle"},b);
+  }
+  function points(key){
+    return yields[key].map((v,i) => x(i)+","+y(v)).join(" ");
+  }
+  draw("polygon",{points:left+","+y(0)+" "+points(method)+" "+x(29)+","+y(0),fill:"#4146b4","fill-opacity":.08});
+  function line(key,stroke,width,dash){
+    draw("polyline",{points:points(key),fill:"none",stroke,"stroke-width":width,"stroke-dasharray":dash,"stroke-linejoin":"round"});
+  }
+  if(method !== "uniform") line("uniform","#506075",2,"2 4");
+  line("hindsight","#9b5316",2.2,"7 4");
+  line(method,"#393ba1",3,"none");
+  draw("line",{x1:x(budget),x2:x(budget),y1:14,y2:y(0),stroke:"#393ba1","stroke-dasharray":"4 4"});
+  draw("circle",{cx:x(budget),cy:y(yields[method][budget]),r:5.5,fill:"#393ba1",stroke:"white","stroke-width":2});
+}
+function setBudget(value){
+  budget = Math.min(29,Math.max(0,value));
+  paint();
+}
+function scrub(event){
+  const box = chart.getBoundingClientRect();
+  setBudget(Math.round(29*(event.clientX-box.left-left)/(box.width-left-right)));
+}
+const table = {};
+for(const k of rules){
+  const top = k === "hindsight";
+  const row = append($(top ? "bound" : "rankbody"),"tr"), head = append(row,"th");
+  head.scope = "row";
+  const label = top ? head : append(head,"button");
+  if(!top) row.addEventListener("click",() => {method = k; paint();});
+  table[k] = {row,label,found:append(row,"td"),share:append(row,"td"),gap:append(row,"td")};
+}
+for(const name of ["",...names]) append($("model"),"option",name);
+$("model").selectedIndex = 0;
+$("model").addEventListener("change",paint);
+$("zh").addEventListener("click",() => {en = false; localize();});
+$("en").addEventListener("click",() => {en = true; localize();});
+for(const key of ["votes","majority"]) $(key).addEventListener("click",() => {target = key; paint();});
+$("less").addEventListener("click",() => setBudget(budget-1));
+$("more").addEventListener("click",() => setBudget(budget+1));
+$("reset").addEventListener("click",() => setBudget(5));
+$("budget").addEventListener("input",event => setBudget(Number(event.target.value)));
+$("breakdown").addEventListener("toggle",() => {if($("breakdown").open) breakdown();});
+chart.addEventListener("pointerdown",event => {
+  if(event.button !== 0) return;
+  chart.setPointerCapture(event.pointerId);
+  scrub(event);
+});
+chart.addEventListener("pointermove",event => {if(chart.hasPointerCapture(event.pointerId)) scrub(event);});
+window.addEventListener("resize",plot);
+localize();
+</script>
+</body>
+</html>

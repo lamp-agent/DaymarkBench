@@ -2,6 +2,10 @@
 
 **Scope as of 13 December 2026.** This note separates what DaymarkBench Live v1.0 measures from what would support stronger claims. The comparisons below use each study's own task and scoring unit. Percentages from these studies cannot be read as a common leaderboard. [中文进展与研究缺口](status.zh-CN.md)
 
+## Reusing another team's tool records
+
+[Review](../benchmarks/review/README.md) reanalyzes [DelegationCheck](https://arxiv.org/abs/2610.05532). Five reviews per model selected using the other models' matching tool calls exposed 197 of 533 call–vote disagreements. Under a majority criterion all 49 hits came from one scenario, and removing that scenario reversed the comparison. This provides a sensitivity check on external data. It cannot establish that another team has independently replicated DaymarkBench or that the annotators represent users delegating real tasks.
+
 ## What v1.0 establishes
 
 The [v1.0.0 protocol](https://github.com/lamp-agent/DaymarkBench/blob/v1.0.0/docs/live/protocol.md) holds initial records, incoming events and requests fixed within each pair. Two fictional people have different histories. The assistant can read the consequences of its earlier writes. The clock, upcoming requests and reference decisions follow a script, even if the assistant makes a mistake.

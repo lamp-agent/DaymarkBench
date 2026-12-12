@@ -30,6 +30,9 @@ jobs:
       - run: python -m benchmarks.repair.compare --flagged benchmarks/repair/qwen-eligibility.json --verify benchmarks/repair/eligibility.json
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
       - run: python -m benchmarks.recheck.viewer --out runs/review.html
+      - run: python -m benchmarks.review.study --verify
+      - run: python -m benchmarks.review.checks --verify
+      - run: python -m benchmarks.review.viewer --out runs/review-budget.html
       - run: python -m benchmarks.digest --verify
       - run: python -m benchmarks.digest.models --verify
       - run: python -m benchmarks.digest.model_viewer --out runs/digest-models.html
