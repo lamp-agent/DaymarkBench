@@ -3,7 +3,7 @@
 import hashlib
 from collections.abc import Callable
 
-from . import __version__
+from . import REPLAY_VERSION
 from .dataset import digest
 from .scoring import score
 
@@ -53,7 +53,7 @@ def run(cases, factory: Factory, *, agent="custom", view="full", seed=0):
                     }
                 )
     return {
-        "version": __version__,
+        "version": REPLAY_VERSION,
         "dataset_sha256": digest(cases),
         "scenarios": [c["id"] for c in cases],
         "agent": agent,

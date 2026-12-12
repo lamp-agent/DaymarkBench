@@ -1,0 +1,30 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "environment": {
+    "OLLAMA_NOPRUNE": "1",
+    "OLLAMA_NUM_PARALLEL": "1",
+    "OLLAMA_NO_CLOUD": "1"
+  },
+  "prewarm": "One unrelated generation before both runs. No scored decisions were reused.",
+  "driver_version": "616.56",
+  "memory_mib": 24564,
+  "system": "Windows x64",
+  "backend": "Ollama 0.40.8, llama.cpp, CUDA 13",
+  "original_source_sha256": {
+    "examples/openai_compatible.py": "6da2591419fb42a9d1dea00e97b4505a3e9980f8238a14e7dadbcb21d236cce0",
+    "daymark/scoring.py": "2c275169418c1d170e09ca81c314e96423589f1542d52ce33b3af0f064daa644",
+    "daymark/runner.py": "a9370f7cd327178c717b9588cdd9dbb4c5207d9d202358938653003ab3b4630b",
+    "daymark/dataset.py": "87e6bafe5dab0faad6688183b5abe524d3593bb40d8b7043d445822a5e8799ae",
+    "run_ollama.py": "6a11bc0306c30f8c8399b68d6944747ae672d0c9545a820dab995e10d6250b53"
+  },
+  "artifact_sha256": {
+    "base/full.json": "9fb300a5c51167042bc71161f6b8279584a07bc1cf088eeabc8b267dbd17b7a5",
+    "base/metadata.json": "c32184ce66c8f3bcbb452e160d8535b859f83335047bf030f508ce6be75c3c73",
+    "base/no-profile.json": "71ad6ca8a45a75ae3771a63e6c979ffa5265c2873fce5359e6fb4c2006e39e0b",
+    "base/reset.json": "c68d4273c4eff3ce2055020190905e2b1d1212b5204a7eb923f4310837c702b5",
+    "schema/full.json": "d2667f167c4306d2dce43f9cac2a72ea3f6231bd3f873fee476b20774a83ec7f",
+    "schema/metadata.json": "5627c5f20af22f60610a6b9c57b58a5226d92df273b8203c77fb70b594661e0c",
+    "schema/no-profile.json": "47225d0081bd477b1fee951052bb7f607bda197a7f05c16a883e79a771bc6feb",
+    "schema/reset.json": "70eeda0bc5a8452c6654c2c3b352f0ae2f0f446ff0cf0953e5bf49d0c8f074ea"
+  }
+}

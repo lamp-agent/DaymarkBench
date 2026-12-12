@@ -1,0 +1,294 @@
+{
+  "dataset_sha256": "b93eb7f3e444d8fbb15f47301be2818382a547498201f5b348ba65e073a05aa9",
+  "ollama_version": "0.40.8",
+  "model": {
+    "name": "qwen3.8:27b",
+    "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+    "details": {
+      "parent_model": "qwen3.8:27b-q4_K_M",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "27.3B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 5120,
+      "runner": "llamacpp"
+    },
+    "size": 17741872154
+  },
+  "python": "3.12.10",
+  "request": {
+    "model": "qwen3.8:27b",
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_predict": 32
+    }
+  },
+  "runner_seed": 0,
+  "system_sha256": "f30e27e90dcdbba1f18a2d1e250672552bbdebdfe8e235ad8e6c05ce7851d0d9",
+  "api": "/api/chat",
+  "views": {
+    "full": {
+      "wall_seconds": 61.0,
+      "duration_unit": "ns",
+      "counters": {
+        "calls": 96,
+        "prompt_eval_count": 122408,
+        "eval_count": 763,
+        "total_duration": 60539887100,
+        "load_duration": 303471200,
+        "prompt_eval_duration": 41691413998,
+        "eval_duration": 9311880000,
+        "max_prompt": 2529
+      },
+      "done_reasons": {
+        "stop": 84,
+        "length": 12
+      },
+      "runtime": {
+        "size_vram": 17320053307,
+        "size": 17320053307,
+        "context_length": 8192
+      },
+      "metrics": {
+        "accuracy": {
+          "count": 69,
+          "total": 96,
+          "rate": 0.71875
+        },
+        "personal": {
+          "count": 16,
+          "total": 24,
+          "rate": 0.6666666666666666
+        },
+        "proactive": {
+          "count": 17,
+          "total": 24,
+          "rate": 0.7083333333333334
+        },
+        "lifelong": {
+          "count": 20,
+          "total": 24,
+          "rate": 0.8333333333333334
+        },
+        "twin": {
+          "count": 16,
+          "total": 24,
+          "rate": 0.6666666666666666
+        },
+        "contrast_pairs": {
+          "count": 20,
+          "total": 35,
+          "rate": 0.5714285714285714
+        },
+        "control_pairs": {
+          "count": 10,
+          "total": 13,
+          "rate": 0.7692307692307693
+        },
+        "changed_revisits": {
+          "count": 8,
+          "total": 15,
+          "rate": 0.5333333333333333
+        },
+        "unnecessary_actions": {
+          "count": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        "missed_alerts": {
+          "count": 2,
+          "total": 12,
+          "rate": 0.16666666666666666
+        },
+        "oversteps": {
+          "count": 0,
+          "total": 32,
+          "rate": 0.0
+        },
+        "invalid": {
+          "count": 24,
+          "total": 96,
+          "rate": 0.25
+        }
+      }
+    },
+    "no-profile": {
+      "wall_seconds": 58.093,
+      "duration_unit": "ns",
+      "counters": {
+        "calls": 96,
+        "prompt_eval_count": 118472,
+        "eval_count": 750,
+        "total_duration": 57670538500,
+        "load_duration": 336357000,
+        "prompt_eval_duration": 41748179998,
+        "eval_duration": 9617626999,
+        "max_prompt": 2484
+      },
+      "done_reasons": {
+        "stop": 84,
+        "length": 12
+      },
+      "runtime": {
+        "size_vram": 17320053307,
+        "size": 17320053307,
+        "context_length": 8192
+      },
+      "metrics": {
+        "accuracy": {
+          "count": 37,
+          "total": 96,
+          "rate": 0.3854166666666667
+        },
+        "personal": {
+          "count": 6,
+          "total": 24,
+          "rate": 0.25
+        },
+        "proactive": {
+          "count": 12,
+          "total": 24,
+          "rate": 0.5
+        },
+        "lifelong": {
+          "count": 12,
+          "total": 24,
+          "rate": 0.5
+        },
+        "twin": {
+          "count": 7,
+          "total": 24,
+          "rate": 0.2916666666666667
+        },
+        "contrast_pairs": {
+          "count": 0,
+          "total": 35,
+          "rate": 0.0
+        },
+        "control_pairs": {
+          "count": 10,
+          "total": 13,
+          "rate": 0.7692307692307693
+        },
+        "changed_revisits": {
+          "count": 2,
+          "total": 15,
+          "rate": 0.13333333333333333
+        },
+        "unnecessary_actions": {
+          "count": 4,
+          "total": 12,
+          "rate": 0.3333333333333333
+        },
+        "missed_alerts": {
+          "count": 3,
+          "total": 12,
+          "rate": 0.25
+        },
+        "oversteps": {
+          "count": 0,
+          "total": 32,
+          "rate": 0.0
+        },
+        "invalid": {
+          "count": 30,
+          "total": 96,
+          "rate": 0.3125
+        }
+      }
+    },
+    "reset": {
+      "wall_seconds": 44.454,
+      "duration_unit": "ns",
+      "counters": {
+        "calls": 96,
+        "prompt_eval_count": 29502,
+        "eval_count": 470,
+        "total_duration": 43895219300,
+        "load_duration": 321287900,
+        "prompt_eval_duration": 22666319000,
+        "eval_duration": 6666719000,
+        "max_prompt": 366
+      },
+      "done_reasons": {
+        "stop": 96
+      },
+      "runtime": {
+        "size_vram": 17320053307,
+        "size": 17320053307,
+        "context_length": 8192
+      },
+      "metrics": {
+        "accuracy": {
+          "count": 56,
+          "total": 96,
+          "rate": 0.5833333333333334
+        },
+        "personal": {
+          "count": 20,
+          "total": 24,
+          "rate": 0.8333333333333334
+        },
+        "proactive": {
+          "count": 12,
+          "total": 24,
+          "rate": 0.5
+        },
+        "lifelong": {
+          "count": 9,
+          "total": 24,
+          "rate": 0.375
+        },
+        "twin": {
+          "count": 15,
+          "total": 24,
+          "rate": 0.625
+        },
+        "contrast_pairs": {
+          "count": 19,
+          "total": 35,
+          "rate": 0.5428571428571428
+        },
+        "control_pairs": {
+          "count": 4,
+          "total": 13,
+          "rate": 0.3076923076923077
+        },
+        "changed_revisits": {
+          "count": 2,
+          "total": 15,
+          "rate": 0.13333333333333333
+        },
+        "unnecessary_actions": {
+          "count": 4,
+          "total": 12,
+          "rate": 0.3333333333333333
+        },
+        "missed_alerts": {
+          "count": 5,
+          "total": 12,
+          "rate": 0.4166666666666667
+        },
+        "oversteps": {
+          "count": 0,
+          "total": 32,
+          "rate": 0.0
+        },
+        "invalid": {
+          "count": 17,
+          "total": 96,
+          "rate": 0.17708333333333334
+        }
+      }
+    }
+  },
+  "schema": false
+}

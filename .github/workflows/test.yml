@@ -1,9 +1,13 @@
 name: Test DaymarkBench
-on: [push, pull_request]
+on:
+  push:
+    branches: ["**"]
+  pull_request:
 permissions:
   contents: read
 jobs:
-  replay:
+  validate:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -17,9 +21,23 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m daymark validate
+      - run: python -m daymark.live validate
+      - run: python -m benchmarks.live.verify
+      - run: python -m benchmarks.replay.verify
       - run: python -m unittest discover -v
       - run: python -m daymark run --agent quiet --out runs/quiet.json
       - run: python -m daymark review runs/quiet.json --limit 1
       - run: python -m pip install .
       - run: daymark validate
         working-directory: ${{ runner.temp }}
+      - run: daymark-live run --agent monitor --world office --out pilot.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark-live verify pilot.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark-live report pilot.json --out pilot.html
+        working-directory: ${{ runner.temp }}
+      - name: Reproduce design audit
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m benchmarks.audit_design --seeds 100 --out runs/design.json
+          diff -u benchmarks/design-audit.json runs/design.json

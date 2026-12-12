@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import REPLAY_VERSION, __version__
 from .dataset import digest, load_cases
 from .runner import VIEWS, run
 from .scoring import score
@@ -49,7 +49,7 @@ def _review(cases, path, limit):
     if (
         not keep
         or [c["id"] for c in keep] != report["scenarios"]
-        or report["version"] != __version__
+        or report["version"] != REPLAY_VERSION
         or digest(keep) != report["dataset_sha256"]
     ):
         raise ValueError("dataset or version mismatch, please rerun this evaluation")

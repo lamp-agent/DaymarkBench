@@ -4,22 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "daymarkbench"
-version = "0.1.0"
-description = "Paired 30-day decision replays for personal AI assistants"
+version = "1.0.0"
+description = "Paired, stateful evaluation of personal AI agents over 90 simulated days"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/lamp-agent/DaymarkBench"
+Documentation = "https://github.com/lamp-agent/DaymarkBench/tree/main/docs/live"
+Issues = "https://github.com/lamp-agent/DaymarkBench/issues"
+
 [project.scripts]
 daymark = "daymark.__main__:main"
+daymark-live = "daymark.live.__main__:main"
 
 [tool.setuptools]
-packages = ["daymark", "daymark.data"]
+packages = ["daymark", "daymark.data", "daymark.live", "daymark.live.worlds"]
 
 [tool.setuptools.package-data]
 "daymark.data" = ["*.json"]
+"daymark.live" = ["report.html"]
 
 [tool.ruff]
 line-length = 100

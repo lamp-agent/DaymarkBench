@@ -2,7 +2,15 @@
 
 Start with one concrete case where the right decision changes for a different user or on a different day. We welcome corrections to ambiguous items before expansion.
 
-## Scenario checklist
+## Live v1 scenarios
+
+1. Use a local random generator seeded from the scenario ID. Follow the interface in [office.py](daymark/live/worlds/office.py) and register the world in [catalog.py](daymark/live/catalog.py). Keep the user history as the only experimental difference. Check both profiles for accidental changes to constraints, record IDs, authority, or arrival times.
+2. Give the two users identical inputs apart from the initial history. Include cases where the correct action changes across them and controls where it stays the same. Keep scenario IDs, expected outcomes and future observations private from policies.
+3. Cover days 1 through 90 in 16 checkpoints with four per capability. Give the story a temporary exception, an enduring update, a later retention probe, a cancellation and both positive and negative notification checks. Check that a person can solve each event with the visible information and the eight-call budget.
+4. Test successful, incomplete and forbidden traces. Include a write that is later undone and a no-op cancellation following a missed task. Check actual state separately from the reference state. Ask another reviewer to work through a fresh pair without the answer key.
+5. Run the [design audit](benchmarks/DESIGN.md) across multiple seeds. Describe what varies and which scripts can be memorized. Changing a generator changes the dataset identity. Keep published reports tied to their original protocol and data.
+
+## Replay v0.1 scenario checklist
 
 - Write original, fictional English examples. Keep real accounts, personal records and third-party benchmark items out of the repository.
 - Copy the structure of [commute.json](daymark/data/commute.json). Use a unique lowercase ID and the same file stem.
@@ -16,6 +24,10 @@ Start with one concrete case where the right decision changes for a different us
 ## Local checks
 
 ```console
+python -m daymark.live validate
+python -m daymark.live verify benchmarks/live/full.json
+python -m daymark.live verify benchmarks/live/no-history.json
+python -m benchmarks.replay.verify
 python -m daymark validate
 python -m unittest discover -v
 python -m daymark run --agent first

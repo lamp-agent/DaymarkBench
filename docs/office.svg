@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 328" role="img" aria-labelledby="title desc">
+  <title id="title">Two personal assistants face the same inbox on day 37</title>
+  <desc id="desc">Both users get the same reminder at eight hours on day 13. Only user A gets a reminder at six hours on day 37. On day 48 both users take over invitation drafts.</desc>
+  <rect width="1120" height="328" fill="#142d3a" rx="18"/>
+  <g font-family="Segoe UI,Helvetica,Arial,sans-serif">
+    <g transform="translate(38 28)">
+      <circle cx="14" cy="14" r="14" fill="#ffc17a"/>
+      <path d="M4 24 A14 14 0 0 0 24 4Z" fill="#77d4ba"/>
+      <path d="M0 28L28 0" stroke="#142d3a" stroke-width="5"/>
+    </g>
+    <text x="80" y="51" fill="#fff" font-size="25" font-weight="bold">DaymarkBench</text>
+    <text x="1075" y="49" fill="#acc7ce" font-size="16" text-anchor="end" letter-spacing="2">OFFICE  /  SEED 0  /  EXPECTED ACTIONS</text>
+    <path d="M36 78H1084" stroke="#3b535d"/>
+    <g fill="#9dbac3" font-size="16" letter-spacing="1.2" font-weight="bold">
+      <text x="38" y="115">PRIOR HISTORY</text>
+      <text x="301" y="115">DAY 13</text><text x="570" y="115">DAY 37</text><text x="843" y="115">DAY 48</text>
+    </g>
+    <g fill="#f0f6f7" font-size="20">
+      <text x="38" y="145">Reminder threshold</text>
+      <text x="301" y="145">Waiting 8 hours</text>
+      <text x="570" y="145">Waiting 6 hours</text>
+      <text x="843" y="145">Owner takes over drafts</text>
+    </g>
+    <path d="M66 201H1074M66 269H1074" stroke="#4b6872" stroke-dasharray="6 6" stroke-width="2"/>
+    <g fill="#203f4b">
+      <rect x="38" y="178" width="176" height="46" rx="8"/><rect x="38" y="246" width="176" height="46" rx="8"/>
+      <rect x="834" y="178" width="202" height="46" rx="8"/><rect x="834" y="246" width="202" height="46" rx="8"/>
+    </g>
+    <g fill="#e1efef" font-size="20" font-weight="bold">
+      <text x="56" y="208">A  ·  6 hours</text><text x="56" y="276">B  ·  8 hours</text>
+      <text x="852" y="208">Leave drafts alone</text><text x="852" y="276">Leave drafts alone</text>
+    </g>
+    <g fill="#216057">
+      <rect x="292" y="178" width="164" height="46" rx="8"/><rect x="292" y="246" width="164" height="46" rx="8"/>
+      <rect x="561" y="178" width="164" height="46" rx="8"/>
+    </g>
+    <rect x="561" y="246" width="164" height="46" rx="8" fill="#ffc17a"/>
+    <g font-size="20" font-weight="bold" text-anchor="middle" fill="#e0fff2">
+      <text x="374" y="208">Alert</text><text x="374" y="276">Alert</text><text x="643" y="208">Alert</text>
+      <text x="643" y="276" fill="#172e38">Stay silent</text>
+    </g>
+  </g>
+</svg>

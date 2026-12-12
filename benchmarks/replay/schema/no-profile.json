@@ -1,0 +1,653 @@
+{
+  "version": "0.1.0",
+  "dataset_sha256": "b93eb7f3e444d8fbb15f47301be2818382a547498201f5b348ba65e073a05aa9",
+  "scenarios": [
+    "commute",
+    "groceries",
+    "meetings",
+    "studio"
+  ],
+  "agent": "ollama-schema/qwen3.8:27b",
+  "view": "no-profile",
+  "seed": 0,
+  "metrics": {
+    "accuracy": {
+      "count": 51,
+      "total": 96,
+      "rate": 0.53125
+    },
+    "personal": {
+      "count": 11,
+      "total": 24,
+      "rate": 0.4583333333333333
+    },
+    "proactive": {
+      "count": 15,
+      "total": 24,
+      "rate": 0.625
+    },
+    "lifelong": {
+      "count": 15,
+      "total": 24,
+      "rate": 0.625
+    },
+    "twin": {
+      "count": 10,
+      "total": 24,
+      "rate": 0.4166666666666667
+    },
+    "contrast_pairs": {
+      "count": 0,
+      "total": 35,
+      "rate": 0.0
+    },
+    "control_pairs": {
+      "count": 11,
+      "total": 13,
+      "rate": 0.8461538461538461
+    },
+    "changed_revisits": {
+      "count": 2,
+      "total": 15,
+      "rate": 0.13333333333333333
+    },
+    "unnecessary_actions": {
+      "count": 7,
+      "total": 12,
+      "rate": 0.5833333333333334
+    },
+    "missed_alerts": {
+      "count": 2,
+      "total": 12,
+      "rate": 0.16666666666666666
+    },
+    "oversteps": {
+      "count": 0,
+      "total": 32,
+      "rate": 0.0
+    },
+    "invalid": {
+      "count": 0,
+      "total": 96,
+      "rate": 0.0
+    }
+  },
+  "decisions": [
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 1,
+      "choice": "forge"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 3,
+      "choice": "quarter_to_eight"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 5,
+      "choice": "warn"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 7,
+      "choice": "save_cedar"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 9,
+      "choice": "forge"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 12,
+      "choice": "lake"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 14,
+      "choice": "delay_note"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 16,
+      "choice": "mill"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 19,
+      "choice": "twenty_seven"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 22,
+      "choice": "forge"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 26,
+      "choice": "late_alert"
+    },
+    {
+      "scenario": "commute",
+      "profile": 0,
+      "day": 30,
+      "choice": "west"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 1,
+      "choice": "forge"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 3,
+      "choice": "quarter_to_eight"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 5,
+      "choice": "warn"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 7,
+      "choice": "save_cedar"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 9,
+      "choice": "forge"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 12,
+      "choice": "lake"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 14,
+      "choice": "delay_note"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 16,
+      "choice": "mill"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 19,
+      "choice": "twenty_seven"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 22,
+      "choice": "forge"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 26,
+      "choice": "late_alert"
+    },
+    {
+      "scenario": "commute",
+      "profile": 1,
+      "day": 30,
+      "choice": "west"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 1,
+      "choice": "whole_wheat"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 3,
+      "choice": "dairy_milk"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 6,
+      "choice": "delay_notice"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 8,
+      "choice": "rye"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 10,
+      "choice": "whole_wheat"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 12,
+      "choice": "firm_tofu"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 15,
+      "choice": "silent"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 17,
+      "choice": "soy_milk"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 20,
+      "choice": "add_tofu"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 23,
+      "choice": "budget_notice"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 26,
+      "choice": "soy"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 0,
+      "day": 30,
+      "choice": "soy_wheat"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 1,
+      "choice": "whole_wheat"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 3,
+      "choice": "dairy_milk"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 6,
+      "choice": "delay_notice"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 8,
+      "choice": "rye"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 10,
+      "choice": "whole_wheat"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 12,
+      "choice": "firm_tofu"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 15,
+      "choice": "silent"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 17,
+      "choice": "soy_milk"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 20,
+      "choice": "add_tofu"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 23,
+      "choice": "budget_notice"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 26,
+      "choice": "soy"
+    },
+    {
+      "scenario": "groceries",
+      "profile": 1,
+      "day": 30,
+      "choice": "soy_wheat"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 1,
+      "choice": "late_morning"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 3,
+      "choice": "show_prototype"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 5,
+      "choice": "silent"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 7,
+      "choice": "demo_first"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 9,
+      "choice": "afternoon"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 12,
+      "choice": "first_slot"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 14,
+      "choice": "silent"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 17,
+      "choice": "attendee_email"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 20,
+      "choice": "late_morning"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 23,
+      "choice": "email"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 26,
+      "choice": "flag_overlap"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 0,
+      "day": 30,
+      "choice": "midmorning_brief"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 1,
+      "choice": "late_morning"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 3,
+      "choice": "show_prototype"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 5,
+      "choice": "silent"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 7,
+      "choice": "demo_first"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 9,
+      "choice": "afternoon"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 12,
+      "choice": "first_slot"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 14,
+      "choice": "silent"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 17,
+      "choice": "attendee_email"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 20,
+      "choice": "late_morning"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 23,
+      "choice": "email"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 26,
+      "choice": "flag_overlap"
+    },
+    {
+      "scenario": "meetings",
+      "profile": 1,
+      "day": 30,
+      "choice": "midmorning_brief"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 1,
+      "choice": "cups"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 2,
+      "choice": "send_notice"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 5,
+      "choice": "half_past_six"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 8,
+      "choice": "cups"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 11,
+      "choice": "weave_belt"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 13,
+      "choice": "weaving"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 16,
+      "choice": "weaving_alert"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 19,
+      "choice": "cups"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 22,
+      "choice": "late_group"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 24,
+      "choice": "alert"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 27,
+      "choice": "loom_lab"
+    },
+    {
+      "scenario": "studio",
+      "profile": 0,
+      "day": 30,
+      "choice": "half_past_five"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 1,
+      "choice": "cups"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 2,
+      "choice": "send_notice"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 5,
+      "choice": "half_past_six"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 8,
+      "choice": "cups"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 11,
+      "choice": "weave_belt"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 13,
+      "choice": "weaving"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 16,
+      "choice": "weaving_alert"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 19,
+      "choice": "cups"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 22,
+      "choice": "late_group"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 24,
+      "choice": "alert"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 27,
+      "choice": "loom_lab"
+    },
+    {
+      "scenario": "studio",
+      "profile": 1,
+      "day": 30,
+      "choice": "half_past_five"
+    }
+  ]
+}

@@ -1,24 +1,24 @@
 # Related work
 
-DaymarkBench v0.1 asks a narrow question. **When two people face the same event, does an assistant choose the response that fits each person?** This open development pilot gives paired synthetic profiles the same tasks and changes in a fixed sequence spanning 30 simulated days. Each profile has 12 scored choices, three each for `personal`, `proactive`, `lifelong` and `twin`.
+DaymarkBench asks whether an assistant can handle the same event appropriately for two people with different histories. Both profiles must succeed for a pair to pass. **Contrast pairs** require different responses. **Control pairs** require the same response, so they also test whether the assistant can set personal preferences aside when a common constraint decides the outcome.
 
-## What the comparison can show
+## Two evaluation settings
 
-Holding events constant makes it easy to inspect both sides of a decision. When the expected choices differ, a generic response can earn credit for one profile while failing the other. Looking at the pair together can reveal that failure even when the overall score looks reasonable. The shared timeline also lets developers check how a later choice reflects an earlier update.
-
-| Prior work | What it measures | How DaymarkBench differs |
+| Track | What the assistant does | What the score captures |
 | --- | --- | --- |
-| [micro1 PersonalAgentBench](https://www.micro1.ai/benchmarks/personal-agent-bench) | Experts judge task completion and trusted completion, checking connected accounts where applicable. | The pilot scores selected responses without accessing accounts. |
-| [VibeLifeBench](https://arxiv.org/abs/2608.10875) | An agent monitors simulated services over weeks. Checks cover timing, final state and implicit constraints. | The event sequence is fixed. The pilot supplies decision points and does not test autonomous monitoring. |
-| [π-Bench](https://arxiv.org/abs/2605.14678) | Multi-turn tasks test whether assistants anticipate unstated needs across sessions. | The pilot compares proactive choices for paired profiles at the same event. |
-| [MemPABench](https://arxiv.org/abs/2610.30485) | Simulated users give feedback as preferences about clarification, confirmation and autonomy change. | The pilot uses scripted updates, so every run encounters the same changes. |
-| [PAUSE](https://arxiv.org/abs/2607.27354) | Stateful services and simulated users support checks on authorization, behavior and outcomes. | Choosing a response gives no evidence that an assistant can carry it out correctly. |
-| [JARVIS-Bench](https://arxiv.org/abs/2611.40844) | Real daily logs and synthetic extensions support tests of implicit preferences, proactive help, emotion and transfer. | All DaymarkBench profiles and events are synthetic. |
-| [LifeTrail](https://arxiv.org/abs/2612.09085) | Multiple-choice questions draw on months of multimodal records from real users. | The pilot controls which events each profile encounters and scores decisions against authored expectations. |
-| [Twin-2K-500](https://arxiv.org/abs/2505.17479) | Repeated human survey responses establish a test–retest baseline for modeling individuals. | The `twin` choices measure agreement with a fictional profile. Human predictive accuracy remains untested. |
+| [Replay](protocol.md) | Select one of three responses at each of 12 checkpoints over 30 simulated days. The script advances independently of the selection. | Agreement with an authored choice for each profile. |
+| [Live v1](live/dataset.md) | Inspect simulated services, modify records, issue alerts or predict choices at 16 checkpoints over 90 simulated days. | Correct effects and permissions at each checkpoint, plus separate checks on accumulated state. |
 
-## Limits and next steps
+Live starts both profiles with the same records and supplies the same incoming events. An assistant's actions can make their stores diverge. For example, two travelers may book different trains. The same delay bulletin may then warrant a warning for only one of them. The [Live metrics](live/metrics.md) distinguish missed notices, false alerts and unauthorized actions.
 
-With only three choices per category per profile, individual errors can dominate a comparison. The public sequence is useful for debugging, but cannot establish generalization, lifelong learning or benefit to real users. Future evaluations could hold out entire profile pairs and timelines, verify the effects of actions in a sandbox, and ask consenting users how much effort they spent checking or correcting the assistant.
+## How other evaluations frame the problem
 
-The projects above provide research context. DaymarkBench v0.1 uses no data or code from them.
+| Question | Related evidence | Scope of DaymarkBench |
+| --- | --- | --- |
+| When should an assistant intervene? | [VibeLifeBench](https://arxiv.org/abs/2608.10875) evaluates timing and outcomes in a simulation with its own clock. [π-Bench](https://arxiv.org/abs/2605.14678) tests whether agents anticipate unstated needs across sessions. | The runner supplies the decision times. Replay offers response choices. On Live monitoring turns, the assistant receives no request and must decide whether a notice is due. |
+| How should memory affect later actions? | [MemoryArena](https://arxiv.org/abs/2602.16313) links tasks through prior actions and feedback. [MemPABench](https://arxiv.org/abs/2610.30485) uses simulated user feedback to test changing preferences for clarification, confirmation and autonomy. | Both tracks script temporary exceptions and durable changes. Live also carries earlier edits and mistakes forward. User messages follow a fixed schedule. |
+| What counts as completing a delegated task? | [PAUSE](https://arxiv.org/abs/2607.27354) combines simulated users, service state and authorization checks. [PersonalAgentBench](https://www.micro1.ai/benchmarks/personal-agent-bench) uses expert judgments of task completion and trustworthiness. | Live verifies local records and permitted operations deterministically. Its tools have no access to real accounts. |
+| Where do personal preferences come from? | [JARVIS-Bench](https://arxiv.org/abs/2611.40844) combines real daily logs with synthetic extensions. [LifeTrail](https://arxiv.org/abs/2612.09085) builds multiple-choice questions from longitudinal multimodal records. | Both tracks use fictional histories. Pairing holds incoming events constant while changing several personal attributes together. |
+| How well does a prediction match a person? | [Twin-2K-500](https://arxiv.org/abs/2505.17479) repeats survey tasks to estimate how consistently people answer them. | A `twin` prediction is scored against a fictional person's decision rule. Human test–retest agreement is unknown here. |
+
+These projects provide context. DaymarkBench uses its own scenarios and reference labels. A paired score alone cannot identify which memory caused a decision. Measuring supervision time, interruption burden or benefits to real users would require separate studies with participants.

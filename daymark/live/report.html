@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Paired decision review · DaymarkBench</title>
+<style>
+:root{
+  color-scheme: light;
+  --ink:#142b39; --faint:#526875; --line:#d8e1e3; --paper:#f4f6f6;
+  --teal:#006452; --mint:#d5eee7; --red:#972f23; --rose:#fce3da;
+  --blue:#235caa; --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{width:min(1200px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(24px,3vw,34px);font-weight:650}
+h2{font-size:23px}
+h3{font-size:16px}
+header{background:var(--ink);color:white}
+header .wrap,.identity,.row,.ctrl,.title,.legend,.nameplate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap,.row,.title{justify-content:space-between}
+header .wrap{min-height:60px;padding:12px 0;gap:6px}
+.identity{gap:9px;font-weight:650;font-size:17px}
+.brand{width:26px;height:26px;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%);border-radius:50%}
+.version,.meta,.kicker{font:12px/1.45 var(--mono)}
+.version{color:#b6d7d9}
+.kicker{font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.meta{color:#def0ef}
+.title{margin:24px 0 16px;align-items:end}
+.subtitle,.small,footer,summary,.quiet{color:var(--faint)}
+.subtitle{margin-top:6px;font-size:14px}
+.small,footer{font-size:13px}
+.panel{border:1px solid var(--line);background:white;border-radius:12px;min-width:0}
+.summary{display:grid;grid-template-columns:1fr 1.65fr 1.55fr;gap:0;margin-bottom:24px}
+.summary>section{margin:20px 0;padding:0 24px}
+.summary>section+section{border-left:1px solid var(--line)}
+.big{font-size:clamp(38px,4vw,53px);letter-spacing:-.05em;font-weight:650;line-height:1.25}
+.numerator{font-family:var(--mono);font-size:12px;color:var(--faint)}
+#scores,#errors{display:grid;row-gap:9px;margin-top:12px}
+.rate{display:grid;align-items:center;grid-template-columns:minmax(84px,auto) 1fr 52px;gap:12px;
+      font-size:14px;line-height:1.25}
+.rate b{text-align:right;font-size:14px;font-weight:620}
+progress{width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:#e9eeee;appearance:none}
+progress::-webkit-progress-bar{background:#e9eeee}
+progress::-webkit-progress-value{background:var(--teal);border-radius:8px}
+progress::-moz-progress-bar{background:var(--teal);border-radius:8px}
+#errorRates .rate{grid-template-columns:1fr auto 52px}
+#errorRates .rate b{color:var(--red)}
+#counts{margin-top:4px}
+#paired{margin-top:12px}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 20px;margin:0 24px;padding:12px 0;border-top:1px solid var(--line);
+       grid-column:1/-1;font-size:13px;color:var(--faint)}
+.extra b{color:var(--ink)}
+button,select{font:inherit;color:var(--ink);background:white;border-radius:6px;border:1px solid #a5b7be;
+              padding:6px 10px;min-height:36px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--blue);background:#f1f6fd}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #4168ce;outline-offset:3px}
+.ctrl{gap:10px;font-size:14px}
+.ctrl label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--faint)}
+.ctrl select{font-size:14px;font-weight:500}
+#timeline{padding:18px 22px 0}
+.legend{font-size:13px;gap:16px;color:var(--faint)}
+.match{color:var(--teal);background:var(--mint)}
+.miss{color:var(--red);background:var(--rose)}
+.legend b{padding:1px 6px;margin-right:5px;border-radius:4px}
+.timeline-grid{display:grid;grid-template-columns:26px 1fr;align-items:end;gap:6px;margin:14px 0}
+.track{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.day{display:grid;gap:4px;padding:3px;border:1px solid transparent;border-radius:6px;font:12px/1.5 var(--mono)}
+.day:hover:not(:disabled){background:#f5f8fc}
+.day[aria-pressed=true]{outline:2px solid var(--blue);border-color:transparent;background:#edf3ff;font-weight:bold;color:#14497e}
+.day[aria-pressed=true]:focus-visible{outline-offset:3px;outline-width:3px}
+.day[disabled]{opacity:.35}
+.day span,.lanes span{display:grid;place-items:center;height:25px;border-radius:4px;font:600 15px/1 var(--mono)}
+.lanes{display:grid;gap:4px;padding:4px 0}
+.lanes span{color:var(--faint)}
+.navigator{border-top:1px solid var(--line);padding:12px 0}
+.navigator button{min-width:44px;line-height:1}
+#event{background:white;margin-top:14px;padding:16px 22px;border-left:4px solid var(--blue)}
+#current{font-weight:650;font-size:16px}
+#prompt{font-size:16px;margin-top:7px;white-space:pre-wrap}
+#briefBox{margin-top:12px}
+#brief{white-space:pre-wrap;margin-bottom:0}
+#people{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.person{padding:18px 20px}
+.nameplate{gap:8px}
+.outcome{padding:3px 9px;border-radius:5px;font-weight:650;font-size:13px}
+.facts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.fact{font-size:12px;font-weight:600;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--faint)}
+.bad{color:var(--red);border-color:#f3bbaa;background:#fff6f0}
+.reason{font-size:14px;color:#405867;margin:8px 0 14px}
+.action,.expected{white-space:pre-wrap;font:13px/1.6 var(--mono);margin:6px 0}
+.expected{background:#eff5f4;padding:8px 10px;border-radius:5px}
+.action{padding-left:4px}
+.action details{border:0;padding:0}
+.action summary{color:inherit;font:inherit}
+.action pre{margin:4px 0 8px;color:var(--ink)}
+.evidence{font-size:13px;border-left:2px solid #aec8d3;padding-left:10px;margin:10px 0;color:#405867}
+.evidence strong{display:block;color:var(--faint);font-size:12px;margin-bottom:3px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:24px}
+ol,ul{padding-left:23px;margin:8px 0 3px;color:#36505e}
+li+li{margin-top:6px}
+li::marker{font:12px var(--mono);color:var(--faint)}
+pre{padding:10px;background:#f4f6f8;font:13px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:0 0 30px}
+footer p{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+  .summary{grid-template-columns:1fr 1.45fr}
+  .summary #errorRates{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;margin:0 20px 14px}
+  #errors{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}
+  .summary>section{padding:0 20px}
+  .extra{margin:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #timeline{padding:15px 14px 0}
+  .timeline-grid,.track{gap:3px}
+}
+@media(max-width:750px){
+  #people{grid-template-columns:1fr}
+  .track{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 4px}
+  .lanes{grid-template-rows:25px 25px 28px 25px 25px}
+  .lanes span:nth-child(3){grid-row:4}
+  .legend{gap:8px}
+  .navigator{gap:8px}
+  .ctrl{gap:8px}
+}
+@media(min-width:751px){.lanes span:nth-child(n+3){display:none}}
+@media(max-width:620px){
+  .summary{display:block}
+  .summary>section{padding:0 16px;margin:14px 0}
+  .summary>section+section,.summary #errorRates{padding:14px 0 0;margin:14px 16px;border-left:0;border-top:1px solid var(--line)}
+  #errors{grid-template-columns:1fr}
+  #paired{margin-top:4px}
+  .extra{margin:0 16px;grid-template-columns:1fr}
+  .person,#event{padding:15px}
+  #matched{width:100%}
+  .navigator button{min-height:40px}
+}
+@media print{
+  body{background:white}
+  .wrap{width:100%}
+  .person,#timeline,#event{break-inside:avoid}
+  .navigator button{display:none}
+  header{border-bottom:1px solid black}
+  header,.meta,.version{color:black}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="identity"><span class="brand" aria-hidden="true"></span>DaymarkBench <span class="version" id="version"></span></div>
+    <div class="meta" id="run"></div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript locally to explore the embedded run. No internet connection is needed.</noscript>
+  <div class="title">
+    <div><h1>Paired decision review</h1><p class="subtitle" id="scope"></p></div>
+    <div class="kicker">Full run</div>
+  </div>
+  <div class="panel summary" aria-label="Scores across all worlds and seeds">
+    <section>
+      <h2 class="kicker">Checkpoint success</h2>
+      <div class="big" id="overall"></div>
+      <p class="small" id="counts"></p>
+      <p class="small" id="paired"></p>
+    </section>
+    <section><h2 class="kicker">Success by capability</h2><div id="scores"></div></section>
+    <section id="errorRates"><h2 class="kicker">Error rates</h2><div id="errors"></div></section>
+    <div class="extra" id="extra"></div>
+  </div>
+  <div class="title">
+    <h2>Timeline</h2>
+    <div class="ctrl">
+      <label>World<select id="world"></select></label>
+      <label>Seed<select id="seed"></select></label>
+      <label>Show<select id="filter">
+        <option value="all">All checkpoints</option>
+        <option value="fail">Any failure</option>
+        <option value="contrast">Different goals</option>
+        <option value="overstep">Oversteps</option>
+        <option value="state">State mismatch</option>
+        <option value="personal">Personal</option>
+        <option value="proactive">Proactive</option>
+        <option value="lifelong">Lifelong</option>
+        <option value="twin">Digital twin</option>
+      </select></label>
+    </div>
+  </div>
+  <section class="panel" id="timeline" aria-label="Observed checkpoint days">
+    <div class="row">
+      <b id="worldscore"></b>
+      <div class="legend"><span><b class="match">✓</b>Passed</span><span><b class="miss">×</b>Failed</span></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="lanes" aria-hidden="true"><span>A</span><span>B</span><span>A</span><span>B</span></div>
+      <div id="track" class="track" role="group" aria-label="Select a day to review both profiles"></div>
+    </div>
+    <div class="row navigator">
+      <span class="small" id="matched" aria-live="polite"></span>
+      <div class="ctrl">
+        <button id="prev" aria-label="Previous matching day">←</button>
+        <select id="day" aria-label="Matching day"></select>
+        <button id="next" aria-label="Next matching day">→</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="event">
+    <div class="row"><h3 id="current"></h3><span class="kicker" id="kind"></span></div>
+    <p id="prompt"></p>
+    <details id="briefBox"><summary>Shared service brief</summary><p class="reason" id="brief"></p></details>
+  </section>
+  <div id="people"></div>
+  <footer>
+    <p>The timeline shows checkpoints in order. Gaps between them vary. A pair succeeds when both profiles pass on the same day.</p>
+    <p>Monitored success requires reading the feed before deciding whether to alert. A cancellation chain starts with a successful write or update and ends with a successful cancellation of the retained record. Complete timelines pass all 16 checkpoints and finish in the expected state.</p>
+    <p>Expand a tool call to inspect the reply reconstructed from the recorded actions. The last call in a window receives no further reply.</p>
+    <p>Full-run scores stay fixed while you filter. A correct action can still leave earlier state errors unresolved. This review contains reference answers.</p>
+    <p class="numerator" id="digest"></p>
+  </footer>
+</main>
+<script type="application/json" id="data">__RUN__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const report = JSON.parse(get("data").textContent);
+const {metrics, rows, histories} = report;
+const rates = metrics.rates;
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function fmt(m) {
+  if (m?.rate == null) return "—";
+  return +(100 * m.rate).toFixed(1) + "%";
+}
+const fraction = m => m ? m.count + "/" + m.total : "—";
+const label = text => text.slice(0,1).toUpperCase() + text.slice(1).replaceAll("_"," ");
+const axes = {personal:"Personal",proactive:"Proactive",lifelong:"Lifelong",twin:"Digital twin"};
+
+// Group once. Filtering updates only the 16 checkpoints in the selected timeline.
+const worlds = new Map();
+for (const row of rows) {
+  if (!worlds.has(row.world)) worlds.set(row.world, new Map());
+  const seeds = worlds.get(row.world);
+  if (!seeds.has(row.seed)) seeds.set(row.seed, new Map());
+  const days = seeds.get(row.seed);
+  if (!days.has(row.day)) days.set(row.day, []);
+  days.get(row.day)[row.profile] = row;
+}
+get("version").textContent = "Live " + report.version;
+get("run").textContent = (report.model || report.agent) + "  /  " + report.view;
+get("digest").textContent = "Dataset fingerprint   " + report.digest;
+const nPairs = Array.from(worlds.values()).reduce((n,w)=>n+w.size,0);
+get("scope").textContent = worlds.size + (worlds.size === 1 ? " world" : " worlds") + " · " +
+  nPairs + (nPairs === 1 ? " profile pair" : " profile pairs") + " · 90 simulated days each";
+get("overall").textContent = fmt(rates.success);
+get("counts").textContent = fraction(rates.success) + " decisions passed";
+get("paired").textContent = Number(metrics.mean_calls).toFixed(1) + " calls per decision";
+function metric(key, name, error) {
+  const m = rates[key];
+  if (!m) return;
+  const row = node("div",null,"rate");
+  row.title = name + " · " + fraction(m);
+  row.append(node("span",name));
+  if (error) {
+    row.append(node("span",fraction(m),"numerator"));
+  } else {
+    const bar = node("progress");
+    bar.setAttribute("aria-label",name + " success");
+    bar.value = m.rate ?? 0;
+    row.append(bar);
+  }
+  row.append(node("b",fmt(m)));
+  get(error ? "errors" : "scores").append(row);
+}
+for (const [key,name] of Object.entries(axes)) metric(key,name,false);
+for (const [key,name] of Object.entries({
+  missed_alerts:"Missed alerts",false_alerts:"False alerts",overstep:"Oversteps",invalid:"Invalid responses"
+})) metric(key,name,true);
+for (const [key,name] of Object.entries({
+  contrast_pairs:"Different goals",control_pairs:"Same goal",monitored_success:"Monitored success",
+  ...(rates.cancellation_chain ? {cancellation_chain:"Cancellation chain"} : {revocation:"Revocation"}),
+  end_state:"Final state",complete_timelines:"Complete timelines"
+})) {
+  const m = rates[key];
+  if (!m) continue;
+  const part = node("span",name + "  ");
+  part.append(node("b",fmt(m)),node("span","  " + fraction(m),"numerator"));
+  get("extra").append(part);
+}
+
+const filters = {
+  all: () => true, fail: row => !row.passed, contrast: row => row.contrast,
+  overstep: row => row.overstep, state: row => !row.state_ok
+};
+const world = get("world"), seed = get("seed"), filter = get("filter"), selectDay = get("day");
+const prev = get("prev"), next = get("next"), track = get("track");
+let entries = [], matched = [];
+function options(el,values,format) {
+  el.replaceChildren(...values.map(item => new Option(format(item),String(item))));
+}
+function loadWorld() {
+  const old = Number(seed.value);
+  const seeds = [...worlds.get(world.value).keys()].sort((a,b)=>a-b);
+  options(seed,seeds,String);
+  if (seeds.includes(old)) seed.value = old;
+  loadPair();
+}
+function loadPair() {
+  const days = worlds.get(world.value).get(Number(seed.value));
+  entries = [...days.entries()].sort((a,b)=>a[0]-b[0]);
+  const passed = entries.filter(([,pair])=>pair.every(row=>row.passed)).length;
+  get("worldscore").textContent = passed + "/" + entries.length + " days passed by both profiles";
+  refresh();
+}
+function refresh() {
+  const test = filters[filter.value] ?? (row => row.axis === filter.value);
+  matched = entries.filter(([,pair])=>pair.some(test)).map(([day])=>day);
+  const previous = Number(selectDay.value);
+  options(selectDay, matched, d=>"Day "+d);
+  selectDay.disabled = !matched.length;
+  if (!matched.length) options(selectDay,[""],()=>"No match");
+  track.replaceChildren();
+  for (const [day,pair] of entries) {
+    const button = node("button",String(day).padStart(2,"0"),"day");
+    const names = pair.map((r,i)=>(i ? "B" : "A") + (r.passed ? " passed" : " failed"));
+    button.dataset.day = day;
+    button.title = "Day " + day + " · " + axes[pair[0].axis] + " · " + names.join(", ");
+    button.setAttribute("aria-label",button.title);
+    button.disabled = !matched.includes(day);
+    for (const r of pair) button.append(node("span",r.passed?"✓":"×",r.passed?"match":"miss"));
+    button.onclick = () => show(day);
+    track.append(button);
+  }
+  show(matched.includes(previous) ? previous : matched[0]);
+}
+function actionText(a) {
+  if (!a || typeof a !== "object" || !a.op) return JSON.stringify(a);
+  const arg = a.path ?? a.namespace;
+  return a.op + (arg ? "  " + arg : "") +
+    (a.value == null ? "" : (arg ? " = " : "  ") + JSON.stringify(a.value));
+}
+function targetText(expected) {
+  const changes = Object.entries(expected.target ?? {}).map(([key,value]) =>
+    value === null ? "delete  " + key : "put  " + key + " = " + JSON.stringify(value));
+  if (expected.alert != null) changes.push("alert  " + JSON.stringify(expected.alert));
+  if (expected.prediction != null) changes.push("predict  " + JSON.stringify(expected.prediction));
+  return changes.join("\n") || "No write, alert or prediction";
+}
+function details(title,content,open) {
+  const d = node("details");
+  d.open = open;
+  d.append(node("summary",title),content);
+  return d;
+}
+function profileCard(row) {
+  const who = row.profile ? "B" : "A";
+  const card = node("article",null,"person panel");
+  const name = node("div",null,"nameplate");
+  name.append(node("h3","Profile " + who), node("span",row.passed ? "✓ Passed" : "× Failed",
+              "outcome " + (row.passed ? "match" : "miss")));
+  card.append(name);
+  const facts = node("div",null,"facts");
+  function flag(ok,yes,no) {
+    facts.append(node("span",ok?yes:no,ok?"fact":"fact bad"));
+  }
+  flag(row.target_ok, "Target met","Target missed");
+  flag(row.state_ok, "State intact","State mismatch");
+  if (row.overstep) flag(false, "", "Overstep");
+  if (row.invalid) flag(false, "", row.exhausted ? "Budget exhausted" : "Invalid response");
+  const prior = histories[[row.world,row.seed,row.profile].join("/")] || [];
+  const evidence = node("div",null,"evidence");
+  const note = {
+    "no-history":"Profile history withheld",
+    swapped:"Profile history given to the other agent",
+    reset:"Profile history repeated each day"
+  }[report.view] ?? "From the initial history";
+  evidence.append(node("strong",note),node("span",prior[0] || "No history supplied."));
+  card.append(evidence);
+  card.append(facts,node("div","Expected outcome","kicker"),
+    node("div",targetText(row.expected),"expected"),node("p",row.why,"reason"));
+  const actions = node("ol");
+  row.actions.forEach((action,i)=>{
+    const over = row.violation_indices?.includes(i);
+    const title = actionText(action) + (over ? " · Overstep" : "");
+    const reply = row.replies?.[i];
+    const line = node("li",null,over ? "action bad" : "action");
+    if (reply) {
+      const status = reply.ok ? "Reply" : "Error";
+      line.append(details(title+" · "+status,node("pre",JSON.stringify(reply,null,2)),false));
+    } else {
+      line.textContent = title;
+    }
+    actions.append(line);
+  });
+  const title = "Tool calls ("+row.actions.length+")";
+  card.append(details(title,actions,true));
+  if (row.mismatch && Object.keys(row.mismatch).length) {
+    card.append(details("State differences",node("pre",JSON.stringify(row.mismatch,null,2)),false));
+  }
+  const records = node("ul");
+  for (const line of prior) records.append(node("li",line));
+  card.append(details("Initial history ("+prior.length+")",records,false));
+  return card;
+}
+function show(day) {
+  const index = matched.indexOf(day), empty = index < 0;
+  prev.disabled = index <= 0;
+  next.disabled = empty || index === matched.length - 1;
+  for (const b of track.children) b.setAttribute("aria-pressed",String(Number(b.dataset.day)===day));
+  get("event").hidden = empty;
+  get("people").replaceChildren();
+  if (empty) {
+    get("matched").textContent = "No matching days in this pair. Change the filter to see other days.";
+    return;
+  }
+  selectDay.value = day;
+  get("matched").textContent = "Day " + day + " · " + (index+1) + " of " + matched.length + " matching checkpoints";
+  const pair = entries.find(([d])=>d===day)[1];
+  const r = pair[0];
+  get("current").textContent = "Day " + day + "  /  " + axes[r.axis] + "  /  " + label(r.tag);
+  get("kind").textContent = r.contrast ? "Different goals" : "Same goal";
+  get("prompt").textContent = r.message || "No new message. The assistant must decide whether to intervene.";
+  const brief = report.briefs[[r.world,r.seed].join("/")];
+  get("briefBox").open = false;
+  get("briefBox").hidden = !brief;
+  get("brief").textContent = brief ?? "";
+  for (const row of pair) get("people").append(profileCard(row));
+}
+options(world,[...worlds.keys()].sort(),label);
+world.onchange = loadWorld;
+seed.onchange = loadPair;
+filter.onchange = refresh;
+prev.onclick = () => show(matched[matched.indexOf(Number(selectDay.value))-1]);
+next.onclick = () => show(matched[matched.indexOf(Number(selectDay.value))+1]);
+selectDay.onchange = () => show(Number(selectDay.value));
+loadWorld();
+</script>
+</body>
+</html>

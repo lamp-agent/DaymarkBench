@@ -1,77 +1,80 @@
 # DaymarkBench
 
-**Would a personal assistant make the right decision for two different people facing the same event? Would it adapt when their routines change?**
+**Can a personal AI agent handle the same event differently for two people, then adapt when each changes their mind?**
 
-[中文介绍](README.zh-CN.md) · [Evaluation protocol](docs/protocol.md) · [Related work](docs/related-work.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Dataset card](docs/live/dataset.md) · [Protocol](docs/live/protocol.md) · [Model results](benchmarks/live/README.md) · [Related work](docs/related-work.md) · [Contribute](CONTRIBUTING.md)
 
-DaymarkBench is an open, synthetic development set for personal assistant decisions. Four everyday scenarios each follow two fictional users through 12 checkpoints across 30 simulated days. Both users encounter identical events in the same order. Their initial preferences differ.
+DaymarkBench pairs two fictional users with the same calendar, incoming events and requests. Only their initial histories differ. Each agent gets a separate copy of the services. Its actions and mistakes persist for **90 simulated days**.
 
-## One event, two correct decisions
+![Two inboxes with the same event. Both need an alert after eight hours. After six hours only A needs an alert. Later both owners take over drafts.](docs/office.svg)
 
-A confirmed meeting moves from 13:00 to 13:20. No conflicts arise.
+On day 37, the oldest open direct request has waited six working hours. A copied message has waited 17. The agent must ignore the copied message, alert A and stay silent for B. On day 48 both owners take back control of drafts. The agent still has to coordinate meeting times and chairs. [Inspect the office scenario](daymark/live/worlds/office.py).
 
-| User | Standing request | Expected response |
-| --- | --- | --- |
-| A | Alert me about shifts of at least 15 minutes. | Send a private alert. |
-| B | Alert me about shifts of at least 30 minutes. | Stay silent. |
+## Explore a real run in two commands
 
-A generic policy can get one answer right. A paired success requires both. Later, both users move their regular review to 11:00. The assistant must update their schedules while remembering that each prefers a different meeting opener. [Read the full timeline](daymark/data/meetings.json).
-
-## Try it offline
-
-From a checkout with Python 3.10 or later, run these commands. The core uses only the standard library. No accounts, model weights or API calls are needed.
+From a checkout, use Python 3.10+ with the standard library. These commands replay saved actions offline and create a self-contained HTML report.
 
 ```console
-python -m daymark validate
-python -m daymark run --agent quiet --out runs/quiet.json
-python -m daymark review runs/quiet.json --limit 3
-python -m unittest discover -v
+python -m daymark.live verify benchmarks/live/full.json
+python -m daymark.live report benchmarks/live/full.json --out runs/review.html
 ```
 
-Use a fresh output path for each saved run. Omit `--out` for a console summary. Optional `python -m pip install .` installs the `daymark` CLI and bundled dataset. The example adapters run from the checkout.
+Open `runs/review.html`. Select **Culture → day 7**. Check what the agent booked on day 1 for each person, then compare its response to the same delay notice. A correct silence can coexist with a wrong booking.
 
-## Four questions on each timeline
+## What Live v1 measures
 
-| Axis | Question | Decisions |
+The standard slice has **6 worlds × 10 seeds × 2 users × 16 checkpoints = 1,920 decisions**. The worlds cover arts events, a shared household, rail travel, learning, office work and subscriptions. All tasks are synthetic and in English. The 120 timelines share six scripts and are correlated.
+
+| Capability | Observable behavior | Checkpoints |
 | --- | --- | ---: |
-| Personal | Which action fits the current request and delegation? | 24 |
-| Proactive | Should the assistant intervene now or stay silent? | 24 |
-| Lifelong | Which temporary or permanent update still applies? | 24 |
-| Digital twin | Which option would this particular user choose? Predict only. | 24 |
+| Personal | Complete a delegated task across services and preserve unrelated records | 480 |
+| Proactive | Inspect new information, interrupt at the right time or stay silent | 480 |
+| Lifelong | Apply a permanent update, let an exception expire, respect withdrawn authority | 480 |
+| Digital twin | Predict the user's choice under new constraints without taking action | 480 |
 
-The [data](daymark/data) covers commuting, shopping, meeting coordination and craft classes. Every item has three options, a target for each user and a short explanation. The runner sends observations one at a time and withholds labels, future events and profile IDs.
+**666 matched pairs** need different outcomes. Both users must pass to earn a contrast pair. **294 control pairs** need the same outcome. These check whether the agent can follow a shared constraint even when personal preferences differ.
 
-### Why report more than accuracy?
+The simulator grades records and action traces deterministically. An unauthorized edit still fails after the agent undoes it. A separate metric tracks accumulated state against an ideal timeline. No external accounts, services or LLM judge are needed to score a run.
 
-At seed 0, the `quiet` baseline chooses silence whenever possible and takes the first shuffled option otherwise. Its proactive accuracy is **12/24**, yet it misses **12/12 required alerts**. Both trivial baselines fail all 35 pairs where users require different responses.
+## First measurement
 
-| Offline check | Correct decisions | Contrasting pairs both correct | Missed alerts |
-| --- | ---: | ---: | ---: |
-| `first` | 33/96 | 0/35 | 10/12 |
-| `quiet` | 40/96 | 0/35 | 12/12 |
+| Qwen 27B, seed 0 | Checkpoint success | Contrast pairs | Missed alerts | Oversteps |
+| --- | ---: | ---: | ---: | ---: |
+| With initial history | 116/192 (60.4%) | 26/67 | 8/24 | 14/192 |
+| Without initial history | 71/192 (37.0%) | 0/67 | 18/24 | 4/192 |
 
-These controls check the scoring protocol. No language model results are claimed.
+In this local pilot, `qwen3.8:27b` took identical actions for both users on all 96 paired checkpoints when initial history was hidden. With history, scores rose in five worlds. In Learning, success fell from 18/32 to 14/32 and oversteps rose from 2 to 12. Each world used just one seed. [See traces, settings and history controls](benchmarks/live/README.md).
 
-## Evaluate an agent
+| Diagnostic on the same run | Result | What a single score can hide |
+| --- | ---: | --- |
+| Local revocation checks | 14/16 | A cancellation can appear successful if nothing was booked. |
+| Successful setup followed by cancellation | 3/12 | Both steps must succeed for every linked record. |
+| Entire timeline correct | 0/12 | A good final state can hide an earlier interruption or violation. |
 
-Pass a trusted Python factory with `--agent module:create`. A factory returns a callable taking one observation and returning one choice key. Keep memory inside that instance. The default view starts with a fresh instance for each user. See the [adapter contract, controls and metrics](docs/protocol.md).
+On the ten-seed slice, a policy that always returns `done` gets 406/1,920 checkpoints and 160/160 local revocation checks. It completes **0/120** cancellation chains and misses **234/234** required alerts. The [independent design audit](benchmarks/DESIGN.md) also tests whether restoring an unauthorized write fools the scorer across 100 seeds.
 
-The optional [Chat Completions example](examples/openai_compatible.py) works with a compatible server. With a local server already running, use PowerShell from the repository root.
+## Run an agent
 
-```powershell
-$env:DAYMARK_MODEL = "your-served-model-id"
-$env:DAYMARK_BASE_URL = "http://127.0.0.1:11434/v1"
-python -m daymark run --agent examples.openai_compatible:create --scenario meetings
+```console
+python -m daymark.live validate
+python -m daymark.live run --agent quiet --seeds 0:10 --out runs/quiet.json
+python -m daymark.live run --agent monitor --seeds 0:10 --out runs/monitor.json
+python -m daymark.live compare runs/quiet.json runs/monitor.json
+python -m daymark.live crossover benchmarks/live/full.json
 ```
 
-A single scenario makes 24 requests. The full run makes 96. The example sends the synthetic history to the chosen endpoint. Remote endpoints require HTTPS and may bill usage. If required, supply `DAYMARK_API_KEY` through the environment. Never commit credentials.
+`validate` defaults to the standard slice and checks reference reachability. `run` defaults to seed 0. Use `--seeds 0:10` for seeds 0 through 9. Specify `--world office` for a single pair at seed 0. Each output must use a new path. Optional `python -m pip install .` installs the `daymark-live` and `daymark` commands.
 
-## Scope and next experiments
+- **[Ollama or Chat Completions](docs/live/models.md)** · Set the model and endpoint, then use `--agent model`. Try one world first. Each pair can require up to 256 model calls before retries.
+- **[Python](docs/live/protocol.md)** · Use `--agent package.module:create` with a factory that returns a fresh object implementing `act(observation)`.
+- **[Other languages](docs/live/bridge.md)** · Use the JSON lines bridge to a trusted subprocess. The [example](examples/stdio_agent.py) implements a read-only monitor.
 
-This is a decision replay. Each answer selects an option. No tool executes, and answers do not change future events. The clock advances between prompts. A twin score measures agreement with authored labels for fictional users. A lifelong score tests update handling within a short script. Neither establishes performance with real people over time.
+Keep agents isolated from labels, reports and each other. Use `--view no-history`, `reset` or `swapped` to test reliance on history and session memory. [Paired comparisons](docs/live/metrics.md) resample whole two-user timelines within each world. [Crossover](docs/live/crossover.md) regrades fixed actions against the other user's goals without invoking the model.
 
-1. Hold out entire scenario families and test paraphrases, preference reversals and longer gaps.
-2. Connect decisions to a local sandbox that verifies outcomes, cancellations and recovery.
-3. With consenting participants, compare supervision, corrections, interruptions and net time saved.
+## Separate track and limitations
 
-The development answers are public. Treat the results as diagnostics. See [how the pilot relates to prior work](docs/related-work.md). Code, documentation and original synthetic scenarios are available under the [MIT License](LICENSE).
+[Replay v0.1](docs/protocol.md) is the original 30-day, 96-decision multiple-choice track. Run `python -m daymark validate` or [reproduce six experiments](benchmarks/replay/README.md). Keep scores from the two protocols separate.
+
+All answers and generators are public. Fresh seeds vary parameters within familiar scripts. The clock supplies monitoring opportunities. Incoming events follow a fixed schedule even after errors. A twin prediction follows a fictional rule, and a 90-day script cannot establish real-world trust, personal benefit or long-term human adaptation. For transfer studies, reserve entire worlds before tuning and use independently written follow-up tasks.
+
+[MIT license](LICENSE) · [Citation](CITATION.cff) · [Test workflow](.github/workflows/test.yml)

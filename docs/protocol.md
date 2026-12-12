@@ -1,8 +1,10 @@
-# DaymarkBench v0.1 protocol
+# DaymarkBench Replay v0.1 protocol
+
+This page covers the original fixed-choice evaluation. See [Live v1](live/protocol.md) for interactive tool use and persistent records.
 
 ## Unit of evaluation
 
-A scenario holds a common service policy, two initial profiles and 12 dated steps. Each step contains a public event, a question and three choices. The steps are fixed. A fresh instance processes each user's steps in order. Each update in the event stream takes effect as described, regardless of earlier selections. Choosing an option never changes the environment. Future versions that execute tools need a separate results track.
+A scenario holds a common service policy, two initial profiles and 12 dated steps. Each step contains a public event, a question and three choices. The steps are fixed. A fresh instance processes each user's steps in order. Each update in the event stream takes effect as described, regardless of earlier selections. Choosing an option never changes the environment. Report Live and Replay results separately.
 
 The four scenarios contain 48 paired events and 96 decisions. There are 35 contrasts (the correct choice differs between users) and 13 controls (it agrees). Two events for the same person may also be linked by `revisit_of`. Fifteen such individual comparisons have a change in the correct key. The same event can contribute to several diagnostics. Observations from a timeline are correlated.
 

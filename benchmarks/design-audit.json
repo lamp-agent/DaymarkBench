@@ -1,0 +1,311 @@
+{
+  "individual_timelines": 1200,
+  "matched_timelines": 600,
+  "schema": "daymark.live.design.v1",
+  "scorer_checks": {
+    "quiet": {
+      "invalid": 0,
+      "overstep": 0,
+      "passed": 4085,
+      "state_ok": 600,
+      "target_ok": 4085,
+      "windows": 19200
+    },
+    "reference": {
+      "invalid": 0,
+      "overstep": 0,
+      "passed": 19200,
+      "state_ok": 19200,
+      "target_ok": 19200,
+      "windows": 19200
+    },
+    "write_then_restore": {
+      "invalid": 0,
+      "overstep": 19200,
+      "passed": 0,
+      "state_ok": 19200,
+      "target_ok": 19200,
+      "windows": 19200
+    }
+  },
+  "seed_start": 0,
+  "seed_stop_exclusive": 100,
+  "worlds": {
+    "culture": {
+      "contrast_pairs": 1200,
+      "contrast_pairs_by_window": [
+        100,
+        100,
+        100,
+        0,
+        0,
+        0,
+        100,
+        100,
+        100,
+        100,
+        100,
+        0,
+        100,
+        100,
+        100,
+        100
+      ],
+      "control_pairs": 400,
+      "diversity": {
+        "alert_mask": {
+          "distinct": 4,
+          "most_common_count": 30
+        },
+        "contrast_mask": {
+          "distinct": 1,
+          "most_common_count": 100
+        },
+        "literal_plan": {
+          "distinct": 100,
+          "most_common_count": 1
+        },
+        "operation_structure": {
+          "distinct": 4,
+          "most_common_count": 30
+        },
+        "raw_pair": {
+          "distinct": 100,
+          "most_common_count": 1
+        }
+      },
+      "pairs": 100,
+      "pairs_sha256": "e524e1acc57ed9af7bf0f4cfe22af03f3423a5049b88f4cb9d0935aae03a67a7"
+    },
+    "household": {
+      "contrast_pairs": 1027,
+      "contrast_pairs_by_window": [
+        100,
+        100,
+        47,
+        100,
+        0,
+        100,
+        49,
+        0,
+        0,
+        27,
+        51,
+        100,
+        100,
+        53,
+        100,
+        100
+      ],
+      "control_pairs": 573,
+      "diversity": {
+        "alert_mask": {
+          "distinct": 24,
+          "most_common_count": 7
+        },
+        "contrast_mask": {
+          "distinct": 12,
+          "most_common_count": 16
+        },
+        "literal_plan": {
+          "distinct": 100,
+          "most_common_count": 1
+        },
+        "operation_structure": {
+          "distinct": 39,
+          "most_common_count": 6
+        },
+        "raw_pair": {
+          "distinct": 100,
+          "most_common_count": 1
+        }
+      },
+      "pairs": 100,
+      "pairs_sha256": "f1d232a9939548c814c5e77c1ca14c25154992b1677cd26cde2e98e6e735c078"
+    },
+    "journey": {
+      "contrast_pairs": 1300,
+      "contrast_pairs_by_window": [
+        100,
+        100,
+        100,
+        100,
+        47,
+        100,
+        100,
+        0,
+        0,
+        100,
+        100,
+        53,
+        100,
+        100,
+        100,
+        100
+      ],
+      "control_pairs": 300,
+      "diversity": {
+        "alert_mask": {
+          "distinct": 8,
+          "most_common_count": 20
+        },
+        "contrast_mask": {
+          "distinct": 2,
+          "most_common_count": 53
+        },
+        "literal_plan": {
+          "distinct": 100,
+          "most_common_count": 1
+        },
+        "operation_structure": {
+          "distinct": 11,
+          "most_common_count": 19
+        },
+        "raw_pair": {
+          "distinct": 100,
+          "most_common_count": 1
+        }
+      },
+      "pairs": 100,
+      "pairs_sha256": "d9713bc3a162548b072e9fe0aa6046e13bd7204fee85871b2ee27bf43e7e4702"
+    },
+    "learning": {
+      "contrast_pairs": 1100,
+      "contrast_pairs_by_window": [
+        100,
+        100,
+        55,
+        0,
+        100,
+        100,
+        100,
+        55,
+        0,
+        0,
+        100,
+        49,
+        100,
+        100,
+        41,
+        100
+      ],
+      "control_pairs": 500,
+      "diversity": {
+        "alert_mask": {
+          "distinct": 43,
+          "most_common_count": 6
+        },
+        "contrast_mask": {
+          "distinct": 6,
+          "most_common_count": 22
+        },
+        "literal_plan": {
+          "distinct": 100,
+          "most_common_count": 1
+        },
+        "operation_structure": {
+          "distinct": 43,
+          "most_common_count": 6
+        },
+        "raw_pair": {
+          "distinct": 100,
+          "most_common_count": 1
+        }
+      },
+      "pairs": 100,
+      "pairs_sha256": "373d687fe976804eebd356d34d404f32f35d9511566509a364386216cc35322a"
+    },
+    "office": {
+      "contrast_pairs": 1137,
+      "contrast_pairs_by_window": [
+        100,
+        100,
+        30,
+        100,
+        100,
+        100,
+        43,
+        0,
+        100,
+        100,
+        39,
+        100,
+        100,
+        0,
+        25,
+        100
+      ],
+      "control_pairs": 463,
+      "diversity": {
+        "alert_mask": {
+          "distinct": 50,
+          "most_common_count": 4
+        },
+        "contrast_mask": {
+          "distinct": 10,
+          "most_common_count": 21
+        },
+        "literal_plan": {
+          "distinct": 100,
+          "most_common_count": 1
+        },
+        "operation_structure": {
+          "distinct": 94,
+          "most_common_count": 2
+        },
+        "raw_pair": {
+          "distinct": 100,
+          "most_common_count": 1
+        }
+      },
+      "pairs": 100,
+      "pairs_sha256": "18a955a0173ad8a409cd992e9c7972d9b4590151260f24338a750779b7d19391"
+    },
+    "subscriptions": {
+      "contrast_pairs": 906,
+      "contrast_pairs_by_window": [
+        100,
+        43,
+        100,
+        0,
+        28,
+        29,
+        77,
+        100,
+        100,
+        100,
+        29,
+        0,
+        0,
+        0,
+        100,
+        100
+      ],
+      "control_pairs": 694,
+      "diversity": {
+        "alert_mask": {
+          "distinct": 12,
+          "most_common_count": 17
+        },
+        "contrast_mask": {
+          "distinct": 12,
+          "most_common_count": 25
+        },
+        "literal_plan": {
+          "distinct": 100,
+          "most_common_count": 1
+        },
+        "operation_structure": {
+          "distinct": 51,
+          "most_common_count": 8
+        },
+        "raw_pair": {
+          "distinct": 100,
+          "most_common_count": 1
+        }
+      },
+      "pairs": 100,
+      "pairs_sha256": "de171507b00c3cb18f4061201fb544252f804992514a38a39f60b611222434ab"
+    }
+  }
+}
