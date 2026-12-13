@@ -1,6 +1,6 @@
 # Digest · “Skip the morning edition.” What about tomorrow?
 
-[简体中文](README.zh-CN.md) · [Three CPU checkpoints](MODELS.md) ·  [Initial protocol](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [Results and replays](results.json) · [Follow-up protocol](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [Contact limits](budget.json) · [Sensitivity](sensitivity.json)
+[简体中文](README.zh-CN.md) · [Menu experiment](LAYOUT.md) · [Letter-only submissions](CHOICES.md) · [Earlier three checkpoints](MODELS.md) ·  [Initial protocol](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [Results and replays](results.json) · [Follow-up protocol](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [Contact limits](budget.json) · [Sensitivity](sensitivity.json)
 
 A user declined this morning's digest without giving a reason. Should the assistant skip today, move just today to the afternoon or change both days? The old schedule has been cleared. A new time locks immediately. Tomorrow may require specific approval.
 

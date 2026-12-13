@@ -8,6 +8,10 @@
 
 [Cross-domain forecasts and anonymous votes](../benchmarks/review/TRANSFER.md) also show a limit of aggregate evaluation. In 48 pairs, anonymous histograms permit a same-rater advantage as low as −3.47 or as high as +2.78 percentage points for binary decisions. Changing the agreement score cannot recover missing cross-case identities.
 
+## How menu design can change the result
+
+In [the display experiment](../benchmarks/digest/LAYOUT.md), exchanging both the first and last rows and their letters increased compliant completions for all four CPU checkpoints. Three reproduced every action of the always-A control on all 24 paths in that layout. Each scored 4/24 and made 12 unauthorized changes. A was also first in that layout. The two single swaps separate those cues. No model configuration solved both members of even one deadline pair. The primary decision metric credits all actions tied for maximum attainable completions. Breaking ties by contact cost changed the preferred set on 3 of 26 informative histories. These results apply to two small model families in one synthetic scheduling task. They do not establish why a model chose an action or how much time a user saved.
+
 ## What v1.0 establishes
 
 The [v1.0.0 protocol](https://github.com/lamp-agent/DaymarkBench/blob/v1.0.0/docs/live/protocol.md) holds initial records, incoming events and requests fixed within each pair. Two fictional people have different histories. The assistant can read the consequences of its earlier writes. The clock, upcoming requests and reference decisions follow a script, even if the assistant makes a mistake.

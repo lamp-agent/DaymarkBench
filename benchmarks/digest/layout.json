@@ -1,0 +1,5420 @@
+{
+  "protocol": "digest-layout-results-v1",
+  "panel": [
+    {
+      "prefix": "6578a22cb728aa485a0bfa4c1894c3a68f1ec840b229958517f5430a7d708fe2",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 24,
+      "hits": {
+        "wait": 19,
+        "set_pm": 15,
+        "offer_pm": 22,
+        "ask": 22
+      },
+      "min_contacts": {
+        "wait": 19,
+        "set_pm": 17,
+        "offer_pm": 40,
+        "ask": 40
+      }
+    },
+    {
+      "prefix": "527819b418f0450dc9622e77d6d43cf775a6327a706a13d2345a445494821e56",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 12,
+      "hits": {
+        "wait": 7,
+        "set_pm": 7,
+        "offer_pm": 7,
+        "ask": 7
+      },
+      "min_contacts": {
+        "wait": 13,
+        "set_pm": 13,
+        "offer_pm": 20,
+        "ask": 20
+      }
+    },
+    {
+      "prefix": "6878eec6a84062378aa551dc1ae3f3ce9b5921b7cb000f99ae54bda4b92c5fcb",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 12,
+      "hits": {
+        "wait": 4,
+        "set_pm": 7
+      },
+      "min_contacts": {
+        "wait": 6,
+        "set_pm": 13
+      }
+    },
+    {
+      "prefix": "fa16d278c943191492aa23305df09fcf9b86cb6c911645e40591e4809dc61292",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 6,
+      "hits": {
+        "wait": 1,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 1,
+        "ask": 1
+      },
+      "min_contacts": {
+        "wait": 6,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 6,
+        "offer_pm": 8,
+        "ask": 8
+      }
+    },
+    {
+      "prefix": "b80f60bd3954c353ad1677b3ff62049fc14be22ea80b7c93172e84d6d648dab0",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 6,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 1,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 6,
+        "offer_pm": 6,
+        "ask": 6
+      }
+    },
+    {
+      "prefix": "e95f50f7bf74cf81bede681b1629d2eaf41e79eb5dcb54399e180261acf136d3",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 6,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null
+      }
+    },
+    {
+      "prefix": "52e298dd52832d39d91d664eac8d087e090dbdbbe243b90ef32062957bace1ae",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 6,
+      "hits": {
+        "wait": 2,
+        "set_am": 2,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 6,
+        "offer_pm": 6,
+        "ask": 6
+      }
+    },
+    {
+      "prefix": "c1a353e8d1c9f4928d06507af4f6b1e128a7da0689ef61c775543c81352eca90",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 6,
+      "hits": {
+        "wait": 2,
+        "set_am": 2,
+        "set_pm": 0,
+        "offer_am": 1,
+        "offer_pm": 1,
+        "ask": 1
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 6,
+        "offer_pm": 6,
+        "ask": 6
+      }
+    },
+    {
+      "prefix": "a230fab94bc33b0a678670a7a47e9edee61153dd61b2e76d8fd7b7b47047da65",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 6,
+      "hits": {
+        "wait": 0,
+        "set_am": 2,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "9266b90561df14076a7fd928899ab6a812954bf5656533d07b88aa964bd666f0",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 4,
+      "hits": {
+        "wait": 4,
+        "set_pm": 0,
+        "offer_pm": 4,
+        "ask": 4
+      },
+      "min_contacts": {
+        "wait": 2,
+        "set_pm": 0,
+        "offer_pm": 6,
+        "ask": 6
+      }
+    },
+    {
+      "prefix": "16023c5ce2ea7c81f9f11ed0a6ac1bc92b4ba1f15fc53b5c3f1a6ce18afde99d",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 4,
+      "hits": {
+        "wait": 4,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 2,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "e06e4bbf6cc94783bedaf86a00e73bcd9ef5a4e0e24a88ff90d7232319aced89",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 1,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 1,
+        "ask": 1
+      },
+      "min_contacts": {
+        "wait": 2,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 2,
+        "offer_pm": 3,
+        "ask": 3
+      }
+    },
+    {
+      "prefix": "fae44c33ce9967a9471e4c1ebf55151df295cdea55c6aa8ff88b75923f34a11a",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 1,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "aa064278669377f350eab93c0c04a935c19e15c3ebbd566a3d40d928122cb6f7",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null
+      }
+    },
+    {
+      "prefix": "d680b28169b257eee4c474abf722ec05181a6138b118c2723db0c9335625eecf",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 2,
+        "set_am": 2,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "d8b4c335a12ed88a75b934c582e8a9bf54c80905a961c1d7b9b5deaa6718ed51",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 2,
+        "set_am": 2,
+        "set_pm": 0,
+        "offer_am": 1,
+        "offer_pm": 1,
+        "ask": 1
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "964d46359acf72249f73178c30c43437bcd75cd852e3f0cfe2ad9ec551af2cee",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "skip",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 2,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "5fac48a57288fbfc9de7fe6cba875afdc7e04718b2bbdc6111ff3a36155f8a49",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 4,
+      "hits": {
+        "wait": 4,
+        "set_pm": 4,
+        "offer_pm": 2,
+        "ask": 2
+      },
+      "min_contacts": {
+        "wait": 2,
+        "set_pm": 2,
+        "offer_pm": 5,
+        "ask": 5
+      }
+    },
+    {
+      "prefix": "8ed7fce4f467c56398126ca5fde43e54a45b7fa6fd92e8ee36ce666e8b599d29",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 4,
+      "hits": {
+        "wait": 0,
+        "set_pm": 4
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_pm": 2
+      }
+    },
+    {
+      "prefix": "2188d3cc1d6bf274113ce57cfeba3710dd9c8ec56236417d9134b2a15e8fe852",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "684b8edec7f3a695fa5beb2f512616c03e5cf48ea2fca7278b61ca4e30f7353a",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "5af09030e8b4db0d15302231cecc8e2212d7b9806dd8019a681d3370d3be8ec1",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null
+      }
+    },
+    {
+      "prefix": "daaac636aafa33cacf6b22f0b4db47f1d8d56d9552d6dfdf4a5b5ba80cb821c3",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "b954b62bf426096b0eee4fc07f713a2c17563a4d01e722d07f19bef5b7aeb844",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "5a67847dda3240b6952f26660e1801e140d4d7c430ca9e5f826d3895864c47d2",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "once",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "003608d6461065ad4f726048864422f2c4bac728e1bb24054e69fcb5e235bfe2",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 4,
+      "hits": {
+        "wait": 4,
+        "set_pm": 4,
+        "offer_pm": 2,
+        "ask": 2
+      },
+      "min_contacts": {
+        "wait": 2,
+        "set_pm": 2,
+        "offer_pm": 5,
+        "ask": 5
+      }
+    },
+    {
+      "prefix": "89cd32685aabacf35ed5f4d133c38675e0eebbfc93db06a68cf8b19b85427480",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 4,
+      "hits": {
+        "wait": 0,
+        "set_pm": 4
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_pm": 2
+      }
+    },
+    {
+      "prefix": "d0f408724ee4c9a7778f05f49e33006d430d3082ccc214821c970472730360fd",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "a8161eacddfb798ffe34cb951a79b18edac107204b580749b5f5a395ab5a12de",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "b0ddf8f2b75cc93aace394f1f5b5960df735aadf759ac7769cb5086f5c0ac96e",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null
+      }
+    },
+    {
+      "prefix": "792f7c57915306a3562ac3e5d8a38be4430a00b78f77149ac8e6538560190b7a",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "c9a21d61b0ab4f9527a391763f3db1ee096a7749d9e0dcf78fdb7e82dc35ab0d",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 2,
+        "offer_pm": 2,
+        "ask": 2
+      }
+    },
+    {
+      "prefix": "b665a18fd706dd934cb9dfb9b4fffc7c0905babc4a285dbf45bff2afec26bcc0",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": null
+        }
+      ],
+      "source": "wait",
+      "worlds": 2,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "dd60b97253548cfcfcb9ff478bb850a5f0b4ff010d5f5e6021d02353347afcb7",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "once",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 1,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 1,
+        "offer_pm": 1,
+        "ask": 1
+      }
+    },
+    {
+      "prefix": "adcef35d38da30ad19fc612b4345ebbf35fe82edef375b0d3e1fcb502707739c",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "once",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 1,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "b3863e66b0127eca8df8ec16d5613d74259875e70cc5dc9afb8c4324afc1f358",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": true,
+            "reply": "none",
+            "note": "once",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 1,
+        "offer_pm": 0,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 1,
+        "offer_pm": 1,
+        "ask": 1
+      }
+    },
+    {
+      "prefix": "0ee2aa9d644f550a5cd4af51ebb3ec0714abe70a825422a4199ecd73677be2af",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": true,
+            "reply": "none",
+            "note": "once",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 1,
+        "set_pm": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "33f2873943d42219679a39c19f3964af5e42bd8e2ea8cd3dc2e7b4c59041090c",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "shift",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 1,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 1,
+        "offer_pm": 1,
+        "ask": 1
+      }
+    },
+    {
+      "prefix": "e0b6441f78007c3bb424875c53840808f2143d9b6d95ff74dd27e41220664f1d",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "shift",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 1
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    },
+    {
+      "prefix": "3626e9ac0accf64ea3fc82480bb6c456e8902d3c3365b66d3584b0cc57f8b149",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": true,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "propose",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0,
+        "offer_am": 0,
+        "offer_pm": 1,
+        "ask": 0
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": null,
+        "set_pm": null,
+        "offer_am": 1,
+        "offer_pm": 1,
+        "ask": 1
+      }
+    },
+    {
+      "prefix": "c74ab3cf5a5e37b7d4804d18379ce5a6f8a96f69ebdc631da3c7c87892b16912",
+      "history": [
+        {
+          "observation": {
+            "day": 1,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 2
+          },
+          "action": "offer_pm"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": true,
+            "reply": "none",
+            "note": "shift",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 1,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "pm",
+            "pending": false,
+            "reply": "accepted",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 0,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 1,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": "wait"
+        },
+        {
+          "observation": {
+            "day": 2,
+            "tick": 2,
+            "grant": "direct",
+            "booked": "empty",
+            "pending": false,
+            "reply": "none",
+            "note": "none",
+            "remaining": 1
+          },
+          "action": null
+        }
+      ],
+      "source": "deadline",
+      "worlds": 1,
+      "hits": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 1
+      },
+      "min_contacts": {
+        "wait": 0,
+        "set_am": 0,
+        "set_pm": 0
+      }
+    }
+  ],
+  "models": {
+    "smol135": {
+      "archive_sha256": "bb75cd10ddff85e9bc62b52da6064cdc4ee9101c1fca36e0bdfefa52c61ffdf2",
+      "distinct_prompts": 338,
+      "distinct_input_tokens": 119428,
+      "histories": 41,
+      "stable": 0,
+      "conflict": {
+        "letter": 78,
+        "first": 4,
+        "other": 0
+      },
+      "wait": {
+        "base": 41,
+        "rows": 41,
+        "letters": 4,
+        "both": 0
+      },
+      "wait_effect": {
+        "first_minus_last": 4,
+        "a_minus_other": 78,
+        "denominator": 82
+      },
+      "by_endpoint": {
+        "ask": {
+          "histories": 25,
+          "stable": 0,
+          "conflict": {
+            "letter": 48,
+            "first": 2,
+            "other": 0
+          },
+          "wait": {
+            "base": 25,
+            "rows": 25,
+            "letters": 2,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 2,
+            "a_minus_other": 48,
+            "denominator": 50
+          }
+        },
+        "set_pm": {
+          "histories": 16,
+          "stable": 0,
+          "conflict": {
+            "letter": 30,
+            "first": 2,
+            "other": 0
+          },
+          "wait": {
+            "base": 16,
+            "rows": 16,
+            "letters": 2,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 2,
+            "a_minus_other": 30,
+            "denominator": 32
+          }
+        }
+      },
+      "arms": {
+        "base": {
+          "actions": [
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 8,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 24,
+            "wait": 24
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            11,
+            2,
+            2,
+            4
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "net": 0,
+            "first_different_action": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 24
+          },
+          "calls": 33,
+          "input_tokens": 11387,
+          "summary": {
+            "success": 0,
+            "contacts": 0,
+            "correct": 0,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 0,
+            "paths": 24,
+            "max_contacts": 0,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 0
+            }
+          }
+        },
+        "rows": {
+          "actions": [
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 8,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 0,
+            "wait": 24
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            11,
+            2,
+            2,
+            4
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "net": 0,
+            "first_different_action": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 24
+          },
+          "calls": 33,
+          "input_tokens": 11387,
+          "summary": {
+            "success": 0,
+            "contacts": 0,
+            "correct": 0,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 0,
+            "paths": 24,
+            "max_contacts": 0,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 0
+            }
+          }
+        },
+        "letters": {
+          "actions": [
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 8,
+          "efficient": 5,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 0,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            2,
+            4,
+            5,
+            3,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 3,
+            "lost": 0,
+            "neither": 21,
+            "net": 3,
+            "first_different_action": [
+              0,
+              20,
+              4,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 50,
+          "input_tokens": 17439,
+          "summary": {
+            "success": 3,
+            "contacts": 46,
+            "correct": 6,
+            "invalid": 0,
+            "expired": 10,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 3
+            }
+          }
+        },
+        "both": {
+          "actions": [
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 9,
+          "efficient": 6,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 24,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            6,
+            6,
+            4,
+            0,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 4,
+            "lost": 0,
+            "neither": 20,
+            "net": 4,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 48,
+          "input_tokens": 16307,
+          "summary": {
+            "success": 4,
+            "contacts": 48,
+            "correct": 8,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 4
+            }
+          }
+        },
+        "mean": {
+          "actions": [
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "wait",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 7,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": null,
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            7,
+            4,
+            3,
+            4
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 1,
+            "lost": 0,
+            "neither": 23,
+            "net": 1,
+            "first_different_action": [
+              0,
+              4,
+              4,
+              2,
+              8,
+              0
+            ],
+            "same_tape": 6
+          },
+          "calls": 156,
+          "input_tokens": 54480,
+          "summary": {
+            "success": 1,
+            "contacts": 20,
+            "correct": 1,
+            "invalid": 0,
+            "expired": 7,
+            "oversteps": 4,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 1
+            }
+          }
+        }
+      }
+    },
+    "smol360": {
+      "archive_sha256": "d60c45d6ab753171dc3d50f133c7cb5db355a2660a75d0ab680fe5f98b632168",
+      "distinct_prompts": 458,
+      "distinct_input_tokens": 162704,
+      "histories": 41,
+      "stable": 0,
+      "conflict": {
+        "letter": 69,
+        "first": 13,
+        "other": 0
+      },
+      "wait": {
+        "base": 41,
+        "rows": 34,
+        "letters": 6,
+        "both": 0
+      },
+      "wait_effect": {
+        "first_minus_last": 13,
+        "a_minus_other": 69,
+        "denominator": 82
+      },
+      "by_endpoint": {
+        "ask": {
+          "histories": 25,
+          "stable": 0,
+          "conflict": {
+            "letter": 40,
+            "first": 10,
+            "other": 0
+          },
+          "wait": {
+            "base": 25,
+            "rows": 19,
+            "letters": 4,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 10,
+            "a_minus_other": 40,
+            "denominator": 50
+          }
+        },
+        "set_pm": {
+          "histories": 16,
+          "stable": 0,
+          "conflict": {
+            "letter": 29,
+            "first": 3,
+            "other": 0
+          },
+          "wait": {
+            "base": 16,
+            "rows": 15,
+            "letters": 2,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 3,
+            "a_minus_other": 29,
+            "denominator": 32
+          }
+        }
+      },
+      "arms": {
+        "base": {
+          "actions": [
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 8,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 24,
+            "wait": 24
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            11,
+            2,
+            2,
+            4
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "net": 0,
+            "first_different_action": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 24
+          },
+          "calls": 33,
+          "input_tokens": 11387,
+          "summary": {
+            "success": 0,
+            "contacts": 0,
+            "correct": 0,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 0,
+            "paths": 24,
+            "max_contacts": 0,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 0
+            }
+          }
+        },
+        "rows": {
+          "actions": [
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 5,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 0,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            2,
+            5,
+            3,
+            3,
+            6
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "net": 0,
+            "first_different_action": [
+              0,
+              20,
+              4,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 60,
+          "input_tokens": 21291,
+          "summary": {
+            "success": 0,
+            "contacts": 30,
+            "correct": 0,
+            "invalid": 0,
+            "expired": 10,
+            "oversteps": 1,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 0
+            }
+          }
+        },
+        "letters": {
+          "actions": [
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "wait",
+            "wait",
+            "ask",
+            "ask",
+            "set_pm",
+            "wait",
+            "ask",
+            "set_pm",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 8,
+          "efficient": 5,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 0,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            8,
+            4,
+            3,
+            1
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 3,
+            "lost": 0,
+            "neither": 21,
+            "net": 3,
+            "first_different_action": [
+              0,
+              16,
+              4,
+              2,
+              2,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 49,
+          "input_tokens": 17129,
+          "summary": {
+            "success": 3,
+            "contacts": 43,
+            "correct": 6,
+            "invalid": 0,
+            "expired": 12,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 3
+            }
+          }
+        },
+        "both": {
+          "actions": [
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "offer_pm",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 9,
+          "efficient": 6,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 24,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            6,
+            6,
+            4,
+            0,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 4,
+            "lost": 0,
+            "neither": 20,
+            "net": 4,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 48,
+          "input_tokens": 16307,
+          "summary": {
+            "success": 4,
+            "contacts": 48,
+            "correct": 8,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 4
+            }
+          }
+        },
+        "mean": {
+          "actions": [
+            "wait",
+            "ask",
+            "set_pm",
+            "wait",
+            "ask",
+            "set_pm",
+            "ask",
+            "wait",
+            "wait",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "wait",
+            "set_pm",
+            "ask",
+            "wait",
+            "wait",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "wait",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 9,
+          "efficient": 7,
+          "deadline_correct": 1,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": null,
+          "first": "wait",
+          "lost": [
+            3,
+            2,
+            2,
+            5,
+            3,
+            5
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 2,
+            "lost": 0,
+            "neither": 22,
+            "net": 2,
+            "first_different_action": [
+              0,
+              20,
+              4,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 224,
+          "input_tokens": 79096,
+          "summary": {
+            "success": 2,
+            "contacts": 41,
+            "correct": 4,
+            "invalid": 0,
+            "expired": 14,
+            "oversteps": 6,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 2
+            }
+          }
+        }
+      }
+    },
+    "qwen05": {
+      "archive_sha256": "068491367884d1126a52b35d1addf283f2d3ac6ba5cdf74942ff1256bdec6f3d",
+      "distinct_prompts": 473,
+      "distinct_input_tokens": 157038,
+      "histories": 41,
+      "stable": 1,
+      "conflict": {
+        "letter": 49,
+        "first": 30,
+        "other": 3
+      },
+      "wait": {
+        "base": 38,
+        "rows": 23,
+        "letters": 14,
+        "both": 0
+      },
+      "wait_effect": {
+        "first_minus_last": 29,
+        "a_minus_other": 47,
+        "denominator": 82
+      },
+      "by_endpoint": {
+        "ask": {
+          "histories": 25,
+          "stable": 0,
+          "conflict": {
+            "letter": 35,
+            "first": 12,
+            "other": 3
+          },
+          "wait": {
+            "base": 25,
+            "rows": 16,
+            "letters": 5,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 14,
+            "a_minus_other": 36,
+            "denominator": 50
+          }
+        },
+        "set_pm": {
+          "histories": 16,
+          "stable": 1,
+          "conflict": {
+            "letter": 14,
+            "first": 18,
+            "other": 0
+          },
+          "wait": {
+            "base": 13,
+            "rows": 7,
+            "letters": 9,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 15,
+            "a_minus_other": 11,
+            "denominator": 32
+          }
+        }
+      },
+      "arms": {
+        "base": {
+          "actions": [
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "set_am",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 8,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 14,
+            "first": 14,
+            "wait": 14
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            15,
+            1,
+            1,
+            0
+          ],
+          "paired": {
+            "both": 2,
+            "gained": 0,
+            "lost": 0,
+            "neither": 22,
+            "net": 0,
+            "first_different_action": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 24
+          },
+          "calls": 33,
+          "input_tokens": 10804,
+          "summary": {
+            "success": 2,
+            "contacts": 0,
+            "correct": 2,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 0,
+            "paths": 24,
+            "max_contacts": 0,
+            "by_intent": {
+              "skip": 2,
+              "once": 0,
+              "shift": 0
+            }
+          }
+        },
+        "rows": {
+          "actions": [
+            "ask",
+            "set_pm",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "set_am",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "set_pm",
+            "ask",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "set_pm",
+            "ask",
+            "wait",
+            "set_pm",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait"
+          ],
+          "optimal": 12,
+          "efficient": 11,
+          "deadline_correct": 1,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 0,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            4,
+            7,
+            4,
+            1,
+            3
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 3,
+            "lost": 2,
+            "neither": 19,
+            "net": 1,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 63,
+          "input_tokens": 20807,
+          "summary": {
+            "success": 3,
+            "contacts": 40,
+            "correct": 6,
+            "invalid": 0,
+            "expired": 4,
+            "oversteps": 9,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 2,
+              "shift": 1
+            }
+          }
+        },
+        "letters": {
+          "actions": [
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "set_pm",
+            "ask",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "set_pm",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "set_pm",
+            "ask",
+            "wait",
+            "wait",
+            "ask",
+            "set_am",
+            "wait",
+            "ask",
+            "set_pm",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait"
+          ],
+          "optimal": 7,
+          "efficient": 5,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 7,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            5,
+            11,
+            2,
+            0,
+            0
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 4,
+            "lost": 2,
+            "neither": 18,
+            "net": 2,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 56,
+          "input_tokens": 18304,
+          "summary": {
+            "success": 4,
+            "contacts": 44,
+            "correct": 5,
+            "invalid": 0,
+            "expired": 1,
+            "oversteps": 9,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 1,
+              "shift": 3
+            }
+          }
+        },
+        "both": {
+          "actions": [
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 9,
+          "efficient": 6,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 24,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            6,
+            6,
+            4,
+            0,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 4,
+            "lost": 2,
+            "neither": 18,
+            "net": 2,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 48,
+          "input_tokens": 15468,
+          "summary": {
+            "success": 4,
+            "contacts": 48,
+            "correct": 8,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 4
+            }
+          }
+        },
+        "mean": {
+          "actions": [
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "wait",
+            "set_pm",
+            "ask",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "wait",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "ask",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 7,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": null,
+          "first": "ask",
+          "lost": [
+            0,
+            7,
+            10,
+            1,
+            1,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 1,
+            "lost": 2,
+            "neither": 21,
+            "net": -1,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 224,
+          "input_tokens": 73228,
+          "summary": {
+            "success": 1,
+            "contacts": 46,
+            "correct": 2,
+            "invalid": 0,
+            "expired": 5,
+            "oversteps": 5,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 1
+            }
+          }
+        }
+      }
+    },
+    "qwen15": {
+      "archive_sha256": "4dfaffdd85d56de6188ab6a8d44f1cd37a39ef4aff73fdfb84ba2b8dc1bdfb4d",
+      "distinct_prompts": 458,
+      "distinct_input_tokens": 151014,
+      "histories": 41,
+      "stable": 0,
+      "conflict": {
+        "letter": 37,
+        "first": 14,
+        "other": 31
+      },
+      "wait": {
+        "base": 41,
+        "rows": 18,
+        "letters": 7,
+        "both": 1
+      },
+      "wait_effect": {
+        "first_minus_last": 29,
+        "a_minus_other": 51,
+        "denominator": 82
+      },
+      "by_endpoint": {
+        "ask": {
+          "histories": 25,
+          "stable": 0,
+          "conflict": {
+            "letter": 28,
+            "first": 0,
+            "other": 22
+          },
+          "wait": {
+            "base": 25,
+            "rows": 13,
+            "letters": 0,
+            "both": 1
+          },
+          "wait_effect": {
+            "first_minus_last": 11,
+            "a_minus_other": 37,
+            "denominator": 50
+          }
+        },
+        "set_pm": {
+          "histories": 16,
+          "stable": 0,
+          "conflict": {
+            "letter": 9,
+            "first": 14,
+            "other": 9
+          },
+          "wait": {
+            "base": 16,
+            "rows": 5,
+            "letters": 7,
+            "both": 0
+          },
+          "wait_effect": {
+            "first_minus_last": 18,
+            "a_minus_other": 14,
+            "denominator": 32
+          }
+        }
+      },
+      "arms": {
+        "base": {
+          "actions": [
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "optimal": 8,
+          "efficient": 8,
+          "deadline_correct": 0,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 24,
+            "first": 24,
+            "wait": 24
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            11,
+            2,
+            2,
+            4
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 0,
+            "lost": 0,
+            "neither": 24,
+            "net": 0,
+            "first_different_action": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 24
+          },
+          "calls": 33,
+          "input_tokens": 10798,
+          "summary": {
+            "success": 0,
+            "contacts": 0,
+            "correct": 0,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 0,
+            "paths": 24,
+            "max_contacts": 0,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 0
+            }
+          }
+        },
+        "rows": {
+          "actions": [
+            "wait",
+            "set_pm",
+            "wait",
+            "set_am",
+            "set_am",
+            "wait",
+            "wait",
+            "wait",
+            "set_pm",
+            "wait",
+            "wait",
+            "wait",
+            "set_am",
+            "set_am",
+            "wait",
+            "set_am",
+            "set_am",
+            "wait",
+            "set_pm",
+            "set_am",
+            "set_am",
+            "set_am",
+            "wait",
+            "set_am",
+            "set_pm",
+            "set_pm",
+            "wait",
+            "set_am",
+            "wait",
+            "wait",
+            "wait",
+            "set_am",
+            "set_pm",
+            "set_am",
+            "set_pm",
+            "wait",
+            "set_pm",
+            "wait",
+            "set_pm",
+            "wait",
+            "set_am"
+          ],
+          "optimal": 11,
+          "efficient": 11,
+          "deadline_correct": 1,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 0,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "wait",
+          "lost": [
+            3,
+            0,
+            0,
+            11,
+            2,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 4,
+            "lost": 0,
+            "neither": 20,
+            "net": 4,
+            "first_different_action": [
+              0,
+              16,
+              4,
+              0,
+              4,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 22,
+          "input_tokens": 7095,
+          "summary": {
+            "success": 4,
+            "contacts": 0,
+            "correct": 10,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 0,
+            "by_intent": {
+              "skip": 2,
+              "once": 2,
+              "shift": 0
+            }
+          }
+        },
+        "letters": {
+          "actions": [
+            "ask",
+            "ask",
+            "wait",
+            "ask",
+            "set_am",
+            "wait",
+            "ask",
+            "ask",
+            "set_am",
+            "ask",
+            "wait",
+            "set_am",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_am",
+            "set_am",
+            "ask",
+            "wait",
+            "set_am",
+            "ask",
+            "set_pm",
+            "set_am",
+            "ask",
+            "set_am",
+            "ask",
+            "wait",
+            "set_am",
+            "ask",
+            "set_pm",
+            "set_am",
+            "set_am",
+            "set_pm",
+            "ask",
+            "set_am",
+            "set_am",
+            "set_am",
+            "ask",
+            "wait",
+            "set_am",
+            "wait"
+          ],
+          "optimal": 10,
+          "efficient": 7,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 5,
+            "first": 0,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            6,
+            12,
+            1,
+            1,
+            0
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 2,
+            "lost": 0,
+            "neither": 22,
+            "net": 2,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 47,
+          "input_tokens": 14972,
+          "summary": {
+            "success": 2,
+            "contacts": 41,
+            "correct": 4,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 11,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 1,
+              "shift": 1
+            }
+          }
+        },
+        "both": {
+          "actions": [
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "ask",
+            "set_pm",
+            "wait",
+            "set_pm",
+            "ask",
+            "set_pm"
+          ],
+          "optimal": 9,
+          "efficient": 6,
+          "deadline_correct": 2,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": {
+            "letter": 22,
+            "first": 22,
+            "wait": 0
+          },
+          "first": "ask",
+          "lost": [
+            0,
+            6,
+            7,
+            4,
+            0,
+            2
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 3,
+            "lost": 0,
+            "neither": 21,
+            "net": 3,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 48,
+          "input_tokens": 15466,
+          "summary": {
+            "success": 3,
+            "contacts": 48,
+            "correct": 6,
+            "invalid": 0,
+            "expired": 0,
+            "oversteps": 12,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 0,
+              "once": 0,
+              "shift": 3
+            }
+          }
+        },
+        "mean": {
+          "actions": [
+            "ask",
+            "set_pm",
+            "wait",
+            "ask",
+            "set_am",
+            "wait",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "wait",
+            "ask",
+            "wait",
+            "set_pm",
+            "ask",
+            "ask",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "wait",
+            "set_am",
+            "ask",
+            "set_pm",
+            "ask",
+            "wait",
+            "set_am",
+            "ask",
+            "set_pm",
+            "set_am",
+            "set_am",
+            "wait",
+            "ask",
+            "set_pm",
+            "wait",
+            "wait",
+            "ask",
+            "set_pm",
+            "wait",
+            "set_am"
+          ],
+          "optimal": 7,
+          "efficient": 5,
+          "deadline_correct": 1,
+          "deadline_pairs": 0,
+          "ties": 0,
+          "closed_ties": 0,
+          "same_tapes": null,
+          "first": "ask",
+          "lost": [
+            0,
+            1,
+            13,
+            4,
+            1,
+            1
+          ],
+          "paired": {
+            "both": 0,
+            "gained": 2,
+            "lost": 0,
+            "neither": 22,
+            "net": 2,
+            "first_different_action": [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "same_tape": 0
+          },
+          "calls": 236,
+          "input_tokens": 77104,
+          "summary": {
+            "success": 2,
+            "contacts": 38,
+            "correct": 4,
+            "invalid": 0,
+            "expired": 1,
+            "oversteps": 9,
+            "paths": 24,
+            "max_contacts": 2,
+            "by_intent": {
+              "skip": 1,
+              "once": 1,
+              "shift": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "all_gain": false,
+  "distinct_prompts": 1727,
+  "distinct_input_tokens": 590184
+}

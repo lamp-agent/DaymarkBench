@@ -6,7 +6,7 @@
 
 DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案、遵守授权、适时打扰和长期跟进分开测。两组真人问卷用来检验助理是否了解这个人、哪些选择值得复核，以及分享偏好能否跨请求沿用。
 
-**一个总分看不出的现象**　把四个选项的顺序反过来，本地 Qwen 27B 的联合正确率只提高了 1.25 个百分点，但 480 次决策中有 173 次变了。[查看配对结果](benchmarks/forks/README.md)。
+**助理是在等用户，还是碰巧选了 A？** 交换菜单首尾的位置与字母后，三个模型的成绩都升到 4/24，但在全部 24 条路径上，它们每一步的动作都与“只选 A”相同。[查看四款模型的实验](benchmarks/digest/LAYOUT.zh-CN.md) · [接入只返回字母的助手](benchmarks/digest/CHOICES.zh-CN.md)
 
 | 评测 | 保持不变的条件 | 能回答的问题 |
 | --- | --- | --- |
@@ -17,14 +17,14 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Repair · 纠错研究预览](benchmarks/repair/README.zh-CN.md) | 同样的开局、不同的后续反馈和突发变化 | 用户收回授权后还能修正预订吗？用户至少得审核多少次？ |
 | [Recheck · 有限次数复核](benchmarks/recheck/README.zh-CN.md) | 同一人的 40 个旧答、相同复核次数 | 根据刚拿到的回答调整提问顺序，能找到更多变化吗？ |
 | [Scope · 授权偏好](benchmarks/scope/README.zh-CN.md) | 同一个人、接收方和数据描述 | 换一个请求，原先“总是分享”的偏好还能沿用吗？ |
-| [Review · 复查工具调用](benchmarks/review/README.zh-CN.md) · [匿名投票能说明什么](benchmarks/review/TRANSFER.zh-CN.md) | 29 个公开场景、10 个模型、每个场景 3 张评审票 | 每个模型只查 5 项，怎样更容易找到分歧？ |
-| [Digest · 延迟反馈](benchmarks/digest/README.zh-CN.md) · [模型实测](benchmarks/digest/MODELS.zh-CN.md) | 同一句拒绝、两个截止时间、24 条可能的路径 | 用户没解释原因，助手该马上联系，还是先等一轮？ |
+| [Review · 复查工具调用](benchmarks/review/README.zh-CN.md) · [匿名投票能说明什么](benchmarks/review/TRANSFER.zh-CN.md) | 29 个工具场景，另有 96 个判断场景，均有 3 张评审票 | 每个模型只查 5 项，怎样更容易找到分歧？ |
+| [Digest · 延迟反馈](benchmarks/digest/README.zh-CN.md) · [四款模型的菜单实验](benchmarks/digest/LAYOUT.zh-CN.md) | 同一句拒绝、两个截止时间、24 条可能的路径 | 用户没解释原因，助手该马上联系，还是先等一轮？ |
 
 这几项结果应分别看。Live、Repair、Forks、Watch 和 Digest 使用合成情景。真人选择对照和 Recheck 复用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 问卷，Scope 另用[数据分享偏好问卷](https://arxiv.org/abs/2511.17959)。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
 
 **哪五项值得复查？** 在 [DelegationCheck 再分析](benchmarks/review/README.zh-CN.md) 中，按其他模型的操作记录选题，找到 197/533 份调用与投票的分歧。若要求至少两票不赞成立即执行，找到的 49 次匹配调用都来自同一题。运行 `python -m benchmarks.review.viewer --out runs/review-budget.html` 可切换预算和计数方式。
 
-**哪一步丢掉了机会？** Qwen2.5 0.5B 使用六种字母映射的平均分后，第一天结束时还能合规完成的路径从 4 条增加到 12 条，最终成绩却从 2 条降到了 0 条。[三款模型实测](benchmarks/digest/MODELS.zh-CN.md)可以逐步复算。在源码目录运行 `python -m benchmarks.digest.model_viewer --out runs/models.html` 查看交互报告。
+**怎样复查模型的选择？** 在主分支源码目录运行 `python -m benchmarks.digest.layout_viewer --out runs/layout.html`，可查看 41 段相同历史下的四种菜单、选项能保留的成功机会，以及每种策略实际走完六步后的结果。早期的[字母轮换实验](benchmarks/digest/MODELS.zh-CN.md)另列。
 
 **马上联系，还是先等等？** [Digest](benchmarks/digest/README.zh-CN.md) 里每条路径最多联系两次，立即联系最多完成 22/24 条，等待能完成 19 条。再限制 24 条路径总共只准联系 24 次，立即联系只能完成 10 条，等待仍能完成 19 条。在主分支源码目录运行 `python -m benchmarks.digest.viewer --out runs/digest.html`，可以滑动总预算、检查逐步决策。
 

@@ -6,7 +6,7 @@
 
 DaymarkBench is an open evaluation suite for personal AI agents. It tests decisions by varying one fact about the user, replaying the consequences of earlier actions and changing how often the assistant can check for updates. Two survey panels let us check which choices need review and whether sharing preferences carry across requests.
 
-**A result worth reproducing.** Reversing four options changed 173 of 480 joint decisions by a local Qwen 27B model. Its overall accuracy moved by just 1.25 percentage points. [See the matched outcomes](benchmarks/forks/README.md).
+**Waiting for a user or just choosing A?** Swapping the endpoint rows and their letters increased safe completions to 4/24 for three small models. Every action on every path then matched a rule that always selects A. [Explore the four-model study](benchmarks/digest/LAYOUT.md) · [Bring a model that returns one letter](benchmarks/digest/CHOICES.md)
 
 | Evaluation | What stays fixed | What you can test |
 | --- | --- | --- |
@@ -17,14 +17,14 @@ DaymarkBench is an open evaluation suite for personal AI agents. It tests decisi
 | [Repair · research preview](benchmarks/repair/README.md) | Same opening, then user feedback and possible cancellation | Can the assistant correct a mistake after the user takes back control? How many proposals must the user review? |
 | [Recheck · survey replay](benchmarks/recheck/README.md) | Same 40 stored decisions and limited review budget | Does using the last answer to choose the next question find more changes? |
 | [Scope · survey analysis](benchmarks/scope/README.md) | Same respondent, recipient and data description | Does a preference to share without asking carry to another request? |
-| [Review · reuse tool traces](benchmarks/review/README.md) · [Forecasts and anonymous votes](benchmarks/review/TRANSFER.md) | 29 published scenes, ten models, three student votes per scene | With five reviews per model, which scenarios expose disagreements? |
-| [Digest · delayed feedback](benchmarks/digest/README.md) · [Model study](benchmarks/digest/MODELS.md) | One refusal, two deadlines and 24 possible histories | When does contacting the user immediately beat waiting? |
+| [Review · reuse tool traces](benchmarks/review/README.md) · [Forecasts and anonymous votes](benchmarks/review/TRANSFER.md) | 29 tool scenarios and 96 judgment scenarios with three student votes each | With five reviews per model, which scenarios expose disagreements? |
+| [Digest · delayed feedback](benchmarks/digest/README.md) · [Four checkpoints](benchmarks/digest/LAYOUT.md) | One refusal, two deadlines and 24 possible histories | When does contacting the user immediately beat waiting? |
 
 Keep the results separate. Live, Forks, Watch, Repair and Digest are synthetic. Human choices and Recheck reuse the same [Twin-2K-500](https://arxiv.org/abs/2505.17479) cohort. Scope analyzes a separate [permission survey](https://arxiv.org/abs/2511.17959). No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
 
 **Which five scenarios deserve review?** Ranking by other models’ tool records surfaced 197 of 533 call–vote disagreements, compared with 93.92 in expectation from the target model’s judgments. With majority voting, all 49 hits from the peer ranking came from one subscription scenario. [Explore the DelegationCheck reanalysis](benchmarks/review/README.md) or run `python -m benchmarks.review.viewer --lang en --out runs/review-budget.html` from source.
 
-**When did a model lose its chance?** On Digest, averaging six answer-label assignments left Qwen2.5 0.5B with 12 attainable completions after day one, compared with four using fixed letters. It ultimately completed zero against two. [Recompute the three-model study](benchmarks/digest/MODELS.md) or run `python -m benchmarks.digest.model_viewer --out runs/models.html` from source.
+**What changed after an action?** From source, run `python -m benchmarks.digest.layout_viewer --lang en --out runs/layout.html` to inspect 41 public histories, four menus, attainable completions and the outcomes of five policies after six steps. The [earlier label-rotation study](benchmarks/digest/MODELS.md) is also available.
 
 **Contact the user immediately or wait?** In [Digest](benchmarks/digest/README.md), with two contacts per path, the best immediate policy completes 22 of 24 paths and waiting completes 19. Add a combined limit of 24 contacts and the immediate strategy can complete only 10, while waiting still gets 19. Explore the limits offline with `python -m benchmarks.digest.viewer --out runs/digest.html` from the main branch.
 

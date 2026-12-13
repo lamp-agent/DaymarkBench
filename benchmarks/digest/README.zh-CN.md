@@ -1,6 +1,6 @@
 # Digest · “今天早上的推送不要了。”然后呢？
 
-[English](README.md) · [三款模型实测](MODELS.zh-CN.md) · [首轮方案](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [完整结果](results.json) · [总预算方案](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [总预算结果](budget.json) · [补充分析](sensitivity.json)
+[English](README.md) · [四款模型菜单实验](LAYOUT.zh-CN.md) · [接入只返回字母的助手](CHOICES.zh-CN.md) · [早期三款模型实测](MODELS.zh-CN.md) · [首轮方案](https://github.com/lamp-agent/DaymarkBench/blob/8539cb2/benchmarks/digest/PLAN.md) · [完整结果](results.json) · [总预算方案](https://github.com/lamp-agent/DaymarkBench/blob/a181632/benchmarks/digest/BUDGET_PLAN.md) · [总预算结果](budget.json) · [补充分析](sensitivity.json)
 
 这句话可能意味着今天停发，也可能是今天改到下午，或者今明两天都改到下午。助手还有机会再问，但答案可能来得晚，明天也可能需要逐次审批。原来的安排已经清空，新的时间一旦确定就不能改。怎样才能既照顾两天的偏好，又少打扰用户？
 

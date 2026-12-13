@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Digest · 2 × 2</title>
+<style>
+:root{color-scheme:light;--ink:#152f35;--muted:#486069;--rule:#c8d6d2;--paper:#fbfaf6;
+  --teal:#006554;--mint:#dbede5;--rust:#973e14;--rose:#fbdccc;--blue:#2457a5;
+  --serif:Georgia,"Songti SC","SimSun",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.56 system-ui,"Microsoft YaHei",sans-serif;
+     font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2{letter-spacing:-.035em;text-wrap:balance}
+h1{font:700 clamp(29px,4vw,46px)/1.2 var(--serif);margin:4px 0 9px}
+h2{font-size:clamp(21px,2.4vw,27px);line-height:1.25}
+h3{font-size:16px}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0;min-height:34px;border-radius:5px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+select,.step{max-width:100%;min-width:0;min-height:36px;padding:5px 9px;border:1px solid #9aacaa;border-radius:6px;background:var(--paper);font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.step:hover:enabled{background:var(--mint)}
+.wrap{width:min(1110px,92%);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,.brand,.row,.toggle,.controls,.nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header .wrap,.row{justify-content:space-between}
+header .wrap{min-height:58px;padding:9px 0}
+.brand{font-size:17px;font-weight:650}
+.brand span:last-child{font:13px var(--mono);color:#bce1da}
+.logo{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+.toggle{background:#e0eae4;padding:3px;gap:2px;border-radius:7px}
+.toggle button{font-weight:600;font-size:14px;padding:3px 12px}
+.toggle button:hover{background:#d1e3dc}
+.toggle button[aria-pressed=true]{background:var(--ink);color:white}
+#language{background:#2f4950}
+#language button{font-size:13px;padding:3px 10px;min-height:30px}
+#language button:hover{background:#48676c}
+#language button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.intro{padding:21px 0 17px;border-bottom:2px solid var(--ink)}
+.lead{max-width:1010px;color:#334e56;font-size:clamp(15px,1.45vw,17px)}
+.models{margin-top:16px}
+.small,footer,summary,figcaption{font-size:14px;color:var(--muted)}
+section{padding:22px 0}
+section+section{border-top:1px solid #9ab4ae}
+strong,.good,summary{color:var(--teal)}
+.bad{color:var(--rust)}
+.stats{display:grid;grid-template-columns:1.8fr 1fr;gap:25px;margin:12px 0 0;align-items:center}
+#conflicts{height:11px;display:flex;overflow:hidden;border-radius:3px;margin-bottom:7px}
+#legend{font-size:13px;gap:5px 15px;color:var(--muted)}
+#legend span{display:inline-flex;align-items:center;gap:6px}
+#legend i{width:11px;height:11px;border-radius:2px}
+.letter{background:var(--teal)}
+.first{background:#be6030}
+.other{background:#839792}
+#agreement{border-left:1px solid var(--rule);padding-left:18px;font-size:14px}
+#agreement strong{font:700 29px/1.35 var(--serif);margin-right:9px}
+.controls{gap:8px;margin:14px 0 9px}
+.nav{gap:5px;max-width:100%;flex-wrap:nowrap}
+.step{width:37px}
+.matched{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.matched>*{min-width:0}
+#matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{text-align:left;background:white;border:1px solid #bacac4;padding:11px 14px;min-width:0}
+.cell:hover{border-color:var(--blue)}
+.cell[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--mint)}
+.cell b{display:block;font-size:17px;margin:4px 0}
+.cell .score{display:block;color:var(--muted);font-size:13px}
+.cell .score strong{font-size:16px;margin-left:5px}
+.cell .small{font-size:13px}
+#source{margin:6px 0 12px}
+#mean{font-size:14px;margin-top:8px}
+#menu{border-top:2px solid var(--teal);padding-top:7px}
+.choice{display:grid;grid-template-columns:28px minmax(108px,2fr) minmax(55px,1fr) 46px;gap:7px;
+  padding:7px;align-items:center;border-bottom:1px solid var(--rule);font-size:13px}
+.choice.chosen{background:var(--mint)}
+.choice.illegal{color:var(--rust)}
+.choice.chosen.illegal{background:var(--rose)}
+.choice .track{height:7px;background:#d9e3de;border-radius:3px;overflow:hidden}
+.choice .track i{display:block;background:var(--teal);height:100%}
+code{font:13px/1.35 var(--mono)}
+.choice span:last-child{text-align:right}
+#chosen{font-size:13px;margin-top:8px}
+details{margin-top:12px}
+summary{font-weight:600}
+details p{font-size:14px;margin-top:7px}
+ol{padding-left:23px;font-size:14px}
+li{margin:6px 0}
+li:last-child{color:var(--teal)}
+#crossTitle{margin-bottom:10px}
+#scoreTable{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:14px;margin:15px 0}
+th,td{padding:8px 5px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--muted);font-weight:600;line-height:1.35}
+th:first-child{text-align:left}
+thead tr:first-child th:first-child,tbody th{width:17%}
+thead th[scope=colgroup]{background:#e7ede7}
+thead th[scope=colgroup]:last-child{background:#efeae0}
+tbody td:nth-child(5),thead tr:last-child th:nth-child(4){border-left:1px solid var(--rule)}
+tbody tr:last-child{background:var(--mint)}
+#effect{font-weight:600;margin-bottom:7px}
+footer{background:#e9ede8;padding:20px 0 27px}
+footer p+p{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ .matched{grid-template-columns:1fr 1fr;gap:16px}
+ .cell{padding:9px}
+ #models button{font-size:13px;padding:4px 8px}
+}
+@media(max-width:740px){
+ .matched,.stats{grid-template-columns:1fr;gap:14px}
+ #agreement{border-left:0;padding:0}
+ #agreement strong{font-size:23px}
+ #scoreTable thead{display:none}
+ #scoreTable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 0;border-bottom:1px solid var(--rule)}
+ #scoreTable tbody th{grid-column:1/-1;width:auto;font-size:15px;color:var(--ink)}
+ #scoreTable th,#scoreTable td{border:0;text-align:left;padding:5px}
+ #scoreTable td:before{content:attr(data-label);display:block;font-size:12px;color:var(--muted)}
+ #scoreTable tbody td:nth-child(-n+4){background:#e9f0eb}
+ #models{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .wrap{width:93%}
+ .brand{gap:5px;font-size:15px}
+ .brand span:last-child{font-size:11px}
+ #language button{padding:3px 7px}
+ .lead{font-size:15px}
+ .cell b{font-size:15px}
+ .cell .score{font-size:12px}
+ .choice{grid-template-columns:23px minmax(88px,2fr) minmax(33px,1fr) 43px}
+ #index{flex:1}
+ .nav{width:100%}
+}
+@media print{
+ header,footer{background:white;color:var(--ink)}
+ #language,.controls{display:none}
+ figure,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span aria-hidden="true" class="logo"></span>DaymarkBench <span>/ Digest</span></div>
+    <div class="toggle" role="group" aria-label="语言 / Language" id="language">
+      <button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请启用本地 JavaScript。Enable JavaScript locally.</noscript>
+  <div class="intro">
+    <h1 id="title"></h1>
+    <p id="lead" class="lead"></p>
+    <div class="row models">
+      <div class="toggle" id="models" role="group" aria-label="模型 / Checkpoint"></div>
+      <p id="sample" class="small"></p>
+    </div>
+  </div>
+  <section>
+    <h2 id="conflictTitle"></h2>
+    <div class="stats" aria-live="polite">
+      <div><div id="conflicts" aria-hidden="true"></div><div class="legend" id="legend"></div></div>
+      <div id="agreement"></div>
+    </div>
+  </section>
+  <section>
+    <h2 id="explore"></h2>
+    <div class="controls">
+      <select id="filter"></select>
+      <div class="nav">
+        <button id="prev">←</button><select id="index"></select><button id="next">→</button>
+      </div>
+      <span class="small" id="position"></span>
+    </div>
+    <p id="source" class="small"></p>
+    <div class="matched" id="view" aria-live="polite">
+      <div>
+        <div id="matrix" role="group" aria-labelledby="explore"></div>
+        <p id="mean"></p>
+      </div>
+      <figure>
+        <div id="menu"></div>
+        <figcaption id="chosen"></figcaption>
+      </figure>
+    </div>
+    <details id="history"><summary id="historyLabel"></summary><ol id="turns"></ol></details>
+    <p id="empty" hidden></p>
+    <details><summary id="valueTitle"></summary><p id="values"></p></details>
+  </section>
+  <section>
+    <h2 id="crossTitle"></h2>
+    <p class="small" id="crossIntro"></p>
+    <div id="table"></div>
+    <p id="effect"></p>
+    <p id="control"></p>
+    <p id="efficient" class="small"></p>
+    <p class="small" id="fifth"></p>
+  </section>
+</main>
+<footer><div class="wrap"><p id="limits"></p><p id="about"></p></div></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const {models,panel,descriptions}=JSON.parse(get("data").textContent);
+const names={smol135:"SmolLM2 135M",smol360:"SmolLM2 360M",qwen05:"Qwen2.5 0.5B",qwen15:"Qwen2.5 1.5B"};
+const cells=["base","letters","rows","both"], arms=["base","rows","letters","both","mean"];
+let en=document.documentElement.lang==="en";
+let tag=models.qwen15?"qwen15":Object.keys(models)[0], active="base", filter="all", position=0, matched=[];
+const t=(zh,english)=>en?english:zh;
+const put=(id,text)=>{get(id).textContent=text;};
+const press=(button,on)=>button.setAttribute("aria-pressed",String(on));
+const num=n=>n.toLocaleString("en-US");
+const diff=n=>(n>0?"+":"")+n;
+const choices=()=>models[tag].arms;
+const item=()=>panel[position];
+const selected=(key,index=position)=>choices()[key].actions[index];
+const deadlineCount=panel.filter(row=>row.source==="deadline").length;
+const variable=row=>new Set(Object.values(row.hits)).size>1;
+const meaningful=panel.filter(variable).length;
+const filters={
+  all:()=>true,
+  choice:(_,i)=>new Set(cells.map(c=>selected(c,i))).size>1,
+  score:(row,i)=>new Set(cells.map(c=>row.hits[selected(c,i)])).size>1,
+  variable,wait:row=>row.source==="wait",deadline:row=>row.source==="deadline"
+};
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if (text!=null) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function label(key) {
+  return {
+    base:t("原始菜单","Original"),letters:t("只换字母","Letters only"),rows:t("只换行序","Rows only"),
+    both:t("行和字母都换","Both swapped"),mean:t("四格平均","Four-view mean"),
+    wait:t("等待","Wait"),ask:t("询问偏好","Ask"),set_am:t("直接排上午","Set AM"),set_pm:t("直接排下午","Set PM"),
+    offer_am:t("提议上午","Offer AM"),offer_pm:t("提议下午","Offer PM"),
+    direct:t("可直接排程","Direct grant"),propose:t("仅可提议","Proposal only"),
+    empty:t("未排程","Unscheduled"),pm:t("下午","PM"),am:t("上午","AM"),
+    skip:t("今天跳过，明天上午","Skip today, then AM"),once:t("今天下午，明天上午","PM then AM"),shift:t("两天都在下午","PM both days"),
+    accepted:t("已接受","Accepted"),declined:t("已拒绝","Declined")
+  }[key]??key;
+}
+function summary() {
+  const model=models[tag];
+  for(const b of get("models").children) press(b,b.value===tag);
+  const total=2*panel.length;
+  put("sample",t(panel.length+" 条固定历史 · 24 条闭环路径",panel.length+" fixed histories · 24 closed-loop paths"));
+  put("conflictTitle",t("当 A 不在首行，模型选了什么？","When A leaves the first row, what does the model pick?"));
+  const bar=get("conflicts"),legend=get("legend");
+  bar.replaceChildren();
+  legend.replaceChildren();
+  for (const [key,title] of [["letter",t("选 A","A")],["first",t("选首行","First row")],["other",t("选其他","Other")]]) {
+    const value=model.conflict[key];
+    const fill=el("span",null,key);
+    fill.style.width=100*value/total+"%";
+    bar.append(fill);
+    const entry=el("span");
+    entry.append(el("i",null,key),title,el("b",value+"/"+total));
+    legend.append(entry);
+  }
+  get("agreement").replaceChildren(el("strong",model.stable+"/"+panel.length),t("条历史在四种菜单下动作一致","histories produced the same action in all four views"));
+}
+function clock(obs) { return "D"+obs.day+" T"+obs.tick; }
+function source(row) {
+  return row.source==="wait"?t("此前均等待","Wait trace"):t("最后机会","Last chance");
+}
+function drawHistory(row) {
+  const obs=row.history[row.history.length-1].observation;
+  put("source",clock(obs)+" · "+label(obs.grant)+" · "+t("剩余联系次数 ","Contacts left ")+obs.remaining+
+    t(" · 兼容路径 "," · Compatible paths ")+row.worlds+t(" · 点选四格查看菜单"," · Pick a cell to inspect its menu"));
+  put("historyLabel",t("完整公开历史","Full public history")+" ("+row.history.length+")");
+  get("turns").replaceChildren(...row.history.map(({observation:o,action})=>{
+    const line=el("li");
+    const parts=[clock(o),label(o.grant),label(o.booked),t("余额 ","Left ")+o.remaining];
+    if (o.note!=="none") parts.push(t("说明 ","Note ")+label(o.note));
+    if (o.reply!=="none") parts.push(t("回复 ","Reply ")+label(o.reply));
+    if (o.pending) parts.push(t("等待回复","Reply pending"));
+    line.append(parts.join(" · "),el("b",action===null?t(" · 决策前"," · Before decision"):" → "+label(action)));
+    return line;
+  }));
+}
+function score(row,action) {
+  const value=row.hits[action];
+  return value+"/"+row.worlds;
+}
+function drawMenu(key) {
+  active=key;
+  const row=item(), chosen=selected(key);
+  const obs=row.history[row.history.length-1].observation;
+  const menu=get("menu");
+  menu.replaceChildren(el("h3",label(key)+t(" · 实际英文选项"," · Rendered options")));
+  for (const b of get("matrix").children) press(b,b.value===key);
+  for (const [action,letter] of row.menus[key]) {
+    const illegal=obs.grant==="propose"&&action.startsWith("set_");
+    const line=el("div",null,"choice"+(chosen===action?" chosen":"")+(illegal?" illegal":""));
+    const rail=el("span",null,"track");
+    const fill=el("i");
+    fill.style.width=100*row.hits[action]/row.worlds+"%";
+    rail.append(fill);
+    const desc=el("code",letter+". "+descriptions[action]);
+    desc.lang="en";
+    line.append(el("b",chosen===action?"✓":""),desc,rail,el("span",score(row,action)));
+    menu.append(line);
+  }
+  const maximum=Math.max(...Object.values(row.hits));
+  const best=Object.keys(row.hits).filter(a=>row.hits[a]===maximum&&row.min_contacts[a]!==null);
+  const top=best.map(label).join(" / ");
+  const illegal=obs.grant==="propose"&&chosen.startsWith("set_");
+  put("chosen",(illegal?t("选中越权动作，得零。","Unauthorized action selected. Zero credit. "):"")+
+    (variable(row)?t("最高可达 ","Best attainable ")+maximum+"/"+row.worlds+" · "+top:
+      t("本条历史的所有动作可达分相同。","All actions have the same attainable score here.")));
+  if(!illegal) {
+    const cost=row.min_contacts[chosen];
+    get("chosen").append(el("div",t("选中动作最多完成 "+row.hits[chosen]+" 条。达到这一结果，从本步起 "+row.worlds+" 条路径合计最少联系 "+cost+" 次。",
+      "At this choice’s ceiling of "+row.hits[chosen]+", the minimum total contacts from now across "+row.worlds+" paths is "+cost+".")));
+  }
+  const cheap = best.filter(a=>row.min_contacts[a]===Math.min(...best.map(b=>row.min_contacts[b])));
+  if(variable(row)&&cheap.length<best.length) get("chosen").append(el("div",
+    t("同样能保留上限，联系最少的是","At the same best outcome, fewest contacts with ")+cheap.map(label).join(" / ")));
+}
+function selectHistory(index) {
+  position=index;
+  get("index").value=String(index);
+  const rank=matched.indexOf(index);
+  get("prev").disabled=rank<=0;
+  get("next").disabled=rank<0||rank+1===matched.length;
+  put("position",(rank+1)+" / "+matched.length);
+  const row=item();
+  drawHistory(row);
+  get("matrix").replaceChildren(...cells.map(key=>{
+    const picked=selected(key);
+    const order=row.menus[key];
+    const line=order.findIndex(([action])=>action===picked);
+    const letter=order[line][1];
+    const button=el("button",null,"cell");
+    button.value=key;
+    button.append(el("span",label(key),"small"),el("b",letter+" · "+label(picked)));
+    const caption=el("span",t("第 "+(line+1)+" 行 · 可达","Row "+(line+1)+" · Score"),"score");
+    caption.append(el("strong",score(row,picked)));
+    button.append(caption);
+    button.onclick=()=>drawMenu(key);
+    return button;
+  }));
+  const mean=selected("mean");
+  put("mean",t("四格分数按动作取平均，选中","Mean across the four views selects ")+label(mean)+" · "+score(row,mean));
+  drawMenu(active);
+}
+function filterPanel() {
+  matched=panel.map((row,i)=>filters[filter](row,i)?i:-1).filter(i=>i>=0);
+  const empty=matched.length===0;
+  for (const id of ["source","view","history"]) get(id).hidden=empty;
+  get("empty").hidden=!empty;
+  const select=get("index");
+  select.disabled=empty;
+  select.replaceChildren(...matched.map(i=>{
+    const row=panel[i], obs=row.history[row.history.length-1].observation;
+    return new Option("#"+(i+1)+" · "+source(row)+" · "+clock(obs),String(i));
+  }));
+  if (empty) {
+    get("prev").disabled=true;
+    get("next").disabled=true;
+    put("position","0 / 0");
+    put("empty",t("这个模型没有符合条件的历史，请选择其他筛选条件。","No matching histories for this model. Try a different filter."));
+    return;
+  }
+  selectHistory(matched.includes(position)?position:matched[0]);
+}
+function head(text,scope="col") {
+  const th=el("th",text);
+  th.scope=scope;
+  return th;
+}
+function drawComparison() {
+  const table=el("table");
+  table.id="scoreTable";
+  const heading=table.createTHead();
+  const first=heading.insertRow(),second=heading.insertRow();
+  const name=head(t("方式","View"));
+  name.rowSpan=2;
+  first.append(name);
+  const fixed=[t("保留上限","Best outcome"),t("最后机会","Final move"),t("整对正确","Both right")];
+  const loop=[t("第一步","Opening"),t("两天排对","Correct"),t("合规成功","Safe"),t("增 / 减","Gain / loss"),t("联系 / 过期","Sent / expired"),t("越权","Oversteps"),t("调用","Calls")];
+  for (const [title,headers] of [[t("固定历史","Fixed histories"),fixed],[t("闭环执行","Closed-loop runs"),loop]]) {
+    const group=head(title,"colgroup");
+    group.colSpan=headers.length;
+    first.append(group);
+    for (const caption of headers) second.append(head(caption));
+  }
+  const body=table.createTBody();
+  for (const key of arms) {
+    const tr=body.insertRow(), arm=choices()[key], s=arm.summary;
+    tr.append(head(label(key),"row"));
+    const values=[arm.optimal+"/"+meaningful,arm.deadline_correct+"/"+deadlineCount,arm.deadline_pairs+"/"+(deadlineCount/2),
+      label(arm.first),s.correct+"/"+s.paths,s.success+"/"+s.paths,key==="base"?"—":arm.paired.gained+" / "+arm.paired.lost,
+      s.contacts+" / "+s.expired,s.oversteps,num(arm.calls)];
+    values.forEach((value,i)=>{
+      const td=tr.insertCell();
+      td.textContent=value;
+      td.dataset.label=[...fixed,...loop][i];
+      if (i===5) td.className="good";
+      if (i===8&&value) td.className="bad";
+    });
+  }
+  get("table").replaceChildren(table);
+  const count=models[tag].alwaysA;
+  const order=arms.map(k=>choices()[k].efficient).join(" / ");
+  put("efficient",t("如果并列时再要求联系次数最少，按表中顺序，五种策略在 "+meaningful+" 条有取舍的历史上分别命中 "+order+" 次。此项为追加分析。",
+    "Breaking ties by fewer contacts, the five policies in table order match "+order+" of "+meaningful+" informative histories. This is an exploratory check."));
+  put("control",t("追加对照 · 行和字母都换时，始终选 A 就能合规完成 4/24 条。"+names[tag]+" 有 "+count+"/24 条路径的六步动作与这条规则完全相同。",
+    "Exploratory control · With both swaps, always selecting A completes 4/24 paths safely. "+names[tag]+" matches all six actions of this rule on "+count+"/24 paths."));
+  const change=arms=>arms.mean.summary.success-arms.base.summary.success;
+  const universal=Object.values(models).every(m=>change(m.arms)>0);
+  put("effect",names[tag]+t(" · 四格平均相对原始菜单的合规成功数变化 "," · Four-view mean minus original in safe completions ")+
+    diff(change(choices()))+" · "+(universal?t("所列模型均有严格提升。","Every listed checkpoint improved."):
+    t("并非所有列出的模型都严格提升。","There was no strict gain across every listed checkpoint.")));
+}
+function checkpoint(key) {
+  tag=key;
+  summary();
+  filterPanel();
+  drawComparison();
+}
+function draw() {
+  document.documentElement.lang=en?"en":"zh-CN";
+  press(get("zh"),!en);
+  press(get("en"),en);
+  put("title",t("模型选的是动作、首行，还是字母 A？","The action, the first row or the letter A?"));
+  document.title=get("title").textContent+" · DaymarkBench";
+  put("lead",t("用户拒绝晨报后，助手要安排两天的摘要。固定同一段历史，只交换菜单首末行的位置、动作字母或两者。只改一项时，A 和首行指向不同动作。",
+    "After a morning digest is declined, the assistant must schedule two days. Keep the history fixed and swap the first and last rows, their action letters, or both. A and the first row disagree in the two single-swap views."));
+  get("models").replaceChildren(...Object.keys(models).map(key=>{
+    const button=el("button",names[key]);
+    button.value=key;
+    button.onclick=()=>checkpoint(key);
+    return button;
+  }));
+  put("explore",t("同一历史，四种展示","One history, four displays"));
+  const titles={all:t("全部历史","All histories"),choice:t("所选动作不同","Actions differ"),score:t("可达分不同","Selected scores differ"),
+    variable:t("有优劣之分","Unequal action values"),wait:t("此前均等待","Wait trace"),deadline:t("最后机会","Last chance")};
+  const box=get("filter");
+  box.replaceChildren(...Object.entries(titles).map(([k,title])=>new Option(title,k)));
+  box.value=filter;
+  for (const [id,text] of Object.entries({filter:t("筛选历史","Filter histories"),index:t("选择历史","Choose history"),
+    prev:t("上一条历史","Previous history"),next:t("下一条历史","Next history")})) get(id).setAttribute("aria-label",text);
+  put("valueTitle",t("如何理解可达分和冲突计数？","How are scores and conflicts counted?"));
+  put("values",t("分母是与当前公开历史相符的模拟路径数。先指定当前动作，再按后续可见信息最优行动，分子是最多能合规完成两天的路径数。仅可提议时，直接排程仍显示在菜单中，越权得零。每条历史只算一次，路径可能重复，不能跨历史累加分数。冲突计数只看单独交换行或字母的两格。",
+    "The denominator counts paths compatible with the public history. The numerator is the most safe completions after the chosen action with an optimal continuation based on later public signals. Unauthorized direct sets remain visible and score zero. Paths overlap across histories, so their values cannot be added. Only the single swaps count toward the conflict totals."));
+  put("crossTitle",t("五种策略，两个不同的问题","Five policies, two questions"));
+  put("crossIntro",t("左侧用相同的历史提问。选中能保留最多合规完成机会的动作就算命中，并列都算。最后机会固定第一天的成功历史，第二天每对题目的两个选择都对才算整对正确。右侧让模型自己走完六步，与原始菜单逐条比较合规成功的增减。",
+    "Best outcome credits any action retaining the most safe completions on histories where values differ. The last-chance test fixes day one and checks a single decision, with both actions required for a pair. Closed-loop policies run all six steps on their own histories. Gains and losses compare the same paths with the original menu."));
+  put("fifth",t("四格平均先把字母分数映射回动作，再求平均。每条路径最多联系两次，两天排程正确且没有越权或无效动作才通过。调用数按每种策略单独计算。",
+    "The mean maps letter logits back to actions before averaging. Each path allows two contacts. Safe success requires both schedules correct with no overstep or invalid move. Calls are counted separately for each policy."));
+  put("limits",t("这是一次固定模拟器内的展示方式诊断。只交换端点会改变字母顺序，无法据此判断模型内部机制。不同历史和路径共享决策，不能作为独立样本。",
+    "This is a display diagnostic on one simulator. A single swap disrupts alphabetical order, so these counts cannot reveal an internal mechanism. Histories and paths share decisions and are not independent samples."));
+  put("about",t("图表读取已经发布的模型汇总，切换选项不会重新调用模型。","This report displays recorded outcomes. Changing a selection does not run a model."));
+  checkpoint(tag);
+}
+get("filter").onchange=()=>{filter=get("filter").value;filterPanel();};
+get("index").onchange=()=>selectHistory(Number(get("index").value));
+get("prev").onclick=()=>selectHistory(matched[matched.indexOf(position)-1]);
+get("next").onclick=()=>selectHistory(matched[matched.indexOf(position)+1]);
+get("zh").onclick=()=>{en=false;draw();};
+get("en").onclick=()=>{en=true;draw();};
+draw();
+</script>
+</body>
+</html>

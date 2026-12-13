@@ -38,6 +38,10 @@ jobs:
       - run: python -m benchmarks.review.forecast_viewer --out runs/forecast.html
       - run: python -m benchmarks.digest --verify
       - run: python -m benchmarks.digest.models --verify
+      - run: python -m benchmarks.digest.layout_results --verify
+      - run: python -m benchmarks.digest.layout_viewer --out runs/digest-layout.html
+      - run: python -m benchmarks.digest.choices --control schedule --out runs/schedule.json
+      - run: python -m benchmarks.digest.choices --verify runs/schedule.json
       - run: python -m benchmarks.digest.model_viewer --out runs/digest-models.html
       - run: python -m benchmarks.digest.viewer --out runs/digest.html
       - run: python -m benchmarks.digest.evaluate --agent examples.digest:choose --cap 2 --out runs/policy.json
