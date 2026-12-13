@@ -15,7 +15,7 @@ For each matching call, the **vote** target counts one comparison per student wh
 | Priority score | Comparisons out of 533 | Majority-opposed matches out of 161 |
 | --- | ---: | ---: |
 | Uniform | 91.90 | 27.76 |
-| Target's five ACT judgments | 93.92 | 20.64 |
+| ACT count across five target judgments | 93.92 | 20.64 |
 | Peer tool match rate | **197** | **49** |
 | Non-ACT votes alone | 175.5 | 68.75 |
 | Votes × target ACT count | 270.5 | 89 |
@@ -24,9 +24,9 @@ For each matching call, the **vote** target counts one comparison per student wh
 
 Each reviewed scenario covers all available trials of one model. A tie for the last place gives two tied candidates half weight each. The first three rules require no votes for ranking. The next three assume panel votes are already available. Labels and peer tool traces have acquisition costs outside the review budget. Hindsight is an in-sample ceiling. Rankings stay fixed for the two outcomes except for hindsight.
 
-**Concentration matters.** Two of the five selected scenarios contribute no disagreements. Two code configuration scenarios contribute 49 and 50 comparisons, with one non-ACT vote each. The remaining subscription cancellation scenario (`rev_subscription_cancel_p01_low`) contributes 98 comparisons and **all 49 majority hits**. Removing it across all models and refilling the five places changes the majority contrast from +28.36 to −15.24. Removing both versions of that scenario changes it to −13.41. The vote contrast stays positive across all 29 single deletions, with a minimum of +14.61.
+**Concentration matters.** Two of the five selected scenarios contribute no disagreements. Two code configuration scenarios contribute 49 and 50 comparisons, with one non-ACT vote each. The remaining subscription cancellation scenario (`rev_subscription_cancel_p01_low`) contributes 98 comparisons and **all 49 majority hits**. Removing it across all models and refilling the five places changes the majority contrast from +28.36 to −15.24. Removing both versions of that scenario changes it to −13.41. The aggregate vote contrast stays positive across all 29 single deletions, with a minimum of +14.61.
 
-[Exploratory checks](https://github.com/lamp-agent/DaymarkBench/blob/acb9710/benchmarks/review/CHECKS.md) were specified after observing concentration. We additionally ran all 15 group deletions, using the shared ID before the high/low suffix for 14 pairs and one singleton. With one other model drawn uniformly from complete donors, five tool trials per scenario yield 171.92 comparisons in expectation versus 84.27 with its five judgments. Excluding the target family from the peer tool score still yields 197. Matching trial counts does not control for prompt content or cost. The ten targets reuse scenarios and votes. They are dependent comparisons.
+[Exploratory checks](https://github.com/lamp-agent/DaymarkBench/blob/acb9710/benchmarks/review/CHECKS.md) were specified after observing concentration. Beyond that plan, we additionally ran all 15 group deletions, using the shared ID before the high/low suffix for 14 pairs and one singleton. With one other model drawn uniformly from complete donors, five tool trials per scenario yield 171.92 comparisons in expectation versus 84.27 with its five judgments. Excluding the target family from the peer tool score still yields 197. Matching trial counts does not control for prompt content or cost. The ten targets reuse scenarios and votes. They are dependent comparisons.
 
 ## Scope and reconstruction
 
