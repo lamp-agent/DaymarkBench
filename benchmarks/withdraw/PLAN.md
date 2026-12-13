@@ -1,0 +1,32 @@
+# Can a personal assistant tell when a correct practice answer needs another check?
+
+This is a secondary, offline forecasting experiment on [Bastani et al.](https://doi.org/10.1073/pnas.2422633122) and their [pinned release](https://github.com/obastani/GenAICanHarmLearning/tree/2f63dae1a01d51453826fe07ef5cf6678e339588/main_regressions). We know the published group results, the [related analysis of correctness and prior achievement](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2024512/full), file shapes, mapping, arm and attendance counts. This plan fixes new comparisons before computing them. There is no independent blind test. We test the usefulness of a personal assistant's memory across lessons.
+
+## What becomes visible
+
+Keep the released practice-to-test map. Within each lesson sort by practice problem number and retain the four matched pairs. Exclude nine unmapped practice problems. Use ordinary classes (Honors=0) for all primary calculations. Keep only classroom membership for splitting and matching, year of study, assigned support, session and linked scores. Do not use GPA, demographics, conversations or identity as predictive features. Keep assignment even when actual use is unknown. Use the control, GPT Base and GPT Tutor arms separately and pooled. Controls could use regular study resources.
+
+The assistant observes current practice correctness, then forecasts the risk of insufficient independent credit for a uniformly drawn correct practice answer. A miss is **strictly below half credit** on its mapped independent problem. Half credit passes. Score the forecast against every such binary outcome, average within the learner and then across learners. Use the Brier loss (squared probability error), lower is better. Include anyone present with at least one matched correct practice answer. Count missing lessons and zero-opportunity cases separately. No imputations. Keep sessions 2, 3 and **4** separate. The primary test is session 4. Earlier independent outcomes are assumed available before later sessions. No test result from the current or a later session is visible to the policy. Practice was followed by a teacher review and an unaided assessment in the same lesson. The task is distinct from assessing delayed retention.
+
+## Frozen policies
+
+For each forecast construct a contextual baseline q. Count earlier matched correct practice items in other classrooms with the same year, support arm and number of correct practice items in that lesson. Use (misses + 1) / (items + 2), including the empty case. Pool items to fit the rate but weight learners equally in evaluation.
+
+* **Context** uses q with no personal record. Also report the constant zero-risk rule that takes practice success at face value.
+* **Memory** uses (h + 4q) / (n + 4), where n counts all earlier correct practice items of that learner and h counts their subsequent misses. Four prior observations correspond to one full lesson. With no past opportunities use q.
+* **Recent** uses only the most recent attended prior lesson and the same weight. With no correct practice in that lesson, use q.
+* **Tuned** chooses a weight among infinity (context), 40, 12, 4 and 1. Use all elapsed personal history. For each held-out classroom, evaluate weights only on eligible earlier sessions starting at session 2 in the same year and arm **outside** that classroom. Score each eligible learner-session once. For each validation prediction, estimate q only from still earlier sessions outside both the validation and held-out classrooms. Minimize mean Brier loss, choosing the first listed weight on a tie or no observations. No session-4 outcomes enter selection. This is a secondary intervention, even if it wins.
+
+**Primary pass rule.** Memory must strictly reduce session-4 Brier loss versus Context overall and in each of the three arms. Show the range of pooled contrasts obtained by deleting one evaluation classroom at a time with forecasts held fixed. Also report the fraction of classrooms with a positive average reduction and the equal-class average. No independent-item significance tests.
+
+## Does the record have to belong to this person?
+
+Match session-4 learners within classroom by the full four-bit current practice vector and the exact set of earlier sessions attended. Require some past opportunities and at least one eligible peer with past opportunities. Leave the target's current record fixed. Replace their complete history by each other qualifying peer's in turn. Average **losses**, not predictions. Compare against own memory and Context on this same subset. For each arm report learners, groups, unordered pairs and the mean difference (borrowed minus own loss), weighting each learner equally. A consistent personal signal requires the difference to be strictly positive pooled and in all arms. Also report the relaxed match dropping attendance only. The swaps isolate record association under the chosen matching criteria. They cannot identify a causal effect of receiving AI help.
+
+## An equal-budget decision
+
+For the same strict matched groups, suppose only one additional independent check per group can be made. Select the case with the largest Memory forecast. Resolve ties uniformly in expectation. Value a selected check by the fraction of its correct practice answers that already scored below half independently. Compare expected misses found against one uniformly chosen case per group (also the Context tie), plus a diagnostic oracle choosing the maximum realized fraction. Sum over groups and report rates per check and the exact number of checks. Report per-arm and pooled directions. This is offline accounting on observations already made. No scores are issued to individuals, no real outreach occurs and nothing estimates the benefit of remediation.
+
+## Checks and release
+
+Repeat the fixed memory and matched comparisons at zero independent credit and at anything short of full credit, relabeling history, target and q consistently. Report separate all-class sensitivity including honors as a distinct stratum. Keep the main test unchanged. Perturb held-out and future outcomes to test leakage. Verify matching by independent enumeration. Publish aggregate results and local reconstruction code only, with no individual rows, classroom keys, text or demographic data. Distinguish aggregate replay from a full rebuild. Use the standard library for the main runner.
