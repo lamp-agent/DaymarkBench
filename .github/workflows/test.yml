@@ -39,6 +39,8 @@ jobs:
       - run: python -m benchmarks.joint.study --verify
       - run: python -m benchmarks.joint.targets --verify
       - run: python -m benchmarks.joint.viewer --out runs/joint.html
+      - run: python -m benchmarks.withdraw.study --verify
+      - run: python -m benchmarks.withdraw.viewer --out runs/withdraw.html
       - run: python -m benchmarks.digest --verify
       - run: python -m benchmarks.digest.models --verify
       - run: python -m benchmarks.digest.layout_results --verify

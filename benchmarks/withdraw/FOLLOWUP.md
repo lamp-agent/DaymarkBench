@@ -1,0 +1,7 @@
+# Can we reduce overconfidence without losing the order of checks?
+
+This exploratory extension uses the same public data. We already know the [planned](PLAN.md) results in [results.json](results.json). The primary criterion failed. Memory increased Brier loss in control. Even Tuned, which improved on fixed Memory overall, was slightly worse than Context in control. This is a useful test case for a personal agent trying to separate **how much to trust** a record from **whom to check first**.
+
+We will try one change. Return the midpoint of Context and Tuned, with no refit or arm-specific exceptions. Both inputs use only information available to the original policies. Within a strictly matched group, Context is constant. The midpoint preserves every Tuned ordering and tie, so it must produce exactly the same expected check yield as Tuned. It halves the borrowed-minus-own Brier contrast. All three controls (Context, Memory, Tuned) and the midpoint will use the same new agent interface. Check those identities against each arm, and compare overall and per-arm loss against Context, fixed Memory and Tuned. Report all comparisons regardless of sign.
+
+Use session 4 in regular classes at the half-credit threshold. This is an analysis of a known sample, not a new validation set. The original criteria and results stay fixed. A future replication would need to freeze the policy before seeing a new cohort's outcomes.

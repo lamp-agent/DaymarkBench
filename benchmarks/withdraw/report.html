@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Withdraw</title>
+<style>
+:root{color-scheme:light;--ink:#152f35;--muted:#486069;--rule:#c5d4ce;--paper:#fbfaf6;--teal:#006554;
+  --mint:#dfede6;--rust:#9c4619;--serif:Georgia,"Songti SC",SimSun,serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+h1,h2{letter-spacing:-.035em;text-wrap:balance}
+h1{font:700 clamp(30px,3.6vw,47px)/1.16 var(--serif);margin:6px 0 12px}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.25}
+h3{font-size:16px}
+p+p{margin-top:9px}
+button,summary,select{color:inherit;cursor:pointer;font:inherit}
+button,select{min-height:38px;border-radius:5px;border:0;background:none;padding:4px 12px;font-weight:600}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #2457a5;outline-offset:3px}
+select{border:1px solid #88a09a;background:white;font-size:14px;max-width:100%;color:var(--teal)}
+summary{font-weight:650;color:var(--teal)}
+summary:hover{text-decoration:underline}
+ol{padding-left:23px;margin-top:8px}
+li+li{margin-top:5px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{color:white;background:var(--ink)}
+header .wrap,.brand,#language,.row,.controls,.key,.choice{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.row,.ticks{justify-content:space-between}
+header .wrap{min-height:58px;padding:9px 0}
+.brand{font-size:17px;font-weight:650}
+.brand span:last-child{font:13px var(--mono);color:#bce1da}
+.logo{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+#language{gap:2px;background:#2f4950;border-radius:7px;padding:3px}
+#language button{font-size:13px;padding:3px 10px;min-height:30px}
+#language button:hover{background:#48676c}
+#language button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+.lead{font-size:clamp(15px,1.4vw,17px);max-width:990px;color:#304c54}
+.small,details,figcaption,footer,dt{font-size:14px;color:var(--muted)}
+.kicker{color:var(--teal);font-weight:650;font-size:13px;letter-spacing:.025em}
+strong,.good{color:var(--teal)}
+.bad{color:var(--rust)}
+section{padding:23px 0}
+section+section{border-top:1px solid #aac0ba}
+.intro{padding:21px 0 17px;border-bottom:2px solid var(--ink)}
+.row,.controls{gap:8px 16px}
+#filters{margin-top:16px}
+label{font-size:14px;font-weight:550;display:flex;align-items:center;gap:8px;max-width:100%}
+button:disabled{opacity:.55;cursor:default}
+#reset{font-size:14px;padding:2px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.cols{display:grid;grid-template-columns:1.45fr 1fr;gap:35px;align-items:start}
+.cols>*{min-width:0}
+.sub,details{margin-top:10px}
+.key{gap:6px 18px;margin-top:12px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.dot,.square{width:11px;height:11px;display:inline-block}
+.dot{border-radius:50%;background:var(--teal)}
+.square{background:var(--rust)}
+#plot{position:relative;margin:18px 4px 0 57px;height:153px}
+#plot svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+#plot line,#plot polyline{vector-effect:non-scaling-stroke;fill:none}
+#plot line{stroke:#c5d4ce;stroke-width:1}
+#plot polyline{stroke-width:2.6}
+#contextLine{stroke:var(--rust);stroke-dasharray:6 4}
+#memoryLine{stroke:var(--teal)}
+.gridLabel{position:absolute;left:-57px;font:12px var(--mono);color:var(--muted);transform:translateY(-50%)}
+#selected{position:absolute;top:0;bottom:0;width:33.333%;background:var(--mint)}
+#plotPoints i{position:absolute;transform:translate(-50%,-50%);outline:1.5px solid var(--paper)}
+#plotPoints .square{width:13px;height:13px}
+#plotPoints .dot{width:9px;height:9px}
+#trendRows{margin:2px 4px 7px 0}
+.triple{display:grid;grid-template-columns:57px repeat(3,minmax(0,1fr));align-items:center;text-align:center;font-size:14px}
+.triple>span{padding:3px 1px}
+.triple>span:first-child{text-align:left;font-size:13px}
+.triple .active{background:var(--mint)}
+.triple:first-child{font-size:13px;color:var(--muted);font-weight:600}
+.triple:nth-child(2){color:var(--rust)}
+.triple:nth-child(3){color:var(--teal)}
+#sample{margin-top:9px}
+.emph{font:700 29px/1.35 var(--serif);color:var(--teal)}
+#scoreSection{border-left:1px solid var(--rule);padding-left:24px}
+#scoreSection .row{gap:5px 14px}
+#lesson{min-height:34px}
+.rates{margin:8px 0 11px}
+.rates>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.rates dd{font-weight:600}
+.rates .primary dt,.rates .primary dd{color:var(--teal);font-weight:650}
+#forecastNote{margin-top:13px}
+#swapBlock{background:var(--ink);color:white;padding:23px 0}
+#swapBlock .small,#swapBlock dt{color:#ccdfdb}
+#swapBlock .kicker{color:#8ee3c9}
+#swapBlock h2{margin-top:4px}
+#swapBlock .cols{grid-template-columns:1.55fr 1fr;align-items:center;margin-top:14px}
+#match{background:#eff7f1}
+#matchScope{max-width:930px}
+#matchNumbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#matchNumbers dd{font:700 clamp(22px,2.5vw,30px)/1.4 var(--serif)}
+#own{color:#91e4c8}
+#borrowed{color:#ffbe8d}
+#matchHighlight{border-left:1px solid #597378;padding-left:23px}
+#matchDelta{font:700 36px/1.3 var(--serif);color:#a4eed6;margin-right:12px}
+#matchDelta.negative{color:#ffbe8d}
+#matchNote{margin-top:11px}
+#budget .cols{align-items:center}
+#checks{font-weight:650;color:var(--teal);font-size:17px}
+#bars{display:grid;gap:12px}
+.budgetRow{display:grid;grid-template-columns:minmax(84px,31%) 1fr 86px;gap:10px;align-items:center}
+.budgetRow dt{color:var(--ink);font-weight:550;line-height:1.3}
+.budgetRow dd{text-align:right;font-size:14px;font-weight:650;line-height:1.35}
+.budgetRow dd span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.bar{height:12px;position:relative;background:#dce5de;border-radius:3px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:3px}
+#uniformBar{background:#a24c21}
+#oracleBar{background:#7d9190}
+#budgetNote{margin-top:6px}
+#demo .cols{grid-template-columns:.96fr 1.34fr;align-items:center}
+#demo h2{margin-top:5px}
+#demoSwap{color:white;background:var(--teal);font-size:14px;padding:6px 14px;margin-top:13px}
+#demoSwap:hover{background:#004d41}
+#exampleRows{display:grid;grid-template-columns:1.45fr repeat(2,minmax(0,1fr));align-items:stretch;text-align:center;font-size:14px}
+#exampleRows>*{border-bottom:1px solid var(--rule);padding:7px 3px;display:flex;align-items:center;justify-content:center}
+#exampleRows>*:nth-child(3n+1){text-align:left;justify-content:start;color:var(--muted);font-size:13px}
+#exampleRows .chosen{background:var(--mint);color:var(--teal);font-weight:650}
+.tile{font:600 13px/1 var(--mono);display:inline-block;background:var(--mint);color:var(--teal);margin:0 2px;
+  padding:5px 0;border-radius:3px;width:21px}
+.tile.low{background:#f4dfd1;color:var(--rust)}
+#demoOutcome{margin-top:10px;font-weight:600}
+#criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:12px 0}
+#criteria div{border-top:2px solid var(--rule);padding-top:8px}
+#criteria dt{font-weight:600;color:var(--ink)}
+#criteria dd{margin-top:5px;color:var(--teal);font-weight:600}
+#criteria dd.bad{color:var(--rust)}
+#criteria dd.comparison{display:flex;gap:8px;justify-content:space-between;font-size:14px;font-weight:400;color:var(--ink);border-bottom:1px solid var(--rule);padding:3px 0}
+footer{background:#e9ede8;padding:22px 0 28px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  .cols,#demo .cols{grid-template-columns:1fr 1fr;gap:21px}
+  #scoreSection{padding-left:18px}
+  #matchHighlight{padding-left:15px}
+  #swapBlock .cols{grid-template-columns:1.33fr 1fr;gap:18px}
+  #matchNumbers dd{font-size:22px}
+  #matchDelta{font-size:29px}
+}
+@media(max-width:740px){
+  section,.intro,#swapBlock{padding:18px 0}
+  .cols,#demo .cols,#swapBlock .cols,#criteria{grid-template-columns:1fr;gap:16px}
+  #scoreSection,#matchHighlight{border-left:0;padding:13px 0 0;border-top:1px solid var(--rule)}
+  #matchHighlight{border-top-color:#597378}
+  #matchNumbers>div:nth-child(2){text-align:center}
+  #matchNumbers>div:last-child{text-align:right}
+  #matchNumbers dt{font-size:13px;line-height:1.4}
+  #matchNumbers{align-items:end}
+  #plot{height:130px}
+  .budgetRow{grid-template-columns:minmax(87px,31%) 1fr 78px;gap:9px}
+  #demoSwap{min-height:40px}
+}
+@media(max-width:480px){
+  .wrap{width:92%}
+  .brand{font-size:15px;gap:5px}
+  .brand span:last-child{font-size:11px}
+  #language button{padding:3px 7px}
+  #filters{gap:9px 12px;align-items:end}
+  #filters label{align-items:start;flex-direction:column;gap:3px}
+  #filters select{font-size:13px;padding:5px 6px}
+  .triple{font-size:13px}
+  #matchNumbers dd{font-size:clamp(18px,5.1vw,22px)}
+  .tile{width:18px;margin:0 1px;font-size:12px}
+  #exampleRows{grid-template-columns:1.36fr repeat(2,minmax(0,1fr))}
+  #exampleRows>*{font-size:13px}
+}
+@media(max-width:340px){
+  .tile{width:16px;margin:0 .5px}
+  #exampleRows>*{padding:6px 1px}
+  .triple,.triple:first-child,.triple>span:first-child{font-size:12px}
+}
+@media print{
+  header,footer,#swapBlock{background:white;color:var(--ink)}
+  #swapBlock .small,#swapBlock dt,#borrowed,#own,#matchDelta,#matchDelta.negative{color:var(--ink)}
+  #language,#reset,#demoSwap{display:none}
+  figure,section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>DaymarkBench <span>/ Withdraw</span></div>
+    <div id="language" role="group" aria-label="语言 / Language">
+      <button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <noscript>请启用本地 JavaScript。Enable JavaScript locally.</noscript>
+    <div class="intro">
+      <p class="kicker" id="study"></p>
+      <h1 id="title"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="controls" id="filters">
+        <label><span id="armLabel"></span><select id="arm">
+          <option value="pooled" selected></option><option value="control"></option>
+          <option value="vanilla"></option><option value="augmented"></option>
+        </select></label>
+        <label><span id="scenarioLabel"></span><select id="scenario">
+          <option value="half" selected></option><option value="zero"></option>
+          <option value="full"></option><option value="all"></option>
+        </select></label>
+        <button id="reset"></button>
+      </div>
+      <p id="scope" class="small sub"></p>
+    </div>
+    <section class="cols" aria-labelledby="forecast">
+      <figure id="trend" aria-labelledby="forecast">
+        <h2 id="forecast"></h2>
+        <div class="key">
+          <span><i class="square"></i><span id="contextKey"></span></span>
+          <span><i class="dot"></i><span id="memoryKey"></span></span>
+        </div>
+        <div id="plot" aria-hidden="true">
+          <div id="selected"></div>
+          <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+            <line x1="0" y1="0" x2="600" y2="0"></line>
+            <line x1="0" y1="75" x2="600" y2="75"></line>
+            <line x1="0" y1="150" x2="600" y2="150"></line>
+            <polyline id="contextLine"></polyline>
+            <polyline id="memoryLine"></polyline>
+          </svg>
+          <div id="plotPoints"></div>
+        </div>
+        <div id="trendRows"></div>
+        <figcaption id="scale"></figcaption>
+      </figure>
+      <div id="scoreSection">
+        <div class="row">
+          <h3 id="lessonTitle"></h3>
+          <label><span id="lessonLabel"></span><select id="lesson">
+            <option value="2"></option><option value="3"></option><option value="4" selected></option>
+          </select></label>
+        </div>
+        <div id="lessonStats" aria-live="polite">
+          <p id="sample" class="small"></p>
+          <dl class="rates" id="policies"></dl>
+          <div id="forecastNote"></div>
+          <p class="small" id="classNote"></p>
+        </div>
+      </div>
+    </section>
+    <details style="margin:0 0 21px">
+      <summary id="methodTitle"></summary>
+      <ol id="method"></ol>
+    </details>
+  </div>
+  <section id="swapBlock" aria-labelledby="swapTitle">
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <p class="kicker" id="matchTag"></p>
+          <h2 id="swapTitle"></h2>
+        </div>
+        <label><span id="matchLabel"></span><select id="match">
+          <option value="strict" selected></option><option value="relaxed"></option>
+        </select></label>
+      </div>
+      <p id="matchScope" class="small sub"></p>
+      <div class="cols" aria-live="polite">
+        <div>
+          <dl id="matchNumbers">
+            <div><dt id="ownLabel"></dt><dd id="own"></dd></div>
+            <div><dt id="borrowedLabel"></dt><dd id="borrowed"></dd></div>
+            <div><dt id="baseLabel"></dt><dd id="base"></dd></div>
+          </dl>
+          <p id="matchCounts" class="small sub"></p>
+        </div>
+        <div id="matchHighlight">
+          <div><span id="matchDelta"></span><span id="matchDiff"></span></div>
+          <p id="matchMeaning" class="small"></p>
+        </div>
+      </div>
+      <p id="matchNote" class="small"></p>
+    </div>
+  </section>
+  <div class="wrap">
+    <section id="budget" aria-labelledby="budgetTitle">
+      <div class="cols">
+        <div>
+          <p class="kicker" id="budgetTag"></p>
+          <h2 id="budgetTitle"></h2>
+          <p id="checks" class="sub"></p>
+          <p id="budgetRule" class="small"></p>
+        </div>
+        <figure aria-live="polite">
+          <div id="bars"></div>
+          <p id="gain" class="sub"></p>
+          <figcaption id="budgetNote"></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="demo" aria-labelledby="demoTitle">
+      <div class="cols">
+        <div>
+          <p id="demoLabel" class="kicker"></p>
+          <h2 id="demoTitle"></h2>
+          <p id="demoIntro" class="sub"></p>
+          <p id="demoRule" class="small"></p>
+          <button id="demoSwap"></button>
+        </div>
+        <div>
+          <div id="exampleRows"></div>
+          <p id="demoOutcome" aria-live="polite"></p>
+          <p id="demoScore" class="small"></p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="criteriaTitle">
+      <h2 id="criteriaTitle"></h2>
+      <p id="fixed" class="sub"></p>
+      <dl id="criteria"></dl>
+      <p id="why" class="small"></p>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><p id="limits"></p><p id="source"></p></div></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+(()=>{
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get("data").textContent);
+const arms=["pooled","control","vanilla","augmented"];
+const lessons=["2","3","4"];
+let en=document.documentElement.lang==="en", swapped=false;
+const t=(zh,english)=>en?english:zh;
+const put=(id,text)=>{get(id).textContent=text;};
+const arm=()=>data[get("scenario").value][get("arm").value];
+const sample=()=>arm()[get("match").value];
+const pct=x=>(100*x).toFixed(1)+"%";
+const loss=x=>x==null?"—":x.toFixed(5);
+const signed=(x,digits=5)=>x==null?"—":(x<0?"−":x>0?"+":"")+Math.abs(x).toFixed(digits);
+const number=x=>x==null?"—":x.toLocaleString("en-US");
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if (text!=null) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function labels(id,map) {
+  for (const opt of get(id).options) opt.textContent=map[opt.value];
+}
+function name(key) {
+  return {
+    pooled:t("三组合并","All arms"),control:t("对照组","Control"),
+    vanilla:"GPT Base",augmented:"GPT Tutor",
+    half:t("常规班 · 低于一半","Regular · below half"),
+    zero:t("常规班 · 仅零分","Regular · zero only"),
+    full:t("常规班 · 未得满分","Regular · below full"),
+    all:t("含荣誉班 · 低于一半","With honors · below half"),
+    strict:t("严格匹配","Strict"),relaxed:t("放宽出勤","Ignore attendance"),
+    context:t("仅用情境","Context"),
+    memory:t("本人全部历史","Full personal history"),
+    recent:t("最近一次出席记录","Last attended lesson"),
+    tuned:t("用早期课次选择权重","Weight tuned on earlier lessons"),
+    zeroRisk:t("一律预测零风险","Always predict zero risk")
+  }[key];
+}
+function choices(id,keys) {
+  labels(id,Object.fromEntries(keys.map(key=>[key,name(key)])));
+}
+function intro() {
+  document.documentElement.lang=en?"en":"zh-CN";
+  get("zh").setAttribute("aria-pressed",String(!en));
+  get("en").setAttribute("aria-pressed",String(en));
+  put("study",t("数学课堂 · 从练习到独立测验","Math lessons · From practice to an unaided test"));
+  const title=t("练习做对了，谁更需要复查？","After correct practice, who might need another check?");
+  put("title",title);
+  document.title=title+" · DaymarkBench";
+  put("lead",t("练习后，教师讲评，学生再独立完成对应题。我们让助手预测，随机抽一道练习时做对的题，学生在对应测验题上得分偏低的风险有多大。以往的个人记录能让预测更准吗？",
+    "After practice and teacher review, students worked independently. For a randomly chosen correct practice answer, how likely was a low score on its test counterpart? We compare forecasts with and without personal history."));
+  put("armLabel",t("练习条件","Practice arm"));
+  put("scenarioLabel",t("测验低分标准","Low test credit"));
+  choices("arm",arms);
+  choices("scenario",["half","zero","full","all"]);
+  put("reset",t("重置","Reset"));
+  put("forecast",t("三次课的预测误差","Forecast error across lessons"));
+  put("contextKey",name("context"));
+  put("memoryKey",name("memory"));
+  put("lessonTitle",t("各策略的 Brier 分数","Brier scores"));
+  put("lessonLabel",t("课次","Lesson"));
+  labels("lesson",{"2":"2","3":"3","4":t("4 · 主测","4 · primary")});
+  put("methodTitle",t("助手能看到什么？如何计算误差？","What can the assistant see and how is error scored?"));
+  get("method").replaceChildren(...[
+    t("每节课按原研究的题目对应表保留四对练习与测验题。只评估练习做对的题。每题预测低分的概率，实际低分记 1，否则记 0。Brier 分数为两者之差的平方，先在每人内部平均，再给每人相同权重。",
+      "The source mapping links four practice and test pairs per lesson. Score only correct practice items. Subtract the binary low-score indicator from the forecast probability and square the error. Average within each learner, then equally across learners."),
+    t("当堂只能看到练习结果。情境风险 q 取自其他班此前课次，要求年级、练习条件和该课练习做对的题数相同。用对应低分次数加 1，除以题数加 2。全班级分析把荣誉班单独分层。",
+      "Current test results are hidden. Context risk q uses earlier lessons outside the classroom with matching year, arm and count of correct practice answers. Divide low-score count plus one by item count plus two. The all-class check keeps honors as a separate stratum."),
+    t("本人的早期练习中有 n 题答对，其中 h 题在对应独立测验中得分偏低。个人预测为 (h + 4q) / (n + 4)。最近一次策略只看上次出席的课。没有历史机会时回到 q。",
+      "If n earlier practice answers were correct and h had low test credit, personal risk is (h + 4q) / (n + 4). The recent rule uses only the last attended lesson. No earlier opportunities means using q."),
+    t("调权策略仅在其他班较早的课次上比较仅用情境、权重 40、12、4、1。验证预测再排除验证班，按每人每课的平均误差选最小者，同分选排在前面的规则。当前与未来测验结果不参与。",
+      "Weight tuning compares context only, then 40, 12, 4 and 1 on earlier lessons outside the target classroom. Validation also excludes its own classroom from q. Minimize mean learner-lesson error, choosing the first tied rule. Current and future tests stay hidden.")
+  ].map(text=>el("li",text)));
+  put("matchLabel",t("互换条件","Match"));
+  choices("match",["strict","relaxed"]);
+  put("swapTitle",t("把本人的记录换成同班同学的呢？","What if we borrow a classmate’s history?"));
+  put("ownLabel",t("本人记录","Own history"));
+  put("borrowedLabel",t("同伴记录","Peer history"));
+  put("baseLabel",t("同样本仅用情境","Context here"));
+  put("matchDiff",t("同伴误差减本人误差","Peer minus own loss"));
+  put("budgetTitle",t("每组只够复查一次","One check per matched group"));
+  put("budgetRule",t("按预测低分风险由高到低选人，同分随机。再从此人练习做对的题中随机抽一题。若对应测验得分偏低，就算命中一次。这里只对已有记录做离线核算。",
+    "Select the highest predicted risk of low credit, breaking ties uniformly. Draw one correct practice item from that learner. A low score on the linked test counts as a hit. This is an offline calculation on recorded outcomes."));
+  put("budgetNote",t("各条按每次复查的命中率显示。随机选择也等于仅用情境时的平局。事后上限选实际低分比例最高者，助手无法提前看到这个结果。",
+    "Bar lengths show expected hits per check. Random choice also resolves the context-only tie. The hindsight ceiling selects the highest observed low-credit fraction, unavailable to the assistant."));
+}
+function scope() {
+  const s=get("scenario").value;
+  const criterion=s==="zero"?t("只有零分算低分。","Only zero credit counts as low."):
+    s==="full"?t("未得满分就算低分。","Anything below full credit counts as low."):
+    t("严格低于一半算低分，恰好一半算达标。","Below half credit counts as low. Exactly half passes.");
+  const cohort=s==="all"?t("含荣誉班，单独分层。","Honors included as a separate stratum."):t("只看常规班。","Regular classes only.");
+  put("scope",cohort+" "+criterion+" "+t("按分配条件分组，实际工具使用情况可能不同。","Arms reflect assignment. Actual tool use may differ."));
+  get("reset").disabled=get("arm").value==="pooled"&&s==="half"&&get("match").value==="strict"&&get("lesson").value==="4"&&!swapped;
+}
+function trend() {
+  const rows=lessons.map(i=>arm().rounds[i]);
+  const at=lessons.indexOf(get("lesson").value);
+  const scores=rows.flatMap(r=>[r.context,r.memory]).filter(Number.isFinite);
+  const bottom=scores.length?Math.min(...scores):0;
+  const top=scores.length?Math.max(...scores):1;
+  const padding=Math.max(.002,(top-bottom)*.16);
+  const low=Math.max(0,Math.floor((bottom-padding)*1000)/1000);
+  const high=Math.min(1,Math.ceil((top+padding)*1000)/1000);
+  const y=x=>100*(high-x)/(high-low);
+  const dots=get("plotPoints");
+  dots.replaceChildren();
+  get("selected").style.left=at*100/3+"%";
+  for(const value of [high,(high+low)/2,low]) {
+    const label=el("span",value.toFixed(4),"gridLabel");
+    label.style.top=y(value)+"%";
+    dots.append(label);
+  }
+  for(const key of ["context","memory"]) {
+    const points=[];
+    rows.forEach((r,i)=>{
+      if(r[key]==null) return;
+      const mark=el("i",null,key==="memory"?"dot":"square");
+      mark.style.left=(i+.5)*100/3+"%";
+      mark.style.top=y(r[key])+"%";
+      dots.append(mark);
+      points.push((i*200+100)+","+(1.5*y(r[key])));
+    });
+    get(key+"Line").setAttribute("points",points.length===3?points.join(" "):"");
+  }
+  const area=get("trendRows");
+  area.replaceChildren();
+  for (const values of [
+    [t("课次","Lesson"),...lessons],
+    [t("情境","Context"),...rows.map(r=>loss(r.context))],
+    [t("本人","Own"),...rows.map(r=>loss(r.memory))],
+    [t("人数","N"),...rows.map(r=>number(r.n))]
+  ]) {
+    const row=el("div",null,"triple");
+    values.forEach((v,i)=>row.append(el("span",v,i===at+1?"active":"")));
+    area.append(row);
+  }
+  put("scale",t("Brier 分数越低越准。纵轴随样本调整，浅色列对应所选课次。各课入选者可能不同，连线不代表同一人的变化。",
+    "Lower Brier scores are better. The vertical axis adapts to the sample. Shading marks the selected lesson. Different learners can qualify in each lesson."));
+}
+function lesson() {
+  const r=arm().rounds[get("lesson").value];
+  put("sample",t("共 "+number(r.population)+" 人，缺席 "+number(r.absent)+" 人，无对应答对题 "+number(r.empty)+" 人。纳入 "+number(r.n)+" 人，练习答对 "+number(r.items)+" 题，对应测验低分 "+number(r.misses)+" 题。",
+    "Of "+number(r.population)+", "+number(r.absent)+" absent and "+number(r.empty)+" without correct linked practice items. "+number(r.n)+" included, "+number(r.items)+" correct items, "+number(r.misses)+" low test scores."));
+  const table=get("policies");
+  table.replaceChildren();
+  for(const key of ["zero","context","memory","recent","tuned"]) {
+    const row=el("div",null,key==="memory"?"primary":"");
+    row.append(el("dt",name(key==="zero"?"zeroRisk":key)),el("dd",loss(r[key])));
+    table.append(row);
+  }
+  const diff=el("b",signed(r.delta),r.delta<0?"emph bad":"emph");
+  get("forecastNote").replaceChildren(diff,t("　情境误差减本人误差，正值表示改善。","  Context minus memory loss. Positive means improvement."));
+  const drops=r.min_drop==null||r.max_drop==null?t("无足够班级逐班剔除。","Too few classes for omissions."):
+    t("每次剔除一个班后，差值在 "+signed(r.min_drop)+" 到 "+signed(r.max_drop)+" 之间。预测保持不变。",
+      "Omitting one classroom at a time gives "+signed(r.min_drop)+" to "+signed(r.max_drop)+" with forecasts fixed.");
+  put("classNote",t(number(r.positive)+"/"+number(r.classes)+" 个班改善。班级等权差值 "+signed(r.balanced)+"。 ",
+    number(r.positive)+"/"+number(r.classes)+" classrooms improve. Equal-class gap "+signed(r.balanced)+". ")+drops);
+}
+function matches() {
+  const r=sample();
+  const strict=get("match").value==="strict";
+  const tag=t("第 4 课 · ","Lesson 4 · ")+name(get("arm").value)+" · "+name(get("match").value);
+  put("matchTag",tag);
+  put("budgetTag",tag);
+  put("matchScope",t("限定同班、当堂四道练习的对错顺序完全相同，且双方此前都有练习答对的记录。"+
+    (strict?"还要求早先出席的课次完全相同。":"此处放宽了此前出勤情况的限制，作为额外检查。"),
+    "Classmates must have the same pattern of correct and incorrect answers on all four linked items. Both need earlier correct practice answers. "+
+    (strict?"Earlier attendance must also match exactly.":"This extra check drops the attendance requirement.")));
+  for (const key of ["own","borrowed","context"]) put(key==="context"?"base":key,loss(r[key]));
+  put("matchCounts",t(number(r.n)+" 人 · "+number(r.groups)+" 个匹配组 · "+number(r.pairs)+" 对同学，顺序不计",
+    number(r.n)+" learners · "+number(r.groups)+" groups · "+number(r.pairs)+" unordered pairs"));
+  put("matchDelta",signed(r.delta));
+  get("matchDelta").classList.toggle("negative",r.delta<0);
+  put("matchMeaning",r.delta==null?t("没有满足条件的同伴。","No eligible peer matches."):
+    r.delta>0?t("保留本人历史，平均预测误差较低。","Keeping the learner’s own history yields lower average error."):
+    r.delta<0?t("借用同伴历史，平均预测误差反而较低。","Borrowing a peer’s history yields lower average error."):
+      t("两种历史的平均误差相同。","The two histories give equal average error."));
+  put("matchNote",t("三个分数都只用这批匹配者。保持当堂记录不变，依次换入每位合格同伴的完整历史。先对同伴取误差的平均值，再对每个人等权平均。",
+    "All three scores use these matched learners. Keep current records fixed and borrow each eligible peer’s entire history in turn. Average the losses over peers, then equally over learners."));
+  put("checks",t("共 "+number(r.groups)+" 次复查 · 每名入选者只抽一题",
+    number(r.groups)+" checks · one item per selected learner"));
+  const bars=get("bars");
+  bars.replaceChildren();
+  if(!r.groups) {
+    put("gain",t("没有可用的匹配组，无法比较复查策略。","There are no matched groups to compare."));
+    get("budgetNote").hidden=true;
+    return;
+  }
+  get("budgetNote").hidden=false;
+  for(const [key,label] of [
+    ["hits",t("高风险优先","Highest risk")],["uniform",t("组内随机","Random")],["oracle",t("事后上限","Hindsight")]
+  ]) {
+    const dl=el("dl",null,"budgetRow"), track=el("dd",null,"bar"), bar=el("i");
+    const rate=r[key]/r.groups;
+    bar.id=key+"Bar";
+    bar.style.width=100*rate+"%";
+    track.setAttribute("aria-hidden","true");
+    track.append(bar);
+    const value=el("dd",r[key].toFixed(2));
+    value.append(el("span",pct(rate)));
+    dl.append(el("dt",label),track,value);
+    bars.append(dl);
+  }
+  const gain=r.hits-r.uniform;
+  const gap=el("strong",signed(gain,2),gain<0?"bad":"");
+  get("gain").replaceChildren(t("预计命中数，优先减随机　","Expected hits, priority minus random  "),gap);
+}
+function example() {
+  put("demoLabel",t("合成例子 · 与上方筛选独立","Fictional example · Independent of filters"));
+  put("demoTitle",t("四题都答对，只能复查一次","Four correct answers, one check"));
+  put("demoIntro",t("设两名同学此前出勤相同，之前都答对 4 题，对应测验中甲有 3 题低分，乙有 1 题低分。两人的情境风险都设为 50%。本课又都答对四道练习题。",
+    "Two classmates attended the same earlier lessons. Of four earlier correct practice answers each, A had three low test scores and B had one. Assume a 50% context risk. Both answer all four practice items correctly again."));
+  put("demoRule",t("把之前低分题数加 2 后除以 8，得到预测风险。先选风险较高的人，再看当堂测验结果。演示中 0 是零分，1 是满分。",
+    "Add two to the earlier low-score count and divide by eight. Choose the higher forecast risk before revealing the current test. In this example, 0 means no credit and 1 means full credit."));
+  put("demoSwap",swapped?t("恢复本人历史","Restore own histories"):t("交换两人历史","Swap histories"));
+  const rows=get("exampleRows");
+  rows.replaceChildren();
+  const a=t("甲","A"), b=t("乙","B");
+  const chosen=swapped?b:a;
+  const risk=swapped?[3/8,5/8]:[5/8,3/8];
+  const results=[[0,0,0,1],[0,1,1,1]];
+  const display=(label,values,highlight=false)=>{
+    rows.append(el("div",label));
+    values.forEach((v,i)=>{
+      const cell=el("div",null,highlight&&i===Number(swapped)?"chosen":"");
+      if(Array.isArray(v)){
+        for(const value of v) cell.append(el("span",value,value?"tile":"tile low"));
+      } else cell.textContent=v;
+      rows.append(cell);
+    });
+  };
+  display(t("同班同学","Classmate"),[a,b]);
+  display(t("当堂练习","Practice"),[[1,1,1,1],[1,1,1,1]]);
+  display(t("使用谁的历史","History used"),swapped?[b,a]:[a,b]);
+  display(t("预测低分风险","Forecast risk"),risk.map(pct),true);
+  display(t("当堂测验","Test revealed"),results);
+  const rates=results.map(row=>row.filter(v=>v===0).length/4);
+  const rate=pct(rates[Number(swapped)]);
+  put("demoOutcome",t("优先复查"+chosen+"，从四题中随机抽一题的命中率为 "+rate+"。",
+    "Check "+chosen+" first. A random item from those four has a "+rate+" hit rate."));
+  const brier=rates.reduce((sum,p,i)=>sum+p*(1-risk[i])**2+(1-p)*risk[i]**2,0)/2;
+  put("demoScore",t("两人平均 Brier 分数 "+brier.toFixed(6)+"。若先随机选人再抽题，命中率为 50%。",
+    "Mean Brier score "+brier.toFixed(6)+". Picking both the learner and item at random gives a 50% hit rate."));
+}
+function criteria() {
+  put("criteriaTitle",t("结果在三种练习条件下都成立吗？","Does the direction hold in every arm?"));
+  put("fixed",t("固定主测设置，常规班、第 4 课、严格低于一半、同班严格匹配。合并结果和三个分组的差值都大于零，才算方向一致。",
+    "Fixed primary setting with regular classes in lesson 4, below half credit and strict matches for the peer and budget checks. The pooled result and all three arm differences must be strictly positive."));
+  const groups=arms.map(k=>data.half[k]);
+  const area=get("criteria");
+  area.replaceChildren();
+  for(const [label,values,digits] of [
+    [t("情境减本人 · 预测误差","Context minus own loss"),groups.map(g=>g.rounds["4"].delta),5],
+    [t("同伴减本人 · 匹配误差","Peer minus own loss"),groups.map(g=>g.strict.delta),5],
+    [t("优先减随机 · 预计命中数","Priority minus random hits"),groups.map(g=>g.strict.groups?g.strict.hits-g.strict.uniform:null),2]
+  ]) {
+    const field=el("div"), ok=values.every(x=>x!=null&&x>0);
+    const verdict=ok?t("方向一致","Consistently positive"):
+      values.includes(null)?t("数据不足","Insufficient data"):t("未达一致标准","Criterion unmet");
+    field.append(el("dt",label),el("dd",verdict,ok?"":"bad"));
+    for(let i=0;i<arms.length;i++){
+      const row=el("dd",null,"comparison");
+      row.append(el("span",name(arms[i])),el("span",signed(values[i],digits)));
+      field.append(row);
+    }
+    area.append(field);
+  }
+  put("why",t("第一项覆盖所有符合条件的人，后两项只覆盖严格匹配者。复查命中数按组累计，随可用名额而变化，不宜直接比较不同分组的总数。",
+    "The first comparison uses all eligible learners. The next two use strict matches only. Expected hits add across groups, so totals reflect the number of checks available in each arm."));
+  put("limits",t("研究边界　我们只用已发生的课堂记录复算，未向学生发送提醒或实施复查。预测班级中的关联无法说明个体能力、接受 AI 帮助的因果效应、补习效果或长期留存。请勿据此给个人评级或分配教学资源。",
+    "Scope. This analysis reuses recorded outcomes. No one was contacted or given an extra check. Associations cannot establish individual ability, causal effects of AI, gains from tutoring or long-term retention. Do not use these results to rate individuals or allocate instruction."));
+  put("source",t("数据来源　Bastani 等，PNAS，doi 10.1073/pnas.2422633122。DaymarkBench 对公开题目映射和分数的二次分析。这里只展示汇总结果与虚构例子。",
+    "Source. Bastani et al., PNAS, doi 10.1073/pnas.2422633122. DaymarkBench reanalysis of the released item mapping and scores. Only aggregates and a fictional example are shown."));
+}
+function update() {
+  scope();
+  trend();
+  lesson();
+  matches();
+}
+function render() {
+  intro();
+  update();
+  example();
+  criteria();
+}
+get("zh").onclick=()=>{en=false;render();};
+get("en").onclick=()=>{en=true;render();};
+for(const id of ["arm","scenario","lesson","match"]) get(id).onchange=update;
+get("demoSwap").onclick=()=>{swapped=!swapped;example();scope();};
+get("reset").onclick=()=>{
+  get("arm").value="pooled";
+  get("scenario").value="half";
+  get("lesson").value="4";
+  get("match").value="strict";
+  swapped=false;
+  update();
+  example();
+};
+render();
+})();
+</script>
+</body>
+</html>
