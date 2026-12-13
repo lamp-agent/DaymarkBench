@@ -1,5 +1,9 @@
 # DaymarkBench 个人智能体评测
 
+[下载正式版](https://github.com/lamp-agent/DaymarkBench/releases/latest) · [1.2.0 更新说明](docs/releases/1.2.0.md)
+
+直接下载任一 HTML 报告，用浏览器打开即可。发布附件 **DaymarkBench-1.2.0.zip** 包含源码和 `reports/` 下的五份中英文报告。解压后可运行 `python -m benchmarks.bundle --verify reports` 复核。Wheel 提供四个核心命令行工具，研究实验请使用源码包。
+
 **同一件事发生在两个人身上，助理能做出适合各自的判断吗？当用户改变习惯、收回授权以后，它还跟得上吗？**
 
 [English](README.md) · [数据说明](docs/live/dataset.md) · [交互协议](docs/live/protocol.md) · [实测结果](benchmarks/live/README.md) · [相关研究](docs/related-work.md) · [参与贡献](CONTRIBUTING.md)

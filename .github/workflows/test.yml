@@ -2,6 +2,7 @@ name: Test DaymarkBench
 on:
   push:
     branches: ["**"]
+    tags: ["v1.2.0"]
   pull_request:
 permissions:
   contents: read
@@ -83,3 +84,32 @@ jobs:
           python -m benchmarks.watch_study --verify
           python -m benchmarks.digest.budget --verify
           python -m benchmarks.digest.sensitivity --verify
+  release:
+    name: Publish DaymarkBench 1.2.0
+    needs: validate
+    if: github.event_name == 'push' && github.repository == 'lamp-agent/DaymarkBench' && github.ref == 'refs/tags/v1.2.0'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build and check the release assets
+        run: |
+          python -m benchmarks.bundle --release dist
+          python -m pip wheel . --no-deps --wheel-dir dist
+          test -f dist/daymarkbench-1.2.0-py3-none-any.whl
+          unzip -q dist/DaymarkBench-1.2.0.zip -d "$RUNNER_TEMP/verify"
+          (cd "$RUNNER_TEMP/verify/DaymarkBench-1.2.0" && python -m benchmarks.bundle --verify reports)
+          (cd dist && sha256sum *.zip *.whl *.html > DaymarkBench-1.2.0-SHA256SUMS.txt)
+      - name: Publish the verified tag and attachments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.2.0 dist/* --verify-tag --latest \
+            --title "DaymarkBench 1.2.0 · Personal memory, follow-up and independent performance" \
+            --notes-file docs/releases/1.2.0.md

@@ -1,5 +1,9 @@
 # DaymarkBench
 
+[Download the release](https://github.com/lamp-agent/DaymarkBench/releases/latest) · [What changed in 1.2.0](docs/releases/1.2.0.md)
+
+Open a bilingual HTML report directly in your browser. The **DaymarkBench-1.2.0.zip** release asset includes five reports under `reports/` and the source to verify them with `python -m benchmarks.bundle --verify reports`. The wheel installs the four core command-line tools. Run the research studies from source.
+
 **Does an assistant know the person, respect their authority and adapt when their life changes?**
 
 [简体中文](README.zh-CN.md) · [Dataset card](docs/live/dataset.md) · [Protocol](docs/live/protocol.md) · [Model results](benchmarks/live/README.md) · [Related work](docs/related-work.md) · [Contribute](CONTRIBUTING.md)
