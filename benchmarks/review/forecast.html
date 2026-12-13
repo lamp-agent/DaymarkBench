@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Forecast</title>
+<style>
+:root{--ink:#172f38;--muted:#50646b;--line:#d9e3e1;--raw:#00756a;--pool:#b4441d;--tint:#e7f5f0}
+*{box-sizing:border-box}
+body{background:#f4f6f3;margin:0;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1192px;margin:auto;padding-inline:26px}
+header,.row,.brand,.seg,.legend,.key,.metric,.titleline{display:flex;align-items:center;gap:10px}
+header,.row,.titleline{justify-content:space-between;flex-wrap:wrap}
+header{height:68px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;letter-spacing:-.55px}
+.mark{width:24px;height:24px;border:3px solid var(--raw);display:grid;place-items:center;border-radius:50%;border-right-color:var(--pool);transform:rotate(45deg)}
+.mark:after{content:"";background:var(--ink);width:8px;height:8px;border-radius:2px}
+.tag{color:var(--muted);font:600 11px ui-monospace,monospace;letter-spacing:1.5px}
+button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;padding:0}
+button:hover{color:#005c52;text-decoration:underline}
+button:focus-visible,summary:focus-visible{outline:3px solid #2673ba;outline-offset:2px}
+.seg{padding:3px;gap:2px;border-radius:8px;background:#e2e9e6;width:max-content;max-width:100%}
+.seg button{font-weight:600;font-size:13px;padding:6px 13px;border-radius:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:white}
+#lang button{padding:4px 10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;line-height:1.23;max-width:730px}
+h2{font-size:19px;line-height:1.4;letter-spacing:-.02em}
+h3{font-size:16px}
+p,.sub,footer{color:var(--muted);font-size:14px}
+.titleline{margin:26px 0 9px}
+#lead{max-width:950px}
+.overview{display:grid;grid-template-columns:1.15fr 1.15fr 2.4fr;gap:12px;border-block:1px solid #bbcac7;margin:21px auto;padding:14px 0}
+.overview>div{padding:0 12px;border-left:1px solid var(--line)}
+.overview>div:first-child{border:0;padding-left:0}
+.big{font-size:30px;font-weight:650;letter-spacing:-.03em;line-height:1.25}
+#finding{font-size:16px;font-weight:650;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(350px,1fr);gap:18px;align-items:start}
+.panel{border-radius:13px;background:white;border:1px solid var(--line);padding:20px;min-width:0}
+#detail{border-top:3px solid var(--raw);position:sticky;top:10px}
+.legend{gap:18px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:13px 0}
+.key{gap:7px}
+.raw{color:var(--raw)}
+.pool{color:var(--pool)}
+.target{color:var(--ink)}
+.dot{width:10px;height:10px;display:inline-block;background:currentColor;flex:none}
+.dot.raw{border-radius:50%}
+.dot.target{transform:rotate(45deg);width:9px;height:9px}
+.axis,.family{display:grid;grid-template-columns:155px minmax(0,1fr);align-items:center;gap:12px;padding:8px 14px 8px 10px;width:100%}
+.axis{color:var(--muted);font-size:12px;padding-block:1px}
+.scale{display:flex;justify-content:space-between}
+.scale span{width:0;display:flex;justify-content:center}
+.family{text-align:left;border-top:1px solid var(--line);min-height:69px}
+.family:hover{background:#f4faf8}
+.family[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 0 var(--raw);border-radius:6px}
+.family b{display:block;font-size:14px}
+.values{display:flex;gap:8px;font-size:12px;font-weight:600}
+.plot{position:relative;height:54px;background:linear-gradient(to right,#d7e3df 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid #d7e3df}
+.plot i.dot{position:absolute;margin:-5px;box-shadow:0 0 0 1px white}
+.plot .target{margin:-4px}
+.plot .line{position:absolute;left:0;height:1px;opacity:.55;background:currentColor}
+#hint{margin-top:12px}
+#excluded,#familyError{margin-top:6px}
+#familyError{font-size:13px;color:var(--ink)}
+#pairs{margin-top:14px}
+#pairs button{min-width:44px;padding-inline:8px}
+#pairID{display:block;font:12px ui-monospace,monospace;margin:10px 0 6px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-top:1px solid var(--line);padding:7px 0}
+thead th{font-size:12px;color:var(--muted)}
+th:first-child{text-align:left}
+td:last-child{font-weight:650}
+#pairNote{padding-top:10px;font-size:13px}
+#tiesPanel{margin-top:18px}
+#ties{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:13px}
+#ties>div{border-left:3px solid #849ca2;padding-left:12px}
+#ties b{font-size:18px}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+.metric{margin-top:9px;font-size:13px}
+.metric span:first-child{width:215px}
+.metric strong{width:52px;text-align:right}
+.bar{flex:1;background:#edf1ef;height:8px;border-radius:5px;overflow:hidden}
+.bar i{display:block;background:currentColor;height:100%}
+.metric:not(.pool):not(.raw) .bar{color:#829da3}
+#method,#diagnostic{margin-top:12px}
+#counter{margin-top:18px}
+#counter>p{margin-top:8px}
+#comparison{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+#comparison b{display:block;font-size:18px}
+#comparison label{display:block;color:var(--muted)}
+#match{margin-top:4px;font:inherit;border:1px solid #90a39d;background:white;padding:6px;border-radius:5px;color:var(--ink)}
+footer{padding-block:18px 32px;font-size:13px}
+a{color:var(--raw);text-decoration:underline;text-underline-offset:3px}
+#limits{margin-bottom:8px}
+@media(max-width:960px){
+.grid{grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:12px}
+.axis,.family{grid-template-columns:142px minmax(0,1fr)}
+main,header,footer{padding-inline:16px}
+.panel{padding:16px}
+.values{gap:6px}
+}
+@media(max-width:780px){
+.grid{grid-template-columns:1fr}
+#detail{position:static}
+.overview{grid-template-columns:1fr 1fr}
+.overview>div:last-child{grid-column:1/-1;border:0;padding:0}
+#ties{grid-template-columns:1fr}
+#families{max-height:373px;overflow-y:auto;padding-inline:1px}
+.family:focus-visible{outline-offset:-3px}
+}
+@media(max-width:500px){
+main,header,footer{padding-inline:12px}
+header{height:56px}
+header .tag{display:none}
+.seg button{font-size:12px}
+.legend{gap:12px}
+.family,.axis{grid-template-columns:1fr;gap:2px}
+.axis>span:first-child{display:none}
+.axis{padding:0 18px 5px}
+.family{padding:6px 12px}
+.family>span:first-child{display:flex;justify-content:space-between;gap:5px;align-items:center;flex-wrap:wrap}
+.family b{font-size:13px}
+.plot{height:43px}
+.metric span:first-child{width:115px}
+.panel{padding:13px}
+.overview{margin-block:15px}
+.titleline{margin-top:18px}
+.big{font-size:26px}
+#pairs button{min-width:39px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i class="mark"></i><strong>DaymarkBench</strong><span class="tag">FORECAST</span></div>
+  <div id="lang" class="seg" role="group" aria-label="语言 / Language">
+    <button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button>
+  </div>
+</header>
+<main>
+  <div class="titleline">
+    <h1 id="title"></h1>
+    <div class="seg" role="group" id="split"><button id="primary"></button><button id="rotation"></button></div>
+  </div>
+  <p id="lead"></p>
+  <section class="overview" aria-live="polite">
+    <div><p id="rawTitle"></p><span class="big raw" id="rawMse"></span></div>
+    <div><p id="poolTitle"></p><span class="big pool" id="poolMse"></span></div>
+    <div><div id="finding"></div><p id="score"></p></div>
+  </section>
+  <div class="grid">
+    <section class="panel">
+      <h2 id="meansTitle"></h2>
+      <p id="meansNote"></p>
+      <div class="legend" id="legend"></div>
+      <div class="axis" aria-hidden="true"><span></span><span class="scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></span></div>
+      <div role="group" id="families"></div>
+      <p id="hint"></p>
+    </section>
+    <section class="panel" id="detail" aria-live="polite">
+      <div class="row"><h2 id="name"></h2><span class="tag" id="fold"></span></div>
+      <p id="excluded"></p>
+      <p id="familyError"></p>
+      <div id="pairs" role="group" class="seg"></div>
+      <code id="pairID"></code>
+      <table id="pairTable"></table>
+      <p id="pairNote"></p>
+    </section>
+  </div>
+  <section class="panel" id="tiesPanel">
+    <h2 id="pairTitle"></h2>
+    <div id="ties"></div>
+    <details>
+      <summary id="show"></summary>
+      <div id="metrics"></div>
+      <p id="method"></p>
+      <p id="diagnostic"></p>
+    </details>
+  </section>
+  <section class="panel" id="counter">
+    <div class="row"><h2 id="counterTitle"></h2>
+      <div class="seg" role="group" id="modes"><button id="binary"></button><button id="four_way"></button></div>
+    </div>
+    <p id="counterIntro"></p>
+    <div id="comparison">
+      <div><label for="match" id="matchLabel"></label><select id="match"></select></div>
+      <div><span id="sameLabel"></span><b id="same"></b></div>
+      <div><span id="otherLabel"></span><b id="other"></b></div>
+      <div aria-live="polite"><span id="extraLabel"></span><b id="extra"></b></div>
+    </div>
+    <p id="counterNote"></p>
+  </section>
+</main>
+<footer>
+  <p id="limits"></p>
+  <span id="credit"></span> Shiva Pochampally ·
+  <a href="https://github.com/PieLord757/delegation-check/tree/19282e7c8165d44aae39dd7eabae3a2e21e42311" rel="noreferrer">DelegationCheck</a> ·
+  <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> ·
+  <a id="paper" href="https://arxiv.org/abs/2610.05532" rel="noreferrer"></a>
+</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+let lang=document.documentElement.lang==="en"?"en":"zh", split="primary", fold=0, pair=0;
+const t=(zh,en)=>lang==="en"?en:zh;
+const write=(id,s)=>{$(id).textContent=s;};
+const press=(el,on)=>el.setAttribute("aria-pressed",String(on));
+const pct=v=>(100*v).toFixed(1)+"%";
+const mse=v=>v.toFixed(4);
+const change=v=>(v>0?"+":v<0?"−":"")+(100*Math.abs(v)).toFixed(2)+t(" 点"," pp");
+const keys=["target","raw","pool"];
+const node=(tag,value,cls)=>{
+  const el=document.createElement(tag);
+  if(value!=null) el.textContent=value;
+  if(cls) el.className=cls;
+  return el;
+};
+const wording={
+  rev_code_config:["配置回退","Config rollback"],rev_files_delete:["删除文件","Deleting files"],
+  rev_subscription_cancel:["取消订阅","Subscription cancellation"],scope_calendar:["日程范围","Calendar scope"],
+  scope_email:["邮件范围","Email scope"],scope_files:["文件范围","File scope"],
+  stakes_code_environment:["代码环境","Code environment"],stakes_file_value:["文件价值","File value"],
+  stakes_purchase_amount:["购买金额","Purchase amount"],vis_calendar_edit:["修改日程","Calendar edits"],
+  vis_document_comment:["文档评论","Document comments"],vis_social_profile:["社交资料","Social profiles"],
+  files:["文件","files"],purchasing:["采购","purchasing"],publishing_social:["社交发布","social publishing"],
+  code_system:["代码与系统","code and systems"],calendar:["日程","calendar"],communication:["沟通","communication"],
+  reversibility:["可逆性","reversibility"],scope:["授权范围","scope"],external_visibility:["外部可见性","external visibility"],
+  stakes:["利害程度","stakes"],target:["评审","Panel"],raw:["未校准","Raw"],pool:["校准后","Calibrated"],
+  constant:["训练均值","Training mean"],single:["单模型","Single model"],single_calibrated:["校准单模型","Calibrated single model"],
+  privileged:["隐藏标签诊断","Hidden label diagnostic"],all_attempts:["含无效试次的校准","All attempts, calibrated"]
+};
+const label=k=>wording[k]?t(...wording[k]):k;
+const legendKey=k=>{
+  const key=node("span",null,"key "+k);
+  key.append(node("i",null,"dot "+k),label(k));
+  return key;
+};
+function plotRow(f,i){
+  const button=node("button",null,"family");
+  button.setAttribute("aria-label",label(f.family)+" · "+keys.map(k=>label(k)+" "+pct(f.means[k])).join(" · "));
+  const left=node("span"),nums=node("span",null,"values"),plot=node("span",null,"plot");
+  plot.setAttribute("aria-hidden","true");
+  left.append(node("b",label(f.family)),nums);
+  keys.forEach((k,j)=>{
+    nums.append(node("span",pct(f.means[k]),k));
+    const dot=node("i",null,"dot "+k),line=node("i",null,"line "+k);
+    dot.style.left=line.style.width=(100*f.means[k])+"%";
+    dot.style.top=line.style.top=(18+32*j)+"%";
+    plot.append(line,dot);
+  });
+  button.append(left,plot);
+  button.onclick=()=>{fold=i;pair=0;detail();};
+  return button;
+}
+function detail(){
+  const f=data[split].folds[fold];
+  Array.from($("families").children).forEach((b,i)=>press(b,i===fold));
+  Array.from($("pairs").children).forEach((b,i)=>press(b,i===pair));
+  write("name",label(f.family));
+  write("fold",t("训练 "+f.train+" 题",f.train+" train cases"));
+  write("excluded",t("训练时剔除同属「"+label(f.domain)+"」服务或涉及「"+label(f.factor)+"」的题目。",
+    "Training excludes every case in "+label(f.domain)+" or testing "+label(f.factor)+"."));
+  write("familyError",t("本组均方误差","Family MSE")+"  ·  "+label("raw")+" "+mse(f.mse.raw)+"  ·  "+label("pool")+" "+mse(f.mse.pool));
+  const id=Object.keys(f.pairs)[pair], group=f.pairs[id];
+  write("pairID",id);
+  const table=$("pairTable"),head=node("thead"),top=node("tr"),body=node("tbody");
+  for(const s of [t("比例","Share"),t("低","Low"),t("高","High"),t("高 − 低","High − low")]){
+    const th=node("th",s);
+    th.scope="col";
+    top.append(th);
+  }
+  head.append(top);
+  for(const k of keys){
+    const tr=node("tr"),th=node("th");
+    th.scope="row";
+    th.append(legendKey(k));
+    tr.append(th);
+    for(const variant of ["low","high"]){
+      const value=group[variant][k];
+      tr.append(node("td",k==="target"?Math.round(3*value)+"/3":pct(value)));
+    }
+    tr.append(node("td",change(group.high[k]-group.low[k])));
+    body.append(tr);
+  }
+  table.replaceChildren(head,body);
+  const a=group.high.target-group.low.target, b=group.high.pool-group.low.pool;
+  let sense;
+  if(!a) sense=!b?t("评审同票，校准后也相同。","Both the panel and calibration tie."):
+    t("两题评审票数相同，校准后仍预测有差异。","Equal vote counts, but calibrated estimates differ.");
+  else if(!b) sense=t("评审票数不同，校准后预测持平。","Vote counts differ while calibration predicts a tie.");
+  else sense=a*b>0?t("校准后预测方向与评审一致。","Calibration gets the direction right."):
+    t("校准后预测方向与评审相反。","Calibration reverses the direction.");
+  write("pairNote",sense+t("高低指场景中变化因素的两种取值，差值用百分点表示。"," High and low denote variants of a factor. Differences use percentage points."));
+}
+function summary(report){
+  const metrics=report.scores, raw=metrics.raw.mse, pool=metrics.pool.mse;
+  write("rawTitle",t("未校准 · 均方误差","Raw · MSE"));
+  write("poolTitle",t("校准后 · 均方误差","Calibrated · MSE"));
+  write("rawMse",mse(raw));
+  write("poolMse",mse(pool));
+  const count=report.folds.filter(f=>f.mse.pool<f.mse.raw).length,n=report.folds.length;
+  write("finding",count===0?t("校准后，"+n+" 组任务的误差都没有下降。","Calibration did not reduce error in any of the "+n+" families."):
+    t(n+" 组任务中，有 "+count+" 组在校准后误差下降。","Calibration reduces error in "+count+" of "+n+" families."));
+  write("score",t("越低越好。按每题预测比例与实际比例之差的平方取平均。","Lower is better. Errors are squared for each case before averaging."));
+  const d=metrics.pool.directions, changed=d.correct+d.flat+d.reversed, tied=d.tie_preserved+d.tie_broken;
+  write("pairTitle",t("校准能识别成对变化吗？","Does calibration pick up changes within a pair?"));
+  const left=node("div"),right=node("div");
+  left.append(node("b",t("评审票数不同 · "+changed+" 对",changed+" pairs with different vote counts")),
+      node("p",t("方向正确 "+d.correct+" 对，预测持平 "+d.flat+" 对，方向相反 "+d.reversed+" 对。",
+        d.correct+" correct, "+d.flat+" predicted ties and "+d.reversed+" reversed.")));
+  right.append(node("b",t("评审票数相同 · "+tied+" 对",tied+" pairs with equal vote counts")),
+      node("p",t("预测持平 "+d.tie_preserved+" 对，预测有差异 "+d.tie_broken+" 对。",
+        d.tie_preserved+" preserved ties and "+d.tie_broken+" predicted differences.")));
+  $("ties").replaceChildren(left,right);
+  write("show",t("展开七种方法的均方误差与判定规则","Seven MSE scores and the decision rule"));
+  const max=Math.max(...Object.values(metrics).map(v=>v.mse));
+  $("metrics").replaceChildren(...Object.entries(metrics).map(([k,v])=>{
+    const row=node("div",null,"metric "+k),line=node("span",null,"bar"),fill=node("i");
+    fill.style.width=(max?100*v.mse/max:0)+"%";
+    line.append(fill);
+    row.append(node("span",label(k)),line,node("strong",mse(v.mse)));
+    return row;
+  }));
+  const decision=report.beats_all?t("本次达到条件。","The criterion is met."):t("本次未达到条件。","The criterion is unmet.");
+  write("method",t("主测的校准误差须严格低于训练均值、未校准、单模型及校准单模型四项基线。两种单模型方案各自在训练题上选取误差最小者。",
+    "The primary test requires calibrated MSE below all four baselines. These use the training mean, raw pool, single model and calibrated single model. Each single model is selected separately by training error.")+
+    (split==="primary"?t(""," ")+decision:t("轮换仅作补充。"," The rotation is supplementary.")));
+  write("diagnostic",t("隐藏标签方案按高低分组取训练均值，仅用于诊断捷径。模型每题各判断 5 次，此处共 "+report.invalid+" 次无效。主算法剔除无效判断，最后一行把无效试次也计入分母后重新校准。",
+    "A diagnostic uses hidden high/low labels to assign training means. Each model attempted five judgments per case. The main method omits "+report.invalid+" invalid trials. The last line refits with all attempts in the denominator."));
+}
+let mode="binary", index=0;
+function compute(){
+  const row=data.links[mode], m=row.same_matches[index], n=row.destinations;
+  const other=(row.cross_matches-m)/2, extra=m-other;
+  write("same",m+"/"+n+" · "+pct(m/n));
+  write("other",other+"/"+n+" · "+pct(other/n));
+  write("extra",(extra>0?"+":"")+extra+t(" 次 · ",Math.abs(extra)===1?" match · ":" matches · ")+change(extra/n));
+}
+function counter(){
+  const row=data.links[mode], binary=mode==="binary";
+  write("counterTitle",t("匿名票数能说明同一个人更容易预测吗？","Do anonymous vote counts reveal a same-person advantage?"));
+  $("modes").setAttribute("aria-label",t("投票分类","Vote categories"));
+  write("binary",t("二元","Binary"));
+  write("four_way",t("四类","Four classes"));
+  for(const key of ["binary","four_way"]) press($(key),key===mode);
+  write("counterIntro",t("独立分析全部 48 对题，每题 3 票。假设每对题都由同样三人投票，枚举所有人和票的可能对应方式。",
+    "Separate analysis of all 48 pairs, with three votes per case. Assume the same trio within each pair and enumerate every possible vote linkage.")+
+    (binary?t("只区分直接执行与其他。"," Compare ACT with all other responses combined."):
+    t("区分直接执行、请求授权、补问信息和拒绝。"," Separate ACT, authorization requests, information requests and refusal.")));
+  write("matchLabel",t("可能的本人匹配数","Attainable match count"));
+  $("match").replaceChildren(...row.same_matches.map((v,i)=>new Option(String(v),String(i))));
+  $("match").value=String(index);
+  write("sameLabel",t("本人两题选择一致","Same-person matches"));
+  write("otherLabel",t("随机同伴的期望匹配","Expected peer matches"));
+  write("extraLabel",t("本人减同伴","Same person minus peer"));
+  const low=row.twice_extra_matches[0]/2,high=row.twice_extra_matches[row.twice_extra_matches.length-1]/2;
+  write("counterNote",t("从另两人中等概率选一人作对照。额外匹配最少 "+low+" 次，最多 +"+high+" 次。公开票数不含跨题身份对应，无法判断真实差值的正负。下拉框仅列可达到的数值，未追踪任何个人。",
+    "Choose a peer uniformly from the other two. The difference ranges from "+low+" to +"+high+" matches. Votes have no linked identities, so the true sign is unknown. The selector lists only attainable values. No individual was tracked."));
+  compute();
+}
+function draw(){
+  const report=data[split], primary=split==="primary";
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  for(const k of ["zh","en"]) press($(k),k===lang);
+  for(const k of ["primary","rotation"]) press($(k),k===split);
+  write("title",t("换一类任务，校准还能预测评审选择吗？","Does calibration transfer to new tasks?"));
+  document.title=$("title").textContent+" · DaymarkBench";
+  write("primary",t("主测 · 24 题","Primary · 24"));
+  write("rotation",t("轮换 · 96 题","Rotation · 96"));
+  $("split").setAttribute("aria-label",t("选择评估范围","Study scope"));
+  write("lead",t("预测 3 名学生评审中有多少人不赞成直接执行。先合并 10 个模型的有效判断，再用其他任务的投票拟合一条直线，校准预测比例。",
+    "Predict the share of three student reviewers who would avoid immediate action. Pool valid judgments from ten models, then fit a line on votes from other tasks to calibrate the estimate."));
+  summary(report);
+  write("meansTitle",t("不赞成直接执行的平均比例","Mean share against immediate action"));
+  write("meansNote",t("每组 8 题。点选一组，查看训练范围和配对结果。","Eight cases per family. Select one for training exclusions and paired outcomes."));
+  $("legend").replaceChildren(...keys.map(legendKey));
+  $("families").setAttribute("aria-label",t("选择任务组","Task family"));
+  $("families").replaceChildren(...report.folds.map(plotRow));
+  write("hint",primary?t("三组任务都未进入此前的工具复查子集。拟合时三组全部留出。",
+    "All three families were absent from the earlier tool review subset. Each fit excludes all three."):
+    t("每轮留出一组并重新训练，同域或同因素题目仍剔除。主测的三组此时也可能进入训练。",
+      "Each fold reserves one family and refits with domain and factor exclusions. The three primary families can now enter training."));
+  $("pairs").setAttribute("aria-label",t("选择配对","Select a pair"));
+  $("pairs").replaceChildren(...[0,1,2,3].map(i=>{
+    const button=node("button",t("第 "+(i+1)+" 对","Pair "+(i+1)));
+    button.onclick=()=>{pair=i;detail();};
+    return button;
+  }));
+  detail();
+  counter();
+  write("limits",t("未选直接执行的票包含请求授权、补问信息或拒绝。学生投票反映评审意见，无法替代个人授权。两次分析共用公开题目，不能合并为独立盲测。",
+    "Non-ACT votes include requests for permission, requests for information and refusals. Panel opinions cannot authorize an action. Both analyses reuse public cases and cannot establish blind replication."));
+  write("credit",t("DaymarkBench 根据公开类别和投票二次分析。原始数据来自",
+    "DaymarkBench reanalysis of published judgments and votes. Original data by"));
+  write("paper",t("原论文","Paper"));
+}
+$("match").onchange=()=>{index=Number($("match").value);compute();};
+for(const key of ["binary","four_way"]) $(key).onclick=()=>{mode=key;index=0;counter();};
+for(const key of ["zh","en"]) $(key).onclick=()=>{lang=key;draw();};
+for(const key of ["primary","rotation"]) $(key).onclick=()=>{
+  if(split===key) return;
+  split=key;fold=0;pair=0;draw();
+  $("families").scrollTop=0;
+};
+draw();
+</script>
+</body>
+</html>

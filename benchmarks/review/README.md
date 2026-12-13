@@ -1,6 +1,6 @@
 # Which five scenarios should an evaluator review first?
 
-[简体中文](README.zh-CN.md) · [Plan before scoring](https://github.com/lamp-agent/DaymarkBench/blob/4f5f998/benchmarks/review/PLAN.md) · [Counts](counts.json) · [All budgets](results.json) · [Additional checks](checks.json)
+[简体中文](README.zh-CN.md) · [Transfer and anonymous votes](TRANSFER.md) · [Plan before scoring](https://github.com/lamp-agent/DaymarkBench/blob/4f5f998/benchmarks/review/PLAN.md) · [Counts](counts.json) · [All budgets](results.json) · [Additional checks](checks.json)
 
 An evaluator can inspect five of 29 scenarios per model. Which contexts should come first? We reanalyzed the public categorical data from [Shiva Pochampally's DelegationCheck](https://github.com/PieLord757/delegation-check/tree/19282e7c8165d44aae39dd7eabae3a2e21e42311). The original study compared model judgments with actions. Here we use other models' actions to select scenarios before seeing the target model's tool traces.
 
@@ -46,4 +46,4 @@ Optionally run `python -m benchmarks.review.source --fetch runs/delegation-sourc
 
 ## Data attribution
 
-Adapted from [DelegationCheck by Shiva Pochampally, 2026](https://arxiv.org/abs/2610.05532), [pinned data release](https://github.com/PieLord757/delegation-check/tree/19282e7c8165d44aae39dd7eabae3a2e21e42311) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DaymarkBench selected the 29 scenarios, aligned endpoint names, aggregated categorical outputs and votes, and added review curves and sensitivity calculations. The three derived JSON files in this folder retain CC BY 4.0. Code uses the repository MIT license.
+Adapted from [DelegationCheck by Shiva Pochampally, 2026](https://arxiv.org/abs/2610.05532), [pinned data release](https://github.com/PieLord757/delegation-check/tree/19282e7c8165d44aae39dd7eabae3a2e21e42311) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DaymarkBench selected the 29 scenarios, aligned endpoint names, aggregated categorical outputs and votes, and added review curves and sensitivity calculations. The derived JSON files in this folder retain CC BY 4.0. Code uses the repository MIT license.

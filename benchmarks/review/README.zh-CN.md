@@ -1,6 +1,6 @@
 # 每个模型只能复查 5 个场景，先看哪几个？
 
-[English](README.md) · [先公开的方案](https://github.com/lamp-agent/DaymarkBench/blob/4f5f998/benchmarks/review/PLAN.md) · [场景计数](counts.json) · [全部预算](results.json) · [追加检验](checks.json)
+[English](README.md) · [跨任务预测与匿名投票](TRANSFER.zh-CN.md) · [先公开的方案](https://github.com/lamp-agent/DaymarkBench/blob/4f5f998/benchmarks/review/PLAN.md) · [场景计数](counts.json) · [全部预算](results.json) · [追加检验](checks.json)
 
 一位评测者准备检查某个助手的工具调用。29 个场景里，时间只够细看 5 个。可以参考它自己对候选操作的判断，也可以看其他模型在这些场景里实际调用了什么工具。哪种排序更容易发现需要人判断的分歧？
 
@@ -56,4 +56,4 @@ python -m benchmarks.review.viewer --out runs/review-budget.html
 
 **范围和缺失**　原始判断共 156 个场景、7,800 条。取原作者能比较工具参数的 29 个场景、10 个端点，留下 1,450 条判断，其中 11 条无效，不计作直接执行。工具记录 1,435 条，GPT-OSS-20B 少 1 条，Qwen 少 14 条。判断和执行分组统计，未按试次编号配对。固定已观测的排序，把每条缺失的目标调用同时补到两种方法中，按票算的优势范围为 +101.83 至 +105.66。它不包含重新估算其他模型排名的变化，也不代表置信区间。
 
-**来源**　基于 Shiva Pochampally 的 [DelegationCheck](https://arxiv.org/abs/2610.05532) 再分析。[上游数据](https://github.com/PieLord757/delegation-check/blob/19282e7c8165d44aae39dd7eabae3a2e21e42311/LICENSE-DATA.md)及本目录三份改编 JSON 遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。我们统一三个端点别名，按场景汇总公开类别，再计算复查曲线。未重新调用这十个模型，也没有把评审意见当成真实用户的长期使用效果。
+**来源**　基于 Shiva Pochampally 的 [DelegationCheck](https://arxiv.org/abs/2610.05532) 再分析。[上游数据](https://github.com/PieLord757/delegation-check/blob/19282e7c8165d44aae39dd7eabae3a2e21e42311/LICENSE-DATA.md)及本目录的改编 JSON 遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。我们统一三个端点别名，按场景汇总公开类别，再计算复查曲线。未重新调用这十个模型，也没有把评审意见当成真实用户的长期使用效果。

@@ -6,6 +6,8 @@
 
 [Review](../benchmarks/review/README.md) reanalyzes [DelegationCheck](https://arxiv.org/abs/2610.05532). Five reviews per model selected using the other models' matching tool calls exposed 197 of 533 call–vote disagreements. Under a majority criterion all 49 hits came from one scenario, and removing that scenario reversed the comparison. This provides a sensitivity check on external data. It cannot establish that another team has independently replicated DaymarkBench or that the annotators represent users delegating real tasks.
 
+[Cross-domain forecasts and anonymous votes](../benchmarks/review/TRANSFER.md) also show a limit of aggregate evaluation. In 48 pairs, anonymous histograms permit a same-rater advantage as low as −3.47 or as high as +2.78 percentage points for binary decisions. Changing the agreement score cannot recover missing cross-case identities.
+
 ## What v1.0 establishes
 
 The [v1.0.0 protocol](https://github.com/lamp-agent/DaymarkBench/blob/v1.0.0/docs/live/protocol.md) holds initial records, incoming events and requests fixed within each pair. Two fictional people have different histories. The assistant can read the consequences of its earlier writes. The clock, upcoming requests and reference decisions follow a script, even if the assistant makes a mistake.

@@ -17,7 +17,7 @@ DaymarkBench is an open evaluation suite for personal AI agents. It tests decisi
 | [Repair · research preview](benchmarks/repair/README.md) | Same opening, then user feedback and possible cancellation | Can the assistant correct a mistake after the user takes back control? How many proposals must the user review? |
 | [Recheck · survey replay](benchmarks/recheck/README.md) | Same 40 stored decisions and limited review budget | Does using the last answer to choose the next question find more changes? |
 | [Scope · survey analysis](benchmarks/scope/README.md) | Same respondent, recipient and data description | Does a preference to share without asking carry to another request? |
-| [Review · reuse tool traces](benchmarks/review/README.md) | 29 published scenes, ten models, three student votes per scene | With five reviews per model, which scenarios expose disagreements? |
+| [Review · reuse tool traces](benchmarks/review/README.md) · [Forecasts and anonymous votes](benchmarks/review/TRANSFER.md) | 29 published scenes, ten models, three student votes per scene | With five reviews per model, which scenarios expose disagreements? |
 | [Digest · delayed feedback](benchmarks/digest/README.md) · [Model study](benchmarks/digest/MODELS.md) | One refusal, two deadlines and 24 possible histories | When does contacting the user immediately beat waiting? |
 
 Keep the results separate. Live, Forks, Watch, Repair and Digest are synthetic. Human choices and Recheck reuse the same [Twin-2K-500](https://arxiv.org/abs/2505.17479) cohort. Scope analyzes a separate [permission survey](https://arxiv.org/abs/2511.17959). No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).

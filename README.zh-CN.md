@@ -17,7 +17,7 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Repair · 纠错研究预览](benchmarks/repair/README.zh-CN.md) | 同样的开局、不同的后续反馈和突发变化 | 用户收回授权后还能修正预订吗？用户至少得审核多少次？ |
 | [Recheck · 有限次数复核](benchmarks/recheck/README.zh-CN.md) | 同一人的 40 个旧答、相同复核次数 | 根据刚拿到的回答调整提问顺序，能找到更多变化吗？ |
 | [Scope · 授权偏好](benchmarks/scope/README.zh-CN.md) | 同一个人、接收方和数据描述 | 换一个请求，原先“总是分享”的偏好还能沿用吗？ |
-| [Review · 复查工具调用](benchmarks/review/README.zh-CN.md) | 29 个公开场景、10 个模型、每个场景 3 张评审票 | 每个模型只查 5 项，怎样更容易找到分歧？ |
+| [Review · 复查工具调用](benchmarks/review/README.zh-CN.md) · [匿名投票能说明什么](benchmarks/review/TRANSFER.zh-CN.md) | 29 个公开场景、10 个模型、每个场景 3 张评审票 | 每个模型只查 5 项，怎样更容易找到分歧？ |
 | [Digest · 延迟反馈](benchmarks/digest/README.zh-CN.md) · [模型实测](benchmarks/digest/MODELS.zh-CN.md) | 同一句拒绝、两个截止时间、24 条可能的路径 | 用户没解释原因，助手该马上联系，还是先等一轮？ |
 
 这几项结果应分别看。Live、Repair、Forks、Watch 和 Digest 使用合成情景。真人选择对照和 Recheck 复用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 问卷，Scope 另用[数据分享偏好问卷](https://arxiv.org/abs/2511.17959)。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
