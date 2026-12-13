@@ -19,6 +19,9 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Scope · 授权偏好](benchmarks/scope/README.zh-CN.md) | 同一个人、接收方和数据描述 | 换一个请求，原先“总是分享”的偏好还能沿用吗？ |
 | [Review · 复查工具调用](benchmarks/review/README.zh-CN.md) · [匿名投票能说明什么](benchmarks/review/TRANSFER.zh-CN.md) | 29 个工具场景，另有 96 个判断场景，均有 3 张评审票 | 每个模型只查 5 项，怎样更容易找到分歧？ |
 | [Digest · 延迟反馈](benchmarks/digest/README.zh-CN.md) · [四款模型的菜单实验](benchmarks/digest/LAYOUT.zh-CN.md) | 同一句拒绝、两个截止时间、24 条可能的路径 | 用户没解释原因，助手该马上联系，还是先等一轮？ |
+| [Joint · 职业写作实验](benchmarks/joint/README.zh-CN.md) | 同一职业与题目下的耗时和盲评分 | 有多少人能同时省下五分钟、保住原有质量？ |
+
+**两组平均表现不同，能说明多数人获益吗？** 对外部职业写作实验的 352 份完整记录按题组加权，鼓励使用 ChatGPT 的一组自报耗时平均短 9.87 分钟，评分高 0.79 分。保留观测分布，至少省 5 分钟且评分不降的比例可以是 12.53% 到 84.94%。[查看配对方法](benchmarks/joint/README.zh-CN.md)或运行 `python -m benchmarks.joint.viewer --out runs/joint.html` 探索不同门槛。
 
 这几项结果应分别看。Live、Repair、Forks、Watch 和 Digest 使用合成情景。真人选择对照和 Recheck 复用 [Twin-2K-500](https://arxiv.org/abs/2505.17479) 问卷，Scope 另用[数据分享偏好问卷](https://arxiv.org/abs/2511.17959)。尚未测量真实用户长期使用助理时节省的时间。[查看当前进展和主要缺口](docs/status.zh-CN.md)。
 

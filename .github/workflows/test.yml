@@ -36,6 +36,9 @@ jobs:
       - run: python -m benchmarks.review.transfer --verify
       - run: python -m benchmarks.review.links --verify
       - run: python -m benchmarks.review.forecast_viewer --out runs/forecast.html
+      - run: python -m benchmarks.joint.study --verify
+      - run: python -m benchmarks.joint.targets --verify
+      - run: python -m benchmarks.joint.viewer --out runs/joint.html
       - run: python -m benchmarks.digest --verify
       - run: python -m benchmarks.digest.models --verify
       - run: python -m benchmarks.digest.layout_results --verify

@@ -19,6 +19,9 @@ DaymarkBench is an open evaluation suite for personal AI agents. It tests decisi
 | [Scope · survey analysis](benchmarks/scope/README.md) | Same respondent, recipient and data description | Does a preference to share without asking carry to another request? |
 | [Review · reuse tool traces](benchmarks/review/README.md) · [Forecasts and anonymous votes](benchmarks/review/TRANSFER.md) | 29 tool scenarios and 96 judgment scenarios with three student votes each | With five reviews per model, which scenarios expose disagreements? |
 | [Digest · delayed feedback](benchmarks/digest/README.md) · [Four checkpoints](benchmarks/digest/LAYOUT.md) | One refusal, two deadlines and 24 possible histories | When does contacting the user immediately beat waiting? |
+| [Joint · professional writing](benchmarks/joint/README.md) | Observed times and blind grades by occupation and assignment | Can we tell whether the same person would save five minutes and maintain quality? |
+
+**Faster on average. How many could have benefited on both measures?** In an external writing experiment with 352 complete records, the ChatGPT encouragement arm reported 9.87 fewer minutes and scored 0.79 points higher after weighting by task. The share saving at least five minutes with no loss of quality could range from 12.53% to 84.94% under the observed distributions. Explore the [pairing assumptions](benchmarks/joint/README.md) with `python -m benchmarks.joint.viewer --lang en --out runs/joint.html`.
 
 Keep the results separate. Live, Forks, Watch, Repair and Digest are synthetic. Human choices and Recheck reuse the same [Twin-2K-500](https://arxiv.org/abs/2505.17479) cohort. Scope analyzes a separate [permission survey](https://arxiv.org/abs/2511.17959). No user was observed using Daymark as a personal assistant. [Evidence and open questions](docs/evidence.md).
 

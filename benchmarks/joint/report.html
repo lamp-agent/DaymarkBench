@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Joint</title>
+<style>
+:root{color-scheme:light;--ink:#152f35;--muted:#486069;--rule:#c5d4ce;--paper:#fbfaf6;--teal:#006554;
+  --mint:#dfede6;--rust:#9c4619;--serif:Georgia,"Songti SC",SimSun,serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+h1,h2{letter-spacing:-.035em;text-wrap:balance}
+h1{font:700 clamp(30px,3.6vw,47px)/1.16 var(--serif);margin:6px 0 12px}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.25}
+h3{font-size:16px}
+p+p{margin-top:9px}
+button,summary,select{color:inherit;cursor:pointer;font:inherit}
+button,select{min-height:38px;border-radius:5px;border:0;background:none;padding:4px 12px;font-weight:600}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #2457a5;outline-offset:3px}
+select{border:1px solid #88a09a;background:white;font-size:14px;max-width:100%;color:var(--teal)}
+summary{font-weight:650;color:var(--teal)}
+summary:hover{text-decoration:underline}
+ol{padding-left:23px;margin-top:8px}
+li+li{margin-top:5px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{color:white;background:var(--ink)}
+header .wrap,.brand,#language,.row,.controls,.key,.stat,.ticks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.row,.ticks{justify-content:space-between}
+header .wrap{min-height:58px;padding:9px 0}
+.brand{font-size:17px;font-weight:650}
+.brand span:last-child{font:13px var(--mono);color:#bce1da}
+.logo{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+#language{gap:2px;background:#2f4950;border-radius:7px;padding:3px}
+#language button{font-size:13px;padding:3px 10px;min-height:30px}
+#language button:hover{background:#48676c}
+#language button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+.intro,.columns,.nums,.pairings{display:grid;gap:26px}
+.intro{grid-template-columns:1.9fr 1fr;padding:23px 0;align-items:center;border-bottom:2px solid var(--ink)}
+.intro>* ,.columns>* ,.nums>*{min-width:0}
+.lead{font-size:clamp(15px,1.4vw,17px);color:#304c54}
+.small,details,figcaption,footer,dt{font-size:14px;color:var(--muted)}
+.kicker{color:var(--teal);font-weight:650;font-size:13px;letter-spacing:.03em}
+#means{border-left:1px solid var(--rule);padding-left:26px}
+.stat{line-height:1.25;margin:6px 0;font-size:14px;gap:12px;flex-wrap:nowrap}
+.stat b{font:700 30px/1.2 var(--serif);color:var(--teal);min-width:5.2ch;white-space:nowrap}
+#majority{font-weight:600;margin:8px 0 0}
+section{padding:24px 0}
+section+section{border-top:1px solid #a8bdb6}
+.controls{gap:8px 16px}
+label{font-size:14px;font-weight:550;display:flex;align-items:center;gap:8px}
+button:disabled{opacity:.55;cursor:default}
+#reset{font-size:14px;padding:2px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#question{margin-top:10px;color:var(--muted)}
+.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.nums>div:nth-child(2){text-align:center}
+.nums>div:last-child{text-align:right}
+dd{font:700 clamp(25px,3.9vw,42px)/1.25 var(--serif);color:var(--teal)}
+#mid{color:var(--rust)}
+.track{height:8px;position:relative;background:#dfe6e1;border-radius:4px}
+.track .band{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:4px;min-width:2px}
+.track .point{position:absolute;width:11px;height:11px;background:#b4561d;top:50%;
+  border:1.5px solid var(--paper);transform:translate(-50%,-50%) rotate(45deg)}
+#jointTrack{height:14px;margin-top:12px}
+#jointTrack .point{width:17px;height:17px;border-width:2px}
+#wideTrack{margin:13px 0 7px;height:6px}
+#wideTrack .band,.line.grey{background:#748886}
+.ticks{position:relative;font:12px var(--mono);color:var(--muted);height:22px}
+.ticks span{position:absolute;top:6px;left:25%;transform:translateX(-50%)}
+.ticks span:first-child{left:0;transform:none}
+.ticks span:nth-child(3){left:50%}
+.ticks span:nth-child(4){left:75%}
+.ticks span:last-child{left:auto;right:0;transform:none}
+.key{gap:6px 18px;margin-top:12px;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.line{display:inline-block;background:var(--teal);height:6px;width:20px;border-radius:2px}
+.diamond{width:10px;height:10px;transform:rotate(45deg);background:#b4561d;margin:0 4px}
+#interpret{margin:10px 0;font-size:16px}
+.note{margin-top:10px}
+details{margin-top:12px}
+.columns{grid-template-columns:1fr 1.08fr;gap:36px;align-items:center}
+.columns p,.sub{margin-top:10px}
+.pairings{grid-template-columns:1fr .45fr 1fr;gap:0;align-items:center;margin:8px 0 11px}
+.pairings .name{font-size:13px;color:var(--muted);font-weight:600}
+.pairings .name+.name{text-align:right;grid-column:3}
+.outcome{height:49px;display:flex;align-items:center;justify-content:center;background:#e8ede6;line-height:1.23;
+  font-size:14px;text-align:center;padding:3px;font-weight:600;margin:5px 0}
+.outcome.match{background:var(--mint)}
+#lines{height:108px;width:100%;display:block}
+#lines path{fill:none;stroke:var(--teal);stroke-width:2;vector-effect:non-scaling-stroke}
+#lines.cross path{stroke:var(--rust)}
+#swap{color:white;background:var(--teal);font-size:14px;padding:6px 14px}
+#swap:hover{background:#004d41}
+#toyResult{font-weight:700;color:var(--teal)}
+#toyResult.miss{color:var(--rust)}
+#toyReason{min-height:3.3em;margin-top:9px}
+table{width:100%;border-collapse:collapse;margin:12px 0 8px;table-layout:fixed;
+  text-align:right;font-size:14px}
+th,td{padding:8px 7px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;line-height:1.4}
+thead th{font-size:13px;color:var(--muted)}
+th:first-child{text-align:left;width:26%;padding-left:0}
+th:nth-child(2){width:14%}
+th:nth-child(3){width:22%;text-align:center}
+tbody th{color:var(--ink)}
+tbody td:nth-child(3){padding:0 12px}
+tbody td:nth-child(4),tbody td:nth-child(6){font-weight:650;color:var(--teal)}
+tbody td:nth-child(5){color:var(--rust)}
+tbody tr:hover{background:var(--mint)}
+#clockTable tbody tr:nth-child(3){background:#e7efe9}
+footer{background:#e9ede8;padding:22px 0 28px}
+@media(max-width:870px){
+  .intro{grid-template-columns:1.65fr 1fr;gap:18px}
+  #means{padding-left:18px}
+  .columns{gap:21px}
+  .controls{gap:9px 15px}
+  th:nth-child(3){width:18%}
+}
+@media(max-width:740px){
+  .intro,.columns{grid-template-columns:1fr;gap:15px}
+  #means{display:grid;grid-template-columns:1fr 1fr;padding:12px 0 0;border-top:1px solid var(--rule);border-left:0;gap:6px}
+  #means p{grid-column:1/-1}
+  .stat{display:block;margin:0}
+  .stat b{display:block;font-size:26px}
+  .intro,section{padding:18px 0}
+  .pairings{grid-template-columns:1fr .6fr 1fr}
+  table,tbody{display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;
+    border-bottom:1px solid var(--rule);padding:12px 3px}
+  tbody tr th:first-child{grid-column:1/3;width:auto}
+  tbody tr th,tbody tr td{padding:0;border:0;text-align:left}
+  tbody tr td:nth-child(2){text-align:right;font-size:13px;align-self:center}
+  tbody tr td:nth-child(3){grid-column:1/-1;padding:4px 0}
+  tbody td:nth-child(n+4):before{content:attr(data-label);display:block;font-size:12px;font-weight:400;color:var(--muted)}
+  tbody td:nth-child(5){text-align:center}
+  tbody td:last-child{text-align:right}
+  .track{height:6px}
+  dt{font-size:13px;line-height:1.4}
+  .nums{gap:3px}
+  .key{gap:6px 12px}
+  #toyReason{min-height:0}
+}
+@media(max-width:480px){
+  .wrap{width:92%}
+  .brand{gap:5px;font-size:15px}
+  .brand span:last-child{font-size:11px}
+  #language button{padding:3px 7px}
+  .controls{align-items:end;width:100%;gap:10px}
+  label{align-items:start;flex-direction:column;gap:3px;font-size:13px}
+  select{padding:5px 6px;font-size:13px}
+  .outcome{font-size:13px}
+  .pairings{grid-template-columns:1fr .33fr 1fr}
+  .nums{align-items:end}
+  .nums dd{font-size:clamp(21px,6.3vw,28px)}
+}
+#allocation{border-top:3px solid var(--ink);padding-top:25px}
+#allocation[hidden]{display:none}
+#allocation h2{margin-top:5px}
+#allocation .controls{margin:16px 0 10px}
+#targetReset{font-size:14px;padding:2px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#targetResult{padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:9px 0 15px}
+#targetMeasure{font-size:16px}
+#invitations{color:var(--teal);font-weight:650}
+#targetBars{margin-top:12px}
+.allocationBar{display:grid;grid-template-columns:minmax(128px,21%) 1fr 91px;gap:10px;align-items:center;margin-top:6px}
+.allocationBar dt{color:var(--ink);font-weight:600}
+.allocationBar dd{color:var(--ink);font:700 22px/1.4 var(--serif);text-align:right}
+.allocationBar .track{height:11px}
+.allocationBar i{display:block;background:var(--teal);height:100%;border-radius:4px}
+#randomBar{background:#728882}
+#difference{font:700 25px/1.4 var(--serif);color:var(--teal)}
+#targetRef{margin-top:6px}
+#allocation h3{margin:17px 0 6px}
+#allocation table th:nth-child(3),#allocation table td:nth-child(3){text-align:right}
+#allocation table tbody td:nth-child(4),#allocation table tbody td:nth-child(5){font-weight:550;color:var(--ink)}
+#allocation table td:last-child{font-weight:650;color:var(--teal)}
+#allocation table td.negative,#difference.negative{color:var(--rust)}
+#fixedChecks{padding:8px 0 0;font-size:14px}
+#fixedChecks li:first-child{font-weight:600;color:var(--ink)}
+@media(max-width:740px){
+  #allocation table tbody td:nth-child(3){order:1;padding:0;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+  #allocation table tbody td:nth-child(3):before{content:attr(data-label)}
+  .allocationBar{grid-template-columns:minmax(92px,28%) 1fr 67px;gap:6px}
+  .allocationBar dd{font-size:17px}
+  .allocationBar .track{height:8px}
+  #allocation table tbody td:last-child{line-height:1.6}
+}
+@media print{
+  header,footer{background:white;color:var(--ink)}
+  #language,.controls,#swap{display:none}
+  figure,table,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>DaymarkBench <span>/ Joint</span></div>
+    <div id="language" role="group" aria-label="语言 / Language">
+      <button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请启用本地 JavaScript。Enable JavaScript locally.</noscript>
+  <div class="intro">
+    <div>
+      <p class="kicker" id="study"></p>
+      <h1 id="title"></h1>
+      <p id="lead" class="lead"></p>
+      <p id="sample" class="small"></p>
+    </div>
+    <div id="means">
+      <p id="meanTitle" class="small"></p>
+      <div class="stat"><b id="minutesMean"></b><span id="minutesLabel"></span></div>
+      <div class="stat"><b id="gradeMean"></b><span id="gradeLabel"></span></div>
+      <p id="majority"></p>
+    </div>
+  </div>
+  <section aria-labelledby="explore">
+    <div class="row">
+      <h2 id="explore"></h2>
+      <div class="controls">
+        <label><span id="timeTitle"></span><select id="minutes">
+          <option value="1"></option><option value="5" selected></option><option value="7"></option>
+          <option value="10"></option><option value="15"></option>
+        </select></label>
+        <label><span id="scoreTitle"></span><select id="grade">
+          <option value="0" selected></option><option value="0.5"></option>
+        </select></label>
+        <button id="reset"></button>
+      </div>
+    </div>
+    <figure aria-live="polite" aria-atomic="true">
+      <p id="question"></p>
+      <dl class="nums">
+        <div><dt id="lowLabel"></dt><dd id="low"></dd></div>
+        <div><dt id="midLabel"></dt><dd id="mid"></dd></div>
+        <div><dt id="highLabel"></dt><dd id="high"></dd></div>
+      </dl>
+      <div class="track" id="jointTrack" aria-hidden="true"></div>
+      <div class="track" id="wideTrack" aria-hidden="true"></div>
+      <div class="ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <figcaption>
+        <div class="key">
+          <span><i class="line"></i><span id="jointKey"></span></span>
+          <span><i class="diamond"></i><span id="independentKey"></span></span>
+          <span><i class="line grey"></i><span id="separateKey"></span></span>
+        </div>
+        <p id="interpret"></p>
+        <p id="extra"></p>
+      </figcaption>
+    </figure>
+    <details>
+      <summary id="how"></summary>
+      <ol id="method"></ol>
+    </details>
+  </section>
+  <section class="columns" aria-labelledby="why">
+    <div>
+      <p id="toyLabel" class="kicker"></p>
+      <h2 id="why"></h2>
+      <p id="toyIntro"></p>
+      <p id="toyRule" class="small"></p>
+    </div>
+    <div>
+      <div class="pairings">
+        <div class="name" id="control"></div><div class="name" id="encouraged"></div>
+        <div><div id="c1" class="outcome"></div><div id="c2" class="outcome"></div></div>
+        <svg viewBox="0 0 100 108" preserveAspectRatio="none" id="lines" aria-hidden="true">
+          <path id="path1"></path><path id="path2"></path>
+        </svg>
+        <div><div id="e1" class="outcome match"></div><div id="e2" class="outcome match"></div></div>
+      </div>
+      <div class="row"><button id="swap"></button><span id="toyResult" aria-live="polite"></span></div>
+      <p id="toyReason" class="small" aria-live="polite"></p>
+    </div>
+  </section>
+  <section aria-labelledby="clockTitle">
+    <h2 id="clockTitle"></h2>
+    <p id="clockIntro" class="sub"></p>
+    <table id="clockTable" aria-labelledby="clockTitle"></table>
+    <p id="clockNote" class="small"></p>
+  </section>
+  <section aria-labelledby="taskTitle">
+    <h2 id="taskTitle"></h2>
+    <p id="taskIntro" class="sub"></p>
+    <table id="taskTable" aria-labelledby="taskTitle"></table>
+    <p class="small" id="taskNote"></p>
+  </section>
+  <section aria-labelledby="sensitivityTitle">
+    <h2 id="sensitivityTitle"></h2>
+    <p id="sensitivityIntro" class="sub"></p>
+    <table id="sensitivityTable" aria-labelledby="sensitivityTitle"></table>
+    <p id="sensitivityNote" class="small"></p>
+  </section>
+  <section id="allocation" aria-labelledby="targetTitle" hidden>
+    <p id="targetStudy" class="kicker"></p>
+    <h2 id="targetTitle"></h2>
+    <p id="targetLead" class="sub"></p>
+    <p id="targetDescription" class="small"></p>
+    <div class="controls">
+      <label><span id="deadlineLabel"></span><select id="deadline">
+        <option value="15"></option><option value="20" selected></option><option value="25"></option>
+      </select></label>
+      <label><span id="targetGradeLabel"></span><select id="targetGrade">
+        <option value="4"></option><option value="5" selected></option>
+      </select></label>
+      <button id="targetReset"></button>
+    </div>
+    <figure id="targetResult" aria-live="polite" aria-atomic="true">
+      <h3 id="targetMeasure"></h3>
+      <p id="invitations"></p>
+      <div id="targetBars">
+        <dl class="allocationBar">
+          <dt id="priorityLabel"></dt>
+          <dd aria-hidden="true" class="track"><i id="priorityBar"></i></dd>
+          <dd id="priority"></dd>
+        </dl>
+        <dl class="allocationBar">
+          <dt id="randomLabel"></dt>
+          <dd aria-hidden="true" class="track"><i id="randomBar"></i></dd>
+          <dd id="random"></dd>
+        </dl>
+      </div>
+      <div class="row"><span id="differenceLabel"></span><span id="difference"></span></div>
+      <figcaption id="targetRef"></figcaption>
+    </figure>
+    <details>
+      <summary id="targetHow"></summary>
+      <ol id="targetMethod"></ol>
+    </details>
+    <details>
+      <summary id="targetBreakdown"></summary>
+      <p class="note" id="targetOmit"></p>
+      <table id="targetTasks" aria-labelledby="targetBreakdown"></table>
+    </details>
+    <h3 id="fixedTitle"></h3>
+    <p id="fixedCount" class="small"></p>
+    <div id="fixedChecks"><ol id="targetChecks"></ol></div>
+    <h3 id="targetClocksTitle"></h3>
+    <table id="targetClocks" aria-labelledby="targetClocksTitle"></table>
+    <p class="small" id="targetWarning"></p>
+  </section>
+</main>
+<footer><div class="wrap"><p id="scope"></p><p id="source"></p></div></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const {grid,clocks,sensitivity,tasks,allocation}=JSON.parse(get("data").textContent);
+const main=grid["5:0"];
+let en=document.documentElement.lang==="en", swapped=false;
+const t=(zh,english)=>en?english:zh;
+const put=(id,text)=>{get(id).textContent=text;};
+const pct=x=>(100*x).toFixed(2)+"%";
+const signed=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(2);
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if (text!==null) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function track(node,lo,hi,point=null) {
+  const band=el("span",null,"band");
+  band.style.left=100*lo+"%";
+  band.style.width=100*(hi-lo)+"%";
+  node.replaceChildren(band);
+  if (point!==null) {
+    const mark=el("span",null,"point");
+    mark.style.left=100*point+"%";
+    node.append(mark);
+  }
+}
+function introduction() {
+  document.documentElement.lang=en?"en":"zh-CN";
+  get("en").setAttribute("aria-pressed",String(en));
+  get("zh").setAttribute("aria-pressed",String(!en));
+  put("study",t("职业写作实验再分析 · 第二项任务","Professional writing experiment · Task 2 reanalysis"));
+  const title=t("省下时间的人，也保住了写作质量吗？","Did the same writers save time and maintain quality?");
+  document.title=title+" · DaymarkBench";
+  put("title",title);
+  put("lead",t("Noy 与 Zhang 随机鼓励一部分参与者使用 ChatGPT。每个人只在一种条件下完成第二项任务。两组的平均差能告诉我们多少人同时获益吗？",
+    "Noy and Zhang randomly encouraged some participants to use ChatGPT. Each person completed the second assignment under just one condition. How many could have gained on both measures?"));
+  put("sample",t("主分析 "+main.n+" 人 · 对照组 "+main.control+" 人 · 鼓励组 "+main.treated+" 人 · "+tasks.length+" 组职业与题目组合",
+    main.n+" in the main analysis · "+main.control+" control · "+main.treated+" encouraged · "+tasks.length+" occupation–task cells"));
+  put("meanTitle",t("按题组人数加权的平均差","Mean differences weighted by task-cell size"));
+  put("minutesMean",signed(main.minutes));
+  put("minutesLabel",t("自报节省分钟数（对照减鼓励）","minutes saved by self-report (control − encouraged)"));
+  put("gradeMean",signed(main.grade));
+  put("gradeLabel",t("评分差，满分 7（鼓励减对照）","points on a 1–7 scale (encouraged − control)"));
+  put("majority",main.lo>0.5?
+    t("在所有可行配对下，省时至少 5 分钟且评分不降的比例都超过一半。","Every feasible pairing puts more than half at five or more minutes saved with no grade loss."):
+    t("数据无法保证过半数人省时至少 5 分钟且评分不降。","The data cannot guarantee that a majority saved at least five minutes without losing points."));
+}
+function setup() {
+  put("explore",t("同时达标的比例","Share meeting both goals"));
+  put("timeTitle",t("至少节省","Save at least"));
+  put("scoreTitle",t("评分要求","Grade target"));
+  for (const option of get("minutes").options) option.textContent=option.value+t(" 分钟"," min");
+  get("grade").options[0].textContent=t("不降","No loss");
+  get("grade").options[1].textContent=t("至少提高 0.5 分","Gain ≥ 0.5 pt");
+  put("reset",t("重置","Reset"));
+  put("lowLabel",t("至少","Minimum"));
+  put("midLabel",t("独立随机配对","Random pairing"));
+  put("highLabel",t("至多","Maximum"));
+  put("jointKey",t("保留同一份回答的时间与评分","Time and grade kept together"));
+  put("independentKey",t("组内独立抽取","Independent draws within each cell"));
+  put("how",t("这些界限是怎样算出的？","How are these limits calculated?"));
+  get("method").replaceChildren(...[
+    t("先按职业和第二题版本分组。只保留对照组和鼓励组都有记录的题组。每组权重取两边合计人数的占比。",
+      "Group by occupation and second assignment version. Keep cells with both arms and weight each by its share of retained participants."),
+    t("每个题组内两边的总权重各为 1，同一边每份记录等权。人数不等时，一份记录可以按比例与另一边多份记录匹配。始终将每份回答的时间和评分放在一起。",
+      "Each arm has unit weight in each cell, shared equally among its records. A record can be split across several matches. Its time and score always travel together."),
+    t("在所有符合这些权重的配对中，用最大流计算最多能达标的份额。再求最多不能达标的份额，用 1 减去它就得到下界。橙色点表示两边独立随机抽取时的期望比例。",
+      "Maximize the passing share using a flow network. Subtract the largest failing share from one for the minimum. The orange point gives the expected share from drawing independently from each arm."),
+    t("灰线只用两项各自的界限。两项下界之和减 1 与 0 取较大值作为同时达标的下界，上界取两个上界中较小的一个。",
+      "The gray range uses separate limits. Add the two minima, subtract one and floor at zero. For the upper limit take the smaller maximum.")
+  ].map(text=>el("li",text)));
+}
+function explore() {
+  const minutes=get("minutes").value, grade=get("grade").value;
+  const key=minutes+":"+grade, r=grid[key];
+  get("reset").disabled=key==="5:0";
+  const scope=key==="5:0"?t("主分析","Primary"):t("备选门槛","Alternative threshold");
+  const quality=grade==="0"?t("评分不降","no grade loss"):t("评分至少提高 0.5 分","a grade gain of at least 0.5");
+  put("question",scope+t(" · 自报省时至少 "+minutes+" 分钟，且"+quality+"。下方示例和前三张表保持主门槛。",
+    " · At least "+minutes+" self-reported minutes saved and "+quality+". The example and first three tables retain the primary rule."));
+  put("low",pct(r.lo)); put("mid",pct(r.independent)); put("high",pct(r.hi));
+  track(get("jointTrack"),r.lo,r.hi,r.independent);
+  track(get("wideTrack"),r.separateLo,r.separateHi);
+  put("separateKey",t("分开计算","Separate limits")+" "+pct(r.separateLo)+" – "+pct(r.separateHi));
+  const narrowing=Math.max(0,100*((r.separateHi-r.separateLo)-(r.hi-r.lo))).toFixed(2);
+  put("interpret",t("固定两组已观察到的结果，实际对应关系仍未知。所有可行配对的最窄范围宽 "+(100*(r.hi-r.lo)).toFixed(2)+" 个百分点，比两项分开推算缩小 "+narrowing+" 个百分点。",
+    "Holding the observed distributions fixed leaves the pairing unknown. The tightest possible range spans "+(100*(r.hi-r.lo)).toFixed(2)+" percentage points, a reduction of "+narrowing+" points from separate limits."));
+  put("extra",t("这个范围描述未知配对带来的差异，不包含抽样误差。独立抽取只是其中一种假设。"+
+    (Number(minutes)>5?"若另有 "+(Number(minutes)-5)+" 分钟未计入的成本，当前门槛相当于净省 5 分钟。实验没有测量这笔额外成本。":"5 分钟是研究设定的示例门槛，无法代表每个人对时间的偏好。"),
+    "The range reflects missing pairings. It excludes sampling uncertainty. Independent draws are one assumption. "+
+    (Number(minutes)>5?"With "+(Number(minutes)-5)+" extra minutes of unrecorded costs, this threshold would leave five minutes of net savings. Such costs were hypothetical.":"Five minutes is an illustrative target. Writers may value time differently.")));
+}
+function example() {
+  put("toyLabel",t("虚构示例 · 两组各两份结果","Illustration · Two fictional records per arm"));
+  put("why",t("平均差一样，达标比例为什么会变？","How can the share change when the means stay fixed?"));
+  put("toyIntro",t("假设两人各有两种可能结果。只知道对照组和鼓励组各自的数值，无法知道哪两份属于同一人。试着交换对应关系。",
+    "Imagine two writers, each with two possible outcomes. Suppose we only have the two sets of results. Which records belong to the same person? Try changing the pairing."));
+  put("toyRule",t("不论怎样配对，平均都省 6 分钟，平均分不变。达标要求每人省时至少 5 分钟且评分不降。",
+    "Either pairing saves six minutes on average with the same mean grade. A pair passes if it saves at least five minutes and loses no points."));
+  put("control",t("对照条件","Control"));
+  put("encouraged",t("鼓励条件","Encouraged"));
+  for (const [name,minutes,score] of [["c1",24,5],["c2",18,4],["e1",18,5],["e2",12,4]]) {
+    put(name,minutes+t(" 分钟 · "," min · ")+score+t(" 分"," pts"));
+  }
+  get("lines").classList.toggle("cross",swapped);
+  get("path1").setAttribute("d",swapped?"M0,27 C45,27 55,81 100,81":"M0,27 H100");
+  get("path2").setAttribute("d",swapped?"M0,81 C45,81 55,27 100,27":"M0,81 H100");
+  put("swap",swapped?t("恢复原配对","Restore pairing"):t("交换配对","Swap pairing"));
+  put("toyResult",(swapped?"0/2 · 0%":"2/2 · 100%")+t(" 达标"," pass"));
+  get("toyResult").classList.toggle("miss",swapped);
+  put("toyReason",swapped?t("24 → 12 分钟的那一对少了 1 分。18 → 18 分钟的那一对多了 1 分，但没省时间。",
+    "24 → 12 minutes loses a point. 18 → 18 minutes gains a point but saves no time."):
+    t("24 → 18 分钟和 18 → 12 分钟，两对都省了 6 分钟，评分都保持原值。",
+    "24 → 18 minutes and 18 → 12 minutes both save six minutes and keep their original grade."));
+}
+function table(id,label,rows) {
+  const headers=[label,t("对照 / 鼓励","Control / encouraged"),t("范围 0–100%","Range 0–100%"),
+    t("至少","Minimum"),t("独立配对","Random pairing"),t("至多","Maximum")];
+  const head=el("thead",null), titles=el("tr",null), body=el("tbody",null);
+  for (const name of headers) {
+    const th=el("th",name);
+    th.scope="col";
+    titles.append(th);
+  }
+  head.append(titles);
+  for (const [name,r] of rows) {
+    const tr=el("tr",null), th=el("th",name);
+    th.scope="row";
+    const counts=el("td",r.control+" / "+r.treated);
+    counts.setAttribute("aria-label",t("对照 "+r.control+" 人，鼓励 "+r.treated+" 人",
+      r.control+" control, "+r.treated+" encouraged"));
+    const chart=el("td",null), bar=el("div",null,"track");
+    bar.setAttribute("aria-hidden","true");
+    track(bar,r.lo,r.hi,r.independent);
+    chart.append(bar);
+    tr.append(th,counts,chart);
+    [r.lo,r.independent,r.hi].forEach((value,i)=>{
+      const cell=el("td",pct(value));
+      cell.dataset.label=headers[i+3];
+      tr.append(cell);
+    });
+    body.append(tr);
+  }
+  get(id).replaceChildren(head,body);
+}
+function occupation(name) {
+  if (en) return name;
+  const labels={"HR professional":"人力资源","consultant":"咨询","data analyst":"数据分析",
+    "grant writer":"资助申请写作","manager":"管理","marketer":"市场营销"};
+  const key=name.slice(0,-2);
+  return (labels[key]??key)+" · "+name.slice(-1);
+}
+function tables() {
+  put("clockTitle",t("自报和页面计时都显示省时吗？","Do both clocks show a saving?"));
+  put("clockIntro",t("接下来三张表都要求至少省 5 分钟且评分不降。对同时有两种计时和评分的 "+clocks.report.n+" 人，保持相同题组和权重，改变省时的判断方式。",
+    "The next three tables require five minutes saved and no grade loss. For "+clocks.report.n+" records with both clocks and a grade, only the time rule changes. Task cells and weights stay fixed."));
+  table("clockTable",t("计时方式","Time rule"),[
+    [t("自报耗时","Self-report"),clocks.report],
+    [t("提交页面计时","Time on submission page"),clocks.page],
+    [t("同一对两种计时都达标","Same pair passes both"),clocks.both],
+    [t("至少一种计时达标","At least one clock passes"),clocks.either]
+  ]);
+  put("clockNote",t("自报时间为构思、起草、编辑和其他用时之和。页面计时可能包含空闲时间，也可能漏掉页面外的工作。两种计时始终来自同一份回答。",
+    "Self-report adds brainstorming, drafting, editing and other work. Elapsed page time can include idle time or miss work elsewhere. Both clocks stay with the original submission."));
+  put("taskTitle",t("同职业、同一题目内比较","Compare writers on the same assignment"));
+  put("taskIntro",t("每行用自报时间单独计算可行的配对范围。A 和 B 表示第二项任务的不同版本。绿色线段越短，题组内不同配对方式留下的不确定性越小。",
+    "Each row uses self-reported minutes in one occupation and version of the second task. A shorter green band leaves less ambiguity from missing pairings."));
+  table("taskTable",t("职业 · 版本","Occupation and version"),
+    tasks.map(r=>[occupation(r.name),r]));
+  put("taskNote",t("表内人数按对照组、鼓励组的顺序列出。橙色点是组内独立抽取的结果。样本过小也会让可行配对变少，范围窄不能保证推广到其他人。",
+    "Counts show control then encouraged. Orange marks independent pairing. Small samples can restrict pairings. A narrow range alone gives no assurance about other writers."));
+  put("sensitivityTitle",t("换一种评分和分组方法","How grading and grouping affect the answer"));
+  put("sensitivityIntro",t("沿用自报时间。主分析按 7 月修订的评分员筛选规则，取每份回答的原始评分均值。下面每项改变一项处理条件。",
+    "These checks use self-reports. The main analysis averages raw grades per submission after the July revision’s grader screen. Compare these alternatives."));
+  table("sensitivityTable",t("分析条件","Analysis"),[
+    [t("主分析","Main analysis"),main],
+    [t("保留低斜率评分员","Keep low-slope graders"),sensitivity.all_graders],
+    [t("缺失分数最不利填补","Missing grades · worst case"),sensitivity.worst],
+    [t("缺失分数最有利填补","Missing grades · best case"),sensitivity.best],
+    [t("共同样本 · 只按题组","Common sample · task only"),sensitivity.matched],
+    [t("共同样本 · 再按首题分组","Also group by first grade"),sensitivity.baseline]
+  ]);
+  const retained=sensitivity.matched.n;
+  put("sensitivityNote",t("填补只针对有时间记录却缺少评分的回答。最不利时鼓励组填 1 分，对照组填 7 分，最有利时反过来。最后两行限于相同的 "+retained+" 人，比主分析少 "+(main.n-retained)+" 人。末行按首题低于 4 分或至少 4 分细分，再按人数加权。这两行结果的范围不必相互包含。",
+    "Only timed records with missing grades are filled. The worst case gives 1 to encouraged and 7 to control, reversed in the best case. The last two rows use the same "+retained+" people, "+(main.n-retained)+" fewer than the main analysis. Splitting at a first-task grade of 4 and reweighting by cell size can produce non-nested ranges."));
+}
+const points=value=>signed(value*100)+t(" 个百分点"," pp");
+function policyTable(id,rows,byTask) {
+  const labels=[byTask?t("职业 · 版本","Occupation and version"):t("计时条件","Clock"),
+    t("名额 / 人数","Offers / N"),
+    byTask?t("剔除此组后的差值","Gap omitting this cell"):t("最小分组人数","Smallest arm"),
+    t("首题低分优先","Priority"),t("随机分配","Random"),t("差值（百分点）","Gap (pp)")];
+  const head=el("thead",null), titles=el("tr",null), body=el("tbody",null);
+  for (const name of labels) {
+    const th=el("th",name);
+    th.scope="col";
+    titles.append(th);
+  }
+  head.append(titles);
+  for (const [name,r] of rows) {
+    const tr=el("tr",null), th=el("th",name);
+    th.scope="row";
+    tr.append(th);
+    const note=byTask?(r.omitted_diff==null?"—":points(r.omitted_diff)):r.smallest;
+    const values=[r.invitations+" / "+r.n,note,pct(r.priority),pct(r.random),signed(100*r.diff)];
+    values.forEach((value,i)=>{
+      const cell=el("td",value);
+      cell.dataset.label=labels[i+1];
+      if (i===4 && r.diff<0) cell.className="negative";
+      tr.append(cell);
+    });
+    body.append(tr);
+  }
+  get(id).replaceChildren(head,body);
+}
+function changeTarget() {
+  const deadline=get("deadline").value, grade=get("targetGrade").value;
+  const key=deadline+":"+grade, v=allocation.grid[key];
+  get("targetReset").disabled=key==="20:5";
+  const scope=key==="20:5"?t("主门槛","Primary"):t("备选门槛","Alternative");
+  put("targetMeasure",scope+t(" · 自报用时不超过 "+deadline+" 分钟且平均评分至少 "+grade+" 分的预计比例",
+    " · Estimated share reaching at least "+grade+" points in at most "+deadline+" self-reported minutes"));
+  put("invitations",t("两种规则都为 "+v.n+" 人分配 "+v.invitations+" 个名额（"+pct(v.invitations/v.n)+"）。",
+    "Both rules allocate "+v.invitations+" invitations among "+v.n+" writers ("+pct(v.invitations/v.n)+")."));
+  for(const rule of ["priority","random"]) {
+    put(rule,pct(v[rule]));
+    get(rule+"Bar").style.width=100*v[rule]+"%";
+  }
+  put("difference",points(v.diff));
+  get("difference").classList.toggle("negative",v.diff<0);
+  put("targetRef",t("不同预算下的参照　不邀请任何人 "+pct(v.none)+"，邀请所有人 "+pct(v.all)+"。对照组也可能自行使用 ChatGPT。",
+    "Different budgets give "+pct(v.none)+" with no invitations and "+pct(v.all)+" with everyone invited. Controls could still use ChatGPT."));
+  put("targetBreakdown",t("查看所选门槛下的 "+Object.keys(v.tasks).length+" 个题组","Explore "+Object.keys(v.tasks).length+" task cells at the selected target"));
+  policyTable("targetTasks",Object.entries(v.tasks).map(([name,row])=>[occupation(name),row]),true);
+}
+function targetStudy() {
+  if (!allocation) return;
+  get("allocation").hidden=false;
+  put("targetStudy",t("同一实验的第二项分析 · 达到绝对标准","A second analysis of the same experiment · Absolute targets"));
+  put("targetTitle",t("名额相同，优先邀请首题低于 4 分的人，达标率会更高吗？",
+    "With the same budget, does prioritizing first grades below 4 raise attainment?"));
+  put("targetLead",t("这里直接看第二篇文章的用时和评分能否达到指定标准。每个题组的邀请名额等于首题低于 4 分的人数。一种规则把名额给这些人，另一种在题组全体成员中随机分配。",
+    "Here the second submission must meet a time limit and a grade target. Each task cell gets one invitation per writer who scored below 4 on the first task. One rule invites those writers. The other draws from everyone in that cell at random."));
+  put("targetDescription",t("原实验随机鼓励部分人使用 ChatGPT，两种名额分配规则都由既有记录离线估算。达标本身无法说明一个人获得了改善。",
+    "The experiment randomized encouragement to use ChatGPT. We estimate both invitation rules offline. Meeting a target does not establish an individual gain."));
+  put("deadlineLabel",t("最多用时","Time limit"));
+  put("targetGradeLabel",t("第二题至少","Task 2 minimum"));
+  for (const opt of get("deadline").options) opt.textContent=opt.value+t(" 分钟"," min");
+  for (const opt of get("targetGrade").options) opt.textContent=opt.value+" / 7";
+  put("targetReset",t("重置","Reset"));
+  put("priorityLabel",t("首题低分优先","Priority"));
+  put("randomLabel",t("随机分配","Random"));
+  put("differenceLabel",t("优先规则减随机分配","Priority minus random"));
+  put("targetHow",t("名额和预计达标率如何计算？","How are invitations and rates calculated?"));
+  get("targetMethod").replaceChildren(...[
+    t("在每个职业和题目版本内，按首题低于 4 分或至少 4 分拆分。只保留两档中都能观察到鼓励组和对照组的题组。",
+      "Within each occupation and assignment version, split at a first-task grade of 4. Keep cells with encouraged and control records on both sides."),
+    t("每档受邀者采用该档鼓励组的达标率，未受邀者采用对照组达标率。随机规则下，同题组每个人受邀的概率都等于首题低于 4 分者的比例。",
+      "Use each grade group's encouraged rate when invited and control rate otherwise. Under random allocation, everyone in a cell has the same invitation probability, equal to the fraction below 4."),
+    t("按实际人数加权汇总，分母包含未受邀者。时间和评分门槛都包含边界，只是本研究设定的示例。",
+      "Weight by retained headcounts, including those without invitations. Both thresholds include equality and are illustrative research choices.")
+  ].map(text=>el("li",text)));
+  put("targetOmit",t("每行的差值为该题组内优先规则减去随机分配的达标率。剔除此组后的差值由其他题组按人数重新加权计算。",
+    "Each gap is priority minus random in that task cell. Omitting a cell gives the headcount-weighted gap across all remaining cells."));
+  changeTarget();
+  const fixed=allocation.grid["20:5"], f=fixed.flips;
+  const omissions=Object.values(fixed.tasks).map(x=>x.omitted_diff).filter(x=>x!=null);
+  const positive=omissions.filter(x=>x>0).length;
+  const allNegative=fixed.diff<0 && omissions.length>0 && omissions.every(x=>x<0);
+  put("fixedTitle",t("固定主门槛复查 · 20 分钟以内且至少 5 分",
+    "Fixed checks · At most 20 minutes and at least 5 points"));
+  put("fixedCount",t("主测保留 "+fixed.n+" 人，最小的题组、首题分档和实验条件组合只有 "+fixed.smallest+" 人。",
+    "The primary sample includes "+fixed.n+" writers. The smallest combination of task, first-grade group and study arm has "+fixed.smallest+"."));
+  const checks=[
+    allNegative?t("优先减随机为 "+points(fixed.diff)+"。逐次剔除一个题组后，"+omissions.length+" 次差值仍全部为负。这不足以推出应该优先邀请首题高分者。",
+      "The priority gap is "+points(fixed.diff)+". All "+omissions.length+" leave-one-cell-out gaps remain negative. This does not justify prioritizing higher-scoring writers."):
+      t("优先减随机为 "+points(fixed.diff)+"。逐次剔除一个题组后，"+positive+"/"+omissions.length+" 次为正。"+
+        (fixed.consistent?"主测和所有剔除结果均为正。":"未达到主测和全部剔除结果均为正的标准。"),
+      "The gap is "+points(fixed.diff)+". After dropping one cell at a time, "+positive+"/"+omissions.length+" gaps are positive. "+
+        (fixed.consistent?"The primary and all omission gaps are positive.":"The requirement of a positive primary gap and positive gaps after every omission fails.")),
+    f.minimum===0?t("原差值为零，无需改变任何达标记录。","The original gap is zero. No status change is needed."):
+      t("固定分组和名额，最少改变 "+f.minimum+" 人的达标状态就能让原差值变为零或反向。最后一次改变前后为 "+points(f.before)+" 和 "+points(f.after)+"。这只检验敏感性。",
+        "With groups and slots fixed, a minimum of "+f.minimum+" outcome change"+(f.minimum===1?"":"s")+" can erase or reverse the sign. The last change moves the gap from "+points(f.before)+" to "+points(f.after)+". This measures sensitivity only."),
+    t("在各题组、首题分档和实验条件的每个组合中，各加一个假设达标和一个假设未达标的结果。保持原权重，差值为 "+points(fixed.smoothed_diff)+"。",
+      "Add one hypothetical pass and one failure in each task, first-grade group and study arm. With the original weights the gap is "+points(fixed.smoothed_diff)+".")
+  ];
+  get("targetChecks").replaceChildren(...checks.map(text=>el("li",text)));
+  put("targetClocksTitle",t("固定主门槛，换用不同计时方式","Same primary target, different clocks"));
+  policyTable("targetClocks",[
+    [t("自报时间","Self-report"),allocation.clocks.report],
+    [t("提交页面计时","Submission page"),allocation.clocks.page],
+    [t("两种计时均达标","Both clocks pass"),allocation.clocks.both]
+  ],false);
+  put("targetWarning",t("计时对照只用两种计时齐全的记录。各小组可能人数很少，也没有总体区间估计。这里未计入首篇评分、学习和后续使用成本，结果不足以指导对真实用户的邀请决策。",
+    "Clock checks use records with both timers. Some groups are small and no population interval is estimated. First-task grading, learning and ongoing costs are outside this analysis. The estimates cannot guide invitations to individual users."));
+}
+function render() {
+  introduction();
+  setup();
+  explore();
+  example();
+  tables();
+  targetStudy();
+  put("scope",t("研究范围　这是一项短期写作实验。主分析只纳入线性和凸激励组中时间、评分齐全且所在题组两边都有人参加的记录。按随机鼓励分组，无论实际是否使用 ChatGPT。范围表示给定经验分布的配对界限，并非置信区间，也没有实测每个人的两种结果。数据无法证明长期节省时间或使用私人助理的收益。",
+    "Scope. A short writing experiment with linear and convex incentives. The primary analysis uses records with time and grade in task cells represented in both arms. Assignment counts regardless of actual use. The limits condition on empirical distributions. They are not confidence intervals or observed individual effects. Long-term benefits of personal assistants remain unmeasured."));
+  put("source",t("数据来源　Noy 与 Zhang（2023），Science，doi 10.1126/science.adh2586 · 公开复现材料 OSF xd7qw。DaymarkBench 重新计算汇总结果。报告不含个人回答。",
+    "Source. Noy and Zhang (2023), Science, doi 10.1126/science.adh2586 · OSF xd7qw. DaymarkBench reanalysis. This report contains aggregate results only."));
+}
+get("zh").onclick=()=>{en=false;render();};
+get("en").onclick=()=>{en=true;render();};
+get("minutes").onchange=explore;
+get("grade").onchange=explore;
+get("reset").onclick=()=>{get("minutes").value="5";get("grade").value="0";explore();};
+get("deadline").onchange=changeTarget;
+get("targetGrade").onchange=changeTarget;
+get("targetReset").onclick=()=>{get("deadline").value="20";get("targetGrade").value="5";changeTarget();};
+get("swap").onclick=()=>{swapped=!swapped;example();};
+render();
+</script>
+</body>
+</html>
