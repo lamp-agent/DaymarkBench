@@ -20,6 +20,9 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 | [Review · 复查工具调用](benchmarks/review/README.zh-CN.md) · [匿名投票能说明什么](benchmarks/review/TRANSFER.zh-CN.md) | 29 个工具场景，另有 96 个判断场景，均有 3 张评审票 | 每个模型只查 5 项，怎样更容易找到分歧？ |
 | [Digest · 延迟反馈](benchmarks/digest/README.zh-CN.md) · [四款模型的菜单实验](benchmarks/digest/LAYOUT.zh-CN.md) | 同一句拒绝、两个截止时间、24 条可能的路径 | 用户没解释原因，助手该马上联系，还是先等一轮？ |
 | [Joint · 职业写作实验](benchmarks/joint/README.zh-CN.md) | 同一职业与题目下的耗时和盲评分 | 有多少人能同时省下五分钟、保住原有质量？ |
+| [Withdraw · 撤去帮助后的独立表现](benchmarks/withdraw/README.zh-CN.md) | 同班、练习对错相同、此前出勤一致 | 助理需要知道这个人自己的历史，才能判断谁的练习最值得复查吗？ |
+
+**个人助理该信任多少历史？** 在 533 人的当堂预测中，固定记忆没能在三个组里都优于仅看情境。在严格匹配的 319 人里，借用同伴历史让 Brier 误差增加 0.02027。可以[接入自己的策略](benchmarks/withdraw/README.zh-CN.md)，也可运行 `python -m benchmarks.withdraw.viewer --out runs/withdraw.html`，滑动权重，查看 85 次模拟复查的收益。
 
 **两组平均表现不同，能说明多数人获益吗？** 对外部职业写作实验的 352 份完整记录按题组加权，鼓励使用 ChatGPT 的一组自报耗时平均短 9.87 分钟，评分高 0.79 分。保留观测分布，至少省 5 分钟且评分不降的比例可以是 12.53% 到 84.94%。[查看配对方法](benchmarks/joint/README.zh-CN.md)或运行 `python -m benchmarks.joint.viewer --out runs/joint.html` 探索不同门槛。
 

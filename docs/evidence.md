@@ -2,6 +2,10 @@
 
 **Scope as of 13 December 2026.** This note separates what DaymarkBench Live v1.0 measures from what would support stronger claims. The comparisons below use each study's own task and scoring unit. Percentages from these studies cannot be read as a common leaderboard. [中文进展与研究缺口](status.zh-CN.md)
 
+## When does the record have to be personal?
+
+[Withdraw](../benchmarks/withdraw/README.md) uses [Bastani et al.](https://doi.org/10.1073/pnas.2422633122) to test whether correct practice predicts success on a linked independent item. Fixed Memory reduced mean Brier loss by 0.000704 among 533 eligible learners but did worse in control. Among 319 matched learners, borrowing another history increased loss by 0.020272. Averaging the contextual and tuned forecasts reduced overall loss to 0.211305 in a follow-up on the same data. Assigned practice conditions, post-assignment selection and immediate testing limit any broader interpretation. The extra checks are simulated. No new human study or independent replication took place.
+
 ## Who might gain both speed and quality?
 
 [Joint](../benchmarks/joint/README.md) reanalyzes a [randomized encouragement study of professional writing](https://doi.org/10.1126/science.adh2586). For 352 complete second assignments the task-weighted mean differences favor encouragement on both measures. Pairing the empirical distributions within each task allows between 12.53% and 84.94% to save at least five self-reported minutes without a lower grade. Requiring both clocks on each pair gives 1.59% to 73.89%. These are identification ranges for fixed sample distributions. They exclude sampling uncertainty and cannot establish the fraction of real users helped by a long-running assistant.

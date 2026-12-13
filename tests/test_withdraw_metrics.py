@@ -192,6 +192,9 @@ class MatchedHistoryTests(unittest.TestCase):
         self.assertEqual(reversed_risk["hits"], 0)
         for key in ("n", "context", "uniform", "oracle"):
             self.assertEqual(reversed_risk[key], record[key])
+        for invalid in (F(-1, 5), F(4, 3), False, 0.5):
+            with self.assertRaises(ValueError):
+                metrics._pairs(batch, True, score=lambda _, p=invalid: p)
 
     def test_release_of_attendance_constraint_can_add_the_first_peer(self):
         batch = [_forecast("a", 0, past=LOW), _forecast("b", 2, past=((1, 4, 4),))]

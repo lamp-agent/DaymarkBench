@@ -12,7 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from benchmarks.withdraw import source, study, viewer
+from benchmarks.withdraw import evaluate, source, study, viewer
 from daymark.live.catalog import digest
 from daymark.live.runner import read_json
 
@@ -39,15 +39,21 @@ class WithdrawViewerTests(unittest.TestCase):
             self.assertEqual(payload(page), self.report["summary"])
             self.assertEqual(set(payload(page)), {"half", "full", "zero", "all"})
             self.assertNotIn(self.report["sha256"], page)
-            for marker in ("__DATA__", "__HASH__", "__LANG__"):
+            extra = page.split('<script type="application/json" id="followup">', 1)[1].split(
+                "</script>", 1
+            )[0]
+            self.assertEqual(json.loads(extra), read_json(evaluate.RESULTS)["summary"])
+            self.assertIn('id="trust"', page)
+            self.assertIn('id="trustLoss"', page)
+            for marker in ("__DATA__", "__HASH__", "__LANG__", "__FOLLOWUP__"):
                 self.assertNotIn(marker, page)
         with self.assertRaises(ValueError):
             viewer.render(self.report, "fr")
 
     def test_offline_script_is_pinned_to_its_exact_bytes(self):
         for page in (self.zh, self.en):
-            self.assertEqual(page.count("<script"), 2)
-            self.assertEqual(page.count("</script>"), 2)
+            self.assertEqual(page.count("<script"), 3)
+            self.assertEqual(page.count("</script>"), 3)
             script = page.split("<script>", 1)[1].split("</script>", 1)[0]
             signature = b64encode(sha256(script.encode("utf-8")).digest()).decode("ascii")
             csp = page.split('http-equiv="Content-Security-Policy" content="', 1)[1].split('"', 1)[

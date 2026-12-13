@@ -175,6 +175,44 @@ footer{background:#e9ede8;padding:22px 0 28px}
   #exampleRows>*{padding:6px 1px}
   .triple,.triple:first-child,.triple>span:first-child{font-size:12px}
 }
+#trustSection{border-top:2px solid var(--ink)}
+#trustSection h2{margin:4px 0 8px}
+#trustSection .cols{align-items:center;grid-template-columns:1.35fr 1fr;margin-top:14px}
+#trustSection label{font-size:16px;flex-wrap:wrap}
+#trustValue{font:700 25px/1.3 var(--serif);color:var(--teal)}
+#trustReset{color:var(--teal);padding:3px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#trust{appearance:auto;width:100%;height:32px;margin:2px 0 0;display:block;cursor:pointer;accent-color:var(--teal)}
+#trust:focus-visible{outline:3px solid #2457a5;outline-offset:2px}
+#trustEnds{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+#trustEnds span:last-child{text-align:right}
+#trustStats{border-left:1px solid var(--rule);padding-left:18px}
+#trustStats div{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#trustStats dd{font-weight:650;color:var(--teal);white-space:nowrap}
+#trustStats .emph{font-size:26px}
+#trustTable{width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0 10px;text-align:right;font-size:14px}
+#trustTable th,#trustTable td{padding:7px 9px;border-bottom:1px solid var(--rule)}
+#trustTable th:first-child{width:22%;text-align:left;padding-left:0}
+#trustTable th:nth-child(2){width:9%}
+#trustTable thead{font-size:13px;color:var(--muted)}
+#trustTable tbody tr:first-child{font-weight:650}
+#trustTable tr>*:last-child{background:var(--mint);color:var(--teal);font-weight:650}
+#trustWarning{margin-top:10px}
+@media(max-width:740px){
+  #trustSection .cols{grid-template-columns:1fr;gap:10px}
+  #trustStats{border:0;padding-left:0}
+  #trustTable,#trustTable tbody{display:block}
+  #trustTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #trustTable tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule);padding:8px 0}
+  #trustTable tbody th:first-child{grid-column:1/4;width:auto}
+  #trustTable tbody td:nth-child(2){width:auto;text-align:right}
+  #trustTable tbody td:nth-child(2):before{content:"n = ";font-size:12px}
+  #trustTable tbody th,#trustTable tbody td{padding:4px 1px;text-align:left;border:0;font-size:13px}
+  #trustTable tbody td:nth-child(n+3):before{content:attr(data-label);display:block;font-size:12px;font-weight:400}
+}
+@media(max-width:360px){
+  #trustTable tbody tr{grid-template-columns:1fr 1fr}
+  #trustTable tbody th:first-child{grid-column:auto}
+}
 @media print{
   header,footer,#swapBlock{background:white;color:var(--ink)}
   #swapBlock .small,#swapBlock dt,#borrowed,#own,#matchDelta,#matchDelta.negative{color:var(--ink)}
@@ -320,15 +358,41 @@ footer{background:#e9ede8;padding:22px 0 28px}
       <dl id="criteria"></dl>
       <p id="why" class="small"></p>
     </section>
+    <section id="trustSection" aria-labelledby="trustTitle">
+      <p class="kicker" id="trustScope"></p>
+      <h2 id="trustTitle"></h2>
+      <p id="trustIntro"></p>
+      <div class="cols">
+        <div>
+          <div class="row">
+            <label for="trust"><span id="trustLabel"></span><output id="trustValue" for="trust"></output></label>
+            <button id="trustReset"></button>
+          </div>
+          <input type="range" id="trust" min="0" max="100" step="5" value="50" aria-describedby="trustEnds">
+          <div id="trustEnds"><span id="trustLeft"></span><span id="trustRight"></span></div>
+        </div>
+        <dl id="trustStats" aria-live="polite">
+          <div><dt id="trustLossLabel"></dt><dd id="trustLoss" class="emph"></dd></div>
+          <div><dt id="trustDiffLabel"></dt><dd id="trustPeers"></dd></div>
+          <div><dt id="trustHitsLabel"></dt><dd id="trustHits"></dd></div>
+        </dl>
+      </div>
+      <table id="trustTable" aria-labelledby="trustTitle"></table>
+      <p id="trustNote" class="small"></p>
+      <p id="trustChecks" class="small"></p>
+      <p id="trustWarning"></p>
+    </section>
   </div>
 </main>
 <footer><div class="wrap"><p id="limits"></p><p id="source"></p></div></footer>
 <script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="followup">__FOLLOWUP__</script>
 <script>
 "use strict";
 (()=>{
 const get=id=>document.getElementById(id);
 const data=JSON.parse(get("data").textContent);
+const followup=JSON.parse(get("followup").textContent);
 const arms=["pooled","control","vanilla","augmented"];
 const lessons=["2","3","4"];
 let en=document.documentElement.lang==="en", swapped=false;
@@ -420,7 +484,7 @@ function scope() {
     t("严格低于一半算低分，恰好一半算达标。","Below half credit counts as low. Exactly half passes.");
   const cohort=s==="all"?t("含荣誉班，单独分层。","Honors included as a separate stratum."):t("只看常规班。","Regular classes only.");
   put("scope",cohort+" "+criterion+" "+t("按分配条件分组，实际工具使用情况可能不同。","Arms reflect assignment. Actual tool use may differ."));
-  get("reset").disabled=get("arm").value==="pooled"&&s==="half"&&get("match").value==="strict"&&get("lesson").value==="4"&&!swapped;
+  get("reset").disabled=get("arm").value==="pooled"&&s==="half"&&get("match").value==="strict"&&get("lesson").value==="4"&&!swapped&&get("trust").value==="50";
 }
 function trend() {
   const rows=lessons.map(i=>arm().rounds[i]);
@@ -602,6 +666,67 @@ function criteria() {
   put("source",t("数据来源　Bastani 等，PNAS，doi 10.1073/pnas.2422633122。DaymarkBench 对公开题目映射和分数的二次分析。这里只展示汇总结果与虚构例子。",
     "Source. Bastani et al., PNAS, doi 10.1073/pnas.2422633122. DaymarkBench reanalysis of the released item mapping and scores. Only aggregates and a fictional example are shown."));
 }
+function trust() {
+  const weight=Number(get("trust").value)/100;
+  const percentage=get("trust").value+"%";
+  get("trust").setAttribute("aria-valuetext",percentage);
+  get("trustReset").disabled=weight===.5;
+  put("trustValue",percentage);
+  const mix=({context:c,tuned:u,agent:m})=>
+    (1-weight)*c+weight*u-4*weight*(1-weight)*((c+u)/2-m);
+  const pooled=followup.pooled;
+  const peers=pooled.strict.tuned;
+  const hits=weight===0?peers.uniform:peers.hits;
+  put("trustLoss",loss(mix(pooled.brier)));
+  put("trustPeers",signed(weight*peers.delta));
+  put("trustHits",hits.toFixed(2)+" / "+peers.groups);
+  const labels=[t("练习条件","Practice arm"),t("人数","N"),t("情境","Context"),
+    t("固定记忆","Memory"),t("调权","Tuned"),t("混合 ","Mix ")+percentage];
+  const head=el("thead"), titles=el("tr"), body=el("tbody");
+  for(const label of labels) {
+    const th=el("th",label);
+    th.scope="col";
+    titles.append(th);
+  }
+  head.append(titles);
+  for(const k of arms) {
+    const tr=el("tr"), th=el("th",name(k));
+    const {n,brier:b}=followup[k];
+    th.scope="row";
+    tr.append(th);
+    [number(n),loss(b.context),loss(b.memory),loss(b.tuned),loss(mix(b))].forEach((value,i)=>{
+      const td=el("td",value);
+      td.dataset.label=labels[i+1];
+      tr.append(td);
+    });
+    body.append(tr);
+  }
+  get("trustTable").replaceChildren(head,body);
+  put("trustChecks",t("严格匹配的 "+peers.n+" 人中，同组的情境概率相同。"+
+    (weight===0?"现在每组全员并列，按均匀随机复查。":"只要权重大于零，调权预测的组内排序和平局都不变，预计命中数也不变。")+
+    "同伴减本人误差等于调权策略的对应差值乘以当前权重。",
+    "Among "+peers.n+" strict matches, context risk is constant within each group. "+
+    (weight===0?"At zero, everyone in a group ties and selection is uniform. ":"At any positive weight the tuned ordering and ties persist, so expected hits stay fixed. ")+
+    "The peer-minus-own gap scales with the weight."));
+}
+function trustIntro() {
+  put("trustScope",t("探索分析 · 与上方筛选独立","Exploratory analysis · Independent of filters"));
+  put("trustTitle",t("该信任多少历史？","How much weight should history get?"));
+  put("trustIntro",t("固定为常规班、第 4 课、低于一半。先用早期课次选择个人历史的权重，得到调权预测。滑条再把它与情境概率混合。50% 表示两个概率各占一半。",
+    "Fixed to regular classes, lesson 4 and below half credit. Earlier lessons determine the tuned forecast. The slider blends that forecast with context risk. At 50% the two probabilities contribute equally."));
+  put("trustLabel",t("调权预测占比","Tuned forecast weight"));
+  put("trustReset",t("恢复 50%","Restore 50%"));
+  put("trustLeft",t("0% · 仅用情境","0% · Context only"));
+  put("trustRight",t("100% · 仅用调权预测","100% · Tuned only"));
+  put("trustLossLabel",t("三组合并 Brier 分数","Pooled Brier score"));
+  put("trustDiffLabel",t("同伴误差减本人误差","Peer minus own loss"));
+  put("trustHitsLabel",t("预计命中 / 复查次数","Expected hits / checks"));
+  put("trustNote",t("表内 Brier 分数越低越准。混合列由纯情境、纯调权和两者中点的误差按二次关系还原。默认中点在合并样本中降低了误差，但在 GPT Base 组高于纯调权。",
+    "Lower Brier scores are better. The mix uses the quadratic loss curve through context, tuned and midpoint scores. The midpoint reduces pooled error but has higher error than tuning alone in GPT Base."));
+  put("trustWarning",t("这项探索使用已经看过结果的同一批记录。事后挑出误差最低的权重，不能证明对新班级也会改善。原主测结论保持不变。",
+    "These records were already analyzed. Picking the best weight after seeing outcomes cannot establish an improvement in new classrooms. The primary result stands."));
+  trust();
+}
 function update() {
   scope();
   trend();
@@ -613,19 +738,25 @@ function render() {
   update();
   example();
   criteria();
+  trustIntro();
 }
 get("zh").onclick=()=>{en=false;render();};
 get("en").onclick=()=>{en=true;render();};
 for(const id of ["arm","scenario","lesson","match"]) get(id).onchange=update;
 get("demoSwap").onclick=()=>{swapped=!swapped;example();scope();};
+get("trust").oninput=()=>{trust();scope();};
+get("trust").onchange=get("trust").oninput;
+get("trustReset").onclick=()=>{get("trust").value="50";trust();scope();};
 get("reset").onclick=()=>{
   get("arm").value="pooled";
   get("scenario").value="half";
   get("lesson").value="4";
   get("match").value="strict";
   swapped=false;
+  get("trust").value="50";
   update();
   example();
+  trust();
 };
 render();
 })();
