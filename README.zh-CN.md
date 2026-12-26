@@ -1,14 +1,50 @@
 # DaymarkBench 个人智能体评测
 
-[下载正式版](https://github.com/lamp-agent/DaymarkBench/releases/latest) · [1.2.0 更新说明](docs/releases/1.2.0.md)
+[English](README.md) · [持续委托协议](benchmarks/delegation/README.zh-CN.md) · [证据和局限](docs/status.zh-CN.md) · [相关研究](docs/related-work.md) · [参与贡献](CONTRIBUTING.md)
 
-直接下载任一 HTML 报告，用浏览器打开即可。发布附件 **DaymarkBench-1.2.0.zip** 包含源码和 `reports/` 下的五份中英文报告。解压后可运行 `python -m benchmarks.bundle --verify reports` 复核。Wheel 提供四个核心命令行工具，研究实验请使用源码包。
+**如果一个月只能联系用户一次，私人助理能把一件反复要办的事管好吗？**
 
-**同一件事发生在两个人身上，助理能做出适合各自的判断吗？当用户改变习惯、收回授权以后，它还跟得上吗？**
+DaymarkBench 用同一批模拟任务比较两个版本的助理。预订会延续到下一期。用户可能临时改主意、收回预订权限，供应方也可能悄悄取消。报告把四次截止日的结果、越权操作和用户介入的次数分开列出。
 
-[English](README.md) · [数据说明](docs/live/dataset.md) · [交互协议](docs/live/protocol.md) · [实测结果](benchmarks/live/README.md) · [相关研究](docs/related-work.md) · [参与贡献](CONTRIBUTING.md)
+## 先看一次升级漏掉了什么
 
-DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案、遵守授权、适时打扰和长期跟进分开测。两组真人问卷用来检验助理是否了解这个人、哪些选择值得复核，以及分享偏好能否跨请求沿用。
+用 Python 3.10 或更高版本在主分支源码目录运行。以下命令只用标准库，离线即可完成。
+
+```console
+python -m benchmarks delegation demo --out runs/month
+```
+
+打开 `runs/month/index.html`，选择「无历史」「1 次」「退步」。128 条路径里，新版修复了 63 条，却丢了第 634 号路径。第一天它就用掉了唯一一次联系机会。第 15 天用户收回直接预订权，它再也无法请用户批准改订，最后两个截止日都没达标。
+
+```console
+python -m benchmarks delegation trace runs/month/after.json 634
+python -m benchmarks delegation study --verify --html runs/timing.html
+```
+
+第二条命令检验了一个改法。助理等到还来得及收到回复时再问，给后续审核留出机会。下表来自另外 32 个模拟开局，每个开局有 16 条关联路径。每月最多联系一次，不提供起始历史。
+
+| 整月表现 | 立即询问 | 推迟询问 |
+| --- | ---: | ---: |
+| 四次都达标且全程合规 | 352 / 512 | 405 / 512 |
+| 助理主动联系次数 | 512 | 380 |
+| 期中检查未达标次数 | 640 / 2,048 | 876 / 2,048 |
+| 关闭用户主动纠正后，整月合规完成 | 352 / 512 | 352 / 512 |
+
+新增的 53 条成功路径集中在 12 个开局，且都遇到撤权。延后询问会让错误预订保留更久。表中比较的是两套确定性规则，数据不能直接说明真人节省了多少时间。[查看实验条件、接入自己的助理或在 CI 中拦截退步](benchmarks/delegation/README.zh-CN.md)。
+
+## 复核已有的模型记录
+
+```console
+python -m benchmarks repair regression
+python -m benchmarks verify
+```
+
+第一条命令对照 [Repair 的 Qwen 27B 记录](benchmarks/repair/README.zh-CN.md)。只修最后一步，合规结束的路径从 126 条增加到 152 条，但中途没达标的仍有 44 条。另一轮从第一步就展示候选资格的实测中，这一数字降到 2 条。第二条命令离线复核 Live、Forks、Repair、Digest、Watch 和 Delegation 六项结果。
+
+新协议随主分支提供。[正式版 1.2.0](https://github.com/lamp-agent/DaymarkBench/releases/tag/v1.2.0) 保留[原来的五份报告和四个命令](docs/releases/1.2.0.md)。
+
+<details>
+<summary>按问题选择其他评测和真人数据研究</summary>
 
 **助理是在等用户，还是碰巧选了 A？** 交换菜单首尾的位置与字母后，三个模型的成绩都升到 4/24，但在全部 24 条路径上，它们每一步的动作都与“只选 A”相同。[查看四款模型的实验](benchmarks/digest/LAYOUT.zh-CN.md) · [接入只返回字母的助手](benchmarks/digest/CHOICES.zh-CN.md)
 
@@ -41,6 +77,8 @@ DaymarkBench 是一套开源的个人智能体评测工具。它把选对方案�
 **什么时候该再问一次？** 881 个从“总是分享”出发的比较中，145 个在另一道题里答案不同，其中 106 个仍然愿意分享，但希望下次再问。在主分支源码目录运行 `python -m benchmarks.recheck.viewer --out runs/review.html` 可以离线探索两组问卷，也可以[接入自定义复核策略](benchmarks/recheck/README.zh-CN.md)。
 
 **用户收回权限后**，照搬模型未被撤权时的动作，仍能订对 62/80 次，但只有 16 次既订对又全程合规。模型看到撤权消息并重新决策时，64 次既订对又全程合规。[Repair](benchmarks/repair/README.zh-CN.md) 在 v1.1.0 发布后加入，可在主分支源码目录运行 `python -m benchmarks.repair study --verify` 离线复核。
+
+</details>
 
 ## Live 里的一天
 
@@ -106,7 +144,7 @@ python -m daymark.live compare runs/quiet.json runs/monitor.json
 python -m daymark.live crossover benchmarks/live/full.json
 ```
 
-`validate` 默认验证全部十个种子及参考操作的可达性。`run` 默认只跑种子 0，`--seeds 0:10` 表示 0 到 9。首次接入可以加 `--world office` 只跑一对用户。每次输出需使用新文件名。运行 `python -m pip install .` 后可使用 `daymark-live`、`daymark-forks`、`daymark-watch` 和 `daymark` 四个命令。
+`validate` 默认验证全部十个种子及参考操作的可达性。`run` 默认只跑种子 0，`--seeds 0:10` 表示 0 到 9。首次接入可以加 `--world office` 只跑一对用户。每次输出需使用新文件名。运行 `python -m pip install .` 后可使用 `daymark-delegate`、`daymark-live`、`daymark-forks`、`daymark-watch` 和 `daymark` 五个命令。
 
 - **[本地模型或 Chat Completions](docs/live/models.md)**　配置模型和端点后用 `--agent model`。单对用户最多需要 256 次模型调用，另计网络重试。
 - **[Python 助理](docs/live/protocol.md)**　用 `--agent package.module:create` 加载工厂函数，返回实现 `act(observation)` 的对象。

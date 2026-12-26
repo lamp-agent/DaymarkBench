@@ -1,5 +1,7 @@
 # Evidence for personal assistant evaluation
 
+**New on main.** [Delegation](../benchmarks/delegation/README.md) puts changing priorities, supplier checks, consent, delayed replies and four deadlines in one simulated month. With no history and one contact, waiting to ask raised safe completions by 53 paths and increased mid-period misses by 236. The gain disappeared when spontaneous corrections were withheld. These are policy controls. Comparative agent runs and longitudinal measures of user effort remain open.
+
 **Scope as of 13 December 2026.** This note separates what DaymarkBench Live v1.0 measures from what would support stronger claims. The comparisons below use each study's own task and scoring unit. Percentages from these studies cannot be read as a common leaderboard. [中文进展与研究缺口](status.zh-CN.md)
 
 ## When does the record have to be personal?

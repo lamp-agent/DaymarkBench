@@ -6,6 +6,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from daymark import __version__
+from daymark.delegation import engine, runner, viewer
+from daymark.delegation.offers import WORLDS
 from daymark.live.catalog import ensure
 
 from .digest import layout_viewer
@@ -16,7 +18,22 @@ from .withdraw import viewer as withdrawal
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = f"DaymarkBench-{__version__}"
+
+
+def _delegation():
+    _, _, result = runner.pair(
+        "legacy",
+        "adaptive",
+        worlds=list(WORLDS),
+        seeds=list(range(4)),
+        caps=list(range(4)),
+        views=list(engine.VIEWS),
+    )
+    return viewer.render(result)
+
+
 RENDERERS = {
+    "Delegation": _delegation,
     "Layout": layout_viewer.render,
     "Review": review.render,
     "Forecast": forecast_viewer.render,
@@ -34,7 +51,7 @@ def verify(directory):
     for name, expected in reports():
         ensure((directory / name).read_bytes() == expected, f"report differs: {name}")
         print(f"Verified {name}")
-    print("All five reports reproduced from saved results. No models or external data required.")
+    print(f"All {len(RENDERERS)} reports reproduced offline. No model or external data required.")
 
 
 def release(directory):
@@ -61,7 +78,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument(
-        "--verify", type=Path, metavar="REPORTS", help="compare five reports byte for byte"
+        "--verify", type=Path, metavar="REPORTS", help="compare all reports byte for byte"
     )
     mode.add_argument(
         "--release",

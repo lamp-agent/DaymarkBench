@@ -19,7 +19,8 @@ class BundleTests(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch("builtins.print"):
             dest = Path(tmp)
             artifacts = dict(bundle.reports())
-            self.assertEqual(len(artifacts), 5)
+            self.assertEqual(len(artifacts), 6)
+            self.assertIn(f"DaymarkBench-Delegation-{__version__}.html", artifacts)
             for name, content in artifacts.items():
                 self.assertTrue(name.endswith(f"-{__version__}.html"))
                 self.assertIn(b"<html", content)

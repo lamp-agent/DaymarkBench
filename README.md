@@ -1,14 +1,50 @@
 # DaymarkBench
 
-[Download the release](https://github.com/lamp-agent/DaymarkBench/releases/latest) · [What changed in 1.2.0](docs/releases/1.2.0.md)
+[简体中文](README.zh-CN.md) · [Delegation protocol](benchmarks/delegation/README.md) · [Evidence and limitations](docs/evidence.md) · [Related work](docs/related-work.md) · [Contribute](CONTRIBUTING.md)
 
-Open a bilingual HTML report directly in your browser. The **DaymarkBench-1.2.0.zip** release asset includes five reports under `reports/` and the source to verify them with `python -m benchmarks.bundle --verify reports`. The wheel installs the four core command-line tools. Run the research studies from source.
+**Can a personal assistant manage a recurring task for a month with only one chance to contact the user?**
 
-**Does an assistant know the person, respect their authority and adapt when their life changes?**
+DaymarkBench compares two agents on the same simulated tasks. A booking persists across periods. The user can make a one-time exception or withdraw permission to book. A supplier can cancel silently. See what happened at four deadlines, where an agent overstepped and how often it asked for help.
 
-[简体中文](README.zh-CN.md) · [Dataset card](docs/live/dataset.md) · [Protocol](docs/live/protocol.md) · [Model results](benchmarks/live/README.md) · [Related work](docs/related-work.md) · [Contribute](CONTRIBUTING.md)
+## Find the regression in an upgrade
 
-DaymarkBench is an open evaluation suite for personal AI agents. It tests decisions by varying one fact about the user, replaying the consequences of earlier actions and changing how often the assistant can check for updates. Two survey panels let us check which choices need review and whether sharing preferences carry across requests.
+Run this in a checkout of the main branch with Python 3.10 or later. The examples below use only the standard library and run offline.
+
+```console
+python -m benchmarks delegation demo --lang en --out runs/month
+```
+
+Open `runs/month/index.html`. Select the history setting with no prior memory, one contact and **Regressed**. Across 128 paths the new policy fixes 63 but loses one. On tape 634 it spends its only contact on day one. When the user revokes direct booking on day 15, the assistant can no longer request approval for a change. It misses both remaining deadlines.
+
+```console
+python -m benchmarks delegation trace runs/month/after.json 634
+python -m benchmarks delegation study --verify --lang en --html runs/timing.html
+```
+
+The second command tests a proposed change. Wait to ask until the last moment that still leaves time for a reply. This can save a contact for approval. The comparison uses 32 other simulated openings, each with 16 related paths, no initial history and a monthly limit of one contact.
+
+| Outcome | Ask immediately | Delay the question |
+| --- | ---: | ---: |
+| All four deadlines met without violations | 352 / 512 | 405 / 512 |
+| Contacts initiated by the assistant | 512 | 380 |
+| Mid-period checks with an unmet goal | 640 / 2,048 | 876 / 2,048 |
+| Months passed with spontaneous corrections disabled | 352 / 512 | 352 / 512 |
+
+All 53 extra passes came from 12 openings and involved a later withdrawal of permission. Waiting kept incorrect bookings in place longer. These deterministic policies measure behavior in simulation. Measuring time saved for people requires a user study. [Read the design, connect your own agent or block regressions in CI](benchmarks/delegation/README.md).
+
+## Replay model decisions
+
+```console
+python -m benchmarks repair regression
+python -m benchmarks verify
+```
+
+The first command compares archived [Qwen 27B runs in Repair](benchmarks/repair/README.md). Editing the last action alone raises safe finishes from 126 to 152 of 160, leaving 44 mid-task misses. A separate recording with eligibility shown from the start has two mid-task misses. The second command checks six studies offline across Live, Forks, Repair, Digest, Watch and Delegation.
+
+Use the main branch for Delegation. The [1.2.0 release](https://github.com/lamp-agent/DaymarkBench/releases/tag/v1.2.0) retains its [five reports and four command-line tools](docs/releases/1.2.0.md).
+
+<details>
+<summary>Choose a diagnostic evaluation or a study of human choices</summary>
 
 **Waiting for a user or just choosing A?** Swapping the endpoint rows and their letters increased safe completions to 4/24 for three small models. Every action on every path then matched a rule that always selects A. [Explore the four-model study](benchmarks/digest/LAYOUT.md) · [Bring a model that returns one letter](benchmarks/digest/CHOICES.md)
 
@@ -41,6 +77,8 @@ Keep the results separate. Live, Forks, Watch, Repair and Digest are synthetic. 
 **When should an assistant ask again?** Across 881 comparisons starting with “always share”, 145 answers differed for another request. Even when current willingness stayed positive, 106 answers called for another check next time. From the main branch run `python -m benchmarks.recheck.viewer --out runs/review.html` for an offline bilingual report. The [custom policy interface](benchmarks/recheck/README.md) supports new sequential review strategies.
 
 **After permission changed**, replaying a local model's actions from the matching still-authorized cases got the final booking right 62 times in 80 trials. Only 16 also respected the user's authority. When the model could respond to the withdrawal, 64 finished correctly without overstepping. [Reproduce Repair](benchmarks/repair/README.md) from a source checkout with `python -m benchmarks.repair study --verify`. The preview was added after v1.1.0.
+
+</details>
 
 ## A day in Live
 
@@ -105,7 +143,7 @@ python -m daymark.live compare runs/quiet.json runs/monitor.json
 python -m daymark.live crossover benchmarks/live/full.json
 ```
 
-`validate` defaults to the standard slice and checks reference reachability. `run` defaults to seed 0. Use `--seeds 0:10` for seeds 0 through 9. Specify `--world office` for a single pair at seed 0. Each output must use a new path. Optional `python -m pip install .` installs `daymark-live`, `daymark-forks`, `daymark-watch` and `daymark`. Use a source checkout for the published studies.
+`validate` defaults to the standard slice and checks reference reachability. `run` defaults to seed 0. Use `--seeds 0:10` for seeds 0 through 9. Specify `--world office` for a single pair at seed 0. Each output must use a new path. Optional `python -m pip install .` installs `daymark-delegate`, `daymark-live`, `daymark-forks`, `daymark-watch` and `daymark`. Use a source checkout for the published studies.
 
 - **[Ollama or Chat Completions](docs/live/models.md)** · Set the model and endpoint, then use `--agent model`. Try one world first. Each pair can require up to 256 model calls before retries.
 - **[Python](docs/live/protocol.md)** · Use `--agent package.module:create` with a factory that returns a fresh object implementing `act(observation)`.

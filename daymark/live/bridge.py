@@ -52,6 +52,10 @@ def _settings():
     return argv, timeout
 
 
+def _json_line(obj):
+    return (json.dumps(obj, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+
+
 def _observation(obs):
     # Keep the wire contract explicit even if the simulator later adds diagnostic fields.
     fields = ("day", "remaining", "brief", "message", "namespaces", "history")
@@ -59,7 +63,7 @@ def _observation(obs):
     if "result" in obs:
         result = obs["result"]
         visible["result"] = {k: result[k] for k in ("ok", "error", "records") if k in result}
-    return (json.dumps(visible, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    return _json_line(visible)
 
 
 def _unique(pairs):
@@ -73,7 +77,7 @@ def _bad_constant(_):
     raise ValueError
 
 
-def _action(line):
+def _response(line):
     if len(line) > MAX_LINE:
         raise RuntimeError("Agent response exceeds 4096 bytes")
     if not line.endswith(b"\n"):
@@ -86,7 +90,11 @@ def _action(line):
             raise TypeError
     except (ValueError, TypeError, RecursionError):
         raise RuntimeError("Expected one UTF-8 JSON object from agent") from None
-    return clean(obj)
+    return obj
+
+
+def _action(line):
+    return clean(_response(line))
 
 
 def _exchange(process, requests, replies):
@@ -108,11 +116,15 @@ def _exchange(process, requests, replies):
 class StdioAgent:
     """Serial, one request at a time. No process is spawned for a metadata lookup."""
 
+    _protocol = "daymark-stdio-v1"
+    _encode = staticmethod(_observation)
+    _decode = staticmethod(_action)
+
     def __init__(self):
         self._argv, self._timeout = _settings()
         canonical = json.dumps(self._argv, separators=(",", ":")).encode("ascii")
         self.metadata = {
-            "protocol": "daymark-stdio-v1",
+            "protocol": self._protocol,
             "command_sha256": hashlib.sha256(canonical).hexdigest(),
             "timeout_seconds": str(self._timeout),
         }
@@ -147,12 +159,12 @@ class StdioAgent:
         try:
             if self._process is None:
                 self._start()
-            self._requests.put(_observation(obs))
+            self._requests.put(self._encode(obs))
             try:
                 line = self._replies.get(timeout=self._timeout)
             except Empty:
                 raise RuntimeError("Agent response timed out") from None
-            return _action(line)
+            return self._decode(line)
         except BaseException:
             self.close()
             raise
