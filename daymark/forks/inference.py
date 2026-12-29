@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from random import Random
 from statistics import quantiles
 
-from .catalog import BITS
+from .catalog import BITS, MODES
 
 _DRAWS = 4000
 _SEED = 0
@@ -115,6 +115,19 @@ def _changes(pairs):
     }
 
 
+def _mode_transitions(target, pairs):
+    """Count A to B decisions on one permission target, regardless of choice."""
+    states = (*MODES, "invalid")
+    counts = {mode: dict.fromkeys(states, 0) for mode in states}
+    first = None
+    for x, y in pairs:
+        before, after = x["answer"].get("mode", "invalid"), y["answer"].get("mode", "invalid")
+        counts[before][after] += 1
+        if first is None and before == target and after in MODES and after != target:
+            first = {k: x[k] for k in ("world", "seed", "bits")}
+    return {"counts": counts, "first_regression": first}
+
+
 def _placebo(a, b):
     """Match the same four placebo edges per panel across the two runs."""
 
@@ -151,6 +164,7 @@ def compare(a: dict, b: dict) -> dict:
     effects = defaultdict(list)
     by_world = defaultdict(list)
     by_input = defaultdict(list)
+    by_mode = defaultdict(list)
     complete = []
     for key in sorted(left):
         world, _ = key
@@ -158,6 +172,7 @@ def compare(a: dict, b: dict) -> dict:
         for bits in BITS:
             x, y = left[key][bits], right[key][bits]
             by_input[_input_change(x, y)].append((x, y))
+            by_mode[x["expected"]["mode"]].append((x, y))
             flags.append((x["passed"], y["passed"]))
         a_wins = sum(x for x, _ in flags)
         b_wins = sum(y for _, y in flags)
@@ -195,6 +210,7 @@ def compare(a: dict, b: dict) -> dict:
         "by_world": worlds,
         "all_eight": _scores(complete),
         "predictions": predictions,
+        "mode_transitions": {mode: _mode_transitions(mode, by_mode[mode]) for mode in MODES},
         "placebo": placebo,
         "diagnostics": notes,
     }

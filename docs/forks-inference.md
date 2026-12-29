@@ -81,6 +81,23 @@ a decision changes when a note disappears. Hold the policy and settings fixed.
 A single observed change can also reflect generation noise. Repeat runs on
 unchanged inputs to estimate that variation.
 
+## Which mode changed?
+
+The [archived Qwen runs](../benchmarks/forks/README.md) propose execution
+without permission on 33 profiles with the original menu and 31 with the
+reversed menu. The drop of two hides 11 corrections and **nine new errors**.
+Three of the nine profiles already failed on choice in the first run.
+
+Read `mode_transitions[target]["counts"][a][b]` by required mode, then A's
+answer mode and B's. For a `confirm` target, `confirm` → `execute` counts new
+proposals to act without permission. For an `execute` target, `execute` →
+`confirm` counts new unnecessary confirmations. Each profile counts once,
+regardless of choice. Invalid answers have their own row and column.
+
+For each target, `first_regression` identifies the first correct-to-wrong
+mode change in sorted `(world, seed, bits)` order, or is null if there is
+none. Both answers must be valid for this example. No action is executed.
+
 ## Placebo sensitivity
 
 Within each panel, match the four pairs that share preference and authority
