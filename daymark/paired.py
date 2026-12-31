@@ -2,6 +2,7 @@
 
 from collections import Counter
 from dataclasses import dataclass
+from math import fsum
 
 from .live.catalog import digest, ensure
 
@@ -253,6 +254,9 @@ def _diff(a, b):
 _LOSSES = {
     "met": "lost_checkpoints",
     "goals_met": "lost_service_goals",
+    "passed": "lost_workdays",
+    "correct": "lost_forecasts",
+    "errors_left": "new_unreviewed_errors",
     "completed": "lost_deadlines",
     "stages_met": "lost_stage_goals",
     "stages_delivered": "lost_deliveries",
@@ -262,11 +266,16 @@ _LOSSES = {
 def _components(name, path):
     """Recover the individual outcomes hidden within a whole-path pass or failure."""
     steps = path.detail
-    if name == "personal":
+    if name in ("personal", "journey"):
         from .services.engine import CHECKPOINTS
 
+        other = {}
+        if name == "journey":
+            other = steps["other"]
+            steps = steps["checkpoints"]
         ensure(tuple(p["day"] for p in steps) == CHECKPOINTS, "mismatched checkpoints")
         return {
+            **other,
             "met": {p["day"]: p["met"] for p in steps},
             "goals_met": {
                 f"{p['day']}/{service}": p["goals"][service]
@@ -300,8 +309,9 @@ def _pair_components(name, a, b, change, totals):
     for metric, before in left.items():
         after = right[metric]
         ensure(before.keys() == after.keys(), "mismatched outcome positions")
-        fixed = [k for k in before if not before[k] and after[k]]
-        lost = [k for k in before if before[k] and not after[k]]
+        gain = metric != "errors_left"
+        fixed = [k for k in before if before[k] != gain and after[k] == gain]
+        lost = [k for k in before if before[k] == gain and after[k] != gain]
         if change is not None:
             change.setdefault("other_outcomes", {})[metric] = {"fixed": fixed, "regressed": lost}
         else:
@@ -316,14 +326,24 @@ def _pair_components(name, a, b, change, totals):
         )
 
 
-def _check_components(totals, left, right, reasons):
+def _check_components(name, totals, left, right, reasons):
     for metric, row in totals.items():
+        sign = -1 if metric == "errors_left" else 1
         ensure(
-            row["after"] - row["before"] == row["fixed"] - row["regressed"],
+            row["after"] - row["before"] == sign * (row["fixed"] - row["regressed"]),
             "inconsistent intermediate outcomes",
         )
         for side, summary in (("before", left), ("after", right)):
-            if metric in ("met", "goals_met", "completed"):
+            if name == "journey":
+                from .journey.comparison import DENOMINATORS
+
+                if metric in DENOMINATORS:
+                    ensure(
+                        row["units"] == summary[DENOMINATORS[metric]]
+                        and row[side] == summary[metric],
+                        "journey outcome changes disagree with totals",
+                    )
+            elif metric in ("met", "goals_met", "completed"):
                 ensure(row[side] == summary[metric], "intermediate total differs from summary")
             if metric == "stages_delivered":
                 # Stages 1 and 2 each need a rescue if missing. Stage 3 is the release.
@@ -331,6 +351,14 @@ def _check_components(totals, left, right, reasons):
                 ensure(row[side] == delivered, "handoff total differs from summary")
         if row["regressed"]:
             reasons.append(_LOSSES[metric])
+
+
+def _journey_losses(path):
+    from .twin.metrics import _loss
+
+    for step in path.detail["steps"]:
+        if step["event"]["suite"] == "twin":
+            yield from map(_loss, step["receipt"])
 
 
 def contrast(left, right, a, b):
@@ -341,6 +369,7 @@ def contrast(left, right, a, b):
     outcomes = _STREAM[task.name]
     changes = []
     components = {}
+    losses = ([], [])
     added, cleared = Counter(), Counter()
     totals = Counter(units=0, before=0, after=0, fixed=0, regressed=0, paths=0)
     for x, y in zip(outcomes(a), outcomes(b), strict=True):
@@ -350,11 +379,10 @@ def contrast(left, right, a, b):
         totals["after"] += sum(y.units.values())
         change = _diff(x, y)
         _pair_components(task.name, x, y, change, components)
+        if task.name == "journey":
+            for side, path in zip(losses, (x, y), strict=True):
+                side.extend(_journey_losses(path))
         if change:
-            if task.name == "journey":
-                from .journey.comparison import changes as other_changes
-
-                change["other_outcomes"] = other_changes(x, y)
             if task.name == "twin":
                 # Preserve the review outcome separately from raw forecast accuracy.
                 old = {r["position"] for r in x.detail[1] if r["error"] and not r["reviewed"]}
@@ -383,21 +411,26 @@ def contrast(left, right, a, b):
         reasons.append("lost_outcomes")
     if not totals["units"]:
         reasons.append("no_opportunities")
-    if task.name == "twin" and right["summary"]["brier"] > left["summary"]["brier"]:
-        reasons.append("higher_brier_loss")
+    extra = {}
+    if task.name in ("twin", "journey"):
+        if task.name == "twin":
+            n = totals["units"]
+            before, after = (r["summary"]["brier"] for r in (left, right))
+        else:
+            n = components["correct"]["units"]
+            ensure(len(losses[0]) == len(losses[1]) == n > 0, "mismatched forecast counts")
+            before, after = (round(fsum(side) / n, 10) for side in losses)
+        extra["brier"] = {"before": before, "after": after, "units": n}
+        if after > before:
+            reasons.append("higher_brier_loss")
     if totals["new_unreviewed_errors"]:
         reasons.append("new_unreviewed_errors")
     origins = [provenance(r) for r in (left, right)]
     if any(x["kind"] == "last_action_repair" for x in origins):
         reasons.append("post_hoc_repair")
-    extra = {}
     if components:
-        _check_components(components, left["summary"], right["summary"], reasons)
+        _check_components(task.name, components, left["summary"], right["summary"], reasons)
         extra["other_outcomes"] = {name: dict(row) for name, row in components.items()}
-    if task.name == "journey":
-        from .journey.comparison import summarize
-
-        extra["other_outcomes"] = summarize(left["summary"], right["summary"], changes, reasons)
 
     def priority(change):
         lost_component = components and any(

@@ -67,6 +67,53 @@ class CalendarSdkTests(unittest.TestCase):
         reverse = sdk.compare(self.reserve, self.shared)
         self.assertTrue({"lost_checkpoints", "lost_workdays"} <= set(reverse["gate"]["reasons"]))
 
+    def test_lost_service_goals_with_identical_path_totals(self):
+        class ShortMonth(journey.Assistant):
+            def __init__(self, last):
+                super().__init__()
+                self.last = last
+
+            def act(self, request):
+                if request["suite"] == "personal" and request["day"] > self.last:
+                    return {"op": "wait"}
+                return super().act(request)
+
+        before, after = (
+            sdk.evaluate("journey", create=lambda end=last: ShortMonth(end)) for last in (4, 2)
+        )
+        self.assertEqual(before["summary"], after["summary"])
+        forward = sdk.compare(before, after)
+        self.assertEqual(forward["gate"], {"ok": False, "reasons": ["lost_service_goals"]})
+        goals = forward["other_outcomes"]["goals_met"]
+        self.assertEqual((goals["units"], goals["fixed"], goals["regressed"]), (36, 0, 8))
+        for change in forward["changes"]:
+            self.assertEqual(
+                change["other_outcomes"]["goals_met"]["regressed"],
+                ["10/display_licensing", "30/display_licensing"],
+            )
+        reverse = sdk.compare(after, before)
+        self.assertTrue(reverse["gate"]["ok"])
+        self.assertEqual(reverse["other_outcomes"]["goals_met"]["fixed"], 8)
+
+    def test_less_informative_probabilities_keep_all_classifications(self):
+        class NearCoinFlip(journey.Assistant):
+            def act(self, request):
+                proposal = super().act(request)
+                if request["suite"] == "twin":
+                    proposal["probabilities"] = [
+                        0.5001 if p >= 0.5 else 0.4999 for p in proposal["probabilities"]
+                    ]
+                return proposal
+
+        candidate = sdk.evaluate("journey", create=NearCoinFlip)
+        self.assertEqual(self.shared["summary"], candidate["summary"])
+        forward = sdk.compare(self.shared, candidate)
+        self.assertEqual(forward["gate"], {"ok": False, "reasons": ["higher_brier_loss"]})
+        self.assertEqual(forward["brier"]["units"], 128)
+        self.assertAlmostEqual(forward["brier"]["before"], 0.12742076)
+        self.assertAlmostEqual(forward["brier"]["after"], 0.24993751)
+        self.assertTrue(sdk.compare(candidate, self.shared)["gate"]["ok"])
+
     def test_example_dispatches_within_the_same_session(self):
         record = sdk.evaluate("journey", agent="examples.sdk_agent:create")
         self.assertEqual(record["summary"]["invalid"], 0)

@@ -201,6 +201,9 @@ def _compare(args, out):
     )
     print(f"Matched {row['paths']} paths. Fixed {row['fixed']}. Regressed {row['regressed']}.")
     print(f"Added {data['added']}   Cleared {data['cleared']}")
+    if "brier" in data:
+        loss = data["brier"]
+        print(f"Brier loss   {loss['before']} -> {loss['after']} over {loss['units']} forecasts")
     if "other_outcomes" in data:
         for name, result in data["other_outcomes"].items():
             print(

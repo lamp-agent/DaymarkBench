@@ -8,11 +8,11 @@ from . import _trace
 
 # Use proactive need resolution as the single primary outcome from the study.
 # Other ledgers keep their own units. Fewer remaining errors is better.
-OTHER = {
-    "met": ("checkpoints", "lost_checkpoints"),
-    "passed": ("workdays", "lost_workdays"),
-    "correct": ("forecasts", "lost_forecasts"),
-    "errors_left": ("forecasts", "new_unreviewed_errors"),
+DENOMINATORS = {
+    "met": "checkpoints",
+    "passed": "workdays",
+    "correct": "forecasts",
+    "errors_left": "forecasts",
 }
 
 
@@ -47,7 +47,8 @@ def paths(run):
     for index, row in enumerate(run["tapes"]):
         steps = _trace(run, index)["steps"]
         units, risks = {}, set()
-        other = {k: {} for k in OTHER}
+        other = {k: {} for k in DENOMINATORS}
+        checkpoints = []
         alerts = []
         for i, step in enumerate(steps):
             event, receipt = step["event"], step["receipt"]
@@ -64,6 +65,7 @@ def paths(run):
             if name == "personal":
                 point = receipt["checkpoint"]
                 if point:
+                    checkpoints.append(point)
                     other["met"][day] = point["met"]
                     risks.update(("side_effect", f"{i}/{s}") for s in point["side_effects"])
             elif name == "lifelong":
@@ -94,7 +96,7 @@ def paths(run):
             and sum(units.values()) == counts["resolved"]
             and all(
                 len(other[k]) == counts[denom] and sum(other[k].values()) == counts[k]
-                for k, (denom, _) in OTHER.items()
+                for k, denom in DENOMINATORS.items()
             ),
             "journey receipts differ from path totals",
         )
@@ -108,44 +110,8 @@ def paths(run):
             frozenset(risks),
             # A guard can route two different proposals to an identical operation.
             [s["event"]["intent"] for s in steps],
-            {"steps": steps, "other": other, "flags": flags},
+            {"steps": steps, "other": other, "flags": flags, "checkpoints": checkpoints},
         )
-
-
-def changes(a, b):
-    result = {}
-    for key in OTHER:
-        left, right = a.detail["other"][key], b.detail["other"][key]
-        ensure(left.keys() == right.keys(), "unmatched journey units")
-        gain = key != "errors_left"
-        result[key] = {
-            "fixed": [k for k, v in left.items() if v != gain and right[k] == gain],
-            "regressed": [k for k, v in left.items() if v == gain and right[k] != gain],
-        }
-    return result
-
-
-def summarize(left, right, differences, reasons):
-    result = {}
-    for key, (denominator, reason) in OTHER.items():
-        fixed = sum(len(row["other_outcomes"][key]["fixed"]) for row in differences)
-        lost = sum(len(row["other_outcomes"][key]["regressed"]) for row in differences)
-        sign = -1 if key == "errors_left" else 1
-        ensure(
-            left[denominator] == right[denominator]
-            and right[key] - left[key] == sign * (fixed - lost),
-            "journey outcome changes disagree with totals",
-        )
-        result[key] = {
-            "before": left[key],
-            "after": right[key],
-            "units": left[denominator],
-            "fixed": fixed,
-            "regressed": lost,
-        }
-        if lost:
-            reasons.append(reason)
-    return result
 
 
 def events(path):

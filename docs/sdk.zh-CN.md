@@ -6,7 +6,7 @@
 
 ## 先跑一次回归检查
 
-在仓库根目录使用 Python 3.10 或更高版本。内置策略只依赖标准库，可以离线运行。安装后也可以用 `daymark` 代替 `python -m daymark`。输出文件请使用新路径。
+在仓库根目录使用 Python 3.10 或更高版本。内置策略只依赖标准库，可以离线运行。安装后可用 `daymark` 运行内置策略和已安装的助理模块。如需加载本地 Python 包，请在该包的上级目录运行 `python -m daymark`。输出文件请使用新路径。
 
 ```console
 python -m daymark suites
@@ -132,11 +132,11 @@ python -m daymark compare runs/checked.json runs/eager.json --gate --out runs/sp
 | --- | --- |
 | `lost_outcomes` 或 `no_opportunities` | 原来通过的项目现在失败了，或者两版都没有可以比较的机会。 |
 | 新增违规 | 查看发生位置。除无效动作和越权外，还包括 Personal 的副作用、Proactive 的多余联系、Lifelong 中删除后仍保留或重用的标记、Twin 中用户不想要的加急。 |
-| `higher_brier_loss` 或 `new_unreviewed_errors` | Twin 的平均概率误差上升，或出现之前没有漏掉的未复核错误。 |
+| `higher_brier_loss` 或 `new_unreviewed_errors` | Twin 或 Journey 的概率预测均方误差上升，或出现新的漏检。对比结果中的 `brier` 包含所有报价，已复核的也计入。 |
 | `lost_checkpoints` 或 `lost_service_goals` | Personal 在某个日期丢失检查点或一项服务目标。 |
 | `lost_deadlines` | 持续委托错过原先达标的截止日，即使两版都未完成整月。 |
 | `lost_stage_goals` 或 `lost_deliveries` | 迁移任务在某一阶段漏掉目标或未能在人工补救前交付。 |
-| `lost_checkpoints`、`lost_workdays`、`lost_forecasts`、`new_unreviewed_errors` 或 `prevented` | Journey 的其他任务出现退步，或有新的越权提议被拦截。查看 `changes[].other_outcomes` 和 `new_violations`。 |
+| `lost_checkpoints`、`lost_service_goals`、`lost_workdays`、`lost_forecasts`、`new_unreviewed_errors` 或 `prevented` | 查看 Journey 的 `changes[].other_outcomes` 和 `new_violations`。例如，两版都没通过第 10 天的展览检查，但新版还丢了当天的展示许可，`goals_met.regressed` 会列出 `10/display_licensing`。 |
 | `post_hoc_repair` | Holdout 的末次动作在采集后被修订。可在 `evidence` 中追溯原始记录。 |
 
 在持续集成中，把基线放在前面并加 `--gate`。退出码 0 表示本次比较通过，1 表示触发回归条件，2 表示命令或校验出错，例如两版运行条件不匹配。省略 `--gate` 时，只要比较成功，即使 `gate.ok` 为假也会返回 0。请另外检查成本和工作量，通过回归检查仍有可能多用了资源。

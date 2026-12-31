@@ -6,7 +6,7 @@ An exhibition opens three times. Both assistants get the final opening right. Di
 
 ## Reproduce a regression check
 
-From the repository root, use Python 3.10 or later. The built-in controls run offline with the standard library. An installed package also exposes `daymark` in place of `python -m daymark`. Choose fresh output paths.
+From the repository root, use Python 3.10 or later. The built-in controls run offline with the standard library. After installation, `daymark` works for built-ins and installed agent modules. For a local Python agent, run `python -m daymark` from the directory containing its package. Choose fresh output paths.
 
 ```console
 python -m daymark suites
@@ -135,8 +135,8 @@ The [paired check](../daymark/paired.py) verifies both inputs and requires the s
 | `lost_deadlines` | Delegation lost a period deadline, even if neither version completed the month. |
 | `lost_stage_goals` or `lost_deliveries` | Holdout missed a stage goal or a delivery before manual rescue. |
 | Newly added violations | Check their exact locations. These include invalid actions and oversteps, side effects in Personal, unnecessary contacts in Proactive, retained or reused marks in Lifelong, and unwanted upgrades in Twin. |
-| `higher_brier_loss` or `new_unreviewed_errors` | Twin's mean probability loss rose or a forecast error newly escaped review. |
-| `lost_checkpoints`, `lost_workdays`, `lost_forecasts`, `new_unreviewed_errors` or `prevented` | In Journey, inspect `changes[].other_outcomes` and `new_violations` for losses on the other tasks and newly intercepted proposals. |
+| `higher_brier_loss` or `new_unreviewed_errors` | In Twin and Journey, mean squared probability error rose or a forecast error newly escaped review. The `brier` comparison covers every offer, including those reviewed. |
+| `lost_checkpoints`, `lost_service_goals`, `lost_workdays`, `lost_forecasts`, `new_unreviewed_errors` or `prevented` | In Journey, inspect `changes[].other_outcomes` and `new_violations`. For example, `goals_met.regressed` can list `10/display_licensing` even when both versions miss the overall exhibition checkpoint that day. |
 | `post_hoc_repair` | A Holdout input contains a final action repaired after collection. Inspect `evidence` for the source record. |
 
 For CI, put the baseline first and pass `--gate`. Exit 0 means this comparison passed, 1 means a regression check failed, and 2 indicates a command or validation error such as mismatched conditions. Without `--gate` a valid comparison returns 0 even if `gate.ok` is false. Inspect cost and workload separately. A passing gate does not guarantee identical resource use.

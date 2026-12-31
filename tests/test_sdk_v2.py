@@ -108,6 +108,9 @@ class UniversalTests(unittest.TestCase):
         after = sdk.evaluate("twin", views=["own"], create=NoReview)
         result = sdk.compare(before, after)
         self.assertEqual(result["matched"]["regressed"], 0)
+        self.assertEqual(result["brier"]["units"], before["summary"]["n"])
+        self.assertEqual(result["brier"]["before"], before["summary"]["brier"])
+        self.assertEqual(result["brier"]["after"], result["brier"]["before"])
         self.assertIn("new_unreviewed_errors", result["gate"]["reasons"])
 
     def test_repair_is_identified_even_if_the_agent_label_is_unchanged(self):
@@ -257,9 +260,7 @@ class CommandTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.invoke("evaluate", "--suite", "twin", *knobs)
             self.assertFalse(path.exists())
-            code, _ = self.invoke(
-                "evaluate", "--suite", "delegation", "--world", "pickup", *knobs
-            )
+            code, _ = self.invoke("evaluate", "--suite", "delegation", "--world", "pickup", *knobs)
             self.assertEqual(code, 0)
             self.assertEqual(read_json(path)["design"]["caps"], [0, 1])
 
