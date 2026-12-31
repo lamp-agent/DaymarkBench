@@ -487,9 +487,18 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["exchange"]:
         return _exchange(root, argv[1:])
+    if argv[:1] == ["preflight"]:
+        try:
+            if check_files(root, load(root / "MANIFEST.json")):
+                return _warn("REPL_KIT")
+            sys.path.insert(0, str(root))
+            import preflight
+        except (OSError, ValueError, ImportError, TypeError, LookupError, RuntimeError):
+            return _warn("REPL_KIT")
+        return preflight.main(argv[1:])
     parser = _Usage(
         description=__doc__,
-        epilog="For the three-round exchange, run replicate.py exchange --help.",
+        epilog="See replicate.py exchange --help or replicate.py preflight --help for reviewers.",
     )
     parser.add_argument("--out", required=True, type=Path, help="new directory outside the kit")
     mode = parser.add_mutually_exclusive_group()

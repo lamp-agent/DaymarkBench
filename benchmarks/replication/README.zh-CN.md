@@ -68,6 +68,14 @@ python -I -S -B replicate.py --inference ../fresh --out ../review-inference
 
 如需演练标准库适配器，可运行 `python -I -S -B replicate.py exchange example --out ../sealed`，随后按指南从答题方步骤开始操作。正式新题需另建目录，在发题前用 `exchange register` 完成登记。
 
+## 第五步　接收方预检
+
+按[回执审核指南](REVIEW.md)将私下收到的材料与自己使用同版程序独立复算的结果比对。如需先演练，请将 SHA 换成独立留存的 ZIP 摘要。下方命令在内存中比对三组合成材料，只输出预检摘要。团队资格仍须人工评审。
+
+```console
+python -I -S -B replicate.py preflight --demo --archive ../DaymarkBench-Replication.zip --sha256 SHA --out ../preflight-demo
+```
+
 ## 从源码生成分发包
 
 维护者可在仓库根目录运行以下命令。收到压缩包的团队直接使用解压后的入口。

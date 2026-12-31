@@ -68,6 +68,14 @@ Follow [the three-round exchange](BLIND.md) in separate environments. Only the a
 
 To try a standard-library adapter, run `python -I -S -B replicate.py exchange example --out ../sealed` and follow the respondent steps in the guide. For a new draw, use `exchange register` before any questions. Keep the practice files separate.
 
+## 5. Check an incoming return
+
+Follow [the review guide](REVIEW.md) to compare a private return with your own same-edition replay. To practice first, replace SHA with the independently recorded ZIP digest. This command runs three synthetic examples in memory and writes only a preflight summary. All team decisions require human review.
+
+```console
+python -I -S -B replicate.py preflight --demo --archive ../DaymarkBench-Replication.zip --sha256 SHA --out ../preflight-demo
+```
+
 ## Rebuild from the source repository
 
 Maintainers can make and check this distribution from the repository root. Recipients can run the extracted kit directly.

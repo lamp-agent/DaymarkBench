@@ -43,6 +43,7 @@ MODULES = {
 }
 DOCUMENTS = (
     "replicate.py",
+    "preflight.py",
     "README.md",
     "README.zh-CN.md",
     "START.html",

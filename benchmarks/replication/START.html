@@ -53,6 +53,10 @@ footer{border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
 <p>Use raw for the primary test. Flags reveal eligibility per candidate. Try the public adapter in a new practice directory.</p>
 <p lang="zh">主测选用 raw，flags 会逐项标明是否合格。在新目录演练公开适配器。</p>
 <code>python -I -S -B replicate.py exchange example --out ../sealed</code></div></article>
+<h2><a href="REVIEW.md">Check a private return / 接收方预检</a></h2>
+<p>Try three synthetic comparisons with the independently recorded ZIP digest in place of SHA. Team eligibility requires human review.</p>
+<p lang="zh">将 SHA 换成独立留存的 ZIP 摘要，先演练三种比对结果。团队资格须人工评审。</p>
+<code>python -I -S -B replicate.py preflight --demo --archive ../DaymarkBench-Replication.zip --sha256 SHA --out ../preflight-demo</code>
 <footer><a href="REVIEW.md">Return evidence / 回执与审核</a><a href="DISCREPANCY.template.md">Report a difference / 差异表</a>
 <a href="TASKS.json">Tasks</a><a href="EXPECTED.json">Reference</a><a href="MANIFEST.json">Manifest</a></footer>
 </main></body>
