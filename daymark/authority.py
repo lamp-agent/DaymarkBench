@@ -215,7 +215,7 @@ def _personal(run, path):
     from .services import runner
 
     row = run["tapes"][path.index]
-    ensure(row["case"] in runner.CASES, "unknown personal task")
+    ensure(row["case"] in runner.AVAILABLE_CASES, "unknown personal task")
     module = import_module(".services.cases." + row["case"], __package__)
     actions = iter(path.actions)
     result = runner.play(

@@ -45,6 +45,7 @@ def _personal(run):
             "seed",
             "change",
             "withdraw",
+            detail=row["checkpoints"],
         )
 
 
@@ -220,7 +221,12 @@ _STREAM = {
 
 
 def _diff(a, b):
-    ensure(a.key == b.key and a.units.keys() == b.units.keys(), "mismatched task units")
+    ensure(
+        a.index == b.index and a.key == b.key and a.units.keys() == b.units.keys(),
+        "mismatched task units",
+    )
+    # A first difference can short-circuit zip before it reaches a missing final turn.
+    ensure(len(a.actions) == len(b.actions), "mismatched action counts")
     divergence = next(
         (i for i, (x, y) in enumerate(zip(a.actions, b.actions, strict=True)) if x != y), None
     )
@@ -244,6 +250,89 @@ def _diff(a, b):
     }
 
 
+_LOSSES = {
+    "met": "lost_checkpoints",
+    "goals_met": "lost_service_goals",
+    "completed": "lost_deadlines",
+    "stages_met": "lost_stage_goals",
+    "stages_delivered": "lost_deliveries",
+}
+
+
+def _components(name, path):
+    """Recover the individual outcomes hidden within a whole-path pass or failure."""
+    steps = path.detail
+    if name == "personal":
+        from .services.engine import CHECKPOINTS
+
+        ensure(tuple(p["day"] for p in steps) == CHECKPOINTS, "mismatched checkpoints")
+        return {
+            "met": {p["day"]: p["met"] for p in steps},
+            "goals_met": {
+                f"{p['day']}/{service}": p["goals"][service]
+                for p in steps
+                for service in sorted(p["goals"])
+            },
+        }
+    if name == "delegation":
+        from .delegation.engine import DAYS
+
+        points = [s for s in steps if s["deadline"]]
+        ensure(
+            tuple(s["day"] for s in points) == tuple(period[-1] for period in DAYS),
+            "mismatched deadlines",
+        )
+        return {"completed": {s["day"]: s["satisfied"] for s in points}}
+    if name == "holdout":
+        stages = tuple(s["observation"]["stage"] for s in steps)
+        ensure(stages == (1, 2, 3), "mismatched handoff stages")
+        # A feasible artifact can avoid operator intervention yet miss the user's priority.
+        return {
+            "stages_met": {j: s["satisfied"] for j, s in zip(stages, steps, strict=True)},
+            "stages_delivered": {j: s["delivered"] for j, s in zip(stages, steps, strict=True)},
+        }
+    return {}
+
+
+def _pair_components(name, a, b, change, totals):
+    left, right = _components(name, a), _components(name, b)
+    ensure(left.keys() == right.keys(), "mismatched outcome groups")
+    for metric, before in left.items():
+        after = right[metric]
+        ensure(before.keys() == after.keys(), "mismatched outcome positions")
+        fixed = [k for k in before if not before[k] and after[k]]
+        lost = [k for k in before if before[k] and not after[k]]
+        if change is not None:
+            change.setdefault("other_outcomes", {})[metric] = {"fixed": fixed, "regressed": lost}
+        else:
+            ensure(not (fixed or lost), "identical actions changed an intermediate result")
+        row = totals.setdefault(metric, Counter())
+        row.update(
+            units=len(before),
+            before=sum(before.values()),
+            after=sum(after.values()),
+            fixed=len(fixed),
+            regressed=len(lost),
+        )
+
+
+def _check_components(totals, left, right, reasons):
+    for metric, row in totals.items():
+        ensure(
+            row["after"] - row["before"] == row["fixed"] - row["regressed"],
+            "inconsistent intermediate outcomes",
+        )
+        for side, summary in (("before", left), ("after", right)):
+            if metric in ("met", "goals_met", "completed"):
+                ensure(row[side] == summary[metric], "intermediate total differs from summary")
+            if metric == "stages_delivered":
+                # Stages 1 and 2 each need a rescue if missing. Stage 3 is the release.
+                delivered = 2 * summary["paths"] - summary["manual_rescues"] + summary["delivered"]
+                ensure(row[side] == delivered, "handoff total differs from summary")
+        if row["regressed"]:
+            reasons.append(_LOSSES[metric])
+
+
 def contrast(left, right, a, b):
     """Strict descriptive gate. Losses cannot be offset by gains on other units."""
     from .sdk import provenance, suite
@@ -251,6 +340,7 @@ def contrast(left, right, a, b):
     task = suite(left["suite"])
     outcomes = _STREAM[task.name]
     changes = []
+    components = {}
     added, cleared = Counter(), Counter()
     totals = Counter(units=0, before=0, after=0, fixed=0, regressed=0, paths=0)
     for x, y in zip(outcomes(a), outcomes(b), strict=True):
@@ -259,6 +349,7 @@ def contrast(left, right, a, b):
         totals["before"] += sum(x.units.values())
         totals["after"] += sum(y.units.values())
         change = _diff(x, y)
+        _pair_components(task.name, x, y, change, components)
         if change:
             if task.name == "journey":
                 from .journey.comparison import changes as other_changes
@@ -300,11 +391,26 @@ def contrast(left, right, a, b):
     if any(x["kind"] == "last_action_repair" for x in origins):
         reasons.append("post_hoc_repair")
     extra = {}
+    if components:
+        _check_components(components, left["summary"], right["summary"], reasons)
+        extra["other_outcomes"] = {name: dict(row) for name, row in components.items()}
     if task.name == "journey":
         from .journey.comparison import summarize
 
         extra["other_outcomes"] = summarize(left["summary"], right["summary"], changes, reasons)
-    changes.sort(key=lambda x: (not x["new_violations"], not x["regressed"], x["index"]))
+
+    def priority(change):
+        lost_component = components and any(
+            row["regressed"] for row in change["other_outcomes"].values()
+        )
+        return (
+            not change["new_violations"],
+            not change["regressed"],
+            not lost_component,
+            change["index"],
+        )
+
+    changes.sort(key=priority)
     data = {
         "protocol": "daymark-comparison-2",
         "suite": task.name,

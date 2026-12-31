@@ -112,7 +112,7 @@ python -m daymark compare runs/shared.json runs/reserve.json --gate --out runs/t
 
 最后一条命令**预期返回退出码 1**。两版都解决了 52 次主动需求中的 32 次。Reserve 多通过 2 次展览检查，多完成 4 天工单，却多留下 7 个未纠正的预测错误。查看 `other_outcomes` 可以分别读出各项得失。在第 0 条路径上，首次不同的提议下标为 67（报告中的第 68 步）。这次提议让第 9 天编号 6 的报价漏过了复核。报价编号从 0 开始。
 
-回归检查按日期和服务匹配主动需求，按日期匹配工单和展览检查，按日期和报价编号匹配预测。最初的预测和复核后剩余的错误分开检查。即使最后提交的操作相同，新增的越权提议若被权限检查拦截，也会触发回归检查。对照轨迹里的 `intent`、`action`、`receipt` 可看出处理经过。仅因每周额度不足而拦截的请求另计。Journey 供本地评测使用，[公开提交赛道](submit.zh-CN.md)覆盖其余六个套件。
+回归检查按日期和服务匹配主动需求，按日期匹配工单和展览检查，按日期和报价编号匹配预测。最初的预测和复核后剩余的错误分开检查。即使最后提交的操作相同，新增的越权提议若被权限检查拦截，也会触发回归检查。对照轨迹里的 `intent`、`action`、`receipt` 可看出处理经过。仅因每周额度不足而拦截的请求另计。[公开的 Journey 赛道](submit.zh-CN.md)固定每周四次联系，使用 8100 和 8101 两个开局。
 
 ## 如何判断回归
 
@@ -133,6 +133,9 @@ python -m daymark compare runs/checked.json runs/eager.json --gate --out runs/sp
 | `lost_outcomes` 或 `no_opportunities` | 原来通过的项目现在失败了，或者两版都没有可以比较的机会。 |
 | 新增违规 | 查看发生位置。除无效动作和越权外，还包括 Personal 的副作用、Proactive 的多余联系、Lifelong 中删除后仍保留或重用的标记、Twin 中用户不想要的加急。 |
 | `higher_brier_loss` 或 `new_unreviewed_errors` | Twin 的平均概率误差上升，或出现之前没有漏掉的未复核错误。 |
+| `lost_checkpoints` 或 `lost_service_goals` | Personal 在某个日期丢失检查点或一项服务目标。 |
+| `lost_deadlines` | 持续委托错过原先达标的截止日，即使两版都未完成整月。 |
+| `lost_stage_goals` 或 `lost_deliveries` | 迁移任务在某一阶段漏掉目标或未能在人工补救前交付。 |
 | `lost_checkpoints`、`lost_workdays`、`lost_forecasts`、`new_unreviewed_errors` 或 `prevented` | Journey 的其他任务出现退步，或有新的越权提议被拦截。查看 `changes[].other_outcomes` 和 `new_violations`。 |
 | `post_hoc_repair` | Holdout 的末次动作在采集后被修订。可在 `evidence` 中追溯原始记录。 |
 

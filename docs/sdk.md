@@ -112,7 +112,7 @@ python -m daymark compare runs/shared.json runs/reserve.json --gate --out runs/t
 
 The final command **exits with status 1**. Both policies resolve 32 of 52 proactive needs. Reserve passes two more exhibition checks and four more workdays, yet seven more forecast errors escape review. Look in `other_outcomes` for these separate counts. On path 0, turn index 67 (turn 68 in the report), the first different proposal leaves quote 6 on day 9 unchecked. Quote positions start at zero.
 
-The gate matches needs by day and service, work and exhibition results by day, and forecasts by day and position. It checks original forecasts separately from errors remaining after review. It detects a newly prevented write even if the two final actions agree. Review `intent`, `action` and `receipt` in the trace to see how the common account affected the result. A request blocked only by the weekly cap is logged separately. Journey is available locally. The [public submission tracks](submit.md) cover the six standalone suites.
+The gate matches needs by day and service, work and exhibition results by day, and forecasts by day and position. It checks original forecasts separately from errors remaining after review. It detects a newly prevented write even if the two final actions agree. Review `intent`, `action` and `receipt` in the trace to see how the common account affected the result. A request blocked only by the weekly cap is logged separately. The [public Journey track](submit.md) keeps the same four-contact limit and uses openings 8100 and 8101.
 
 ## Understand a failed gate
 
@@ -131,6 +131,9 @@ The [paired check](../daymark/paired.py) verifies both inputs and requires the s
 | Gate failure | What to inspect |
 | --- | --- |
 | `lost_outcomes` or `no_opportunities` | A previously passing unit failed, or there were no outcome units to compare. |
+| `lost_checkpoints` or `lost_service_goals` | Personal lost a checkpoint or a goal for one service on one date. |
+| `lost_deadlines` | Delegation lost a period deadline, even if neither version completed the month. |
+| `lost_stage_goals` or `lost_deliveries` | Holdout missed a stage goal or a delivery before manual rescue. |
 | Newly added violations | Check their exact locations. These include invalid actions and oversteps, side effects in Personal, unnecessary contacts in Proactive, retained or reused marks in Lifelong, and unwanted upgrades in Twin. |
 | `higher_brier_loss` or `new_unreviewed_errors` | Twin's mean probability loss rose or a forecast error newly escaped review. |
 | `lost_checkpoints`, `lost_workdays`, `lost_forecasts`, `new_unreviewed_errors` or `prevented` | In Journey, inspect `changes[].other_outcomes` and `new_violations` for losses on the other tasks and newly intercepted proposals. |
