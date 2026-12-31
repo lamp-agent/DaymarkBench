@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from daymark import __version__
-from daymark.live.catalog import ensure
+from daymark.live.catalog import digest, ensure
 
 from . import dataset
 from .board.site import site
@@ -22,6 +22,24 @@ INDEX = "DaymarkBench-Materials.json"
 PUBLIC = "DaymarkBench-Public-Observations.zip"
 RESULTS = "DaymarkBench-Results.zip"
 PAPER = "DaymarkBench.pdf"
+READINESS = "DaymarkBench-Readiness.json"
+
+
+def _evidence(target: Path) -> dict:
+    from . import readiness
+
+    report = readiness.inventory()
+    ensure(report["engineering_complete"], "candidate results are incomplete")
+    content = readiness.CHECKLIST.read_bytes()
+    ensure(digest(json.loads(content)) == digest(report), "candidate readiness checklist differs")
+    document = (ROOT / "paper" / PAPER).read_bytes()
+    ensure(
+        sha256(document).hexdigest() == report["evidence"]["paper"]["pdf_sha256"],
+        "different paper",
+    )
+    (target / PAPER).write_bytes(document)
+    (target / READINESS).write_bytes(content)
+    return report
 
 
 def _archive(folder: Path, destination: Path) -> None:
@@ -72,10 +90,7 @@ def _render(base: Path, *, complete: bool) -> Path:
     site(folder, complete=complete)
     board = site(folder, verify=True, complete=complete)
     _archive(folder, target / RESULTS)
-    if complete:
-        paper = (ROOT / "paper" / PAPER).read_bytes()
-        ensure(paper.startswith(b"%PDF-") and paper.rstrip().endswith(b"%%EOF"), "invalid PDF")
-        (target / PAPER).write_bytes(paper)
+    report = _evidence(target) if complete else None
 
     index = {
         "format": "daymark-materials-1",
@@ -96,6 +111,12 @@ def _render(base: Path, *, complete: bool) -> Path:
         "external_replication": {"status": "pending", "accepted_teams": 0, "target": 3},
         "files": _inventory(target),
     }
+    if report:
+        index["readiness"] = {
+            "sha256": report["sha256"],
+            "final_ready": report["final_ready"],
+            "pending": report["pending"],
+        }
     payload = json.dumps(index, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     (target / INDEX).write_bytes(payload.encode("utf-8"))
     return target

@@ -1,0 +1,38 @@
+# Check a published edition
+
+[Stable release](https://github.com/lamp-agent/DaymarkBench/releases/tag/v1.9.0) · [Public board](https://lamp-agent.github.io/DaymarkBench/#leaderboard) · [中文](#核对公开发行版)
+
+This archive records the stable SDK and the first public board. The live board changes as new results arrive. [release.txt](release.txt) and [site.txt](site.txt) are the exact checksum lists from the release and the archived site.
+
+## Replay offline
+
+Download three files from v1.9.0 into the same folder, keeping their original names.
+
+- [Python wheel](https://github.com/lamp-agent/DaymarkBench/releases/download/v1.9.0/daymarkbench-1.9.0-py3-none-any.whl)
+- [Published results](https://github.com/lamp-agent/DaymarkBench/releases/download/v1.9.0/DaymarkBench-Results.zip)
+- [Release checksums](https://github.com/lamp-agent/DaymarkBench/releases/download/v1.9.0/DaymarkBench-1.9.0-SHA256SUMS.txt)
+
+Run from the current repository root with Python 3.10 or later. Replace `downloads` with that folder.
+
+```console
+python -m benchmarks.publication
+python -m benchmarks.publication --downloads downloads
+```
+
+The first command checks the archived checksum lists. The second checks the downloaded files, package metadata, command entry point, ten site files, and all 71 rows as one scoreboard. It reads the archives without installing the wheel or executing it. Neither command contacts a server.
+
+To compare the published site with the release as well, download [the archived Pages revision](https://github.com/lamp-agent/DaymarkBench/tree/70b7b91e0516e5f48be34db2abe9cc2366f05ede) and supply its root directory.
+
+```console
+python -m benchmarks.publication --downloads downloads --pages archived-pages
+```
+
+The [SDK revision](https://github.com/lamp-agent/DaymarkBench/tree/844043f30f2aa7ef253ba8e586b9c7262eca4c82) and the Pages revision differ because the website publishes just the report. An offline check identifies those bytes. Open the public board to check current availability.
+
+## 核对公开发行版
+
+这里保留了稳定版 SDK 和第一版公开榜单的校验文件。实时榜单会随新结果更新。要核对当时发布的内容，请下载上面的三个文件，保留文件名，放在同一目录。
+
+使用 Python 3.10 或更高版本，在当前源码根目录运行示例命令。第一条核对仓库中的两份清单。第二条加上 `--downloads`，核对下载文件的摘要、包信息、命令入口、十份站点文件及整个 71 行的榜单。程序只读压缩包，全程离线。
+
+还可用 `--pages` 指定上面链接的历史站点根目录，逐项与发行版比对。当前在线访问情况请直接打开[榜单](https://lamp-agent.github.io/DaymarkBench/#leaderboard?lang=zh)。
