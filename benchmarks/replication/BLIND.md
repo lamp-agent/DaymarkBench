@@ -9,12 +9,17 @@ The author, respondent and independent reviewer each use a clean copy of the sam
 出题方、答题方和复核人分别使用同版包的干净副本。工作目录应位于解压目录和所有 Git 仓库之外。仅通过约定的私密渠道传递指定 JSON。出题方不执行答题方代码。下文大写参数需换成实际登记值。
 
 ```console
-python -E -s -S -B -m daymark.holdout blind rehearse --out ../practice
+python -I -S -B replicate.py exchange rehearse --out ../practice
+python -I -S -B replicate.py exchange verify --vault ../practice/vault --commitment HASH --receipt R3 --report ../practice/report.json
 ```
 
-This optional public example writes `example.json` and `plan.json` for their structure. It runs both roles on the same computer. Its origin is `rehearsal` and the L3 entry point rejects it.
+The first command exercises both roles with public material and writes `example.json` and `plan.json` for their structure. In the second, replace HASH and R3 with the commitment and final receipt printed by the first. Verification checks both scorers. The L3 evidence entry point rejects the `rehearsal` origin.
 
-这条可选命令会在同一台电脑演练双方操作，生成结构示例 `example.json` 和 `plan.json`。演练标记为 `rehearsal`，L3 复核入口会拒绝它。
+第一条命令在同一台电脑演练双方操作，生成结构示例 `example.json` 和 `plan.json`。第二条命令中的 HASH 和 R3 请分别换成第一条打印的承诺值和末轮回执，以核对两套评分方法。演练标记为 `rehearsal`，L3 正式复核入口会拒绝它。
+
+The portable `exchange` command verifies the extracted kit before running the original three-round protocol. It accepts existing exchange files. For `ROUND_ACCEPTED` keep the original accepted batch. For `ROUND_MISSING` check the vault and earlier rounds. For `ROUND_LINK` compare the original commitment, round and previous receipt before proceeding. Never discard or replace a failed attempt.
+
+随包 `exchange` 入口先校验解压文件，再执行原有三轮协议，兼容此前的交接材料。`ROUND_ACCEPTED` 表示该轮已接收，请保留原件。`ROUND_MISSING` 提示核对题库与此前各轮。`ROUND_LINK` 提示先核对原始承诺值、当前轮次和上一轮回执。请保留所有失败记录。
 
 ## Author a new family / 编写新题族
 
@@ -43,8 +48,8 @@ The respondent supplies `../sealed/plan.json` with six strings. Fill `agent`, `a
 **Author / 出题方**　Publish only `vault/registration.json` and the printed commitment before any answers. Keep the remaining vault private. 登记完整承诺值与时间，在解封前保留私有题目。
 
 ```console
-python -E -s -S -B -m daymark.holdout blind prepare --panel ../sealed/panel.json --plan ../sealed/plan.json --out ../sealed/vault
-python -E -s -S -B -m daymark.holdout blind question --vault ../sealed/vault --round 1 --commitment HASH --out ../sealed/request-1.json
+python -I -S -B replicate.py exchange prepare --panel ../sealed/panel.json --plan ../sealed/plan.json --out ../sealed/vault
+python -I -S -B replicate.py exchange question --vault ../sealed/vault --round 1 --commitment HASH --out ../sealed/request-1.json
 ```
 
 **Respondent / 答题方**　Receive only the public registration and current request. On an isolated machine use a reviewed, trusted local adapter `my_agent:answer`. Its `answer(past, observation)` should use only this question's visible history. Run the holdout CLI in the respondent's own environment with its adapter importable. Keep the printed expected receipt and send only `response-1.json`.
@@ -52,14 +57,14 @@ python -E -s -S -B -m daymark.holdout blind question --vault ../sealed/vault --r
 答题方只接收公开登记和本轮请求，用自己审查过的本地适配器独立回答。每道题仅使用自身可见历史。下列命令允许从答题方自己的 Python 环境加载适配器，适配器应独立安装在该环境，原分发包保持不变。答题方留存打印的预期回执，只发出本轮回答。
 
 ```console
-python -B -m daymark.holdout blind respond --request ../sealed/request-1.json --commitment HASH --agent my_agent:answer --out ../sealed/response-1.json
+python -B replicate.py exchange respond --request ../sealed/request-1.json --commitment HASH --agent my_agent:answer --out ../sealed/response-1.json
 ```
 
 **Author / 出题方**　Accept the one complete batch. Publish the printed receipt. Both parties compare it with the expected value before continuing. 单轮只接收一次完整回答，双方核对回执后继续。
 
 ```console
-python -E -s -S -B -m daymark.holdout blind receive --vault ../sealed/vault --commitment HASH --answers ../sealed/response-1.json
-python -E -s -S -B -m daymark.holdout blind question --vault ../sealed/vault --round 2 --commitment HASH --previous R1 --out ../sealed/request-2.json
+python -I -S -B replicate.py exchange receive --vault ../sealed/vault --commitment HASH --answers ../sealed/response-1.json
+python -I -S -B replicate.py exchange question --vault ../sealed/vault --round 2 --commitment HASH --previous R1 --out ../sealed/request-2.json
 ```
 
 Repeat `question`, `respond` and `receive` for rounds 2 and 3. Use the appropriate file number and include `--previous R1` on **all three commands** in round 2 and `--previous R2` on all three in round 3. Each party saves R1, R2 and R3 separately. Preserve invalid decisions as null.
@@ -73,7 +78,7 @@ Repeat `question`, `respond` and `receive` for rounds 2 and 3. Use the appropria
 记录第三次回执后生成报告。获准解封并退役题族，再将 `vault/` 和 `report.json` 交给复核人，存入 `../released/`。尚有盲测进行时，不向其他团队开放题库。
 
 ```console
-python -E -s -S -B -m daymark.holdout blind score --vault ../sealed/vault --commitment HASH --receipt R3 --out ../sealed/report.json
+python -I -S -B replicate.py exchange score --vault ../sealed/vault --commitment HASH --receipt R3 --out ../sealed/report.json
 ```
 
 **Reviewer / 复核人**　Use the original independent commitment and final receipt. Recompute all three rounds and compare the two scorers. Use the signed-off public aggregates only.

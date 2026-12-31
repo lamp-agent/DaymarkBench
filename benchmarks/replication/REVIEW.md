@@ -16,6 +16,10 @@
 
 ## Reviewer / 复核人
 
+An L1 replay has no random run identifier. Two independent teams can produce byte-identical evidence in equivalent environments. Treat a repeated digest as a reason to check provenance, without accepting or excluding a team on that basis alone. Keep team mappings and private records separate.
+
+L1 回放没有随机运行编号。同等运行环境下，两支独立团队可能生成逐字节一致的证据。摘要相同时请核对来源，不能仅凭摘要相同就认定或排除某支团队。分开保管团队代号映射和私下核实记录。
+
 - Verify the team's identity privately, check for overlapping staff or infrastructure operated by the authors, record conflicts and confirm how the environment was provisioned. Treat three runs by one operator as one team. Record level, edition and reviewed status separately for each distinct team.
 - Rehash the ZIP, `MANIFEST.json`, `evidence.json` and `differences.json` from their original bytes. Compare the four digests to the receipt, the release record and the file inventory. Require complete fields and `state=submitted`. The example below computes the digests for a return in `../returned`.
 - Re-run the corresponding command on an independent copy. Compare the exact `findings` objects and difference paths. Compare environment fields separately. For L2 review empty-cache provenance, first-response retention, server, model, prompt, input counts, paired flips and both returned archives. For L3 check the registration date, novel family, independent roles, original three receipts, permission to open and full recount.

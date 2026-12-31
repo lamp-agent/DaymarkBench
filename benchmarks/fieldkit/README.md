@@ -22,6 +22,10 @@ The coordinator receives **DaymarkBench-Human-Pilot.zip** and **DaymarkBench-Hum
 
 ## Rehearse the handoff
 
+The reviewer is blind to assignment, timing and identity. Participants necessarily know when they may use an assistant. The coordinator handles the roster. Keep all three roles' files apart. Each rehearsal uses the same public practice worksheets, so choose a separate workspace for each drill.
+
+See the error-code guide in `host/guide.html` if a check stops. `PILOT_WITHDRAWN` requires stopping this cohort and following the withdrawal procedure. Never replace a missing record or edit consent.
+
 Open `host/guide.html` for the full sequence. A coordinator can allocate four synthetic worksheets, collect the practice returns and prepare a new independent review. Use `--practice` at every step. Store all outputs in a sibling private directory. The first worksheet is the same file shown on the start page.
 
 ```console

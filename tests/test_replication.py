@@ -1,6 +1,9 @@
 """The common package must work outside the checkout with standard-library Python."""
 
+import contextlib
+import io
 import json
+import shutil
 import subprocess
 import sys
 import unittest
@@ -75,6 +78,10 @@ class Distribution(unittest.TestCase):
         self.assertFalse(pair["positive"])
 
     def test_recomputed_sidecar_cannot_bless_a_different_zip(self):
+        with contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+            kit.main(["--verify", str(self.root / "private-qa-marker")])
+        self.assertIn("[REPL_VERIFY]", err.getvalue())
+        self.assertNotIn("private-qa-marker", err.getvalue())
         data = self.zip.read_bytes() + b"trailing content"
         self.zip.write_bytes(data)
         with self.assertRaisesRegex(ValueError, "checksum"):
@@ -82,6 +89,113 @@ class Distribution(unittest.TestCase):
         self.sidecar.write_bytes(kit.checksum(data))
         with self.assertRaisesRegex(ValueError, "archive"):
             kit.verify(self.release)
+
+    def _command(self, *args, status=2):
+        result = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "replicate.py", *args],
+            cwd=self.root / kit.NAME,
+            capture_output=True,
+            timeout=90,
+            check=False,
+        )
+        self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+        self.assertNotIn(b"private-qa-marker", result.stdout + result.stderr)
+        self.assertNotIn(b"Traceback", result.stderr)
+        return result.stdout + result.stderr
+
+    def test_manifest_details_are_not_disclosed_in_discrepancy_reports(self):
+        with ZipFile(self.zip) as z:
+            z.extractall(self.root)
+        folder = self.root / kit.NAME
+        index = folder / "MANIFEST.json"
+        index.write_bytes(replicate.encoded({**read_json(index), "draft": "private-qa-marker"}))
+        self.assertIn(b"[REPL_KIT]", self._command("--out", "../review", status=1))
+        for p in (self.root / "review").iterdir():
+            self.assertNotIn(b"private-qa-marker", p.read_bytes())
+        self.assertEqual(
+            read_json(self.root / "review" / "differences.json")[0]["path"], "$.manifest"
+        )
+        self.assertIn(b"[REPL_KIT]", self._command("exchange", "rehearse", "--out", "../practice"))
+        self.assertFalse((self.root / "practice").exists())
+
+    def test_exchange_accepts_original_records_without_disclosing_local_paths(self):
+        with ZipFile(self.zip) as z:
+            z.extractall(self.root)
+        # Create a public example through the original API, then read it with the portable CLI.
+        practice = self.root / "private-qa-marker"
+        record = blind.rehearse(practice)
+        hash_ = record["registration"]["commitment"]
+        receipt = record["final_receipt"]
+        group = ["--vault", practice / "vault", "--commitment", hash_]
+        check = self._command(
+            "exchange",
+            "verify",
+            *group,
+            "--receipt",
+            receipt,
+            "--report",
+            practice / "report.json",
+            status=0,
+        )
+        self.assertIn(b"both scoring implementations", check)
+        duplicate = self._command(
+            "exchange", "receive", *group, "--answers", practice / "response-1.json"
+        )
+        self.assertIn(b"[ROUND_ACCEPTED]", duplicate)
+        incomplete = self.root / "private-qa-marker-missing"
+        incomplete.mkdir()
+        for name in ("private.json", "registration.json"):
+            shutil.copyfile(practice / "vault" / name, incomplete / name)
+        early = self._command(
+            "exchange",
+            "score",
+            "--vault",
+            incomplete,
+            "--commitment",
+            hash_,
+            "--receipt",
+            receipt,
+            "--out",
+            "../too-early.json",
+        )
+        self.assertIn(b"[ROUND_MISSING]", early)
+        self.assertFalse((self.root / "too-early.json").exists())
+        mixed = self._command(
+            "exchange",
+            "respond",
+            "--request",
+            practice / "request-2.json",
+            "--commitment",
+            hash_,
+            "--previous",
+            "0" * 64,
+            "--agent",
+            "constraints",
+            "--out",
+            "../mismatched-response.json",
+        )
+        self.assertIn(b"[ROUND_LINK]", mixed)
+        self.assertFalse((self.root / "mismatched-response.json").exists())
+        error = self._command("exchange", "unknown-private-qa-marker")
+        self.assertIn(b"[ROUND_USAGE]", error)
+        self.assertIn(
+            b"[REPL_USAGE]", self._command("--out", "../x", "--typo", "private-qa-marker")
+        )
+
+    def test_portable_failure_codes_separate_frozen_and_practice_materials(self):
+        cases = {
+            ("L2", "copied frozen acquisition"): "L2_FROZEN",
+            ("L2", "wrong arm or layout"): "L2_DESIGN",
+            ("L3", "public rehearsal is ineligible"): "L3_REHEARSAL",
+            ("L3", "private-qa-marker"): "L3_RELEASE",
+        }
+        for (stage, reason), expected in cases.items():
+            code = replicate._failure(ValueError(reason), stage)
+            self.assertEqual(code, expected)
+            report = replicate._summary(stage, "incomplete", {}, [], code)
+            self.assertIn(code, report)
+            self.assertNotIn("private-qa-marker", report)
+            self.assertTrue(all(replicate.GUIDANCE[code]))
 
     def test_tampering_stops_before_import_and_returns_redacted_differences(self):
         with ZipFile(self.zip) as package:

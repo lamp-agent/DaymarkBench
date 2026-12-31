@@ -121,6 +121,10 @@ class TestFieldKit(unittest.TestCase):
         return run.stderr if fail else run.stdout
 
     def test_cli_reproducible_sorted_single_folder_and_fresh_only(self):
+        with contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+            main(["--verify", str(self.root / "private-qa-marker")])
+        self.assertIn("[PILOT_VERIFY]", err.getvalue())
+        self.assertNotIn("private-qa-marker", err.getvalue())
         other = self.root / "other"
         with contextlib.redirect_stdout(io.StringIO()) as stdout:
             main(["--out", str(self.dist)])
@@ -335,8 +339,13 @@ class TestFieldKit(unittest.TestCase):
             answer = rehearsal_answer(payload(path.read_text(encoding="utf-8")))
             save(run / "results" / f"{idx}.json", answer)
         review = self.root / "blind.html"
-        self.cmd("blind", run, "--out", review, fail=True)
-        self.cmd("blind", run, "--practice", "--out", run / "results" / "review.html", fail=True)
+        self.assertIn(b"[PILOT_GROUP]", self.cmd("blind", run, "--out", review, fail=True))
+        for folder in ("results", "pages"):
+            private_path = run / folder / "synthetic-private-marker.html"
+            error = self.cmd("blind", run, "--practice", "--out", private_path, fail=True)
+            self.assertIn(b"[PILOT_OUTPUT]", error)
+            self.assertNotIn(b"synthetic-private-marker", error)
+            self.assertFalse(private_path.exists())
         self.cmd("blind", run, "--practice", "--out", review)
         packet = payload(review.read_text(encoding="utf-8"))
         self.assertEqual(packet["origin"], LAB)
@@ -363,9 +372,36 @@ class TestFieldKit(unittest.TestCase):
         self.assertIn(b"Verified synthetic", self.cmd("verify", *args, "--summary", summary))
         report["overall"]["net_saved_min"] = 100
         save(summary, report)
-        self.cmd("verify", *args, "--summary", summary, fail=True)
+        self.assertIn(
+            b"[PILOT_SUMMARY]", self.cmd("verify", *args, "--summary", summary, fail=True)
+        )
         path = run / "results" / "0.json"
         response = read(path)
         response["trials"][0]["events"][0][1] += 100
         save(path, response)
-        self.cmd("analyze", *args, "--out", self.root / "edited.json", fail=True)
+        self.assertIn(
+            b"[PILOT_REVIEW]",
+            self.cmd("analyze", *args, "--out", self.root / "edited.json", fail=True),
+        )
+        response["consent"] = False
+        save(path, response)
+        self.assertIn(
+            b"[PILOT_WITHDRAWN]",
+            self.cmd("blind", run, "--practice", "--out", self.root / "withdrawn.html", fail=True),
+        )
+        self.assertFalse((self.root / "withdrawn.html").exists())
+        path.unlink()
+        self.assertIn(
+            b"[PILOT_RETURNS]",
+            self.cmd("blind", run, "--practice", "--out", self.root / "missing.html", fail=True),
+        )
+        self.assertNotIn(
+            b"synthetic-private-marker",
+            self.cmd(
+                "inspect",
+                "synthetic-private-marker",
+                "--typo",
+                "synthetic-private-marker",
+                fail=True,
+            ),
+        )

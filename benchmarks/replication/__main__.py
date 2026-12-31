@@ -135,8 +135,13 @@ def verify(directory):
     return sha(data)
 
 
+class _Options(argparse.ArgumentParser):
+    def error(self, message):
+        super().error("[REPL_USAGE] Choose --out NEW_DIR or --verify DIR.")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _Options(prog="python -m benchmarks.replication", description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, metavar="NEW_DIR")
     mode.add_argument("--verify", type=Path, metavar="DIR")
@@ -151,8 +156,16 @@ def main(argv=None):
                 "Verified the distribution and isolated offline replay. External validation pending."
             )
         print(f"{fingerprint}  {ARCHIVE}")
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
-        parser.error(str(exc))
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError):
+        if args.out:
+            parser.exit(
+                2,
+                "[REPL_BUILD] Check the frozen edition and use a fresh writable folder. Preserve existing copies.\n",
+            )
+        parser.exit(
+            2,
+            "[REPL_VERIFY] Check the ZIP and checksum together against the same source revision.\n",
+        )
 
 
 if __name__ == "__main__":

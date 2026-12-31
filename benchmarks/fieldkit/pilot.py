@@ -13,6 +13,125 @@ KIT = "daymark-fieldkit-1"
 PRACTICE_SEED = 27091
 EXAMPLE_SEED = 72
 
+GUIDANCE = {
+    "PILOT_USAGE": (
+        "Run the command with --help. The kit requires Python 3.10 or later.",
+        "请用 --help 核对命令，主持端需要 Python 3.10 或更高版本。",
+    ),
+    "PILOT_KIT": (
+        "Check the ZIP digest, extract a clean copy and rerun check. Store records separately.",
+        "请核对 ZIP 摘要，重新解压并运行 check。试测记录单独存放。",
+    ),
+    "PILOT_OUTPUT": (
+        "Keep previous outputs. Choose a fresh writable location outside the kit, Git, pages and results.",
+        "请保留旧输出，在工具包、Git 仓库、题本和回收目录之外选择可写的新位置。",
+    ),
+    "PILOT_INPUT": (
+        "Check access and the original JSON exports. Use one unmodified file per return. Keep private details out.",
+        "请核对读取权限和原始 JSON 文件。每份记录只保留一个未经编辑的原件，不要添加个人信息。",
+    ),
+    "PILOT_PLAN": (
+        "Check all decisions and use the original confirmed plan. After assignment, do not edit it or change worksheet language.",
+        "请核对所有现场决定，使用已确认的原方案。分配后不要修改方案或更改题本起始语言。",
+    ),
+    "PILOT_GROUP": (
+        "Check the roster and origin. Use --practice for every rehearsal step and never mix studies.",
+        "请核对名单与来源。演练的每一步都需带 --practice，不要混用不同批次。",
+    ),
+    "PILOT_PAGES": (
+        "Pause distribution. Compare every original worksheet and check the language used at preparation.",
+        "请暂停分发，逐份检查题本原件，并核对生成时的语言设置。",
+    ),
+    "PILOT_WITHDRAWN": (
+        "Stop this cohort and honor the withdrawal procedure. Never change consent or replace the record.",
+        "请停止本组分析并执行撤回流程。不得改写同意状态或替换记录。",
+    ),
+    "PILOT_RETURNS": (
+        "Check for missing or duplicate returns. Do not fill gaps or replace withdrawals. Incomplete cohorts stay unscored.",
+        "请核对漏交或重复文件。不得补写或替换撤回记录。材料不完整时不出分。",
+    ),
+    "PILOT_REVIEW": (
+        "Use the independent votes for this exact batch. If returns changed, blind again and obtain a fresh review.",
+        "请使用本批次对应的独立评审记录。如果作答有变，请重新生成盲评页并复评。",
+    ),
+    "PILOT_INDEPENDENCE": (
+        "Stop scoring. Confirm an independent reviewer and request a new review. Do not edit the attestation.",
+        "请停止计分。确认评审人独立后重新评审，不得改写声明。",
+    ),
+    "PILOT_SUMMARY": (
+        "Preserve the discrepancy. Recompute from the frozen plan, roster, original returns and votes.",
+        "请保留差异，用封存方案、名单、原始作答和评审文件重新核算。",
+    ),
+}
+
+
+class _Arguments(argparse.ArgumentParser):
+    def error(self, message):
+        # Never repeat a user's argument, path or record in a shareable diagnostic.
+        code = message if message in GUIDANCE else "PILOT_USAGE"
+        en, zh = GUIDANCE[code]
+        line = f"[{code}] {en}"
+        if (sys.stderr.encoding or "utf-8").lower().replace("-", "") == "utf8":
+            line += f"  {zh}"
+        self.exit(2, line + "\n")
+
+
+def _failure(stage, exc):
+    reason = str(exc) if type(exc) is ValueError else ""
+    if stage in ("kit", "check"):
+        return "PILOT_KIT"
+    if isinstance(exc, FileExistsError) or any(
+        fragment in reason
+        for fragment in (
+            "outside the kit",
+            "outside source repositories",
+            "reserved folders",
+            "study folder link",
+        )
+    ):
+        return "PILOT_OUTPUT"
+    if reason == "no consent":
+        return "PILOT_WITHDRAWN"
+    if reason == "missing independent review attestation":
+        return "PILOT_INDEPENDENCE"
+    if reason == "summary differs":
+        return "PILOT_SUMMARY"
+    if (
+        stage == "prepare"
+        and not isinstance(exc, OSError)
+        and reason != "the rehearsal uses its own material"
+    ):
+        return "PILOT_PLAN"
+    if any(
+        term in reason
+        for term in (
+            "rehearsal",
+            "origin mismatch",
+            "wrong protocol",
+            "assignment mismatch",
+            "roster or task",
+        )
+    ):
+        return "PILOT_GROUP"
+    if any(
+        term in reason
+        for term in (
+            "incomplete roster",
+            "duplicate or invalid slot",
+            "per assigned slot",
+            "missing or extra tasks",
+        )
+    ):
+        return "PILOT_RETURNS"
+    if "review" in reason:
+        return "PILOT_REVIEW"
+    if "plan" in reason:
+        return "PILOT_PLAN"
+    if stage == "inspect":
+        return "PILOT_PAGES"
+    return "PILOT_INPUT"
+
+
 # This list also defines the downloadable plan form. The plan itself stays with the operator.
 DECISIONS = (
     ("context", "试测目的、目标人群与场所", "Question, population and setting"),
@@ -319,7 +438,8 @@ def _run(args):
     if args.action in ("blind", "analyze"):
         out = _external(args.out)
         require(
-            not out.is_relative_to(folder / "results"), "reserve results for returned worksheets"
+            not any(out.is_relative_to(folder / d) for d in ("results", "pages")),
+            "reserved folders for worksheets and returns",
         )
     if args.action == "blind":
         packet = blind(roster, receipts, origin)
@@ -339,7 +459,7 @@ def _run(args):
 
 def main(argv=None):
     sys.dont_write_bytecode = True
-    cli = argparse.ArgumentParser(prog="python pilot.py", description=__doc__)
+    cli = _Arguments(prog="python pilot.py", description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
     actions.add_parser("check", help="check local files and replay the synthetic example")
     mk = actions.add_parser(
@@ -372,9 +492,10 @@ def main(argv=None):
     for p in (analyze, verify):
         p.add_argument("--review", required=True, type=Path, help="independent votes JSON")
     args = cli.parse_args(argv)
+    stage = "kit"
     try:
         if sys.version_info < (3, 10):  # noqa: UP036 - also run directly from the extracted ZIP
-            cli.error("Python 3.10 or later is required")
+            cli.error("PILOT_USAGE")
         count = check_files(ROOT)
         sys.path.insert(0, str(ROOT / "source"))
         import daymark
@@ -385,11 +506,10 @@ def main(argv=None):
         )
         if args.action == "check":
             print(f"Verified {count} kit files.")
+        stage = args.action
         _run(args)
-    except (ValueError, KeyError, OSError, TypeError, RecursionError, ImportError) as exc:
-        if type(exc) is ValueError:
-            cli.error(str(exc))
-        cli.error("check the private paths and files, use an empty new output location")
+    except (ValueError, LookupError, OSError, TypeError, RuntimeError, ImportError) as exc:
+        cli.error(_failure(stage, exc))
 
 
 if __name__ == "__main__":

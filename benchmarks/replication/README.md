@@ -27,6 +27,10 @@ Use an empty parent directory for extraction. Keep outputs outside the extracted
 
 ## 2. Inspect L1
 
+L1 is deterministic. Teams running the same edition in equivalent environments can produce byte-identical `evidence.json` files. Matching bytes alone establish neither independence nor copying. Keep each team's workspace, receipt and first run separate. Review operators, environments, conflicts and provenance privately before counting any team. Three local runs by the project team count as zero external replications.
+
+The portable commands report short error codes without printing local paths. For `REPL_OUTPUT`, use a fresh writable location. For `REPL_KIT`, check the published digest and extract a clean copy. `L2_FROZEN` identifies a reused original acquisition. `L3_REHEARSAL` identifies a public exercise. Keep the failed attempt and follow the guidance in `REPORT.md` if it was created.
+
 The generator runs two rules on the same openings per task and reconstructs each recording from actions. The columns below count paths **per rule**. Paths sharing an opening are dependent.
 
 | Task | Matched controls | Paths | Inspect |

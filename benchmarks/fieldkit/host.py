@@ -1,7 +1,7 @@
 """Coordinator-only operational material for the offline pilot."""
 
 from .pages import HERE, bi, card, link, note, p, page, steps
-from .pilot import DECISIONS, EXAMPLE_SEED, KIT, PRACTICE_SEED
+from .pilot import DECISIONS, EXAMPLE_SEED, GUIDANCE, KIT, PRACTICE_SEED
 
 
 def back():
@@ -17,6 +17,10 @@ def commands(*lines):
 
 
 def guide():
+    diagnostic_rows = "".join(
+        f"<tr><td><code>{code}</code></td><td>{bi(zh, en)}</td></tr>"
+        for code, (en, zh) in GUIDANCE.items()
+    )
     return page(
         ("主持人　/　现场流程", "COORDINATOR　/　OPERATIONS"),
         ("从分配到复核", "From allocation to verification"),
@@ -123,8 +127,8 @@ def guide():
                 "Only submitted decisions receive item review. Give one independent reviewer the newly generated review page, their handout and transfer instructions. Withhold allocations, times, identity and automated grades. Save their export as <code>../private/votes.json</code>.",
             ),
             note(
-                "同意、评审独立性、工具使用与计时分类由主持人核实。文件摘要只用于核对版本。作答变更后须重新生成盲评页，重新评审。",
-                "The coordinator confirms consent, reviewer independence, tool use and timing labels. Digests check versions only. If responses change, create a new review and collect fresh judgments.",
+                "只有评审看不到分组，参与者知道何时可用助理。主持人核实同意、评审独立性、工具使用和计时分类。作答变更后须重新生成盲评页并复评。",
+                "Only the reviewer is blinded. Participants know when assistance is allowed. Confirm consent, reviewer independence, tool use and timing labels. If responses change, blind and review them again.",
             ),
         ),
         card(
@@ -144,6 +148,11 @@ def guide():
             ),
             link("../practice/report.html", "阅读合成示例", "Read the synthetic example"),
         ),
+        '<details class="section screen"><summary>'
+        + bi("错误码与处理方法", "Error codes and next steps")
+        + "</summary><table><tbody>"
+        + diagnostic_rows
+        + "</tbody></table></details>",
         back(),
     )
 
