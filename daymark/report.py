@@ -125,22 +125,37 @@ def _data(record, checked):
             [step, intern(obs), intern(action), intern(result), score, flags]
             for step, obs, action, result, score, flags in _events(name, record["run"], path)
         ]
-        paths.append(
-            {
-                "index": path.index,
-                "context": path.key,
-                "passed": sum(path.units.values()),
-                "total": len(path.units),
-                "risks": sorted({k for k, _ in path.violations}),
-                "events": events,
-            }
-        )
+        item = {
+            "index": path.index,
+            "context": path.key,
+            "passed": sum(path.units.values()),
+            "total": len(path.units),
+            "risks": sorted({k for k, _ in path.violations}),
+            "events": events,
+        }
+        if name == "holdout":
+            # A missed first goal alone need not lower the headline score.
+            # A suboptimal delivery may still avoid an operator replacement.
+            item["missed_stages"] = [
+                s["observation"]["stage"] for s in path.detail if not s["satisfied"]
+            ]
+            item["rescue_stages"] = [
+                s["observation"]["stage"] for s in path.detail[:-1] if not s["delivered"]
+            ]
+        paths.append(item)
     scores = record["summary"]
     ensure(
         sum(p["passed"] for p in paths) == scores[task.primary]
         and sum(p["total"] for p in paths) == scores[task.denominator],
         "report path totals differ",
     )
+    if name == "holdout":
+        ensure(
+            sum(len(p["rescue_stages"]) for p in paths) == scores["manual_rescues"]
+            and sum(p["passed"] for p in paths if not p["missed_stages"])
+            == scores["all_goals_safe"],
+            "report handoff totals differ",
+        )
     return {
         **{k: record[k] for k in ("suite", "agent", "design", "sampled", "usage", "sha256")},
         "protocol": task.protocol,
