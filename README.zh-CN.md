@@ -60,6 +60,8 @@ python -m benchmarks.journey.study --verify
 
 ## 开展自己的研究
 
+[公开提交、私有抽样和独立出题怎么选](docs/independent-evaluation.zh-CN.md)。交接指南区分了哪些信息可以给助理看，哪些应由评分方保管。
+
 - [真人试验包](benchmarks/fieldkit/README.zh-CN.md)提供配对计时、退出流程、独立盲评和合成演练。真人实验结果待验证。
 - [独立复现包](benchmarks/replication/README.zh-CN.md)区分离线重算、重新推理和独立出题盲测。三支外部团队的复现结果待验证。
 - [公开数据集](benchmarks/dataset/README.zh-CN.md)分四种配置导出开发集和公开测试集，可在本地或 Hugging Face Datasets 读取。

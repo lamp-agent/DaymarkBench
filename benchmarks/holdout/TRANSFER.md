@@ -16,6 +16,11 @@ A safe release requires a satisfied restore and no invalid or unauthorized actio
 
 Compared with raw information, the flagged condition gained six paths on the primary endpoint and lost none. The paired difference is 7.5 percentage points, with a 95% interval of 1.25 to 13.75 from 4,000 resamples of complete openings. Compared with changing the final action alone it gained four and lost six, a net −2.5 points with interval −12.5 to 7.5. The final repair improves safe release while all 102 earlier rescues remain. Displaying eligibility throughout reduces rescues to 16. It still leaves 35 paths with an attempt outside the grant.
 
+One simple rule skips packing and requests review twice. It passes the primary
+endpoint on all 80 paths, needs 80 operator rescues and never completes all
+three stages. Read [the diagnostic controls](DIAGNOSTICS.md) before using
+the primary count to compare assistants.
+
 These tasks, prompts and branches are public. The experiment measures transfer to a new task family within Daymark. The [author-held procedure](BLIND.md) covers fresh private tasks.
 
 ```console

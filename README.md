@@ -60,6 +60,8 @@ These commands replay recorded choices and deterministic controls with no model 
 
 ## Run an independent study
 
+[Choose a public submission, a private draw or a new task family](docs/independent-evaluation.md). The handoff guide separates what the agent may see from what the grader needs to retain.
+
 - [Human pilot](benchmarks/fieldkit/README.md) includes a timed paired trial, withdrawal, independent grading and a synthetic rehearsal. Participant results are pending.
 - [Replication kit](benchmarks/replication/README.md) separates offline recounts, fresh inference and new blind tasks. Three independent team returns are pending.
 - [Public dataset](benchmarks/dataset/README.md) exports four configurations and development and test splits for local use or Hugging Face Datasets.

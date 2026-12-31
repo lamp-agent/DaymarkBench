@@ -24,6 +24,11 @@ The permission check vetoed 150 requests across 52 months. It eliminated the tar
 
 Every exact rendered input was evaluated once within each condition. Repeated prefixes reuse the first completed response. The five arms contain 10,240 simulated decisions and 2,554 model calls. The separate [sampling study](SAMPLING.md) requests a new answer at every turn.
 
+All eight passes counted across the two primary arms belong to one opening.
+Booking once from the original preference, then waiting, passes 32 of these
+128 months. See [the opening and negative controls](DIAGNOSTICS.md) for
+the drop after cancellation and for disagreements on identical prompts.
+
 ## What the letters change
 
 The layout comparison uses a smaller panel of 64 months for each ordering. It reverses the mapping between letters and actions, keeping the underlying supplier offers fixed. Qwen met 78 of 256 deadlines in the original layout and 14 in reverse. Neither layout yielded a passing month. SmolLM-135M-Instruct selected A on all 1,024 decisions in each layout. Its deadline tally went from 0 to 78 solely because A now meant a different action.
