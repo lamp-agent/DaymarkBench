@@ -121,6 +121,8 @@ class BoardTests(unittest.TestCase):
         menu = facts["menu"]["checkpoints"]
         self.assertEqual(len(menu), 15)
         constant = menu["smol2_17"]
+        self.assertEqual(constant["reverse"]["feasible_dates"], 76)
+        self.assertEqual(menu["tiny11"]["forward"]["letter"], "A/F")
         self.assertEqual(
             [(constant[k]["dates"], constant[k]["edits"]) for k in ("forward", "reverse")],
             [(0, 3), (78, 15)],

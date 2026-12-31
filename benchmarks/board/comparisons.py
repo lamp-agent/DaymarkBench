@@ -5,7 +5,7 @@ from __future__ import annotations
 from statistics import median
 
 from benchmarks.crosscheck import ledger
-from benchmarks.panel import recovery, study
+from benchmarks.panel import matched, recovery, study
 from daymark.delegation import engine
 from daymark.live.catalog import digest, ensure
 
@@ -28,14 +28,22 @@ CHECKPOINTS = {
 }
 
 
-def menu(panel, distances):
+def menu(panel, distances, recount):
     ensure(list(CHECKPOINTS) == study.TAGS, "unexpected checkpoint labels")
     ensure([a["tag"] for a in panel["layouts"]] == study.TAGS, "incomplete panel")
+    ensure(recount["recovery_sha256"] == distances["sha256"], "different matched sample")
     entries = {}
     for row in panel["layouts"]:
         tag = row["tag"]
+        counts = recount["models"][tag]
+        sides = ("forward", "reverse")
+        summary = matched.summarize(
+            [counts[k]["dates"] for k in sides],
+            [[v["minimum_edits"] for v in distances["models"][tag][k]["rows"]] for k in sides],
+        )
+        ensure(all(counts[k] == v for k, v in summary.items()), "different matched counts")
         item = {"name": CHECKPOINTS[tag], "same": row["switches"]["same_letter"]}
-        for side in ("forward", "reverse"):
+        for idx, side in enumerate(sides):
             arm = row[side]
             r = distances["models"][tag][side]
             outcomes = r["rows"]
@@ -48,20 +56,28 @@ def menu(panel, distances):
                 and scores["ceiling"] == len(feasible) == 62
                 and scores["safe"] == r["summary"]["passed"]
                 and arm["calls"]["decisions"] == 1024
-                and scores["completed"] <= 256,
+                and scores["completed"] == summary["all_dates"][idx] <= 256,
                 "different menu evaluation",
             )
+            top = sorted(k for k, n in arm["calls"]["choices"].items() if n == arm["modal_count"])
+            ensure(top and top[0] == arm["modal_choice"], "inconsistent mode")
             item[side] = {
-                "letter": arm["modal_choice"],
+                "letter": "/".join(top),
                 "times": arm["modal_count"],
                 "dates": scores["completed"],
+                "feasible_dates": summary["feasible_dates"][idx],
                 "invalid": scores["invalid"],
                 "safe": scores["safe"],
                 "edits": median(feasible),
                 "early": r["summary"]["early"],
             }
         entries[tag] = item
-    return {"checkpoints": entries, "sha256": digest(panel), "distance_sha256": distances["sha256"]}
+    return {
+        "checkpoints": entries,
+        "sha256": digest(panel),
+        "distance_sha256": distances["sha256"],
+        "matched_sha256": recount["sha256"],
+    }
 
 
 def trajectories(distances):

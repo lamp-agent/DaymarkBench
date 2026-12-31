@@ -167,9 +167,19 @@ const { pathToFileURL } = require('node:url'),
               ]);
           } else if (topic === 'menu') {
             const entries = await page.locator('.comparables td').allInnerTexts();
-            assert.equal(entries.length, 10);
+            assert.equal(entries.length, 12);
+            if (key === 'danube500' || key === 'olmo2_1')
+              assert.deepEqual(entries.slice(2, 6), ['12', '14', '12', '12']);
+            if (key === 'tiny11') assert.deepEqual(entries.slice(0, 2), ['A/F × 512', 'A/F × 512']);
             if (key === 'smol2_17') {
-              assert.deepEqual(entries.slice(0, 4), ['A × 1,024', 'A × 1,024', '0', '78']);
+              assert.deepEqual(entries.slice(0, 6), [
+                'A × 1,024',
+                'A × 1,024',
+                '0',
+                '78',
+                '0',
+                '76',
+              ]);
               assert.deepEqual(entries.slice(-2), ['3', '15']);
             }
           } else if (topic === 'recovery') {

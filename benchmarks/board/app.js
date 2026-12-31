@@ -722,7 +722,8 @@
       [en('Measure', '指标'), en('Original', '原序'), en('Reversed', '反序')],
       [
         [en('Top letter', '最常选'), mode(a), mode(b)],
-        [en('Dates met', '按时达标'), a.dates, b.dates],
+        [en('Dates met / 256', '按时达标 / 256'), a.dates, b.dates],
+        [en('Feasible / 248', '有解路径 / 248'), a.feasible_dates, b.feasible_dates],
         [en('Invalid months', '有无效动作'), a.invalid, b.invalid],
         [en('Months passed', '整月通过'), a.safe, b.safe],
         [en('Median edits', '改动中位数'), a.edits, b.edits],
@@ -745,8 +746,8 @@
             '两版第一次执行不同动作时，有 ' + model.same + ' 条路径仍然选了同一个字母。'
           )) +
       en(
-        'Edits count the fewest replacements needed to pass in hindsight, for the 62 feasible months.',
-        '改动次数按 62 条有解的路径统计，指事后知道全部情况时，最少要替换几个动作才能合规达标。'
+        'Two months need more than one contact. The 248-date count and median edits both use the other 62 months. Edits measure the fewest replacements needed in hindsight.',
+        '两个月需要多次联系。其余 62 个月有解，共 248 次交付。改动中位数也按这 62 个月统计，衡量事后知道全部情况时最少要替换几步。'
       );
   }
   function showTiming(key) {

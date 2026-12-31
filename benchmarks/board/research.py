@@ -98,7 +98,9 @@ def studies():
         "dependencies": service_cases(_load("dependencies/results.json")),
         "changes": history(_load("lifelong/tradeoffs.json")),
         "selection": reviews(_load("journey/margin.json")),
-        "menu": comparisons.menu(read_json(ROOT / "panel/results.json"), distances),
+        "menu": comparisons.menu(
+            read_json(ROOT / "panel/results.json"), distances, _load("panel/matched.json")
+        ),
         "recovery": comparisons.trajectories(distances),
         "timing": comparisons.timing(_load("connections/results.json")),
         "signals": comparisons.signals(_load("signals/review.json"), _load("signals/ties.json")),
