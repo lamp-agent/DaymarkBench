@@ -77,11 +77,15 @@ class HindsightTests(unittest.TestCase):
         self.assertEqual(data["turns_before_failure"], {"3": 1})
 
     def test_different_backward_answer_fails_the_analysis(self):
-        with (
-            patch.object(recovery, "check_distance", return_value=(1, 1)),
-            self.assertRaisesRegex(ValueError, "solvers disagree"),
-        ):
-            recovery.measure(self.month, self.perfect)
+        # A passing recording has zero cost, no irreversible prefix and zero
+        # delayed cost. Each independent answer must agree on its own.
+        for answer in ((1, None, 0), (0, 1, 0), (0, None, 1)):
+            with (
+                self.subTest(answer=answer),
+                patch.object(recovery, "check_objectives", return_value=answer),
+                self.assertRaisesRegex(ValueError, "solvers disagree"),
+            ):
+                recovery.measure(self.month, self.perfect)
 
     def test_explanation_checks_identity_and_expands_every_turn(self):
         story = engine.build("pickup", 0)
