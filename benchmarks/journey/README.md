@@ -2,6 +2,8 @@
 
 [Which question should get the last review?](MARGIN.md) A separate study fixes the timing and amount of contact, then changes which forecast is reviewed.
 
+[What if forecast review came first?](ORDER.md) Move entire service blocks within each day and compare both policies on all 24 schedules.
+
 [简体中文](README.zh-CN.md) · [Study plan](PLAN.md) · [Archived counts](results.json) · [Simulator](../../daymark/journey/engine.py)
 
 A gallery worker allows four contacts a week. Asking them to review two forecasts today leaves fewer chances to request approval for tomorrow’s exhibition change. Does reserving two contacts help the assistant resolve more time-sensitive needs?

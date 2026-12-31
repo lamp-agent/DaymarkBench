@@ -220,6 +220,8 @@ jobs:
           python -m benchmarks.panel.recovery --verify --progress
           python -m benchmarks.panel.matched --verify
           python -m benchmarks.publication
+      - name: Rebuild all 24 daily service orders and compare the original calendar
+        run: python -m benchmarks.journey.order --verify --progress
   browser:
     name: Exercise the study materials offline in Chromium
     runs-on: ubuntu-latest
