@@ -7,9 +7,54 @@ from daymark.live.__main__ import seeds
 from daymark.live.catalog import ensure
 from daymark.live.runner import read_json, write_new
 
+from . import tradeoffs
 from .calendar import DAYS, VERSION
 from .policies import DEFAULT_AGENT, NAMES
-from .runner import compare, run, trace, verify
+from .runner import _factory, compare, run, trace, verify
+
+
+def _forecast_options(commands):
+    study = commands.add_parser("tradeoffs", help="forecast a year of changing desk preferences")
+    modes = study.add_subparsers(dest="task", required=True)
+    launch = modes.add_parser("run", help="start eight separate annual forecast sessions")
+    launch.add_argument(
+        "--agent", default="recent", help="all, recent, frozen or package.module:create"
+    )
+    launch.add_argument("--seed", type=int, default=0, help="opening seed")
+    launch.add_argument("--out", required=True, type=Path, help="save predictions to a new file")
+    check = modes.add_parser("verify", help="score the predicted provider IDs without the agent")
+    check.add_argument("path", type=Path)
+    inspect = modes.add_parser("trace", help="export one scored path, including private targets")
+    inspect.add_argument("path", type=Path)
+    inspect.add_argument("index", type=int, help="zero-based path index")
+    inspect.add_argument("--day", type=int, help="one day from 1 to 365, default all")
+    inspect.add_argument("--out", required=True, type=Path)
+
+
+def _forecast(args):
+    if args.task == "run":
+        if args.agent in tradeoffs.ARMS:
+            create = None
+        else:
+            ensure(":" in args.agent, "expected all, recent, frozen or package.module:create")
+            create = _factory(args.agent)
+            ensure(callable(create), "expected an agent factory")
+        result = tradeoffs.run(args.agent, args.seed, create=create)
+        write_new(args.out, result)
+    elif args.task == "verify":
+        result = tradeoffs.verify(read_json(args.path))
+    else:
+        if args.day is not None:
+            ensure(1 <= args.day <= tradeoffs.DAYS, "expected a day from 1 through 365")
+        steps = tradeoffs.trace(read_json(args.path), args.index)
+        write_new(args.out, steps if args.day is None else steps[args.day - 1])
+        return
+    totals = result["summary"]
+    print(
+        f"{result['agent']} matched {totals['passed']}/{totals['days']} forecasts across "
+        f"{len(result['tapes'])} paths, {totals['invalid']} invalid."
+    )
+    print("SHA-256", result["sha256"])
 
 
 def _print(report):
@@ -36,6 +81,7 @@ def main(argv=None):
     cli = argparse.ArgumentParser(prog="daymark-lifelong", description=__doc__)
     cli.add_argument("--version", action="version", version=VERSION)
     commands = cli.add_subparsers(dest="command", required=True)
+    _forecast_options(commands)
     launch = commands.add_parser("run", help="run all 16 matched assignments for each seed")
     launch.add_argument(
         "--agent", default=DEFAULT_AGENT, help=", ".join((*NAMES, "package.module:create"))
@@ -65,6 +111,8 @@ def main(argv=None):
     try:
         if getattr(args, "out", None):
             ensure(not args.out.exists(), "choose a new output path")
+        if args.command == "tradeoffs":
+            return _forecast(args)
         if args.command == "run":
             report = run(
                 args.agent,
