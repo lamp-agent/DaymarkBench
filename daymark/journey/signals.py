@@ -101,7 +101,7 @@ def _prediction(fit, request):
     return values
 
 
-def _month(story, person, view, predict, *, other=None, full=False):
+def _month(story, person, view, predict, *, other=None, full=False, review_scores=None):
     """One live calendar. Only the forecast callback differs between arms."""
     ensure(view in VIEWS, "unknown work history view")
     agent = Assistant("reserve")
@@ -127,7 +127,10 @@ def _month(story, person, view, predict, *, other=None, full=False):
         inputs.append(public)
         scores = _encoded(predict(deepcopy(public)))
         tape.append(scores)
-        pick = min(range(len(scores)), key=lambda i: (abs(scores[i] * 2 - SCALE), i))
+        # The separate review experiment can hold forecasts fixed while varying
+        # the quote shown to the user. Ordinary forecasts rank their own scores.
+        ranking = scores if review_scores is None else _encoded(review_scores(deepcopy(public)))
+        pick = min(range(len(ranking)), key=lambda i: (abs(ranking[i] * 2 - SCALE), i))
         return {
             "probabilities": [v / SCALE for v in scores],
             "review": [pick] if request["contacts_left"] > 2 else [],
