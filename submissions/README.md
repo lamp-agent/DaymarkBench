@@ -2,7 +2,7 @@
 
 [Prepare an entry](../docs/submit.md) · [中文提交指南](../docs/submit.zh-CN.md) · [Track definitions](../daymark/submission.py)
 
-This directory accepts data-only contributions for the 13 published Daymark tracks. For each entry, add one regular UTF-8 JSON file up to 16 MiB directly under `submissions/`. Its filename must be `entry["sha256"] + ".json"` using the verified top-level digest. Keep pull requests limited to those JSON additions.
+This directory accepts data-only contributions for the 15 published Daymark tracks. For each entry, add one regular UTF-8 JSON file up to 16 MiB directly under `submissions/`. Its filename must be `entry["sha256"] + ".json"` using the verified top-level digest. Keep pull requests limited to those JSON additions.
 
 Check every label and recorded action for private content. Leave out code, links, credentials, configs, weights, logs and separate reports. Never put private test material here.
 

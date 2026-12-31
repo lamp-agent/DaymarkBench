@@ -77,6 +77,26 @@ TRACKS = {
     ),
     "transfer": _track("holdout", 300, 10, view="raw", split="public"),
     "transfer-flags": _track("holdout", 300, 10, view="flags", split="public"),
+    "personal-ten": _track(
+        "personal",
+        4010,
+        2,
+        cases=[
+            "library",
+            "market",
+            "travel",
+            "exhibit",
+            "campus",
+            "roster",
+            "energy",
+            "newsletter",
+            "pantry",
+            "expenses",
+        ],
+        checks=12,
+        contacts=8,
+    ),
+    "journey": _track("journey", 8100, 2, contacts=4, guard=True),
 }
 
 
@@ -115,6 +135,10 @@ def _check_design(track, record):
     )
     if suite == "delegation":
         ensure(not run.get("transport"), "session metadata cannot be shared on this track")
+    if suite == "journey":
+        # Journey also records the adapter inside the calendar. Check both copies
+        # before replay so an entry always uses recorded intentions.
+        ensure(run.get("adapter") == record["adapter"], "journey adapter differs")
 
 
 def _label(s, name):

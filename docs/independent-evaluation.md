@@ -15,7 +15,7 @@
 
 ## Before the first prediction
 
-The [dataset](../benchmarks/dataset/README.md) exposes both `validation` and `test` examples. The 13 public submission tracks include `transfer` and `transfer-flags`. Both use the published preservation family. The starter scenarios, public rehearsals, task generators and frozen model decisions are inspectable. A new seed changes the instances. A new family requires new operations, constraints and content.
+The [dataset](../benchmarks/dataset/README.md) exposes both `validation` and `test` examples. The 15 public submission tracks include `transfer` and `transfer-flags`. Both use the published preservation family. The starter scenarios, public rehearsals, task generators and frozen model decisions are inspectable. A new seed changes the instances. A new family requires new operations, constraints and content.
 
 Use Python 3.10+ and a pinned source checkout for `python -m` commands. Run `replicate.py` and `pilot.py` from their respective extracted directories. Choose private sibling folders outside Git, the kits and shared drives. In these examples `../work` and `../exchange` are separate local folders **on each party's machine**. Transfer only the named files. Use fresh output paths.
 

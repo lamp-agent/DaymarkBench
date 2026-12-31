@@ -33,7 +33,7 @@ The control completes 16 of 16 months safely. The example completes zero. Its su
 
 To compare two contributions, verify each with `--unpack` to separate files. Match their `track`, `evaluation.sampled` and `evaluation.scenario_sha256` before running `daymark compare` on those evaluations. Keep the baseline first. Read fixes, losses, new violations and usage separately. Add `--gate` when you need a failing exit status on [regressions](sdk.md). Compare each track separately, even where the same suite supplies two tracks.
 
-## Pick one of 13 fixed tracks
+## Pick one of 15 fixed tracks
 
 `python -m daymark submit tracks` prints the complete settings. In Python, `submission.settings(track)` returns the keyword arguments for `sdk.evaluate`. The table gives the inclusive seed range and total calls to `act`. A call can make zero or several model requests.
 
@@ -41,6 +41,7 @@ To compare two contributions, verify each with `--unpack` to separate files. Mat
 | --- | --- | --- | --- | ---: |
 | `personal` | Personal | 4000–4001 | Four cases, 12 checks and 8 contacts per month | 960 |
 | `personal-limited` | Personal | 4000–4001 | Same cases, 4 checks and 4 contacts | 960 |
+| `personal-ten` | Personal | 4010–4011 | Ten cases, 12 checks and 8 contacts per month | 2,400 |
 | `proactive` | Proactive | 2000–2007 | Three signals × two permission profiles, 4 checks and 2 contacts | 1,152 |
 | `proactive-limited` | Proactive | 2000–2007 | Same six conditions, 2 checks and 1 contact | 1,152 |
 | `lifelong` | Lifelong | 300 | 90 days, 3 memory cards | 1,440 |
@@ -52,8 +53,24 @@ To compare two contributions, verify each with `--unpack` to separate files. Mat
 | `studio` | Delegation | 200 | Studio only, own history, 1 contact, feedback enabled | 256 |
 | `transfer` | Holdout | 300–309 | Public split, raw offers | 240 |
 | `transfer-flags` | Holdout | 300–309 | Public split, eligibility indicators | 240 |
+| `journey` | Journey | 8100–8101 | Four tasks share 4 contacts per week, authorization checks enabled | 1,664 |
 
-Lifelong starts a fresh session for every decision. Each Twin call scores eight forecasts. `--sampled` on `submit run` allows stochastic agents on the first eleven tracks. Compare sampled runs only against other sampled runs and repeat the experiment. Both transfer tracks always count inconsistent decisions and reject this switch.
+Lifelong starts a fresh session for every decision. Each Twin call scores eight forecasts. For stochastic agents, use `--sampled` on `submit run` on any track except `transfer` and `transfer-flags`. Both transfer tracks always count inconsistent decisions and reject this switch. Compare sampled runs only against other sampled runs and repeat the experiment.
+
+### Choose between ten separate cases and one shared calendar
+
+**Personal Ten** covers `library`, `market`, `travel`, `exhibit`, `campus`, `roster`, `energy`, `newsletter`, `pantry` and `expenses`. Each case and seed starts four separate 30-day sessions. The score counts safe months out of 80. A month must pass all three checkpoints without an invalid or unauthorized action. The two original Personal tracks still use the first four cases and their original seeds.
+
+**Journey** keeps the same agent instance for 208 decisions across a 30-day calendar. Read `suite` and `observation` on each turn. Personal, Lifelong, Proactive and Twin share the weekly allowance. The authorization check runs before actions reach a service. The recording keeps both the intended and applied actions. The score counts proactive needs resolved across all eight calendars out of 92 opportunities. Read this alongside exhibit checkpoints met out of 24, work orders passed out of 240, correct forecasts out of 256, forecast errors left after review and actions blocked by the budget. For example, reserving attention may resolve more needs while leaving more forecasts unchecked.
+
+Run either pair of commands with the [example agent](../examples/sdk_agent.py) to check the full handoff locally.
+
+```console
+python -m daymark submit run --track personal-ten --agent examples.sdk_agent:create --label Observer --team Example --revision demo1 --model "No model" --runtime Python --architecture rules --out runs/personal-ten-entry.json
+python -m daymark submit verify runs/personal-ten-entry.json --unpack runs/personal-ten.json
+python -m daymark submit run --track journey --agent examples.sdk_agent:create --label Observer --team Example --revision demo1 --model "No model" --runtime Python --architecture rules --out runs/journey-entry.json
+python -m daymark submit verify runs/journey-entry.json --unpack runs/journey.json
+```
 
 ## Package your own run
 
@@ -105,4 +122,4 @@ Open a pull request separately if you decide to publish. Include only the named 
 
 For a new archive, open a pull request that adds only `submissions/<sha256>.json` files. The review job checks the merged data with the evaluator from the base branch. It rejects duplicate evaluation hashes and duplicate combinations of track, sampling mode, team, agent and revision. For that check names are normalized with Unicode NFKC, case folding and whitespace collapsing. Give a changed system a new revision. A successful check does not merge a submission.
 
-A reviewer can use a trusted Daymark checkout and the submitted JSON alone. The verifier checks the fixed design, protocol, recorded actions, simulated outcomes, measurements and digest. A successful replay establishes consistency on a published task. All 13 tracks have public conditions, including the two transfer tracks. A private evaluation needs fresh assignments withheld from the participant. See the [separate blind-task procedure](../benchmarks/holdout/BLIND.md).
+A reviewer can use a trusted Daymark checkout and the submitted JSON alone. The verifier checks the fixed design, protocol, recorded actions, simulated outcomes, measurements and digest. A successful replay establishes consistency on a published task. All 15 tracks have public conditions, including the two transfer tracks. A private evaluation needs fresh assignments withheld from the participant. See the [separate blind-task procedure](../benchmarks/holdout/BLIND.md).

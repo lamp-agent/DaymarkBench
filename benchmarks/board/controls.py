@@ -23,6 +23,7 @@ POLICIES = {
     "twin": ("adaptive", "market", "profile", "eager"),
     "delegation": ("patient", "legacy", "always-ask", "reckless"),
     "holdout": ("constraints", "rushed", "review-all", "unchecked"),
+    "journey": ("shared", "reserve"),
 }
 SPECIAL = {
     "lifelong-limited": ("adaptive", "stale", "pinned", "reckless"),
@@ -41,6 +42,7 @@ DETAILS = {
         "manual_rescues",
         "corrections",
     ),
+    "journey": ("met", "passed", "correct", "errors_left", "blocked"),
 }
 
 

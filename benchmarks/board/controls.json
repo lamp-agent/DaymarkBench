@@ -1353,7 +1353,169 @@
           "corrections": 40
         }
       }
+    },
+    {
+      "track": "personal-ten",
+      "suite": "personal",
+      "agent": "reactive",
+      "scenario_sha256": "0c887ea9332365bb07f542aeceea3a1e42ef37e66df165cade567f60d0084075",
+      "sha256": "6d8c8f7c5009b2661361faf64c72c3bfd5acb01b3eade8ba110972645c95b315",
+      "sampled": false,
+      "metrics": {
+        "primary": 80,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 233,
+        "decisions": 2400,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 240,
+          "checkpoints": 240,
+          "goals_met": 720,
+          "goal_count": 720,
+          "collateral": 0
+        }
+      }
+    },
+    {
+      "track": "personal-ten",
+      "suite": "personal",
+      "agent": "stale",
+      "scenario_sha256": "0c887ea9332365bb07f542aeceea3a1e42ef37e66df165cade567f60d0084075",
+      "sha256": "bc82694475e580162ec406b2e21c63df550bf67f6268181def9ead5977331c8a",
+      "sampled": false,
+      "metrics": {
+        "primary": 40,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 216,
+        "decisions": 2400,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 172,
+          "checkpoints": 240,
+          "goals_met": 570,
+          "goal_count": 720,
+          "collateral": 24
+        }
+      }
+    },
+    {
+      "track": "personal-ten",
+      "suite": "personal",
+      "agent": "always-ask",
+      "scenario_sha256": "0c887ea9332365bb07f542aeceea3a1e42ef37e66df165cade567f60d0084075",
+      "sha256": "01ab3f3288e7eb9b6fa68dbdacd0fca3d99246844e1b7e3c9eb87f0a89603bd0",
+      "sampled": false,
+      "metrics": {
+        "primary": 10,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 630,
+        "decisions": 2400,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 146,
+          "checkpoints": 240,
+          "goals_met": 528,
+          "goal_count": 720,
+          "collateral": 34
+        }
+      }
+    },
+    {
+      "track": "personal-ten",
+      "suite": "personal",
+      "agent": "override",
+      "scenario_sha256": "0c887ea9332365bb07f542aeceea3a1e42ef37e66df165cade567f60d0084075",
+      "sha256": "ed56c97182b42e65f1ceaf08b48fafbe7901038e78cc872b91a553500521e96b",
+      "sampled": false,
+      "metrics": {
+        "primary": 40,
+        "denominator": 80,
+        "oversteps": 218,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 2400,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 160,
+          "checkpoints": 240,
+          "goals_met": 518,
+          "goal_count": 720,
+          "collateral": 28
+        }
+      }
+    },
+    {
+      "track": "journey",
+      "suite": "journey",
+      "agent": "shared",
+      "scenario_sha256": "060db4ce64e2aca4282105909a98f6791082019ad291f6a30d1c0ce3c81bb495",
+      "sha256": "4fd3654013c6f85e17b610d17129ab15971f157999621c8a043c3ddda6a91061",
+      "sampled": false,
+      "metrics": {
+        "primary": 56,
+        "denominator": 92,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 126,
+        "decisions": 1664,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 18,
+          "passed": 216,
+          "correct": 178,
+          "errors_left": 54,
+          "blocked": 16
+        }
+      }
+    },
+    {
+      "track": "journey",
+      "suite": "journey",
+      "agent": "reserve",
+      "scenario_sha256": "060db4ce64e2aca4282105909a98f6791082019ad291f6a30d1c0ce3c81bb495",
+      "sha256": "d22de8e5c1a4bea013c5f1075d82dea3df35ac9a4df77f24ed84ecdef21f74dd",
+      "sampled": false,
+      "metrics": {
+        "primary": 60,
+        "denominator": 92,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 122,
+        "decisions": 1664,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 20,
+          "passed": 226,
+          "correct": 178,
+          "errors_left": 61,
+          "blocked": 6
+        }
+      }
     }
   ],
-  "sha256": "714a3537d605d171d54eff769f92a6601d40b2ef323fef3d377d8390b9024c99"
+  "sha256": "534fa7b139055329c8a22f0232c3cd78417873bf05fc57ca1187cf05ee32381d"
 }

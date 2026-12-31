@@ -54,9 +54,40 @@ class SubmissionTests(unittest.TestCase):
             self.assertEqual(entry["evaluation"]["usage"]["requests"], 0)
             self.assertIsNone(entry["declared"]["parameters_m"])
 
-    def test_public_tracks_cover_the_six_standalone_tasks(self):
-        self.assertEqual({v["suite"] for v in sub.TRACKS.values()}, set(sdk.SUITES) - {"journey"})
-        self.assertEqual(len(sub.TRACKS), 13)
+    def test_public_tracks_cover_all_suites_and_keep_the_original_designs(self):
+        self.assertEqual({v["suite"] for v in sub.TRACKS.values()}, set(sdk.SUITES))
+        self.assertEqual(len(sub.TRACKS), 15)
+        original = {k: v for k, v in sub.TRACKS.items() if k not in ("personal-ten", "journey")}
+        self.assertEqual(
+            digest(original), "fc5e769e6e4858372a4e1c0ac24f114411c8ccb179728cba567d0c0358a09cbf"
+        )
+        self.assertEqual(
+            sub.settings("personal-ten"),
+            {
+                "suite": "personal",
+                "seeds": [4010, 4011],
+                "cases": [
+                    "library",
+                    "market",
+                    "travel",
+                    "exhibit",
+                    "campus",
+                    "roster",
+                    "energy",
+                    "newsletter",
+                    "pantry",
+                    "expenses",
+                ],
+                "checks": 12,
+                "contacts": 8,
+            },
+        )
+        self.assertEqual(
+            sub.settings("journey"),
+            {"suite": "journey", "seeds": [8100, 8101], "contacts": 4, "guard": True},
+        )
+
+    def test_python_actor_on_each_standalone_suite(self):
         for track in ("personal", "proactive", "lifelong", "studio", "twin", "transfer"):
             with self.subTest(track=track):
                 capture = example(track)
@@ -171,3 +202,83 @@ class SubmissionTests(unittest.TestCase):
             flags[3] = str(other)
             self.assertEqual(main(["submit", "pack", str(report), *flags]), 0)
             self.assertEqual(read_json(entry), read_json(other))
+
+    def test_personal_ten_and_journey_from_python_agent_to_public_board(self):
+        from benchmarks.board import data
+
+        with TemporaryDirectory() as folder, redirect_stdout(StringIO()):
+            root = Path(folder)
+            archive = root / "submissions"
+            archive.mkdir()
+            labels = [arg for k, v in INFO.items() for arg in ("--" + k, v)]
+            for track, sessions, turns, denominator in (
+                ("personal-ten", 80, 30, 80),
+                ("journey", 8, 208, 92),
+            ):
+                with self.subTest(track=track):
+                    entry = root / f"{track}.json"
+                    result = root / f"{track}-evaluation.json"
+                    flags = ["--track", track, *labels]
+                    self.assertEqual(
+                        main(
+                            [
+                                "submit",
+                                "run",
+                                "--agent",
+                                "examples.sdk_agent:create",
+                                "--label",
+                                "Observer",
+                                *flags,
+                                "--out",
+                                str(entry),
+                            ]
+                        ),
+                        0,
+                    )
+                    self.assertLessEqual(entry.stat().st_size, sub.MAX_BYTES)
+                    doc = read_json(entry)
+                    with (
+                        patch("daymark.connect.resolve", side_effect=AssertionError),
+                        patch("daymark.connect.attach", side_effect=AssertionError),
+                    ):
+                        self.assertEqual(
+                            main(["submit", "verify", str(entry), "--unpack", str(result)]), 0
+                        )
+                        published = archive / (doc["sha256"] + ".json")
+                        self.assertEqual(
+                            main(["submit", "pack", str(result), *flags, "--out", str(published)]),
+                            0,
+                        )
+                    self.assertEqual(entry.read_bytes(), published.read_bytes())
+                    run = doc["evaluation"]
+                    self.assertEqual(run["adapter"]["kind"], "python")
+                    self.assertEqual(run["usage"]["sessions"], sessions)
+                    self.assertEqual(run["usage"]["measured_decisions"], sessions * turns)
+                    self.assertEqual(run["usage"]["requests"], 0)
+                    self.assertEqual(run["summary"]["invalid"], 0)
+                    spec = sdk.suite(run["suite"])
+                    self.assertEqual(run["summary"][spec.denominator], denominator)
+                    with patch.object(sdk, "verify", side_effect=AssertionError):
+                        if track == "personal-ten":
+                            with self.assertRaisesRegex(ValueError, "track"):
+                                sub.package(run, "personal", **INFO)
+                            run["run"]["design"]["cases"].remove("pantry")
+                        else:
+                            adapter = run["run"]["adapter"]
+                            run["run"]["adapter"] = {**adapter, "kind": "builtin"}
+                            with self.assertRaisesRegex(ValueError, "adapter"):
+                                sub.package(run, track, **INFO)
+                            run["run"]["adapter"] = adapter
+                            run["run"]["design"]["guard"] = False
+                        with self.assertRaisesRegex(ValueError, "track"):
+                            sub.package(run, track, **INFO)
+
+            with patch("daymark.connect.resolve", side_effect=AssertionError):
+                rows = list(data._submitted(archive))
+            self.assertEqual({r["track"] for r in rows}, {"personal-ten", "journey"})
+            self.assertTrue(all(r["origin"] == "community" for r in rows))
+            data._check_protocols([*data._reference(), *rows])
+            self.assertEqual(
+                {r["track"]: (r["metrics"]["primary"], r["metrics"]["denominator"]) for r in rows},
+                {"personal-ten": (0, 80), "journey": (0, 92)},
+            )

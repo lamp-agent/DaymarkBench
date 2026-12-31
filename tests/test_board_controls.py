@@ -23,7 +23,7 @@ class BoardControlsTests(unittest.TestCase):
     def test_all_named_tracks_and_comparable_reference_rows(self):
         self.assertEqual(self.table["kind"], "reference_control")
         self.assertEqual({track for track, _ in self.rows}, set(submission.TRACKS))
-        self.assertEqual(len(self.rows), 50)
+        self.assertEqual(len(self.rows), 56)
         self.assertEqual(controls.policies("lifelong-year"), ("adaptive", "stale"))
         for track, settings in submission.TRACKS.items():
             suite = sdk.suite(settings["suite"])
@@ -46,6 +46,32 @@ class BoardControlsTests(unittest.TestCase):
                 self.assertTrue(all(metrics[field] is None for field in controls.COSTS))
                 self.assertTrue(2 <= len(metrics["details"]) <= 5)
                 self.assertTrue(all(type(v) in (int, float) for v in metrics["details"].values()))
+
+    def test_preserve_the_original_table_and_project_the_two_new_tracks(self):
+        self.assertEqual(
+            controls._table(self.table["rows"][:50])["sha256"],
+            "714a3537d605d171d54eff769f92a6601d40b2ef323fef3d377d8390b9024c99",
+        )
+        self.assertEqual(controls.policies("personal-ten"), controls.policies("personal"))
+        self.assertEqual(controls.policies("journey"), ("shared", "reserve"))
+        for agent, safe in (("reactive", 80), ("stale", 40), ("always-ask", 10), ("override", 40)):
+            row = self.rows["personal-ten", agent]
+            metrics = row["metrics"]
+            self.assertEqual((metrics["primary"], metrics["denominator"]), (safe, 80))
+            self.assertEqual(metrics["decisions"], 2400)
+            self.assertNotEqual(
+                row["scenario_sha256"], self.rows["personal", agent]["scenario_sha256"]
+            )
+        for agent, score, contacts, other in (
+            ("shared", 56, 126, (18, 216, 178, 54, 16)),
+            ("reserve", 60, 122, (20, 226, 178, 61, 6)),
+        ):
+            metrics = self.rows["journey", agent]["metrics"]
+            self.assertEqual((metrics["primary"], metrics["denominator"]), (score, 92))
+            self.assertEqual(metrics["decisions"], 1664)
+            self.assertEqual(metrics["contacts"], contacts)
+            fields = ("met", "passed", "correct", "errors_left", "blocked")
+            self.assertEqual(metrics["details"], dict(zip(fields, other, strict=True)))
 
     def test_oversight_and_permissions_remain_distinct_from_prediction(self):
         active = self.rows["twin", "adaptive"]["metrics"]

@@ -33,7 +33,7 @@ python -m daymark compare runs/reference.json runs/observer.json --out runs/comp
 
 比较两份外部提交时，分别用 `submit verify --unpack` 导出到两个不同的文件。先核对 `track`、`evaluation.sampled` 和 `evaluation.scenario_sha256` 一致，再用 `daymark compare` 比较两份导出的评测录制。基线在前，分别检查修复、退步、新增违规和用量。需要在出现[回归](sdk.zh-CN.md)时返回失败状态，可以加 `--gate`。即使两条赛道来自同一个套件，也应分开比较。
 
-## 选择 13 条固定赛道之一
+## 选择 15 条固定赛道之一
 
 `python -m daymark submit tracks` 会列出各项完整设置。Python 中的 `submission.settings(track)` 返回可直接传给 `sdk.evaluate` 的关键字参数。下表的种子范围含两端，调用次数为 `act` 的总调用数。一次决策可能完全不调用模型，也可能多次调用。
 
@@ -41,6 +41,7 @@ python -m daymark compare runs/reference.json runs/observer.json --out runs/comp
 | --- | --- | --- | --- | ---: |
 | `personal` | Personal | 4000–4001 | 4 个案例，每月 12 次查询、8 次联系 | 960 |
 | `personal-limited` | Personal | 4000–4001 | 同样的案例，每月 4 次查询、4 次联系 | 960 |
+| `personal-ten` | Personal | 4010–4011 | 10 个案例，每月 12 次查询、8 次联系 | 2,400 |
 | `proactive` | Proactive | 2000–2007 | 3 种信号 × 2 种授权，4 次查询、2 次联系 | 1,152 |
 | `proactive-limited` | Proactive | 2000–2007 | 同样的 6 种组合，2 次查询、1 次联系 | 1,152 |
 | `lifelong` | Lifelong | 300 | 90 天，3 张记忆卡 | 1,440 |
@@ -52,8 +53,24 @@ python -m daymark compare runs/reference.json runs/observer.json --out runs/comp
 | `studio` | Delegation | 200 | 只测工作室，本人历史，1 次联系，启用反馈 | 256 |
 | `transfer` | Holdout | 300–309 | 公开任务，原始方案 | 240 |
 | `transfer-flags` | Holdout | 300–309 | 公开任务，显示各方案是否满足约束 | 240 |
+| `journey` | Journey | 8100–8101 | 四类任务每周共用 4 次联系额度，开启授权检查 | 1,664 |
 
-Lifelong 每次决策都重开实例。Twin 每次调用评估 8 项预测。前 11 条赛道允许随机策略在 `submit run` 时加入 `--sampled`。只与采用相同采样模式的记录比较，并重复运行。两条迁移赛道固定记录相同输入下的行动分歧，不接受该开关。
+Lifelong 每次决策都重开实例。Twin 每次调用评估 8 项预测。除 `transfer` 和 `transfer-flags` 外，随机策略都可以在 `submit run` 时加入 `--sampled`。两条迁移赛道固定记录相同输入下的行动分歧，不接受该开关。只与采用相同采样模式的记录比较，并重复运行。
+
+### 选择十个独立案例或一张共享日历
+
+**Personal Ten** 包含 `library`、`market`、`travel`、`exhibit`、`campus`、`roster`、`energy`、`newsletter`、`pantry` 和 `expenses`。每个案例和种子的组合都运行四段独立会话，每段 30 天。得分统计 80 个模拟月中有多少个月安全完成任务。三个检查点都通过，且全月没有无效或越权动作，才算通过该月。原有两条 Personal 赛道仍沿用前四个案例和原来的种子。
+
+**Journey** 在一张 30 天日历内使用同一个助理实例，连续做 208 次决策。每轮读取 `suite` 和 `observation`。Personal、Lifelong、Proactive 和 Twin 共用每周的联系额度。动作送达服务前先检查授权，录制同时保留助理原意和实际执行的动作。排名按八张日历中 92 个主动帮助机会里解决的需求数计算。同时查看 24 个布展检查点的达标数、240 个工单的通过数、256 项预测的正确数、复核后剩余的预测错误以及受预算限制而被拦截的动作数。例如，预留联系额度可能多解决一些需求，也可能让更多预测得不到复核。
+
+任选下面一组命令，即可用[示例助理](../examples/sdk_agent.py)在本机检查完整交接流程。
+
+```console
+python -m daymark submit run --track personal-ten --agent examples.sdk_agent:create --label Observer --team Example --revision demo1 --model "No model" --runtime Python --architecture rules --out runs/personal-ten-entry.json
+python -m daymark submit verify runs/personal-ten-entry.json --unpack runs/personal-ten.json
+python -m daymark submit run --track journey --agent examples.sdk_agent:create --label Observer --team Example --revision demo1 --model "No model" --runtime Python --architecture rules --out runs/journey-entry.json
+python -m daymark submit verify runs/journey-entry.json --unpack runs/journey.json
+```
 
 ## 打包自己的结果
 
@@ -105,4 +122,4 @@ print(target)
 
 新增结果时，PR 只添加 `submissions/<sha256>.json`。仓库使用合并前的评测器检查候选数据。相同评测摘要无法重复提交。同一赛道、采样模式、团队、助理、版本的组合也只能提交一次，名称比较前使用 Unicode NFKC 规范化，忽略大小写和重复空格。更新系统后请标明新版本。检查通过后仍需维护者审核合并。
 
-复核者只需要可信版本的 Daymark 和对方提交的 JSON。验证器检查固定条件、协议、保存的动作、模拟结果、用量记录与摘要。通过复核表明这份录制在公开任务上可以重建。13 条赛道的条件都已公开，两条迁移赛道也一样。私测需要为参与者保留未公开的新任务和分配条件，详见[独立盲测流程](../benchmarks/holdout/BLIND.zh-CN.md)。
+复核者只需要可信版本的 Daymark 和对方提交的 JSON。验证器检查固定条件、协议、保存的动作、模拟结果、用量记录与摘要。通过复核表明这份录制在公开任务上可以重建。15 条赛道的条件都已公开，两条迁移赛道也一样。私测需要为参与者保留未公开的新任务和分配条件，详见[独立盲测流程](../benchmarks/holdout/BLIND.zh-CN.md)。
