@@ -86,6 +86,8 @@ def main(argv=None):
         "reliability": ("delegation.reliability", "compare paired openings and repeats"),
         "holdout": ("holdout", "run public transfer tasks and review blind submissions"),
         "proactive": ("proactive", "evaluate the timing and consequences of interventions"),
+        "attention": ("attention", "track the consequences of repeated interruptions"),
+        "journey": ("journey", "share one weekly contact budget across four tasks"),
         "lifelong": ("lifelong", "follow 30 to 365 days of change and forgetting"),
         "twin": ("twin", "score personal forecasts separately from spending authority"),
         "human": ("human", "prepare, blind and analyze an offline oversight trial"),

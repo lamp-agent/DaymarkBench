@@ -108,7 +108,7 @@ class _Measured:
 
 
 def _validate(suite, label):
-    ensure(suite in SUITES, "unknown SDK suite")
+    ensure(suite in (*SUITES, "journey"), "unknown SDK suite")
     ensure(
         label is None
         or (
