@@ -6,6 +6,8 @@
 
 ## 五条命令找出一次漏办
 
+已安装 SDK 可跳过第一条命令。[下载 SDK 和离线包](https://github.com/lamp-agent/DaymarkBench/releases) · [查看各项指标的含义](docs/measurement.md)
+
 在[仓库](https://github.com/lamp-agent/DaymarkBench)根目录使用 Python 3.10 或更新版本。内置策略只用标准库，安装后即可离线运行。请选择新的输出路径。
 
 ```console

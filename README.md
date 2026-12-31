@@ -6,6 +6,8 @@
 
 ## Try a five-command review
 
+For an installed SDK, skip the first command. [Download the SDK and offline kits](https://github.com/lamp-agent/DaymarkBench/releases) or [read the measurement guide](docs/measurement.md).
+
 From a checkout of [this repository](https://github.com/lamp-agent/DaymarkBench) with Python 3.10 or later, run the built-in policies offline. They use the standard library. Choose a fresh output directory.
 
 ```console
