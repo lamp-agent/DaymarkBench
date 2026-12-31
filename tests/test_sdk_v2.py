@@ -250,6 +250,19 @@ class CommandTests(unittest.TestCase):
             self.assertEqual(error.exception.code, 2)
             self.assertEqual(read_json(b)["agent"], "reactive")
 
+    def test_repeat_cap_is_preserved_for_delegation_only(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "panel.json"
+            knobs = ("--cap", "0", "--cap", "1", "--out", path)
+            with self.assertRaises(SystemExit):
+                self.invoke("evaluate", "--suite", "twin", *knobs)
+            self.assertFalse(path.exists())
+            code, _ = self.invoke(
+                "evaluate", "--suite", "delegation", "--world", "pickup", *knobs
+            )
+            self.assertEqual(code, 0)
+            self.assertEqual(read_json(path)["design"]["caps"], [0, 1])
+
     def test_no_network_for_data_only_verification(self):
         with (
             TemporaryDirectory() as tmp,

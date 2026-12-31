@@ -1,6 +1,6 @@
 # Connect an agent to Daymark
 
-[简体中文](connect.zh-CN.md) · [Project home](../README.md) · [Example agent](../examples/sdk_agent.py)
+[简体中文](connect.zh-CN.md) · [SDK guide](sdk.md) · [Project home](../README.md) · [Example agent](../examples/sdk_agent.py)
 
 Use one Python factory, JSON Lines command or local HTTP service across six suites. The suite defines the actions. Daymark starts a fresh session for each branch and passes only the current public observation to the agent.
 

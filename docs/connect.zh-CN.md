@@ -1,6 +1,6 @@
 # 把自己的助理接入 Daymark
 
-[English](connect.md) · [项目首页](../README.md) · [示例助理](../examples/sdk_agent.py)
+[English](connect.md) · [SDK 指南](sdk.zh-CN.md) · [项目首页](../README.zh-CN.md) · [示例助理](../examples/sdk_agent.py)
 
 六个套件共用同一套连接方式，支持 Python 工厂、JSON Lines 命令和本机 HTTP 服务。各套件分别定义动作。每个分支都从一次新会话开始，助理只能看到当前公开的观察内容。
 

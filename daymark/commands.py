@@ -36,8 +36,9 @@ def _evaluation(sub):
     group = parser.add_argument_group("task options", "Use daymark suites to check which apply.")
     for key in ("case", "world", "profile", "signal", "view"):
         group.add_argument(f"--{key}", action="append", dest=key + "s")
-    for key in ("checks", "contacts", "days", "slots", "cap"):
+    for key in ("checks", "contacts", "days", "slots"):
         group.add_argument(f"--{key}", type=int)
+    group.add_argument("--cap", type=int, action="append", help="repeat for delegation budgets")
     group.add_argument("--split", choices=("dev", "public"))
     group.add_argument("--session", choices=("episode", "decision"))
     group.add_argument("--no-feedback", action="store_false", default=None, dest="feedback")
@@ -80,8 +81,13 @@ def _options(args):
     if "views" in options and args.suite == "holdout":
         ensure(len(options["views"]) == 1, "choose a single holdout view")
         options["view"] = options.pop("views")[0]
-    if "cap" in options and args.suite == "delegation":
-        options["caps"] = [options.pop("cap")]
+    if "cap" in options:
+        caps = options.pop("cap")
+        if args.suite == "delegation":
+            options["caps"] = caps
+        else:
+            ensure(len(caps) == 1, "only delegation supports more than one --cap")
+            options["cap"] = caps[0]
     return options
 
 
