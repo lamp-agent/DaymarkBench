@@ -1,5 +1,7 @@
 # 列车晚点，该现在打扰用户吗？
 
+[64 个开局的对照结果](RESULTS.md#中文解读) · [分策略统计](results.json)
+
 [English](README.md) · [预注册方案](PLAN.md) · [接入接口](../../daymark/proactive/connection.py) · [统计程序](study.py)
 
 铁路发来一条更新。两个换乘站中，有一个站的到达时间变晚了。日历上的会址可能

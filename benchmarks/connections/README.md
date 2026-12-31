@@ -1,5 +1,7 @@
 # Should a delay interrupt the traveler?
 
+[What happened on the 64 openings](RESULTS.md) · [Counts by timing rule](results.json)
+
 [中文](README.zh-CN.md) · [Registered plan](PLAN.md) · [Policy interface](../../daymark/proactive/connection.py) · [Analysis](study.py)
 
 The railway reports an update. One transfer will be late. The traveler's
