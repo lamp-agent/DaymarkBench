@@ -32,7 +32,7 @@ def main(argv=None):
         "--agent", default=DEFAULT_AGENT, help=", ".join((*AGENTS, "module:create"))
     )
     launch.add_argument("--seed", action="append", type=int)
-    launch.add_argument("--case", dest="cases", action="append", choices=AVAILABLE_CASES)
+    launch.add_argument("--case", dest="cases", action="append", choices=(*AVAILABLE_CASES, "all"))
     launch.add_argument("--checks", type=int, default=12)
     launch.add_argument("--contacts", type=int, default=8)
     launch.add_argument("--sampled", action="store_true")

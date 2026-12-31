@@ -1,6 +1,6 @@
 # Services case interface · services-1
 
-The [engine](engine.py) supplies time, authorization, budgets, replay and scoring. Each [case](cases/) implements three linked services in one Python 3.10 module using the standard library. The public release includes `library`, `market`, `travel` and `exhibit`. Keep all state and emitted values JSON-compatible with string object keys. Avoid filesystem access, clocks, network calls and imports of other cases.
+The [engine](engine.py) supplies time, authorization, budgets, replay and scoring. Each [case](cases/) implements three linked services in one Python 3.10 module using the standard library. The default four cases are `library`, `market`, `travel` and `exhibit`. The full set adds `campus`, `roster`, `energy`, `newsletter`, `pantry` and `expenses`. Use `--case all` to select all ten. Keep all state and emitted values JSON-compatible with string object keys. Avoid filesystem access, clocks, network calls and imports of other cases.
 
 - `SERVICES` is a tuple of three distinct service names. Use descriptive domain-specific snake_case strings, unique across modules.
 - `build(seed: int) -> dict` makes the private, mutable starting ledger. Use a local `Random` seeded with a stable string including your case name and seed. Include a key for each service and optionally private fields. No branch flag enters generation.

@@ -1,4 +1,28 @@
-# Personal assistance across twelve services
+# Personal assistance across ten domains
+
+The original four cases and their twelve services remain the default.
+Use `--case all` for ten cases and 30 separately writable services. Each
+case offers four branches per opening. These records keep the concrete list
+of cases, so expanding the catalog does not change a past comparison.
+
+| Additional case | What can go wrong? |
+| --- | --- |
+| [Campus](../campus/README.md) | A recorded pass may be for an obsolete enrollment. |
+| [Roster](roster.md) | An accepted pass reaches the turnstile after the match. |
+| [Energy](energy.md) | A cheaper bill can result from unfinished laundry. |
+| [Newsletter](newsletter.md) | An old batch keeps a reader who has opted out. |
+| [Pantry](pantry.md) | A paper pickup and a digital collection can issue the same supplies twice. |
+| [Expenses](expenses.md) | The amounts balance, but a transfer belongs to another traveler. |
+
+```console
+python -m daymark evaluate --suite personal --case all --agent reactive --out runs/all.json
+python -m daymark verify runs/all.json
+python -m daymark report runs/all.json --out runs/all.html
+```
+
+The following study uses the [original four-case panel](PLAN.md).
+The [ten-case plan](../dependencies/PLAN.md) also tests what stops working
+when one accepted write is omitted.
 
 [简体中文](README.zh-CN.md) · [Study design](PLAN.md) · [Results](results.json) · [Public interface](../../daymark/services/CONTRACT.md)
 

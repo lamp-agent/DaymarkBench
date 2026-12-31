@@ -196,6 +196,9 @@ def _record(agent, design, sampled, create=None, tapes=None, index=None):
 
 def run(agent, *, seeds, cases=None, checks=12, contacts=8, create=None, sampled=False):
     """One fresh actor per matched branch. The public label is stored verbatim."""
+    # Expand once. Older recordings keep their explicitly listed case names.
+    if type(cases) is list and cases == ["all"]:
+        cases = list(AVAILABLE_CASES)
     design = _design(list(CASES) if cases is None else cases, seeds, checks, contacts)
     ensure(text(agent, 160), "expected a public agent name")
     if create is None and agent not in AGENTS:

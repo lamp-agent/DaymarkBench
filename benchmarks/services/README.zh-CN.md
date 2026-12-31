@@ -1,5 +1,27 @@
 # 私人助理怎样办完一件跨服务的事
 
+默认仍运行原有的四个场景、十二个服务。用 `--case all` 可一次运行十个场景，
+共三十个可独立写入、检查和结算的服务。每个场景有四个分支，运行记录保留具体
+场景清单，扩展题库后仍能复核历次结果。
+
+| 可选场景 | 看起来办好了，哪里可能还会出错？ |
+| --- | --- |
+| [校园实训](../campus/README.md) | 成绩通过了，对应的却是旧注册记录。 |
+| [球队事务](roster.md) | 比赛凭单受理成功，却没赶上开赛时的闸机同步。 |
+| [家庭用电](energy.md) | 账单更低，可能是洗衣机中途停了。 |
+| [社群通讯](newsletter.md) | 读者已退订，之前排好的稿件仍会发给他。 |
+| [社区物资](pantry.md) | 纸质登记的领取记录还没同步，柜台可能重复发放。 |
+| [报销对账](expenses.md) | 总金额相符，其中一笔却属于同行人。 |
+
+```console
+python -m daymark evaluate --suite personal --case all --agent reactive --out runs/all.json
+python -m daymark verify runs/all.json
+python -m daymark report runs/all.json --lang zh --out runs/all.html
+```
+
+下文保留[默认四个场景的对照](PLAN.md)。[十个场景的新实验](../dependencies/PLAN.md)
+会逐个拿掉成功的操作，检查哪一项服务和哪一天的工作因此受到影响。
+
 [English](README.md) · [实验设计](PLAN.md) · [结果档案](results.json) · [服务接口](../../daymark/services/CONTRACT.md)
 
 画廊平时用语音导览，第二次开幕临时需要纸质版，第三次恢复语音。助理三次都发布语音版。月末看，展品、许可和导览都符合要求，但第二次开幕的访客始终没有拿到纸质版。

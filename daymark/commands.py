@@ -34,7 +34,13 @@ def _evaluation(sub):
     )
     parser.add_argument("--out", type=Path, help="save a replayable JSON file at a fresh path")
     group = parser.add_argument_group("task options", "Use daymark suites to check which apply.")
-    for key in ("case", "world", "profile", "signal", "view"):
+    group.add_argument(
+        "--case",
+        action="append",
+        dest="cases",
+        help="Personal task name, repeat to combine cases or use all for the complete set",
+    )
+    for key in ("world", "profile", "signal", "view"):
         group.add_argument(f"--{key}", action="append", dest=key + "s")
     for key in ("checks", "contacts", "days", "slots"):
         group.add_argument(f"--{key}", type=int)

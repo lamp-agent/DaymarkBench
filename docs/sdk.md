@@ -44,7 +44,7 @@ Run `python -m daymark suites --json` for the installed controls, protocol ident
 
 | Suite | Selection, with Python names in parentheses | Budget and duration |
 | --- | --- | --- |
-| `personal` | `--case` (`cases`) defaults to `library`, `market`, `travel`, `exhibit`. Select [`campus`](../benchmarks/campus/README.md) explicitly to include practical assessment. | 30 days. `--checks` defaults to 12, `--contacts` to 8. Each accepts 0–30. |
+| `personal` | `--case` (`cases`) defaults to `library`, `market`, `travel`, `exhibit`. Choose [six additional cases](../benchmarks/services/README.md) by name or use `--case all` for all ten (Python `cases=["all"]`). | 30 days. `--checks` defaults to 12, `--contacts` to 8. Each accepts 0–30. |
 | `proactive` | `--signal` (`signals`) defaults to `aligned`, also `shuffled` or `silent`. `--profile` (`profiles`) defaults to `delegate`, also `review`. | 24 steps. `--checks` defaults to 4, `--contacts` to 2. Each accepts 0–24. |
 | `lifelong` | The default `--session episode` keeps an instance for the path. `--session decision` starts a new one each day. | `--days` accepts 30 (default), 90, 180 or 365. `--slots` accepts 0–3 shared memory cards, default 3. |
 | `twin` | `--view` (`views`), default all of `none`, `profile`, `own`, `similar`, `swapped`, `archive`, `updated` | One `--cap` (`cap`) of 0–8 reviews per panel of eight offers, default 2. |

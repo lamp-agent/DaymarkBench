@@ -91,7 +91,7 @@ def main(argv=None):
         "lifelong": ("lifelong", "follow 30 to 365 days of change and forgetting"),
         "twin": ("twin", "score personal forecasts separately from spending authority"),
         "human": ("human", "prepare, blind and analyze an offline oversight trial"),
-        "services": ("services", "follow a month of work across twelve services"),
+        "services": ("services", "follow linked records through a month of changing requests"),
         "scenario": ("scenarios", "author and replay a private task from a JSON description"),
         "submit": ("submission", "build or verify an entry for a public track"),
     }

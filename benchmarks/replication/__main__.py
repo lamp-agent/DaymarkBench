@@ -23,7 +23,9 @@ HERE = Path(__file__).resolve().parent
 MODULES = {
     "daymark": "",
     "daymark/services": "cli controls engine runner",
-    "daymark/services/cases": "exhibit library market travel",
+    "daymark/services/cases": (
+        "exhibit library market travel campus roster energy newsletter pantry expenses"
+    ),
     "daymark/proactive": "bounds catalog cli controls engine runner services",
     "daymark/lifelong": "calendar engine metrics policies runner services",
     "daymark/twin": "calibration catalog metrics policies runner",

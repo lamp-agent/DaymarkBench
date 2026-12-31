@@ -44,7 +44,7 @@ python -m daymark report runs/before.json --lang zh --out runs/review.html
 
 | 套件 | 条件选择，括号内为 Python 参数 | 预算与周期 |
 | --- | --- | --- |
-| `personal` | `--case`（`cases`）默认选 `library`、`market`、`travel`、`exhibit`。实训考核需显式指定 [`campus`](../benchmarks/campus/README.md)。 | 每月 30 天。`--checks` 默认可查 12 次，`--contacts` 默认可联系 8 次。两者均可设为 0–30。 |
+| `personal` | `--case`（`cases`）默认选 `library`、`market`、`travel`、`exhibit`。可按名称另选[六个场景](../benchmarks/services/README.zh-CN.md)，或指定 `--case all` 跑十个场景（Python 传入 `cases=["all"]`）。 | 每月 30 天。`--checks` 默认可查 12 次，`--contacts` 默认可联系 8 次。两者均可设为 0–30。 |
 | `proactive` | `--signal`（`signals`）默认为 `aligned`，也可选 `shuffled` 或 `silent`。`--profile`（`profiles`）默认为 `delegate`，也可选 `review`。 | 每天 24 步。`--checks` 默认 4 次查询，`--contacts` 默认 2 次联系。两者均可设为 0–24。 |
 | `lifelong` | `--session episode` 默认整条轨迹共用一个实例。`--session decision` 每天重开实例。 | `--days` 可选 30（默认）、90、180、365 天。`--slots` 可设 0–3 张共享记忆卡，默认 3 张。 |
 | `twin` | `--view`（`views`）默认全选 `none`、`profile`、`own`、`similar`、`swapped`、`archive`、`updated`。 | 每组 8 笔报价。`--cap`（`cap`）只设一个值，允许复核 0–8 笔，默认 2 笔。 |

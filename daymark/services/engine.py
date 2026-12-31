@@ -8,7 +8,7 @@ from daymark.live.catalog import digest, ensure
 VERSION = "services-1"
 CASES = ("library", "market", "travel", "exhibit")
 # Keep the original four-case panel stable. Expansion cases require explicit selection.
-AVAILABLE_CASES = (*CASES, "campus")
+AVAILABLE_CASES = (*CASES, "campus", "roster", "energy", "newsletter", "pantry", "expenses")
 VARIANTS = tuple(product((False, True), repeat=2))
 CHECKPOINTS = (10, 20, 30)
 DAYS = CHECKPOINTS[-1]
