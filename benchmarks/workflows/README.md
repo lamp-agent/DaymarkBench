@@ -1,6 +1,6 @@
 # Tool use across a month of bookings
 
-[简体中文](README.zh-CN.md) · [Delegation](../delegation/README.md) · [Matched session study](../systems/README.md) · [Source and dependency fingerprints](frozen.json)
+[简体中文](README.zh-CN.md) · [Compare outcomes](RESULTS.md) · [Delegation](../delegation/README.md) · [Matched session study](../systems/README.md) · [Source and dependency fingerprints](frozen.json)
 
 A room looks right in the calendar but the supplier may have dropped it. If the assistant spends its one chance to contact the user before checking the supplier, it may have no way to approve a replacement. These five workflows handle that decision with different memory, tool selection and approval rules.
 

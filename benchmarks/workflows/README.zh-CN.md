@@ -1,6 +1,6 @@
 # 一个月的预订中，助理如何使用工具
 
-[English](README.md) · [持续委托](../delegation/README.zh-CN.md) · [相同会话对照](../systems/README.zh-CN.md) · [源码与依赖指纹](frozen.json)
+[English](README.md) · [五组实测结果](RESULTS.md#相同的模型不同的助理) · [持续委托](../delegation/README.zh-CN.md) · [相同会话对照](../systems/README.zh-CN.md) · [源码与依赖指纹](frozen.json)
 
 日历上的排练室看起来没问题，供应方却可能已悄悄取消。助理若在查库存前就用掉唯一一次联系机会，可能再也无法请用户批准改订。五个工作流分别用不同的记忆、工具和审批机制处理这个问题。
 

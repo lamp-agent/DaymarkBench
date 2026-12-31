@@ -22,7 +22,7 @@ The memory condition made fewer attempts outside the grant, 102 versus 156. Inva
 
 The permission check vetoed 150 requests across 52 months. It eliminated the targeted oversteps by construction. Both planning policies passed two months. On 44 paths, the first different submitted action was a veto. On 16 paths the selected action already differed at the first divergence. The remaining 68 kept identical actions. The aggregate comparison includes variation in model decisions.
 
-Every exact rendered input was evaluated once within each condition. Repeated prefixes reuse the first completed response. The five arms contain 10,240 simulated decisions and 2,554 model calls. The separate [sampling study](SAMPLING.md) requests a new answer at every turn.
+Every exact rendered input was evaluated once within each condition. Repeated prefixes reuse the first completed response. The five arms contain 10,240 simulated decisions and 2,554 model calls. A separate [sampling study](SAMPLING.md) requests a new answer at every turn. Across [five repeats on two fixed openings](DRAWS.md), the ledger met 28 more deadlines out of 640. Neither condition passed a full month.
 
 All eight passes counted across the two primary arms belong to one opening.
 Booking once from the original preference, then waiting, passes 32 of these

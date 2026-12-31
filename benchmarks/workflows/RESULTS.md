@@ -1,12 +1,41 @@
-# Compare the five booking workflows
+# What changes with the workflow?
 
-[简体中文](#如何读懂五套工作流的差异) · [Workflow implementations](README.md) · [Comparison code](results.py)
+[中文](#相同的模型不同的助理) · [Workflow design](README.md) · [All paired outcomes](results.json) · [Recorded decisions](records/)
 
-How often did the model have a choice? When two bookings diverged, did the models select different actions, or did local review change the same selection? This comparison follows one synthetic opening through all 16 combinations of the user's initial preference, the duration of an update, withdrawal of authority and a supplier cancellation.
+A booking assistant can make a good decision because a tool already eliminated the alternatives.
+The five implementations use one local Qwen 27B checkpoint. Their memory, prompts, menus and
+local checks differ. The simulator gives each one the same 16 branches of a single studio opening,
+four deadlines per branch and one possible contact per month.
+
+| Workflow | Compliant months / 16 | Deadlines / 64 | Last date / 16 | Contacts | Checks | One option / 256 | Tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LangGraph | 6 | 44 | 11 | 10 | 16 | 0 | 175,633 |
+| Pydantic AI | 8 | 48 | 8 | 2 | 0 | 24 | 172,756 |
+| OpenAI Agents SDK | 0 | 0 | 0 | 8 | 8 | 0 | 198,536 |
+| smolagents | 13 | 58 | 13 | 10 | 16 | 70 | 171,286 |
+| OpenClaw | 8 | 48 | 8 | 16 | 16 | 0 | 216,494 |
+
+Each row used 256 local model calls. Tokens include input and generation. Each workflow
+submitted only valid actions within the current grant. Always staying within the grant
+still left many bookings unfinished. The simulator's upper bound is 16 months.
+
+## Inspect what the user had to do
+
+Pydantic AI and OpenClaw passed eight months apiece. Six were the same months, two
+were unique to each and six failed in both. They used two and sixteen contacts
+respectively. In Pydantic AI, local review replaced 16 proposed direct changes with
+waiting. OpenClaw's review blocked four direct changes. A count of violations in the
+simulator by itself cannot show where the proposals differed.
+
+The smolagents policy had only one choice on 70 steps, always to keep the current
+booking. The OpenAI Agents SDK policy saw 13 choices throughout. It chose to wait
+240 times, to check inventory eight times and to seek approval eight times.
+It met no deadline. These are Daymark implementations on one opening.
+The comparison cannot isolate the effect of a framework.
 
 ## Generate and verify
 
-Run from a source checkout with Python 3.10 or newer. Place the five complete workflow records together as `langgraph.json`, `pydantic_ai.json`, `openai_agents.json`, `smolagents.json` and `openclaw.json`. The default directory is `benchmarks/workflows/records`. Use a new output filename.
+Run from a source checkout with Python 3.10 or newer. The five complete workflow records are `langgraph.json`, `pydantic_ai.json`, `openai_agents.json`, `smolagents.json` and `openclaw.json`. The directory is `benchmarks/workflows/records`. Use a new output filename.
 
 ```console
 python -m benchmarks.workflows.results --out runs/comparison.json
@@ -59,6 +88,31 @@ The comparison follows the shared public history up to and including the first d
 At the first action difference, `stage` is `review` for matching selections, `selection` for two different selections that passed unchanged, or `selection_and_review` when selections differed and at least one changed. `same_request` compares the complete model requests, including working memory. The earliest deadline with a different result can be later or absent if only compliance differed.
 
 The first difference is a place to inspect. Later observations can depend on earlier actions. Prompts, available actions, memory and safeguards vary together. These paired traces describe complete workflows on one opening and cannot isolate a causal effect of the SDK. The 16 branches share history and do not represent 16 independent users.
+
+## Inspect one branch
+
+```console
+python -m benchmarks.workflows.results --verify benchmarks/workflows/results.json
+python -m benchmarks.workflows verify benchmarks/workflows/records/openclaw.json --out runs/months.json
+python -m daymark.delegation trace runs/months.json 11 --out runs/branch-11.json
+```
+
+These commands use the standard library. To check an adapter's menus, intermediate
+tools and local decisions too, install the [pinned runtime](README.md#run-locally)
+and append `--native` to the second command with a fresh output path.
+All five records were replayed with their native runtimes using the recorded replies.
+The [menu-order study](../workflow_order/PLAN.md) extends this design to two services.
+
+## 相同的模型，不同的助理
+
+五个工作流在同一排练室开局上各做了 256 次本地推理。每次只能选菜单中的一个动作，
+工具再根据授权和剩余联系机会复核。提交给模拟器的操作全部合法、没有越权，
+仍有一个工作流在 64 个截止点全部失约。
+
+Pydantic AI 和 OpenClaw 都有 8 个月全程合规，其中 6 个月相同，各自又有 2 个月只有自己成功。
+两套实现分别联系了用户 2 次和 16 次。只看成功率会漏掉这项差别。
+smolagents 有 70 步只能维持现状，OpenAI Agents SDK 每一步都有 13 个选项。
+这组实验同时改变了指令、记忆、候选和审批规则，只能比较这里实现的完整策略。
 
 ## 如何读懂五套工作流的差异
 

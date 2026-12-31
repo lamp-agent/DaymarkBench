@@ -163,6 +163,9 @@ jobs:
             python -m benchmarks.coverage --verify
             python -m benchmarks.panel.study --verify-architecture
             python -m benchmarks.panel.diagnostics --verify
+            python -m benchmarks.panel.sampled --verify benchmarks/panel/sampled.json
+            python -m benchmarks.workflows.results --verify benchmarks/workflows/results.json
+            python -m benchmarks.dependencies --verify --progress
             python -m benchmarks.holdout.diagnostics --verify
             python -m benchmarks.authority --verify
             python -m benchmarks.journey.study --verify
