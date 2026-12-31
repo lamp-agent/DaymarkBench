@@ -34,7 +34,25 @@ function stageFixtures(root, temp) {
 }
 
 async function fits(page) {
-  assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), 'Page overflow');
+  const [width, content] = await page.evaluate(() => [
+    innerWidth, Math.max(document.body.scrollWidth, document.documentElement.scrollWidth),
+  ]);
+  assert(content <= width + 1, `Page overflow at ${width}px. Content needs ${content}px.`);
+}
+
+async function narrowTables(page) {
+  const start = page.viewportSize();
+  for (const width of [320, 360, 385, 425, 760]) {
+    await page.setViewportSize({width, height: 880});
+    for (const language of ['en', 'zh']) {
+      await click(page, language);
+      await fits(page);
+      const table = page.locator('.scroll:has(#offers)');
+      assert(await table.isVisible());
+      assert(await table.evaluate(el => el.clientWidth > 0 && el.clientWidth <= innerWidth));
+    }
+  }
+  await page.setViewportSize(start);
 }
 
 async function download(page, button) {
@@ -97,6 +115,7 @@ async function participant(page, file) {
     await click(page, 'begin');
     await fits(page);
     const assisted = trial.arm === 'assisted';
+    if (i === 0) await narrowTables(page);
     assert.equal(await byId(page, 'phase-free').isVisible(), assisted);
     if (assisted) await exerciseTimers(page);
     if (i === 3) {
@@ -188,6 +207,7 @@ async function reviewer(page, file) {
   const groups = page.locator('#evaluation fieldset');
   for (let i = 0; i < items.length; i++) {
     await fits(page);
+    if (i === 0) await narrowTables(page);
     assert.equal(await groups.count(), 4);
     if (i === 1) await resumeReview(page);
     for (let j = 0; j < 4; j++) await groups.nth(j).locator('label').nth((i + j) % 2).click();

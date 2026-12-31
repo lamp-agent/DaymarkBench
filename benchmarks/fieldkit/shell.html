@@ -86,7 +86,7 @@ td a{display:inline-block}
 footer{padding:16px 0 32px;border-top:1px solid var(--line)}
 footer .protocol{font:13px var(--mono)}
 form{max-width:960px}
-fieldset{margin-top:25px;border:0}
+fieldset{margin-top:25px;border:0;min-width:0}
 legend{padding:0 0 13px}
 .entry{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}
 .entry label{font-size:15px;font-weight:600;display:grid;align-content:end;gap:5px}
@@ -94,8 +94,8 @@ legend{padding:0 0 13px}
 #save-message{font-weight:650;color:var(--teal)}
 .keep{break-inside:avoid}
 @media(max-width:760px){
- .grid{grid-template-columns:1fr;gap:14px}
- .entry{grid-template-columns:1fr}
+ .grid,.entry{grid-template-columns:minmax(0,1fr)}
+ .grid{gap:14px}
  .stats{grid-template-columns:1fr 1fr;gap:15px}
  .stats div:nth-child(3){border:0;padding-left:0}
  .lead{font-size:16px}
