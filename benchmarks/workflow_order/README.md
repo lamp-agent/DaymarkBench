@@ -18,6 +18,7 @@ python -m benchmarks.workflow_order plan
 python -m benchmarks.workflow_order inspect benchmarks/workflow_order/records/001-studio-701-langgraph-forward.json.gz --out runs/record.json --report runs/months.json
 python -m daymark.delegation trace runs/months.json 11 --out runs/branch.json
 python -m benchmarks.workflow_order study --verify --progress
+python -m benchmarks.workflow_order.tables --verify
 ```
 
 One record represents 16 isolated months, with every original candidate list
@@ -51,6 +52,7 @@ After all 120 acquisitions, use the new records directory. A full run takes
 
 ```console
 python -m benchmarks.workflow_order study --records runs/order/records --out runs/order-results.json
+python -m benchmarks.workflow_order.tables --source runs/order-results.json --out runs/order-tables
 ```
 
 Each file is gzip-compressed UTF-8 JSON. Stable record digests bind decoded
@@ -73,6 +75,28 @@ the next public observation matches. We compare inputs only through the
 first different submitted action. The `sensitivity` block omits both worlds
 for one seed at a time.
 
+## Work with the CSV files
+
+Use `python -m benchmarks.workflow_order.tables --out runs/flat` to export the
+published comparison. The exporter cross-checks the eight possible pass patterns
+against pair totals, then reconstructs each omission. The study command above
+also replays the source records.
+
+| File | Unit of analysis | Contents |
+| --- | --- | --- |
+| `comparisons.csv` | Workflow and opening | Passes, three disagreement counts, forward-only and reverse-only passes and the registered contrast. |
+| `arms.csv` | Workflow, opening and condition | Compliance, costs and timing. `completed` counts deadlines. `final` counts months with the last deadline met. |
+| `pairs.csv` | Workflow, opening and pair | First differences and the shared prefix where inputs can be compared. Columns ending in `_steps` count turns. |
+| `omissions.csv` | Workflow and omitted seed | Rate after removing both services for one seed and its change from the full rate. |
+| `branches.csv` | Workflow, opening and branch | Minimum contacts, three pass indicators and dates of first differences. Blank dates indicate no difference on the shared prefix. |
+
+Filter `world` to `all` in the first three files for totals or exclude those
+rows to work with individual openings. The other two files have no total rows.
+Rates are proportions. Times are integer milliseconds. Provider request time
+(`elapsed_ms`) is included in `wall_ms`. The rest of the decision accounts for
+`other_wall_ms`. Replay retains the recorded measurements. To locate a month,
+use its zero-based `index` with the exported Delegation report for that condition.
+
 ## 复核方法
 
 同一个工作流在两个服务、八个开局上分别按原顺序、相反顺序和再次原顺序运行。
@@ -83,3 +107,9 @@ for one seed at a time.
 上述第一组命令可以离线解开单份记录、追踪一条路径并复算整批统计。
 标准库版本重建请求和模拟账本。另装原版 SDK 并加 `--native` 后，还能将保存的选择交还给
 框架，复查当时的候选菜单、记忆、工具与审批结果。重新请求模型是另一项实验。
+
+导出五张表时运行 `python -m benchmarks.workflow_order.tables --out runs/flat`。
+前三张表按工作流和开局给出汇总、各组结果和两两分歧。`world=all` 是合计行，
+逐开局分析时需要排除。`omissions.csv` 每次同时剔除一个种子的两类任务，
+比率用小数表示。`branches.csv` 的每一行保留同一条路径三次运行的合规结果。
+首次分歧日期留空表示在相同行动历史上没有发现分歧。按 `index` 从零开始定位原始路径。
