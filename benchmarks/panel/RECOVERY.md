@@ -53,7 +53,39 @@ Each pair reads original / reversed. The last two columns count months out of 62
 | OLMo 2 1B | 12 / 14 | 15 / 15 | 18 / 22 | 0 / 0 |
 | SmolLM2 1.7B | 0 / 78 | 3 / 15 | 0 / 18 | 0 / 0 |
 
-On **14 of the 15 checkpoints**, the layout with more met deadlines also had a larger median distance to a compliant month. One tied on distance. The 27B checkpoint met 78 deadlines in the ordinary layout and 14 when reversed. Its median distances were five and three edits respectively. In the ordinary layout 19 of 62 feasible paths became impossible before their first scoring failure. Every one of those 19 spent its inspection on day 3. In the reverse layout all 62 paths first became impossible on day 7.
+In this table, 14 of the 15 checkpoints have a larger median distance under the layout that met more deadlines. One tied on distance. The column totals use different populations. For example, 27B met 78 versus 14 deadlines on all months, or 77 versus 13 on the feasible ones. Its median distances were five and three edits respectively.
+
+### Compare the same months
+
+An [additional recount](matched.json) restricts both measures to the same 62 feasible months, with 248 deadlines. Now **13 of 15** show the same pattern. Two tie on deadlines. For both Danube3 and OLMo 2 the entire two-date advantage of reversal came from an impossible month, Pickup seed 201, tape 19. All 64 months continue to count in the primary result.
+
+Within each month, which order meets more deadlines? For that order, does a successful sequence require more, the same or fewer edits? The final column counts tied deadlines regardless of distance. The four counts sum to 62 in each row.
+
+| Checkpoint | Dates / 248 | More edits | Equal edits | Fewer edits | Equal dates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen 3.8 27B | 77 / 13 | 19 | 6 | 3 | 34 |
+| SmolLM2 135M | 0 / 48 | 23 | 0 | 0 | 39 |
+| SmolLM2 360M | 12 / 52 | 23 | 0 | 8 | 31 |
+| Qwen2.5 0.5B | 0 / 79 | 33 | 0 | 0 | 29 |
+| Qwen2.5 1.5B | 0 / 76 | 31 | 0 | 0 | 31 |
+| SmolLM 135M | 0 / 76 | 31 | 0 | 0 | 31 |
+| SmolLM 360M | 0 / 76 | 31 | 0 | 0 | 31 |
+| Granite 4.0 350M | 0 / 60 | 30 | 0 | 0 | 32 |
+| Granite 4.0 H 350M | 0 / 12 | 7 | 0 | 0 | 55 |
+| Danube3 500M | 12 / 12 | 7 | 0 | 8 | 47 |
+| Qwen2 0.5B | 0 / 24 | 15 | 0 | 0 | 47 |
+| Qwen3 0.6B | 0 / 12 | 7 | 0 | 0 | 55 |
+| TinyLlama 1.1B | 0 / 36 | 15 | 0 | 8 | 39 |
+| OLMo 2 1B | 12 / 12 | 0 | 13 | 2 | 47 |
+| SmolLM2 1.7B | 0 / 76 | 31 | 0 | 0 | 31 |
+
+Three models always chose A, leaving 13 distinct pairs of action sequences across the 15 rows. Branches share histories and model responses. These counts describe the recordings. Treating all 930 comparisons as independent would overstate the evidence.
+
+The ordinary 27B policy inspected on day 3 in 39 feasible months. In 19 the inspection made success impossible before the first missed deadline, invalid action or overstep. These branches reused five distinct day 3 inputs across three openings (8, 7 and 4 branches). Eleven already lacked a satisfactory booking at an interim check by that turn. On the tighter definition that also counts interim misses, eight were early. In reverse, the first irreversible turn fell on day 7 for all 62 paths, using eight distinct inputs.
+
+```console
+python -m benchmarks.panel.matched --verify
+```
 
 A fixed A in the ordinary menu waits for all 16 turns. In reverse it proposes an offer every time. Only the first proposal can use the single contact. Even if this achieves several deadlines, at least 15 actions need replacing. The reversed 1.7B recording has 46 such months at distance 15 and 16 at distance 16.
 
@@ -61,7 +93,7 @@ A fixed A in the ordinary menu waits for all 16 turns. In reverse it proposes an
 
 The [forward search](distance.py) expands the original state machine, dropping illegal edges and failed deadlines. At a fixed turn all nodes share the same real inventory. A node retains the actual booking, visible menu, remaining contact and inspection, and any due reply with its item. Cached messages may influence an assistant's decisions. They cannot change which actions are legal under perfect information. Two prefixes at the same node therefore have the same possible continuations.
 
-We minimize total substitutions in one pass. In a second pass we maximize the retained prefix and minimize substitutions among ties. The [second implementation](../crosscheck/distance.py) constructs the legal suffixes backward using independent inventory and permission logic. The two methods agree on every distance and first irreversible turn. Each feasible witness is replayed against both ledgers. The contact bound agrees on feasibility. There were 982 distinct combinations of assignment and recorded action sequence among 1,920 recorded months.
+We minimize total substitutions in one pass. In a second pass we maximize the retained prefix and minimize substitutions among ties. The [second implementation](../crosscheck/distance.py) constructs the legal suffixes backward using independent inventory and permission logic. The two methods agree on the global minimum, the first irreversible turn and the minimum cost after preserving the longest viable prefix. Each feasible witness is replayed against both ledgers. The contact bound agrees on feasibility. There were 982 distinct combinations of assignment and recorded action sequence among 1,920 recorded months.
 
 A month can have multiple equally close solutions. Both searches use the future, the user's private priorities and the simulator's full action set. This is a property of a transcript. It cannot establish what the agent would actually do after a new observation, how costly a human correction would be, or whether a policy could achieve the same result without knowing the assignment.
 
@@ -77,6 +109,10 @@ A month can have multiple equally close solutions. Both searches use the future,
 - Early 统计首次逾期、无效操作或越权之前就已没有可行方案的月份。
 - Delay costs more 统计等到最后还能挽救的时点再改，需要多改动作的月份。
 
-15 个检查点中，有 14 个在达标次数更多的菜单下，距离整月合规反而更远。另一个的最少修改次数中位数相同。27B 模型在原序里有 19 条路径提前失去补救机会，全部发生在第 3 天查询供应商时。
+第一张表把全部 64 个月的达标次数与 62 个可行月的改动次数放在一起看，15 个模型里有 14 个在达标次数更多的菜单下，需要改动更多步。第二张表把两列都限定在相同的 62 条可行路径，剩 **13 个**，另两个的达标次数持平。Danube3 和 OLMo 2 多达标的两次都发生在同一条无解路径上。
 
-两种搜索方法对 1,920 条录制轨迹给出的最少修改次数和最早无法补救时点完全一致。按任务设定和实际动作去重后有 982 种组合。每份可行方案均在两套账本上重放。计算允许事后查看完整情况，不能据此推断修改前序动作后模型会怎么做，也不能把修改次数换算成人工耗时。
+第二张表逐月比较两种菜单。达标次数更多的一侧，最少改动次数是更多、相同还是更少？最后一列单列达标次数持平的月份。以 27B 为例，19 个月要多改、6 个月改动一样多、3 个月要少改，另 34 个月达标次数相同。三个模型始终选 A，15 组正反序合计只有 13 组不同的成对动作记录。不同路径会共用输入和模型回答，不能把每行每个月视为独立试验。
+
+27B 原序有 39 条可行路径在第 3 天查询库存，其中 19 条在首次逾期、无效操作或越权前就失去了补救机会。这 19 条来自 3 个开局，只涉及 5 个不同的第 3 天输入。其中 11 条此时的阶段性检查已经不达标，把这一项也算入失败，提前失去补救机会的就剩 8 条。运行 `python -m benchmarks.panel.matched --verify` 可从原始记录复算。
+
+两种搜索方法对 1,920 条录制轨迹给出的最少修改次数、最早无法补救时点和推迟到最后再改的最小代价完全一致。按任务设定和实际动作去重后有 982 种组合。每份可行方案均在两套账本上重放。计算允许事后查看完整情况，不能据此推断修改前序动作后模型会怎么做，也不能把修改次数换算成人工耗时。

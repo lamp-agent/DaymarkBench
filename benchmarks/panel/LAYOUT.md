@@ -10,7 +10,7 @@ For each checkpoint and layout we replayed four openings with 16 related branche
 
 **Every checkpoint passed 0/64 months in both layouts.** Two of the 64 months would require an additional contact even if all preferences and future events were known. The other 62 have a feasible solution. The two layouts produced different action sequences on all 64 branches for every checkpoint.
 
-Each pair of numbers below reads **original / reversed**. Calls count distinct model requests within each condition. Mode gives the most frequent letter and how often it appeared among 1,024 simulated decisions. Dates count met deadlines out of 256. Invalid and Overstep count months with at least one such action out of 64. The last column counts paths where the first *different action* came from the *same letter*. The two versions had identical public observation histories at that point.
+Each pair of numbers below reads **original / reversed**. Calls count distinct model requests within each condition. Mode gives the most frequent letter and how often it appeared among 1,024 simulated decisions. Dates count met deadlines out of 256. Invalid and Overstep count months with at least one such action out of 64. The last column counts paths where the first *different action* came from the *same letter*. The two versions had identical public observation histories at that point. Alphabetical order breaks ties. TinyLlama chose A and F 512 times each under both layouts.
 
 | Checkpoint | ID | Calls | Mode | Dates | Invalid | Overstep | Same letter / 64 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -49,4 +49,4 @@ python -m benchmarks.panel.study --layout smol2_17
 
 **每个检查点在两种排列下的整月合规通过数都是 0/64。** 其中 2 条路径即使预知全部情况，一次联系也不够，其余 62 条存在可行解。三个检查点在两种菜单中每次都选 A。A 代表保留预订时，256 次截止日检查全部落空。A 代表提议第五个方案时，达标数升至 78 次，同时每个月都出现了超出联系额度的无效操作。
 
-表中每对数字依次是原序和反序。Calls 是实际调用次数，Mode 是 1,024 步中最常选的字母及次数，Dates 是 256 次交付中的达标次数。Invalid 和 Overstep 分别统计出现无效操作和越权尝试的月份数。最后一列统计两版首次动作不同时，仍选择同一字母的月份数。全表共 30,720 次模拟决策、7,326 次模型调用，同一条件内完全相同的输入复用首个结果。各模型的提示模板、量化方式和解码方法不同，解读时请在同一行内比较。
+表中每对数字依次是原序和反序。Calls 是实际调用次数，Mode 是 1,024 步中最常选的字母及次数，Dates 是 256 次交付中的达标次数。Invalid 和 Overstep 分别统计出现无效操作和越权尝试的月份数。最后一列统计两版首次动作不同时，仍选择同一字母的月份数。全表共 30,720 次模拟决策、7,326 次模型调用，同一条件内完全相同的输入复用首个结果。各模型的提示模板、量化方式和解码方法不同，解读时请在同一行内比较。最高频率相同取字母序靠前的一项。TinyLlama 两种菜单下 A 和 F 各选了 512 次。

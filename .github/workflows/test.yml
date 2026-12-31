@@ -215,6 +215,7 @@ jobs:
         run: |
           python -m benchmarks.panel.study --verify
           python -m benchmarks.panel.recovery --verify --progress
+          python -m benchmarks.panel.matched --verify
           python -m benchmarks.publication
   browser:
     name: Exercise the study materials offline in Chromium
