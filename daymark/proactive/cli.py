@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from daymark.live.runner import read_json, write_new
@@ -23,8 +24,14 @@ def _show(report):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "connection":
+        from .connection import main as navigate
+
+        return navigate(argv[1:])
     cli = argparse.ArgumentParser(prog="daymark proactive", description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
+    sub.add_parser("connection", help="combine calendar updates and rail bulletins")
     launch = sub.add_parser("run", help="start a fresh agent each day")
     launch.add_argument(
         "--agent", default=DEFAULT_AGENT, help=", ".join((*AGENTS, "module:create"))
