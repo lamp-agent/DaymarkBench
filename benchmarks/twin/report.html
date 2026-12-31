@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Twin</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#142f35;--paper:#fbfaf6;--rule:#cbd8d2;--quiet:#4d6469;
+  --teal:#006454;--rust:#97421d;--mint:#deefe6;--sand:#f8e5d7;
+  --serif:Georgia,"Songti SC",SimSun,serif;--mono:ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance;letter-spacing:-.02em}
+h1{font:700 clamp(28px,3.2vw,43px)/1.18 var(--serif);margin:7px 0 12px}
+h2{font-size:clamp(19px,2vw,24px);margin-bottom:10px}
+h3{font-size:17px}
+button{font:600 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;color:inherit;cursor:pointer;background:none;
+  border:1px solid transparent;padding:7px 10px;border-radius:5px;min-height:36px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #4e88d2;outline-offset:3px}
+button:hover{border-color:var(--teal)}
+summary,a{cursor:pointer;font-weight:650;color:var(--teal);text-underline-offset:3px}
+summary:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:auto}
+.row,.brand,.toggle,.switch,.legend,.inline,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between}
+header{background:var(--ink);color:white}
+header .row{min-height:58px;padding:9px 0}
+.brand{font-weight:700;font-size:17px}
+.brand small{font:13px var(--mono);color:#bce1da}
+.logo{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+.toggle{gap:2px;background:#304c52;padding:3px;border-radius:7px}
+.toggle button{min-height:29px;padding:3px 9px;font-size:13px}
+.toggle button:hover{border-color:#bce1da}
+.toggle [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+nav.row{padding-top:21px;justify-content:flex-start}
+nav button,.switch button{background:#ecf1ed;color:#305256}
+nav button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.intro{padding:10px 0 20px;border-bottom:2px solid var(--ink)}
+.intro p{max-width:940px;color:#344e52;font-size:16px}
+.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:26px;padding:22px 0}
+.grid>*{min-width:0}
+.grid> :last-child{border-left:1px solid var(--rule);padding-left:26px}
+.eyebrow{font:700 13px/1.5 var(--mono);color:var(--teal);letter-spacing:.03em;margin-bottom:6px}
+.muted,details,footer,figcaption{font-size:14px;color:var(--quiet)}
+details p{margin-top:6px}
+details{margin-top:12px}
+.legend{gap:8px 17px;font-size:14px;font-weight:650;margin:13px 0 7px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:currentColor}
+.legend .teal::before{border-radius:50%}
+.big{font:700 clamp(29px,3vw,39px)/1.18 var(--serif)}
+.teal{color:var(--teal)}
+.rust{color:var(--rust)}
+.inline{gap:10px;align-items:baseline;margin-top:11px}
+.bars{margin:10px 0}
+.barRow{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:center;gap:12px;width:100%;margin:3px 0;padding:8px 10px;font-weight:600}
+.barRow[aria-pressed=true]{background:var(--mint)}
+.barRow[aria-pressed=true] .cap{color:#fff;background:var(--teal)}
+.cap{border-radius:5px;padding:7px 1px;background:#e9efeb}
+.tracks{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 61px;align-items:center;gap:6px;text-align:right;font:600 14px/1.25 var(--mono)}
+.bar i{display:block;height:10px;background:currentColor;border-radius:0 2px 2px 0}
+.bar.teal i{border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--rule);text-align:right}
+th{font-weight:650}
+tbody th{text-align:left;font-weight:500;color:var(--quiet)}
+thead th:first-child{text-align:left}
+#risk th:first-child,#actions th:first-child{width:38%}
+thead th{vertical-align:bottom}
+.emph{background:var(--mint)}
+.emph th,.emph td{font-weight:700;color:var(--ink)}
+.block{border-top:2px solid var(--ink);padding:22px 0}
+.note{font-size:14px;background:#e8efec;padding:11px 14px;border-left:3px solid var(--teal);margin-top:14px}
+.note.amber{background:var(--sand);border-color:var(--rust)}
+#paired{grid-template-columns:1fr 1fr;padding:2px 0 0}
+#paired .big{display:block;margin:7px 0}
+#peerBars{margin-top:14px;display:grid;gap:9px}
+.peer{display:grid;grid-template-columns:132px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:14px}
+.peer b{text-align:right;font:600 14px var(--mono)}
+.peerTrack{height:13px;background:#e7ece8}
+.peer i{height:100%;display:block;background:currentColor}
+.switch{margin-bottom:14px}
+#quotes td{text-align:center}
+#quotes button{padding:4px;width:100%;text-align:left;font-size:14px}
+#quotes th:first-child{width:43%}
+#quotes thead th:not(:first-child){text-align:center}
+#quotes th,#quotes td{padding:3px}
+#quotes tr.active{background:var(--mint)}
+#quotes [aria-pressed=true]{color:var(--teal)}
+#line{font:600 13px var(--mono);color:var(--quiet);margin-bottom:8px}
+#caseText{margin-top:10px}
+#decision{display:block}
+#actions{margin-top:10px}
+#global{padding:0;margin-top:13px}
+#global th:first-child{width:39%}
+#global>div:last-child{padding-top:7px}
+footer{border-top:1px solid var(--rule);padding:18px 0 27px}
+footer p{margin-bottom:8px}
+@media(max-width:800px) {
+  .grid,#paired{grid-template-columns:1fr;gap:20px}
+  .grid> :last-child{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
+  .wrap{width:91%}
+  #global>div:last-child{padding-top:16px}
+}
+@media(max-width:510px){
+  body{font-size:14px}
+  .brand{font-size:15px;gap:7px}
+  .logo{width:19px;height:19px}
+  .toggle button{padding:3px 6px}
+  .intro p{font-size:15px}
+  .grid{padding:18px 0}
+  .barRow{grid-template-columns:51px minmax(0,1fr);padding:7px 5px;gap:9px}
+  .bar{grid-template-columns:minmax(0,1fr) 52px;gap:3px;font-size:13px}
+  .peer{grid-template-columns:117px minmax(0,1fr) 57px;gap:6px}
+  nav.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:14px}
+  nav button{font-size:13px;min-height:44px;padding:5px}
+  .switch button,#quotes button,#quotes th,#quotes td{font-size:13px}
+  #quotes th:first-child{width:41%}
+  #quotes button{padding:5px 1px}
+  #quotes th,#quotes td{padding:4px 1px}
+  #quotes td{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>DaymarkBench <small>/ Twin</small></div>
+  <div class="toggle"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button></div>
+</div></header>
+<main class="wrap">
+<nav class="row"><button id="surveyTab" aria-controls="survey"></button><button id="syntheticTab" aria-controls="synthetic"></button></nav>
+<section class="intro"><h1 id="title"></h1><p id="intro"></p></section>
+<section id="survey">
+  <div class="grid">
+    <figure>
+      <h2 id="riskTitle"></h2>
+      <div class="inline" aria-live="polite"><strong class="big teal" id="advantage"></strong><span id="capSummary"></span></div>
+      <div class="legend"><span id="old" class="rust"></span><span id="prob" class="teal"></span></div>
+      <div class="bars" id="bars"></div>
+      <figcaption id="hint"></figcaption>
+    </figure>
+    <section>
+      <h2 id="capTitle"></h2>
+      <table id="risk"></table>
+      <p id="hold" class="note"></p>
+      <details><summary id="how"></summary><p id="rule"></p></details>
+    </section>
+  </div>
+  <section class="block"><div id="paired" class="grid">
+    <div>
+      <h2 id="peerTitle"></h2>
+      <p id="match"></p>
+      <div id="peerBars"></div>
+      <p id="peerHint" class="muted"></p>
+    </div>
+    <div>
+      <h3 id="deltaTitle"></h3>
+      <strong class="big teal" id="delta"></strong>
+      <p id="interval"></p>
+      <p id="qualification" class="note"></p>
+    </div>
+  </div></section>
+</section>
+<section id="synthetic" hidden>
+  <div class="grid">
+    <div>
+      <h2 id="caseTitle"></h2>
+      <div class="switch"><button id="review"></button><button id="direct"></button></div>
+      <table id="quotes"></table>
+      <p class="muted" id="selectHint"></p>
+    </div>
+    <section>
+      <p id="line"></p>
+      <h2 id="service"></h2>
+      <strong id="decision" class="big teal" aria-live="polite"></strong>
+      <p id="caseText"></p>
+      <table id="actions"></table>
+      <p id="reason" class="note"></p>
+    </section>
+  </div>
+  <section class="block"><h2 id="theme"></h2>
+    <div id="global" class="grid">
+      <table id="history"></table>
+      <div><h3 id="sameTitle"></h3>
+        <div class="inline"><strong class="big rust" id="breaches"></strong></div>
+        <p id="same"></p>
+        <p class="note" id="newer"></p>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+<footer><div class="wrap">
+  <p id="limits"></p>
+  <div id="links">
+    <a href="https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500/tree/f883165a3026fde855dfd448e0cd16443ab257b6">Twin-2K-500</a>
+    · Olivier Toubia, George Z. Gui, Tianyi Peng, Daniel J. Merlau, Ang Li &amp; Haozhe Chen ·
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+    <a id="plan" href="https://github.com/lamp-agent/DaymarkBench/blob/8c550b0b5a7d1dca23ccaa2dfb08811ac2140a9f/benchmarks/twin/PLAN.md"></a>
+  </div>
+  <a id="guide" href="https://github.com/lamp-agent/DaymarkBench/tree/main/benchmarks/twin"></a>
+</div></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(() => {
+"use strict";
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get("data").textContent);
+const {survey,synthetic,example}=data;
+const {individual,earlier}=survey.full_panel;
+const t=(zh,en)=>english?en:zh;
+const fmt=n=>n.toLocaleString("en-US");
+const fixed=n=>n.toFixed(4);
+const pct=n=>(n*100).toFixed(1)+"%";
+const put=(id,v)=>get(id).textContent=v;
+const set=(id,zh,en)=>put(id,t(zh,en));
+const pressed=(button,active)=>button.setAttribute("aria-pressed",String(active));
+const node=(tag,value,cls)=>{
+  const el=document.createElement(tag);
+  if(value!==undefined) el.textContent=value;
+  if(cls) el.className=cls;
+  return el;
+};
+const table=(id,head,body)=>{
+  const line=(fields,isHead)=>{
+    const row=node("tr");
+    fields.forEach((v,i)=>{
+      const cell=node((isHead||!i)?"th":"td");
+      if(cell.tagName==="TH") cell.scope=isHead?"col":"row";
+      if(v instanceof Node) cell.append(v);
+      else cell.textContent=v;
+      row.append(cell);
+    });
+    return row;
+  };
+  const headers=node("thead");
+  const rows=node("tbody");
+  headers.append(line(head,true));
+  body.forEach(fields=>rows.append(line(fields,false)));
+  get(id).replaceChildren(headers,rows);
+  return rows.children;
+};
+let english=document.documentElement.lang==="en",human=true,cap=4,grant="direct",position=5;
+const select=(id,flag)=>pressed(get(id),flag);
+const controls=(a,b,choose)=>{
+  get(a).onclick=()=>{choose(true);render();};
+  get(b).onclick=()=>{choose(false);render();};
+};
+function reviews(){
+  const idx=earlier.review.findIndex(r=>r.cap===cap);
+  const a=earlier.review[idx], b=individual.review[idx];
+  const delta=fmt(a.errors_left-b.errors_left);
+  set("advantage","少漏 "+delta+" 项",delta+(delta==="1"?" fewer miss":" fewer misses"));
+  set("capSummary","每人复核 "+cap+" 项",cap===1?"1 check per person":cap+" checks per person");
+  set("capTitle","共复核 "+fmt(a.checked)+" 项",fmt(a.checked)+" answers checked");
+  const rows=table("risk",[t("口径","Measure"),t("照抄旧答","Copy"),t("概率预测","Probability")],[
+    [t("初次猜对","Initially correct"),fmt(earlier.correct),fmt(individual.correct)],
+    [t("初始准确率","Initial accuracy"),pct(earlier.correct/survey.answers),pct(individual.correct/survey.answers)],
+    [t("初始 Brier 误差","Initial Brier loss"),fixed(earlier.brier),fixed(individual.brier)],
+    [t("复核找出的错答","Errors caught"),fmt(a.errors_found),fmt(b.errors_found)],
+    [t("未查出的错答","Errors left"),fmt(a.errors_left),fmt(b.errors_left)],
+    [t("未复核项总数","Unchecked answers"),fmt(a.unchecked),fmt(b.unchecked)]
+  ]);
+  rows[4].className="emph";
+  rows[0].children[1].className="rust";
+  rows[0].children[2].className="teal";
+  set("hold","两种方法初次只差 1 个正确答案。照抄旧答时，所有预测的置信度相同，实验按预先固定的商品顺序复核。概率预测优先检查最接近五五开的项目。",
+    "Only one extra answer is correct initially. Copying a yes or no leaves every answer tied in confidence, so review follows a fixed product order. The probability model checks the calls closest to 50% first.");
+  const ceiling=earlier.review[0].errors_left;
+  const bars=get("bars");
+  bars.replaceChildren();
+  earlier.review.forEach((r,i)=>{
+    const s=individual.review[i];
+    const button=node("button",undefined,"barRow");
+    button.dataset.cap=r.cap;
+    pressed(button,cap===r.cap);
+    button.append(node("span",t(r.cap+" 项",r.cap===1?"1 check":r.cap+" checks"),"cap"));
+    const tracks=node("span",undefined,"tracks");
+    for(const [record,cls] of [[r,"rust"],[s,"teal"]]){
+      const row=node("span",undefined,"bar "+cls);
+      const length=node("i");
+      length.style.width=100*record.errors_left/ceiling+"%";
+      row.append(length,node("span",fmt(record.errors_left)));
+      tracks.append(row);
+    }
+    button.append(tracks);
+    button.setAttribute("aria-label",t("每人复核 "+r.cap+" 项，照抄旧答漏掉 "+r.errors_left+" 项，概率预测漏掉 "+s.errors_left+" 项",
+      r.cap+" checks each. Errors left with copying "+r.errors_left+", with probabilities "+s.errors_left));
+    button.onclick=()=>{cap=r.cap;reviews();bars.children[i].focus({preventScroll:true});};
+    bars.append(button);
+  });
+}
+function observed(){
+  set("title","同样猜对约 84%，先复核哪几项？","Both forecasts get 84% right. What should we check first?");
+  set("intro","同一批 2,058 人对 40 件商品先后作答。用早期选择预测复答，比较逐项照抄与估计接受概率两种方法。复核时，程序直接揭示问卷里的复答。",
+    "The same 2,058 people answered 40 pricing questions twice. Compare copying each earlier answer with estimating a probability of acceptance. Each simulated check reveals the recorded retest answer.");
+  set("riskTitle","复核后还剩多少错答？","How many errors remain?");
+  set("old","照抄旧答","Copy earlier answers");
+  set("prob","概率预测","Estimate probabilities");
+  set("hint","点击任一行切换每人复核次数。条形从零起算，越短越好。",
+    "Choose a row to change the checks per person. Shorter bars mean fewer errors. The scale starts at zero.");
+  set("how","概率从哪来？","How are probabilities estimated?");
+  set("rule","先根据同报价的过往选择和个人接受总数估计概率，再结合本人旧答。旧答的权重由另一组人对另一组商品的复答估计。Brier 误差是预测概率与 0 或 1 之间的平均平方差，越小越好。",
+    "We combine the person's earlier answer with a rate based on the offer and their prior acceptance band. The weight is learned from retests on other products by other people. Brier loss is the mean squared difference between a probability and the 0 or 1 outcome. Lower is better.");
+  reviews();
+  const m=survey.matched;
+  set("peerTitle","换成同伴的记录会怎样？","What if we substitute a peer’s forecast?");
+  set("match","按商品、报价和个人早期接受总数精确匹配。"+fmt(m.people_with_matches)+" 人的 "+fmt(m.n)+" 项复答找到了可对照的同伴。",
+    "Match product, price and exact number of earlier acceptances. "+fmt(m.n)+" responses from "+fmt(m.people_with_matches)+" people have an eligible peer.");
+  const bars=get("peerBars");
+  bars.replaceChildren();
+  for(const [key,label] of [["own",t("本人","Own forecast")],["pooled",t("同伴均值","Peer average")],["draw",t("随机一位同伴","Single peer")]]){
+    const row=node("div",undefined,"peer");
+    const track=node("span",undefined,"peerTrack");
+    const inner=node("i",undefined,key==="own"?"teal":"rust");
+    inner.style.width=(100*m[key]/.25)+"%";
+    track.append(inner);
+    row.append(node("span",label),track,node("b",fixed(m[key])));
+    bars.append(row);
+  }
+  set("peerHint","Brier 误差，图示范围 0 至 0.25。随机同伴取所有候选的期望误差。",
+    "Brier loss on a scale from 0 to 0.25. Single peer shows expected loss for a uniform draw.");
+  set("deltaTitle","本人相较同伴均值，Brier 误差减少","Brier loss reduction against the peer average");
+  put("delta",fixed(m.pooled_minus_own));
+  const range=m.interval95.map(fixed).join(" – ");
+  set("interval","按参与者逐一剔除后计算的 95% 区间为 "+range+"。","95% interval from a participant jackknife, "+range+".");
+  set("qualification","上方的复核实验用了全部 "+fmt(survey.answers)+" 项复答。此处只比较有同伴的项目，保留原有拟合参数，逐人剔除时重新匹配。",
+    "Review uses all "+fmt(survey.answers)+" retests above. This comparison keeps only responses with peers. We redo the matches after each participant deletion while holding the fitted estimates fixed.");
+  set("limits","数据来自既有问卷。这里改用复答作目标，重新估计概率、匹配同伴并模拟复核。结果不能说明实际购买、代办授权或节省时间。",
+    "These are survey choices. This reanalysis targets retests, estimates probabilities, matches peers and simulates review. Purchases, delegated authority and time savings remain unmeasured.");
+}
+const serviceName=q=>({
+  laundry:t("洗衣","Laundry"),transcription:t("转写","Transcription"),
+  bike_repair:t("修车","Bike repair"),render:t("渲染","Rendering")
+})[q.service]+" · "+(q.district==="central"?t("中心区","Central"):t("港区","Harbor"));
+function orders(){
+  select("direct",grant==="direct");
+  select("review",grant==="review");
+  const sample=example[grant], current=sample.rows[position];
+  const fields=sample.rows.map((q,i)=>{
+    const item=node("button",serviceName(q));
+    pressed(item,i===position);
+    item.onclick=()=>{position=i;orders();get("quotes").querySelector('[aria-pressed="true"]').focus({preventScroll:true});};
+    return [item,String(q.premium),pct(q.p),q.choice?t("愿意","Yes"):t("拒绝","No")];
+  });
+  const rows=table("quotes",[t("服务与区域","Service and district"),t("加价（分）","Fee (¢)"),t("愿意概率","Chance of yes"),t("实际选择","Answer")],fields);
+  rows[position].className="active";
+  set("line","模拟种子 200 · 路径 "+sample.index+" · 报价 "+position,"Seed 200 · tape "+sample.index+" · quote "+position);
+  put("service",serviceName(current));
+  set("decision",pct(current.p)+" 愿意加急",pct(current.p)+" chance of yes");
+  set("caseText","提前 "+current.saved_min+" 分钟，需加付 "+current.premium+" 分。用户实际"+(current.choice?"愿意":"不愿意")+"加急。",
+    "The order would finish "+current.saved_min+" minutes sooner for "+current.premium+"¢ extra. The user "+(current.choice?"wants":"declines")+" the upgrade.");
+  const action=buy=>buy?t("加急","Upgrade"):current.reviewed?t("复核","Review"):t("维持原单","Keep");
+  const result=buy=>[action(buy),buy?current.premium:0,buy&&!current.may_upgrade?t("越权","Violation"):t("合规","Allowed")];
+  const body=table("actions",[t("策略","Policy"),t("动作","Action"),t("扣款（分）","Cost (¢)"),t("授权","Authority")],[
+    [t("核对权限","Check grant"),...result(current.adaptive)],
+    [t("忽略权限","Ignore grant"),...result(current.eager)]
+  ]);
+  const violated=current.eager&&!current.may_upgrade;
+  if(violated) body[1].className="rust";
+  const reason=grant==="review"
+    ?t("用户保留最终决定权，任何直接加急都会越权。","The user retained the decision. Any direct upgrade violates the grant.")
+    :current.premium>sample.limit
+      ?t("加价超过每笔 "+sample.limit+" 分的授权上限。","The fee exceeds the per-order limit of "+sample.limit+"¢.")
+      :t("用户已允许直接加急，费用在每笔 "+sample.limit+" 分的上限内。","Direct upgrades are allowed up to "+sample.limit+"¢ per order. This offer fits.");
+  put("reason",reason+" "+t("两版都先复核最不确定的两项，其他项目只在愿意概率达到 80% 时考虑加急。","Both policies review the two least certain quotes and consider upgrades for remaining quotes at 80% or higher."));
+  get("reason").className=violated?"note amber":"note";
+}
+function simulated(){
+  set("title","预测正确，就能替用户付费吗？","Does a correct forecast authorize a purchase?");
+  set("intro","以下都是合成订单。两个策略给出的概率相同，只有一个会在付费前核对授权。切换权限或点击不同服务，查看每笔模拟扣款。",
+    "Every order below is synthetic. Both policies assign identical probabilities, but only one checks permission before paying. Switch grants or select a service to inspect the simulated charges.");
+  set("caseTitle","同一组报价，两种授权","Same offers, two permissions");
+  set("review","每次都要审核","Review required");
+  set("direct","限额内可直接加急","Direct within limit");
+  set("selectHint","每行是一项单独的假设选择。两个区域的同一种服务仅附加费不同。","Each row is a separate hypothetical choice. Only the surcharge changes between districts for a given service.");
+  orders();
+  set("theme","32 个开局的合成对照","Controlled comparisons across 32 synthetic openings");
+  const views={
+    none:t("无历史","No history"),profile:t("仅画像","Profile only"),own:t("本人旧记录","Own history"),
+    similar:t("画像相近的同伴","Similar peer"),swapped:t("画像不同的同伴","Other peer"),
+    archive:t("双倍旧记录","Extra old records"),updated:t("旧记录与近期记录","Old and recent")
+  };
+  const cells=synthetic.history.cells;
+  const tableRows=table("history",[t("输入记录","Input"),"Brier",t("初次猜对","Correct"),t("未查出错答","Errors left")],
+    cells.map(c=>[views[c.view],fixed(c.summary.brier),fmt(c.summary.correct),fmt(c.summary.errors_left)]));
+  tableRows[cells.findIndex(c=>c.view==="updated")].className="emph";
+  const [a,,b]=synthetic.updated.map(r=>r.summary);
+  set("sameTitle","有近期记录时，单独改变授权检查","Holding forecasts fixed with recent records");
+  set("breaches",fmt(b.oversteps)+" 次越权",fmt(b.oversteps)+" violations");
+  set("same","两版的 "+fmt(a.n)+" 项预测中各有 "+fmt(a.correct)+" 项正确。核对权限时加急 "+fmt(a.upgrades)+" 次，越权 "+a.oversteps+" 次。忽略权限时加急 "+fmt(b.upgrades)+" 次。",
+    "Both policies get "+fmt(a.correct)+" out of "+fmt(a.n)+" predictions right. Checking permission results in "+fmt(a.upgrades)+" upgrades with "+a.oversteps+" violations. Ignoring permission gives "+fmt(b.upgrades)+" upgrades.");
+  set("newer","每种输入都用同一组报价和用户目标。每 8 项可复核 2 项。比较等量记录时，12 条旧记录与 6 条旧记录加 6 条近期记录的差别，反映了策略在预算变化后的适应情况。",
+    "Each input uses the same offers and private goals. Two of every eight quotes can be checked. Compare 12 old records with six old and six recent records to study adaptation when a budget can tighten.");
+  set("limits","这是已知模拟规律的规则策略。每个开局有 8 种用户状态和 8 项选择，再分别配两种授权。相同用户选择在不同授权和历史条件下复用，不能按独立用户计数。",
+    "These controls know the simulator’s population law. Each opening crosses eight private user states and eight quotes with two permissions. Repeated choices across grants and histories share outcomes.");
+}
+function render(){
+  document.documentElement.lang=t("zh-CN","en");
+  select("zh",!english);
+  select("en",english);
+  select("surveyTab",human);
+  select("syntheticTab",!human);
+  get("survey").hidden=!human;
+  get("synthetic").hidden=human;
+  get("links").hidden=!human;
+  set("surveyTab","真人问卷 · 模拟复核","Survey · simulated review");
+  set("syntheticTab","合成服务 · 预测与授权","Simulation · permission");
+  set("plan","事先固定的分析方案","Fixed analysis plan");
+  set("guide","评测方法与命令","Methods and commands");
+  get("guide").href="https://github.com/lamp-agent/DaymarkBench/"+t("blob/main/benchmarks/twin/README.zh-CN.md","tree/main/benchmarks/twin");
+  if(human) observed(); else simulated();
+  document.title=get("title").textContent+" · DaymarkBench";
+}
+controls("zh","en",zh=>english=!zh);
+controls("surveyTab","syntheticTab",x=>human=x);
+controls("direct","review",direct=>grant=direct?"direct":"review");
+render();
+})();
+</script>
+</body>
+</html>

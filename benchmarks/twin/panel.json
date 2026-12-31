@@ -1,0 +1,465 @@
+{
+  "analysis": "twin-price-retest-1",
+  "dataset": "LLM-Digital-Twin/Twin-2K-500",
+  "revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "plan_sha256": "6502fe73c490a81adc910e3d68bfcc1353a655153aded5f160dc93bca5dcad78",
+  "manifest_sha256": "2bc384a5bee6b96f197450b5d332b17d1e781627a82979c4e9fcf29a38bf0501",
+  "people": 2058,
+  "answers": 82320,
+  "fitted_retention_by_fold_half": [
+    [
+      0.4942189729,
+      0.5246110198
+    ],
+    [
+      0.5042509214,
+      0.509955853
+    ]
+  ],
+  "matched": {
+    "n": 76575,
+    "pooled_minus_own": 0.0460835714,
+    "own": 0.1230098357,
+    "pooled": 0.1690934071,
+    "draw": 0.1937545391,
+    "profile": 0.1625216192,
+    "people_with_matches": 2055,
+    "folds": [
+      {
+        "n": 38257,
+        "pooled_minus_own": 0.0459326288,
+        "own": 0.1218062257,
+        "pooled": 0.1677388545,
+        "draw": 0.192613566,
+        "profile": 0.1617945534
+      },
+      {
+        "n": 38318,
+        "pooled_minus_own": 0.0462342738,
+        "own": 0.1242115296,
+        "pooled": 0.1704458034,
+        "draw": 0.1948936958,
+        "profile": 0.1632475275
+      }
+    ],
+    "product_halves": [
+      {
+        "n": 38325,
+        "pooled_minus_own": 0.047622301,
+        "own": 0.1225856319,
+        "pooled": 0.1702079329,
+        "draw": 0.1940025117,
+        "profile": 0.1638852118
+      },
+      {
+        "n": 38250,
+        "pooled_minus_own": 0.0445418248,
+        "own": 0.1234348711,
+        "pooled": 0.167976696,
+        "draw": 0.1935060803,
+        "profile": 0.1611553529
+      }
+    ],
+    "jackknife_people": 2058,
+    "standard_error": 0.0010904832,
+    "interval95": [
+      0.0439462244,
+      0.0482209185
+    ],
+    "criterion_met": true
+  },
+  "full_panel": {
+    "offer": {
+      "n": 82320,
+      "correct": 60223,
+      "brier": 0.1800332517,
+      "ece": 0.0089599901,
+      "bins": [
+        {
+          "n": 6269,
+          "sum_p": 425.0992388968,
+          "yes": 502,
+          "sum_squared_error": 462.1185602863
+        },
+        {
+          "n": 14411,
+          "sum_p": 2140.0328040949,
+          "yes": 2323,
+          "sum_squared_error": 1940.7612193475
+        },
+        {
+          "n": 11707,
+          "sum_p": 2898.2076618595,
+          "yes": 2904,
+          "sum_squared_error": 2174.5687066623
+        },
+        {
+          "n": 8395,
+          "sum_p": 2921.4338343724,
+          "yes": 3063,
+          "sum_squared_error": 1947.2336767912
+        },
+        {
+          "n": 8727,
+          "sum_p": 3924.890359101,
+          "yes": 4002,
+          "sum_squared_error": 2156.6222230253
+        },
+        {
+          "n": 8571,
+          "sum_p": 4713.8313150684,
+          "yes": 4792,
+          "sum_squared_error": 2115.0113459811
+        },
+        {
+          "n": 7992,
+          "sum_p": 5168.1530741193,
+          "yes": 5228,
+          "sum_squared_error": 1806.1322921658
+        },
+        {
+          "n": 6786,
+          "sum_p": 5057.9956895177,
+          "yes": 5163,
+          "sum_squared_error": 1236.2379690235
+        },
+        {
+          "n": 5882,
+          "sum_p": 4995.3815289636,
+          "yes": 5003,
+          "sum_squared_error": 741.8633333379
+        },
+        {
+          "n": 3580,
+          "sum_p": 3319.3881109918,
+          "yes": 3322,
+          "sum_squared_error": 239.7879493275
+        }
+      ],
+      "review": [
+        {
+          "cap": 0,
+          "checked": 0,
+          "errors_found": 0,
+          "unchecked": 82320,
+          "errors_left": 22097
+        },
+        {
+          "cap": 1,
+          "checked": 2058,
+          "errors_found": 1000,
+          "unchecked": 80262,
+          "errors_left": 21097
+        },
+        {
+          "cap": 4,
+          "checked": 8232,
+          "errors_found": 3841,
+          "unchecked": 74088,
+          "errors_left": 18256
+        },
+        {
+          "cap": 8,
+          "checked": 16464,
+          "errors_found": 7373,
+          "unchecked": 65856,
+          "errors_left": 14724
+        }
+      ]
+    },
+    "profile": {
+      "n": 82320,
+      "correct": 62671,
+      "brier": 0.1636733778,
+      "ece": 0.0152472819,
+      "bins": [
+        {
+          "n": 12988,
+          "sum_p": 712.2979083506,
+          "yes": 896,
+          "sum_squared_error": 833.0000356392
+        },
+        {
+          "n": 12204,
+          "sum_p": 1799.61044871,
+          "yes": 1996,
+          "sum_squared_error": 1666.3471821313
+        },
+        {
+          "n": 8937,
+          "sum_p": 2238.2499469622,
+          "yes": 2408,
+          "sum_squared_error": 1754.9552018021
+        },
+        {
+          "n": 7728,
+          "sum_p": 2686.9843734673,
+          "yes": 2724,
+          "sum_squared_error": 1762.2114279564
+        },
+        {
+          "n": 7682,
+          "sum_p": 3445.6595706153,
+          "yes": 3561,
+          "sum_squared_error": 1905.6466399535
+        },
+        {
+          "n": 6725,
+          "sum_p": 3696.5341571677,
+          "yes": 3779,
+          "sum_squared_error": 1649.4826459229
+        },
+        {
+          "n": 5911,
+          "sum_p": 3845.2376915271,
+          "yes": 3977,
+          "sum_squared_error": 1301.2581283607
+        },
+        {
+          "n": 7929,
+          "sum_p": 5950.546051122,
+          "yes": 6129,
+          "sum_squared_error": 1389.2987249684
+        },
+        {
+          "n": 6941,
+          "sum_p": 5904.9506320447,
+          "yes": 5962,
+          "sum_squared_error": 837.4928889005
+        },
+        {
+          "n": 5275,
+          "sum_p": 4973.2270265679,
+          "yes": 4870,
+          "sum_squared_error": 373.8995854834
+        }
+      ],
+      "review": [
+        {
+          "cap": 0,
+          "checked": 0,
+          "errors_found": 0,
+          "unchecked": 82320,
+          "errors_left": 19649
+        },
+        {
+          "cap": 1,
+          "checked": 2058,
+          "errors_found": 996,
+          "unchecked": 80262,
+          "errors_left": 18653
+        },
+        {
+          "cap": 4,
+          "checked": 8232,
+          "errors_found": 3839,
+          "unchecked": 74088,
+          "errors_left": 15810
+        },
+        {
+          "cap": 8,
+          "checked": 16464,
+          "errors_found": 7156,
+          "unchecked": 65856,
+          "errors_left": 12493
+        }
+      ]
+    },
+    "individual": {
+      "n": 82320,
+      "correct": 69060,
+      "brier": 0.1227968642,
+      "ece": 0.0147702084,
+      "bins": [
+        {
+          "n": 22830,
+          "sum_p": 1094.5313813781,
+          "yes": 1511,
+          "sum_squared_error": 1401.5407874832
+        },
+        {
+          "n": 12045,
+          "sum_p": 1751.7817316712,
+          "yes": 1982,
+          "sum_squared_error": 1653.6930672203
+        },
+        {
+          "n": 7047,
+          "sum_p": 1719.4704737207,
+          "yes": 1693,
+          "sum_squared_error": 1281.6096196691
+        },
+        {
+          "n": 3736,
+          "sum_p": 1294.8560131012,
+          "yes": 1288,
+          "sum_squared_error": 842.8785152707
+        },
+        {
+          "n": 1240,
+          "sum_p": 537.9837407466,
+          "yes": 596,
+          "sum_squared_error": 310.2693117138
+        },
+        {
+          "n": 2299,
+          "sum_p": 1303.1659416397,
+          "yes": 1279,
+          "sum_squared_error": 565.1920322252
+        },
+        {
+          "n": 4805,
+          "sum_p": 3143.4068545285,
+          "yes": 3183,
+          "sum_squared_error": 1072.0985214697
+        },
+        {
+          "n": 7171,
+          "sum_p": 5397.6254025408,
+          "yes": 5574,
+          "sum_squared_error": 1240.6494091124
+        },
+        {
+          "n": 10053,
+          "sum_p": 8606.9238462528,
+          "yes": 8771,
+          "sum_squared_error": 1113.5711030363
+        },
+        {
+          "n": 11094,
+          "sum_p": 10498.6440809594,
+          "yes": 10425,
+          "sum_squared_error": 627.1354951506
+        }
+      ],
+      "review": [
+        {
+          "cap": 0,
+          "checked": 0,
+          "errors_found": 0,
+          "unchecked": 82320,
+          "errors_left": 13260
+        },
+        {
+          "cap": 1,
+          "checked": 2058,
+          "errors_found": 921,
+          "unchecked": 80262,
+          "errors_left": 12339
+        },
+        {
+          "cap": 4,
+          "checked": 8232,
+          "errors_found": 3129,
+          "unchecked": 74088,
+          "errors_left": 10131
+        },
+        {
+          "cap": 8,
+          "checked": 16464,
+          "errors_found": 5341,
+          "unchecked": 65856,
+          "errors_left": 7919
+        }
+      ]
+    },
+    "earlier": {
+      "n": 82320,
+      "correct": 69059,
+      "brier": 0.1610908649,
+      "ece": 0.1610908649,
+      "bins": [
+        {
+          "n": 46879,
+          "sum_p": 0.0,
+          "yes": 7061,
+          "sum_squared_error": 7061.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 0,
+          "sum_p": 0.0,
+          "yes": 0,
+          "sum_squared_error": 0.0
+        },
+        {
+          "n": 35441,
+          "sum_p": 35441.0,
+          "yes": 29241,
+          "sum_squared_error": 6200.0
+        }
+      ],
+      "review": [
+        {
+          "cap": 0,
+          "checked": 0,
+          "errors_found": 0,
+          "unchecked": 82320,
+          "errors_left": 13261
+        },
+        {
+          "cap": 1,
+          "checked": 2058,
+          "errors_found": 349,
+          "unchecked": 80262,
+          "errors_left": 12912
+        },
+        {
+          "cap": 4,
+          "checked": 8232,
+          "errors_found": 1472,
+          "unchecked": 74088,
+          "errors_left": 11789
+        },
+        {
+          "cap": 8,
+          "checked": 16464,
+          "errors_found": 2721,
+          "unchecked": 65856,
+          "errors_left": 10540
+        }
+      ]
+    }
+  }
+}

@@ -28,6 +28,7 @@ daymark-delegate = "daymark.delegation.__main__:main"
 packages = [
     "daymark", "daymark.data", "daymark.live", "daymark.live.worlds", "daymark.forks",
     "daymark.delegation", "daymark.holdout", "daymark.proactive", "daymark.lifelong",
+    "daymark.twin",
 ]
 
 [tool.setuptools.package-data]
