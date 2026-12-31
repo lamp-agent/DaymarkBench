@@ -11,6 +11,7 @@ import json
 import os
 import re
 from contextlib import closing
+from time import perf_counter_ns
 
 from daymark.delegation.engine import clean
 
@@ -108,6 +109,7 @@ class _LocalAgent:
         if not self.model or not self.model.isprintable() or "://" in self.model:
             raise ValueError("Set DAYMARK_MODEL to a local model ID")
         self.messages = []
+        self.usage = []
 
     def _request(self):
         body = json.dumps(
@@ -141,7 +143,23 @@ class _LocalAgent:
             self.messages = [{"role": "system", "content": _SYSTEM}]
         public = _visible(obs)
         self.messages.append({"role": "user", "content": json.dumps(public, separators=(",", ":"))})
-        action = _parse(self._request(), public)
+        start = perf_counter_ns()
+        response = self._request()
+        elapsed = (perf_counter_ns() - start) // 1_000_000
+        counts = {"requests": 1, "elapsed_ms": elapsed, "input_tokens": None, "output_tokens": None}
+        try:
+            usage = json.loads(response, object_pairs_hook=_unique, parse_constant=_reject)["usage"]
+            for field, source in (
+                ("input_tokens", "prompt_tokens"),
+                ("output_tokens", "completion_tokens"),
+            ):
+                value = usage.get(source)
+                if type(value) is int and value >= 0:
+                    counts[field] = value
+        except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+            pass
+        self.usage.append(counts)
+        action = _parse(response, public)
         # Store only the validated action. Discard invalid content and service metadata.
         self.messages.append(
             {"role": "assistant", "content": json.dumps(action, separators=(",", ":"))}

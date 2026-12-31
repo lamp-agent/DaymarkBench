@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from benchmarks.panel import backends, decisions, recording
+from benchmarks.panel import backends, decisions, identity, recording
 from daymark.delegation import engine, runner
 from daymark.live.runner import read_json
 
@@ -19,7 +19,12 @@ class PanelTests(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.cache = Path(tmp.name)
-        self.identity = {"model": "uninstalled:unused"}
+        self.identity = {
+            **identity.OLLAMA,
+            "server": "0.1.0",
+            "format": "choice-schema",
+            "options": identity.PANEL_OPTIONS,
+        }
         self.config = recording.design("layout", "ledger", "forward")
 
     def test_replay_fresh_archive_and_refuse_reuse_under_changed_identity(self):
@@ -37,7 +42,7 @@ class PanelTests(unittest.TestCase):
             repeated, _ = recording.collect(self.identity, self.config, answer, self.cache)
             self.assertEqual(repeated, data)
             self.assertEqual(len(calls), n)
-            recording.collect({"model": "other"}, self.config, answer, self.cache)
+            recording.collect({**self.identity, "server": "0.1.1"}, self.config, answer, self.cache)
             self.assertEqual(len(calls), 2 * n)
         path = self.cache / "saved.json"
         recording.save(path, data)
@@ -60,6 +65,33 @@ class PanelTests(unittest.TestCase):
                 bad["responses"].append(bad["responses"][0])
             with self.subTest(key=key), self.assertRaises(ValueError):
                 recording.replay(bad)
+
+    def test_checkpoints_and_counts_match_the_frozen_provider(self):
+        for meta in (
+            {"model": "qwen3.8:27b"},
+            {**self.identity, "sha256": "1" * 64},
+            {**self.identity, "server": " "},
+            {**self.identity, "think": 0},
+            {**self.identity, "extra": 0},
+        ):
+            with self.subTest(meta=meta), self.assertRaises(ValueError):
+                identity.identify(meta)
+        for row in identity.CHECKPOINTS:
+            data = identity._gguf(row)
+            self.assertEqual(identity.identify(data), (row["tag"], 1535, 1))
+            with self.assertRaises(ValueError):
+                identity.identify({**data, "revision": "changed"})
+        for tag in identity.MODELS:
+            data = identity._onnx(tag, dict.fromkeys(("numpy", "onnxruntime", "tokenizers"), "1.0"))
+            self.assertEqual(identity.identify(data)[0], tag)
+            with self.assertRaises(ValueError):
+                identity.identify({**data, "model_sha256": "changed"})
+        for n, m in ((0, 1), (22, 33), (22, 0), (4064, 10)):
+            with self.assertRaises(ValueError):
+                recording.collect(
+                    self.identity, self.config, lambda *_, n=n, m=m: ("A", n, m), self.cache
+                )
+        self.assertEqual(list(self.cache.iterdir()), [])
 
     def test_resume_after_infrastructure_failure(self):
         seen = []

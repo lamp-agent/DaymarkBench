@@ -75,9 +75,15 @@ def _review(cases, path, limit):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["batch"]:
+        from .delegation import batch
+
+        return batch.main(argv[1:])
     cli = argparse.ArgumentParser(prog="daymark", description="DaymarkBench paired decision replay")
     cli.add_argument("--version", action="version", version=__version__)
     sub = cli.add_subparsers(required=True, dest="command")
+    sub.add_parser("batch", help="checkpoint or verify repeated delegation sessions")
     sub.add_parser("validate", help="check the bundled scenarios and print their fingerprint")
     launch = sub.add_parser("run", help="evaluate a baseline or trusted Python adapter")
     launch.add_argument("--agent", default="first", help="first (default), quiet or module:factory")

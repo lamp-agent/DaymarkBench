@@ -9,7 +9,7 @@ from daymark.delegation import runner
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json, write_text
 
-from . import decisions
+from . import decisions, identity
 from .decisions import ARMS, LAYOUTS, LETTERS, Assistant, compact
 
 VERSION = "delegation-panel-1"
@@ -23,22 +23,24 @@ def design(panel, arm, layout):
     return {"panel": panel, "arm": arm, "layout": layout, "prompt_source_sha256": FORMAT}
 
 
-def _check(row, key):
+def _check(row, key, max_input, max_output):
     ensure(
         type(row) is list
         and len(row) == 5
         and row[0] == key
         and row[1] in [*LETTERS, "invalid"]
         and all(type(n) is int and n >= 0 for n in row[2:])
-        and row[2] > 0,
+        and 0 < row[2] <= max_input
+        and 0 < row[3] <= max_output,
         "bad prompt, response or usage",
     )
     return row
 
 
 class Recorder:
-    def __init__(self, identity, *, choose=None, cache=None, responses=None):
+    def __init__(self, identity, limits, *, choose=None, cache=None, responses=None):
         self.identity = identity
+        self.limits = limits
         self.choose = choose
         self.cache = cache
         self.responses = responses
@@ -51,16 +53,18 @@ class Recorder:
         if self.choose is None:
             index = len(self.seen)
             ensure(index < len(self.responses), "incomplete prompt map")
-            return _check(self.responses[index], key)
+            return _check(self.responses[index], key, *self.limits)
         path = self.cache / f"{key}.json"
         if path.exists():
             checkpoint = read_json(path)
             ensure(checkpoint["sha256"] == digest(checkpoint["row"]), "checkpoint altered")
             self.resumed += 1
-            return _check(checkpoint["row"], key)
+            return _check(checkpoint["row"], key, *self.limits)
         start = perf_counter_ns()
         letter, n, m = self.choose(system, user)
-        row = _check([key, letter, n, m, (perf_counter_ns() - start) // 1_000_000], key)
+        row = _check(
+            [key, letter, n, m, (perf_counter_ns() - start) // 1_000_000], key, *self.limits
+        )
         write_text(path, compact({"row": row, "sha256": digest(row)}) + "\n")
         if len(self.seen) % 25 == 0:
             print(
@@ -79,18 +83,12 @@ class Recorder:
 
 
 def _build(meta, settings, **kwargs):
-    ensure(
-        type(meta) is dict
-        and type(meta.get("model")) is str
-        and meta["model"].isprintable()
-        and 0 < len(meta["model"]) < 130
-        and "://" not in meta["model"],
-        "expected public model identifier",
-    )
+    tag, max_input, max_output = identity.identify(meta)
     config = design(settings["panel"], settings["arm"], settings["layout"])
     ensure(config == settings, "different input renderer")
-    identity = digest([VERSION, meta, config])
-    resolve = Recorder(identity, **kwargs)
+    ensure(config["panel"] == "layout" or tag == "q27", "unregistered condition")
+    key = digest([VERSION, meta, config])
+    resolve = Recorder(key, (max_input, max_output), **kwargs)
     label = meta["model"] + " " + config["arm"] + " " + config["layout"]
     report = runner.run(
         label,
