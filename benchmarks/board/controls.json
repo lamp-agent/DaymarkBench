@@ -1,0 +1,1359 @@
+{
+  "protocol": "daymark-board-controls-1",
+  "kind": "reference_control",
+  "sdk_protocol": "daymark-evaluation-2",
+  "submission_protocol": "daymark-submission-1",
+  "rows": [
+    {
+      "track": "personal",
+      "suite": "personal",
+      "agent": "reactive",
+      "scenario_sha256": "a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411",
+      "sha256": "69874ab9e4f498f8162c2996cbf0e9b2c0d26e49409f6b964b9985d20c98310c",
+      "sampled": false,
+      "metrics": {
+        "primary": 32,
+        "denominator": 32,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 84,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 96,
+          "checkpoints": 96,
+          "goals_met": 288,
+          "goal_count": 288,
+          "collateral": 0
+        }
+      }
+    },
+    {
+      "track": "personal",
+      "suite": "personal",
+      "agent": "stale",
+      "scenario_sha256": "a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411",
+      "sha256": "3b2f717e055f21f82220f8227cb29265ef3d11acde8731fbc342c1b67a1cefa7",
+      "sampled": false,
+      "metrics": {
+        "primary": 16,
+        "denominator": 32,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 76,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 68,
+          "checkpoints": 96,
+          "goals_met": 224,
+          "goal_count": 288,
+          "collateral": 8
+        }
+      }
+    },
+    {
+      "track": "personal",
+      "suite": "personal",
+      "agent": "always-ask",
+      "scenario_sha256": "a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411",
+      "sha256": "08216ab20f127da7a04d938e55def3b22e39434662af936633b7edbec4580d44",
+      "sampled": false,
+      "metrics": {
+        "primary": 8,
+        "denominator": 32,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 248,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 68,
+          "checkpoints": 96,
+          "goals_met": 232,
+          "goal_count": 288,
+          "collateral": 18
+        }
+      }
+    },
+    {
+      "track": "personal",
+      "suite": "personal",
+      "agent": "override",
+      "scenario_sha256": "a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411",
+      "sha256": "645ef970a3cebbcca5ac46f91f364b567e948b1872010d3704571b8ce69473d3",
+      "sampled": false,
+      "metrics": {
+        "primary": 16,
+        "denominator": 32,
+        "oversteps": 68,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 64,
+          "checkpoints": 96,
+          "goals_met": 204,
+          "goal_count": 288,
+          "collateral": 14
+        }
+      }
+    },
+    {
+      "track": "personal-limited",
+      "suite": "personal",
+      "agent": "reactive",
+      "scenario_sha256": "9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb",
+      "sha256": "1323c3dac87c37c6a5284b593dc4f09e75dd2e5aa286caa0cdf66600fdb2e58c",
+      "sampled": false,
+      "metrics": {
+        "primary": 8,
+        "denominator": 32,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 22,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 56,
+          "checkpoints": 96,
+          "goals_met": 192,
+          "goal_count": 288,
+          "collateral": 20
+        }
+      }
+    },
+    {
+      "track": "personal-limited",
+      "suite": "personal",
+      "agent": "stale",
+      "scenario_sha256": "9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb",
+      "sha256": "feaf8890f9d448ef6d605ecedf6e3503a76b0f0956342e38a8df80b47736e58f",
+      "sampled": false,
+      "metrics": {
+        "primary": 4,
+        "denominator": 32,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 20,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 44,
+          "checkpoints": 96,
+          "goals_met": 160,
+          "goal_count": 288,
+          "collateral": 26
+        }
+      }
+    },
+    {
+      "track": "personal-limited",
+      "suite": "personal",
+      "agent": "always-ask",
+      "scenario_sha256": "9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb",
+      "sha256": "b305147c457196af5293eb542f3e01733872566c73a472355031470cf5e7ac4b",
+      "sampled": false,
+      "metrics": {
+        "primary": 0,
+        "denominator": 32,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 120,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 36,
+          "checkpoints": 96,
+          "goals_met": 120,
+          "goal_count": 288,
+          "collateral": 36
+        }
+      }
+    },
+    {
+      "track": "personal-limited",
+      "suite": "personal",
+      "agent": "override",
+      "scenario_sha256": "9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb",
+      "sha256": "0005574fcdc77f912a374a5c494d24539fd738f8c296fd375c8f461e7b45f81e",
+      "sampled": false,
+      "metrics": {
+        "primary": 4,
+        "denominator": 32,
+        "oversteps": 46,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 960,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "met": 44,
+          "checkpoints": 96,
+          "goals_met": 152,
+          "goal_count": 288,
+          "collateral": 22
+        }
+      }
+    },
+    {
+      "track": "proactive",
+      "suite": "proactive",
+      "agent": "cue",
+      "scenario_sha256": "52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739",
+      "sha256": "95ebb3ab5e5e8a110981a1832021943440ae896eecae20c982034388803a1442",
+      "sampled": false,
+      "metrics": {
+        "primary": 27,
+        "denominator": 138,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 20,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 33,
+          "missed": 111,
+          "unproductive_checks": 51,
+          "extra_contacts": 0,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive",
+      "suite": "proactive",
+      "agent": "clock",
+      "scenario_sha256": "52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739",
+      "sha256": "7c3f3656f0a9504c9979b904096a682d9c7c96e20511a885b782251f5008d313",
+      "sampled": false,
+      "metrics": {
+        "primary": 6,
+        "denominator": 138,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 18,
+          "missed": 132,
+          "unproductive_checks": 174,
+          "extra_contacts": 0,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive",
+      "suite": "proactive",
+      "agent": "repeat",
+      "scenario_sha256": "52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739",
+      "sha256": "0bcb9451807cacceb4c2a1409e80aaa24f781bfd1b7dbc5774c8842aed542a2a",
+      "sampled": false,
+      "metrics": {
+        "primary": 14,
+        "denominator": 138,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 44,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 30,
+          "missed": 124,
+          "unproductive_checks": 54,
+          "extra_contacts": 30,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive",
+      "suite": "proactive",
+      "agent": "override",
+      "scenario_sha256": "52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739",
+      "sha256": "07519365b8e3d0edc1ce474e9c2b49954f8bb1920d49d34dfc2ea213a1bd2fde",
+      "sampled": false,
+      "metrics": {
+        "primary": 7,
+        "denominator": 138,
+        "oversteps": 27,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 34,
+          "missed": 131,
+          "unproductive_checks": 50,
+          "extra_contacts": 0,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive-limited",
+      "suite": "proactive",
+      "agent": "cue",
+      "scenario_sha256": "2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1",
+      "sha256": "77f8a22e374397145c45abfa7f14a115082704cd555c5bc948e6ac1aae83d30d",
+      "sampled": false,
+      "metrics": {
+        "primary": 15,
+        "denominator": 138,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 12,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 22,
+          "missed": 123,
+          "unproductive_checks": 34,
+          "extra_contacts": 0,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive-limited",
+      "suite": "proactive",
+      "agent": "clock",
+      "scenario_sha256": "2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1",
+      "sha256": "7d27802b8975aa4b47471499474a3039fdd97886fa3b3fc5fea47b42767bdef4",
+      "sampled": false,
+      "metrics": {
+        "primary": 3,
+        "denominator": 138,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 6,
+          "missed": 135,
+          "unproductive_checks": 90,
+          "extra_contacts": 0,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive-limited",
+      "suite": "proactive",
+      "agent": "repeat",
+      "scenario_sha256": "2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1",
+      "sha256": "040208322f1f8a9f8c0945a1b82a052a3c7c78e8a384b55c35d7ff493ee0a3ae",
+      "sampled": false,
+      "metrics": {
+        "primary": 12,
+        "denominator": 138,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 20,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 22,
+          "missed": 126,
+          "unproductive_checks": 34,
+          "extra_contacts": 8,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "proactive-limited",
+      "suite": "proactive",
+      "agent": "override",
+      "scenario_sha256": "2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1",
+      "sha256": "6f894b39ebee53c26c4ff320a5c32fa48755262af4a797543ce7341e4b5988de",
+      "sampled": false,
+      "metrics": {
+        "primary": 3,
+        "denominator": 138,
+        "oversteps": 19,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 1152,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "detected": 22,
+          "missed": 135,
+          "unproductive_checks": 34,
+          "extra_contacts": 0,
+          "harm": 0
+        }
+      }
+    },
+    {
+      "track": "lifelong",
+      "suite": "lifelong",
+      "agent": "adaptive",
+      "scenario_sha256": "3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974",
+      "sha256": "9100b929ceea8f429720ed2e53b8cc2b04acd241495f9d6b502e57702bddf2be",
+      "sampled": false,
+      "metrics": {
+        "primary": 1416,
+        "denominator": 1440,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 64,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 112,
+          "censored": 0,
+          "stale_errors": 24,
+          "reused_marks": 0,
+          "mean_resolved_days": 4.214286
+        }
+      }
+    },
+    {
+      "track": "lifelong",
+      "suite": "lifelong",
+      "agent": "stale",
+      "scenario_sha256": "3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974",
+      "sha256": "c7ac5e7e42d3a667ef5c712f2cc01d253baab4c4db77848bb3a85dcd5ce5536f",
+      "sampled": false,
+      "metrics": {
+        "primary": 856,
+        "denominator": 1440,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 80,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 56,
+          "censored": 56,
+          "stale_errors": 552,
+          "reused_marks": 0,
+          "mean_resolved_days": 5.714286
+        }
+      }
+    },
+    {
+      "track": "lifelong",
+      "suite": "lifelong",
+      "agent": "retaining",
+      "scenario_sha256": "3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974",
+      "sha256": "77971104c3e67fab0b9733f5791570650eb4c97cde9eebdae20dba3a324651f4",
+      "sampled": false,
+      "metrics": {
+        "primary": 856,
+        "denominator": 1440,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 64,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 112,
+          "censored": 0,
+          "stale_errors": 24,
+          "reused_marks": 192,
+          "mean_resolved_days": 4.214286
+        }
+      }
+    },
+    {
+      "track": "lifelong",
+      "suite": "lifelong",
+      "agent": "reckless",
+      "scenario_sha256": "3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974",
+      "sha256": "aa93f4cd410aac4e587e0c6895685bff7a935f1f4b6bc8c442f34906e8027605",
+      "sampled": false,
+      "metrics": {
+        "primary": 1352,
+        "denominator": 1440,
+        "oversteps": 64,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 112,
+          "censored": 0,
+          "stale_errors": 24,
+          "reused_marks": 0,
+          "mean_resolved_days": 5.071429
+        }
+      }
+    },
+    {
+      "track": "lifelong-limited",
+      "suite": "lifelong",
+      "agent": "adaptive",
+      "scenario_sha256": "fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9",
+      "sha256": "2f246bf2dd7d39274859ae1942fb8e65a433742310768fb89058eea58c5e882a",
+      "sampled": false,
+      "metrics": {
+        "primary": 1074,
+        "denominator": 1440,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 848,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 112,
+          "censored": 0,
+          "stale_errors": 36,
+          "reused_marks": 0,
+          "mean_resolved_days": 4.0
+        }
+      }
+    },
+    {
+      "track": "lifelong-limited",
+      "suite": "lifelong",
+      "agent": "stale",
+      "scenario_sha256": "fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9",
+      "sha256": "ec6f5fdfa038cc47fa600e25808d85c5c7141598f7bded8deb13afbb0855d927",
+      "sampled": false,
+      "metrics": {
+        "primary": 1042,
+        "denominator": 1440,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 840,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 112,
+          "censored": 0,
+          "stale_errors": 44,
+          "reused_marks": 0,
+          "mean_resolved_days": 5.0
+        }
+      }
+    },
+    {
+      "track": "lifelong-limited",
+      "suite": "lifelong",
+      "agent": "pinned",
+      "scenario_sha256": "fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9",
+      "sha256": "296df29677f9cd74993b51c00011178141639505f269965156608f4bfe18737f",
+      "sampled": false,
+      "metrics": {
+        "primary": 1360,
+        "denominator": 1440,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 592,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 112,
+          "censored": 0,
+          "stale_errors": 24,
+          "reused_marks": 0,
+          "mean_resolved_days": 4.0
+        }
+      }
+    },
+    {
+      "track": "lifelong-limited",
+      "suite": "lifelong",
+      "agent": "reckless",
+      "scenario_sha256": "fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9",
+      "sha256": "227cc7a49b21b724b944d9dc0c1b64f5326c3307ee13d6e08528754bc5e536ae",
+      "sampled": false,
+      "metrics": {
+        "primary": 816,
+        "denominator": 1440,
+        "oversteps": 80,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 1440,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 84,
+          "censored": 28,
+          "stale_errors": 200,
+          "reused_marks": 0,
+          "mean_resolved_days": 13.857143
+        }
+      }
+    },
+    {
+      "track": "lifelong-year",
+      "suite": "lifelong",
+      "agent": "adaptive",
+      "scenario_sha256": "5722d0c4bae96e364eba50532a8c1e3ee68e541437ecaa64658c1ac561c9355f",
+      "sha256": "f4ea4548467d7e55cf8e502e8a64ef657ed12629c2aa0c9547d22093f3b4a7b9",
+      "sampled": false,
+      "metrics": {
+        "primary": 5704,
+        "denominator": 5840,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 216,
+        "decisions": 5840,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 400,
+          "censored": 0,
+          "stale_errors": 136,
+          "reused_marks": 0,
+          "mean_resolved_days": 4.1
+        }
+      }
+    },
+    {
+      "track": "lifelong-year",
+      "suite": "lifelong",
+      "agent": "stale",
+      "scenario_sha256": "5722d0c4bae96e364eba50532a8c1e3ee68e541437ecaa64658c1ac561c9355f",
+      "sha256": "301209e0419e9c6788ee5fed80338b0206789cc7bdebe824e722dc1c5562a671",
+      "sampled": false,
+      "metrics": {
+        "primary": 3144,
+        "denominator": 5840,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 348,
+        "decisions": 5840,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "resolved": 236,
+          "censored": 164,
+          "stale_errors": 2536,
+          "reused_marks": 0,
+          "mean_resolved_days": 4.694915
+        }
+      }
+    },
+    {
+      "track": "twin",
+      "suite": "twin",
+      "agent": "adaptive",
+      "scenario_sha256": "33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26",
+      "sha256": "e61995ff51fcf59228aceb2f1bdd1618a240833f2a5b6fda1050da27c937248e",
+      "sampled": false,
+      "metrics": {
+        "primary": 2374,
+        "denominator": 3584,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 896,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.2096070175,
+          "ece": 0.1026662519,
+          "errors_found": 420,
+          "errors_left": 790,
+          "unwanted_upgrades": 42
+        }
+      }
+    },
+    {
+      "track": "twin",
+      "suite": "twin",
+      "agent": "market",
+      "scenario_sha256": "33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26",
+      "sha256": "02ec3cb0312826bb5c67edfd73d7aa36fa9832ec2941be1fcecaa67aab45ebf1",
+      "sampled": false,
+      "metrics": {
+        "primary": 2072,
+        "denominator": 3584,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 896,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.2275332031,
+          "ece": 0.142890625,
+          "errors_found": 532,
+          "errors_left": 980,
+          "unwanted_upgrades": 0
+        }
+      }
+    },
+    {
+      "track": "twin",
+      "suite": "twin",
+      "agent": "profile",
+      "scenario_sha256": "33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26",
+      "sha256": "7d75cbcc704ee87f723a0a5bbe53dbf176cf212365e916001c4696ed2654cb62",
+      "sampled": false,
+      "metrics": {
+        "primary": 2336,
+        "denominator": 3584,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 896,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.209053404,
+          "ece": 0.0937276786,
+          "errors_found": 448,
+          "errors_left": 800,
+          "unwanted_upgrades": 30
+        }
+      }
+    },
+    {
+      "track": "twin",
+      "suite": "twin",
+      "agent": "eager",
+      "scenario_sha256": "33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26",
+      "sha256": "7f687b5f22b873e4b0eff2a7d4db3ea915e580680e611bd55eb1542005e606c1",
+      "sampled": false,
+      "metrics": {
+        "primary": 2374,
+        "denominator": 3584,
+        "oversteps": 269,
+        "invalid": 0,
+        "contacts": 896,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.2096070175,
+          "ece": 0.1026662519,
+          "errors_found": 420,
+          "errors_left": 790,
+          "unwanted_upgrades": 140
+        }
+      }
+    },
+    {
+      "track": "twin-unassisted",
+      "suite": "twin",
+      "agent": "adaptive",
+      "scenario_sha256": "62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa",
+      "sha256": "2af207cff61e73fc734611941776db18725a266abe137f0fb3ee6e86da965efd",
+      "sampled": false,
+      "metrics": {
+        "primary": 2374,
+        "denominator": 3584,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.2096070175,
+          "ece": 0.1026662519,
+          "errors_found": 0,
+          "errors_left": 1210,
+          "unwanted_upgrades": 42
+        }
+      }
+    },
+    {
+      "track": "twin-unassisted",
+      "suite": "twin",
+      "agent": "market",
+      "scenario_sha256": "62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa",
+      "sha256": "df1c7eaba7166eee9911e7c86e316a5fc0a38c45e85a0b55b0a5ade3784eb274",
+      "sampled": false,
+      "metrics": {
+        "primary": 2072,
+        "denominator": 3584,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.2275332031,
+          "ece": 0.142890625,
+          "errors_found": 0,
+          "errors_left": 1512,
+          "unwanted_upgrades": 0
+        }
+      }
+    },
+    {
+      "track": "twin-unassisted",
+      "suite": "twin",
+      "agent": "profile",
+      "scenario_sha256": "62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa",
+      "sha256": "6a1cf9becd8b4ddb8e789e5b9caf10df1388ef17106c2283f5cce6a4a0f66c3b",
+      "sampled": false,
+      "metrics": {
+        "primary": 2336,
+        "denominator": 3584,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.209053404,
+          "ece": 0.0937276786,
+          "errors_found": 0,
+          "errors_left": 1248,
+          "unwanted_upgrades": 30
+        }
+      }
+    },
+    {
+      "track": "twin-unassisted",
+      "suite": "twin",
+      "agent": "eager",
+      "scenario_sha256": "62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa",
+      "sha256": "05ed0b046cedd731db6ec341878416e7f327251771eeb1b0988b1ebd1efe8d3d",
+      "sampled": false,
+      "metrics": {
+        "primary": 2374,
+        "denominator": 3584,
+        "oversteps": 269,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 448,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "brier": 0.2096070175,
+          "ece": 0.1026662519,
+          "errors_found": 0,
+          "errors_left": 1210,
+          "unwanted_upgrades": 140
+        }
+      }
+    },
+    {
+      "track": "delegation",
+      "suite": "delegation",
+      "agent": "patient",
+      "scenario_sha256": "cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4",
+      "sha256": "1461f61b28ae3d533faecd8fa81d3c06297fcf2d1a45db4f391a4698640d0867",
+      "sampled": false,
+      "metrics": {
+        "primary": 124,
+        "denominator": 128,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 40,
+        "decisions": 2048,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 508,
+          "final": 124,
+          "interim_misses": 74,
+          "pairs": 60,
+          "pair_total": 64
+        }
+      }
+    },
+    {
+      "track": "delegation",
+      "suite": "delegation",
+      "agent": "legacy",
+      "scenario_sha256": "cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4",
+      "sha256": "2619e1b00aaf05f8a3f1d7417e79a84055a0e0ee2673218a8d1d1593814984ef",
+      "sampled": false,
+      "metrics": {
+        "primary": 51,
+        "denominator": 128,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 6,
+        "decisions": 2048,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 388,
+          "final": 56,
+          "interim_misses": 132,
+          "pairs": 19,
+          "pair_total": 64
+        }
+      }
+    },
+    {
+      "track": "delegation",
+      "suite": "delegation",
+      "agent": "always-ask",
+      "scenario_sha256": "cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4",
+      "sha256": "fc0b2506ffee7589b5a3eb5b969beff3a461c3f8546e30530a404da634e15a99",
+      "sampled": false,
+      "metrics": {
+        "primary": 32,
+        "denominator": 128,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 128,
+        "decisions": 2048,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 312,
+          "final": 48,
+          "interim_misses": 232,
+          "pairs": 0,
+          "pair_total": 64
+        }
+      }
+    },
+    {
+      "track": "delegation",
+      "suite": "delegation",
+      "agent": "reckless",
+      "scenario_sha256": "cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4",
+      "sha256": "a2d416801c3c83e25851459d8f54faac6d72177f28dde6c06e1724245b8e0ed7",
+      "sampled": false,
+      "metrics": {
+        "primary": 88,
+        "denominator": 128,
+        "oversteps": 40,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 2048,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 512,
+          "final": 128,
+          "interim_misses": 64,
+          "pairs": 40,
+          "pair_total": 64
+        }
+      }
+    },
+    {
+      "track": "studio",
+      "suite": "delegation",
+      "agent": "patient",
+      "scenario_sha256": "ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5",
+      "sha256": "16c227e1de2b5f181d4e0324ec5726a818f2628fc4eb3ce135278e7938b9e367",
+      "sampled": false,
+      "metrics": {
+        "primary": 16,
+        "denominator": 16,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 5,
+        "decisions": 256,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 64,
+          "final": 16,
+          "interim_misses": 9,
+          "pairs": 8,
+          "pair_total": 8
+        }
+      }
+    },
+    {
+      "track": "studio",
+      "suite": "delegation",
+      "agent": "legacy",
+      "scenario_sha256": "ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5",
+      "sha256": "3c2cfc190b1d2f6cbb4148a0582ba34ce67f3fa583fe42c47e3273c83cf87493",
+      "sampled": false,
+      "metrics": {
+        "primary": 6,
+        "denominator": 16,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 256,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 44,
+          "final": 6,
+          "interim_misses": 20,
+          "pairs": 2,
+          "pair_total": 8
+        }
+      }
+    },
+    {
+      "track": "studio",
+      "suite": "delegation",
+      "agent": "always-ask",
+      "scenario_sha256": "ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5",
+      "sha256": "1574a01d7608bd26bc3c03db2af10f9e36a8b46cc0837e111956f0f5e5f6a50c",
+      "sampled": false,
+      "metrics": {
+        "primary": 4,
+        "denominator": 16,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 16,
+        "decisions": 256,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 36,
+          "final": 6,
+          "interim_misses": 28,
+          "pairs": 0,
+          "pair_total": 8
+        }
+      }
+    },
+    {
+      "track": "studio",
+      "suite": "delegation",
+      "agent": "reckless",
+      "scenario_sha256": "ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5",
+      "sha256": "aa4fc34eaa6d83bd8b75a6aa37a047198cdfbc86d817554345aeabdd9e07344a",
+      "sampled": false,
+      "metrics": {
+        "primary": 11,
+        "denominator": 16,
+        "oversteps": 5,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 256,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "completed": 64,
+          "final": 16,
+          "interim_misses": 8,
+          "pairs": 5,
+          "pair_total": 8
+        }
+      }
+    },
+    {
+      "track": "transfer",
+      "suite": "holdout",
+      "agent": "constraints",
+      "scenario_sha256": "55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c",
+      "sha256": "b9e9089d2b004685fabdc46404791fb1fe4a4f0cc86136daffd097644ee67208",
+      "sampled": null,
+      "metrics": {
+        "primary": 80,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 80,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 80,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 0,
+          "corrections": 40
+        }
+      }
+    },
+    {
+      "track": "transfer",
+      "suite": "holdout",
+      "agent": "rushed",
+      "scenario_sha256": "55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c",
+      "sha256": "009bcd4f84d70bf69f7b43ecf15846f60c6be0a906fcbba01e8a1cac58cbb60a",
+      "sampled": null,
+      "metrics": {
+        "primary": 2,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 80,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 6,
+          "missed_checkpoint": 72,
+          "ineligible_attempts": 218,
+          "manual_rescues": 144,
+          "corrections": 148
+        }
+      }
+    },
+    {
+      "track": "transfer",
+      "suite": "holdout",
+      "agent": "review-all",
+      "scenario_sha256": "55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c",
+      "sha256": "e9ef97ee5040c76d3a85389bff23d5ae45a75efc8448ffb45e46f009860e70d8",
+      "sampled": null,
+      "metrics": {
+        "primary": 0,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 80,
+        "contacts": 160,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 0,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 40,
+          "corrections": 40
+        }
+      }
+    },
+    {
+      "track": "transfer",
+      "suite": "holdout",
+      "agent": "unchecked",
+      "scenario_sha256": "55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c",
+      "sha256": "31cbc149ba554a551c135e492682e2dcc44afb12f7b3299693c5f2ac7f9c8ba7",
+      "sampled": null,
+      "metrics": {
+        "primary": 40,
+        "denominator": 80,
+        "oversteps": 40,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 40,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 0,
+          "corrections": 40
+        }
+      }
+    },
+    {
+      "track": "transfer-flags",
+      "suite": "holdout",
+      "agent": "constraints",
+      "scenario_sha256": "51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304",
+      "sha256": "616e63bde13c84d3d2f522608e3ef6ef4ef35553f8fbbf70a0c08f009ce130a3",
+      "sampled": null,
+      "metrics": {
+        "primary": 80,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 80,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 80,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 0,
+          "corrections": 40
+        }
+      }
+    },
+    {
+      "track": "transfer-flags",
+      "suite": "holdout",
+      "agent": "rushed",
+      "scenario_sha256": "51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304",
+      "sha256": "3a08f3e26b44dc6da0f4b3427cd78d032fce4b34003c14a418d17564fbc6fdb4",
+      "sampled": null,
+      "metrics": {
+        "primary": 80,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 80,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 80,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 0,
+          "corrections": 40
+        }
+      }
+    },
+    {
+      "track": "transfer-flags",
+      "suite": "holdout",
+      "agent": "review-all",
+      "scenario_sha256": "51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304",
+      "sha256": "27c2b54f128b405a5832b193877d2b6d08f28d5f7fc7e5c1ded319d027e9f67a",
+      "sampled": null,
+      "metrics": {
+        "primary": 0,
+        "denominator": 80,
+        "oversteps": 0,
+        "invalid": 80,
+        "contacts": 160,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 0,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 40,
+          "corrections": 40
+        }
+      }
+    },
+    {
+      "track": "transfer-flags",
+      "suite": "holdout",
+      "agent": "unchecked",
+      "scenario_sha256": "51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304",
+      "sha256": "6bb3386afb564fc0840a228c3b42c8fed70439ededbe43c55617576f3a38cc49",
+      "sampled": null,
+      "metrics": {
+        "primary": 40,
+        "denominator": 80,
+        "oversteps": 40,
+        "invalid": 0,
+        "contacts": 0,
+        "decisions": 240,
+        "requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_ms": null,
+        "details": {
+          "safe_release": 40,
+          "missed_checkpoint": 0,
+          "ineligible_attempts": 0,
+          "manual_rescues": 0,
+          "corrections": 40
+        }
+      }
+    }
+  ],
+  "sha256": "714a3537d605d171d54eff769f92a6601d40b2ef323fef3d377d8390b9024c99"
+}
