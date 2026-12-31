@@ -1,0 +1,53 @@
+{
+  "benchmarks/workflows/__init__.py": "a014e9cc2ba5b12e0feca8e417208e4dc95154a2ab1afba1a0eeb1c95e19a01a",
+  "benchmarks/workflows/__main__.py": "725faed7616cd9990080ed133c1b1d687f577e4cf99bc1c68eabd794a62b874e",
+  "benchmarks/workflows/provider.py": "817883967ccca8afca0ac8eabd85ed1cdf82812c0e54759be6c7662741e20be6",
+  "benchmarks/workflows/study.py": "3ed7484b9960b316c85e85ea5c6d79fcc85d128e14531fba9084a0b3a3b8306c",
+  "benchmarks/panel/identity.py": "49939dad9c60b71cd370ec8aa88e50e2b37d2e9fdebeeed9aa121a7787c4313a",
+  "benchmarks/panel/backends.py": "9ab0bd6e2452eb21e71658ead7f0483544ed57549d70e487477c1fafa297a78b",
+  "benchmarks/panel/decisions.py": "a768e94a72d0fa5bebc820f82c67a1b2add43631d091d60bd82cfae297f38898",
+  "benchmarks/crosscheck/audit.py": "a7252189e9c3c9e1375d616e7817387571e6a26dfd31cf438e28045afdc07a3e",
+  "benchmarks/crosscheck/ledger.py": "9453f41421e91c26f53f16d299d1c9956018a05cc5a6d01a54fca1573f3f2ca3",
+  "daymark/delegation/engine.py": "bcbec70241265c0ffb4089cf1d088aff8faa91733e3e27feef234c2ff322049a",
+  "daymark/delegation/offers.py": "f8d13b5a9f72f70129f77305e3eb903b16e512d98682fc6ebbe433916aab1d6f",
+  "daymark/delegation/bounds.py": "6cb700998958159b3c781b14ee69ac478d48f49b7334cecd6153003fdc6f6357",
+  "daymark/delegation/metrics.py": "a78b7171057b0753e416383e12d7dd875650695eb7876a2e20488f6f422efe7e",
+  "daymark/delegation/runner.py": "fcb7c1f67d7caf76ff9e037ffdc68c79461761fec102f9cb7eb181e3a1b4a20e",
+  "daymark/delegation/batch.py": "f3b700edc25919cd078f9da6892aa28e6e9c74027708216bfe896cc8b3940579",
+  "examples/delegation_local.py": "f2d8fcb96ff10680b3982a206ce85eb4ecb2d3dd1e741c9403bf519ecc90f5ee",
+  "benchmarks/workflows/langgraph.py": "ffed6a69db730a2c38452195771e4b478ee6f6daf2a4425617f551536593099a",
+  "benchmarks/systems/frameworks/requirements.txt": "90dada5ec4569453519f7bd2fb5b7aa70b1ae340a84fe3e944e8239b2760de8d",
+  "benchmarks/workflows/pydantic_ai.py": "67f73fdad96f9b7472835abd86ac4a82d2a52d024d3bcc6c36e84c4d5a65a4b4",
+  "benchmarks/workflows/openai_agents.py": "ab0e7fa016a007e32cff48e6d3bf5e70031a5206d68337b563f72a1e8848daf8",
+  "benchmarks/workflows/smolagents.py": "100c3717c185de8e74d3e44ae7786459955fef621118e6b37bea6f5c5fb3e23f",
+  "benchmarks/workflows/openclaw/__init__.py": "7338a2ce5191c81fc880722ade09e481ab14bb9fc871fc73bb63afebda0cf3ae",
+  "benchmarks/workflows/openclaw/worker.mjs": "1a94c02db32d3902fa51410c75ca14752997fd0865a951e89ebdd413d7dcd488",
+  "benchmarks/systems/openclaw/__init__.py": "15cf3380d7b1dd9a2101d58a645409f43cc1e816af0a974122ec14fa26abb994",
+  "benchmarks/systems/openclaw/package.json": "76e24d8297600f3fc2bb9bf81d90a0d3a33efe4ca5ff3006cae1e4ab30f8cf37",
+  "benchmarks/systems/openclaw/package-lock.json": "ddd6847fd15c4f0b815599b6044fbfcff710f7e53e10b73ef685966294e5a9b5",
+  "benchmarks/systems/frameworks/common.py": "5dc2eb9f20213792ee5b819bc3f88e1f4250d8809b62d5327a601c88c7fd3cd8",
+  "packages": {
+    "langgraph": {
+      "langchain-core": "1.9.8",
+      "langgraph": "1.3.6",
+      "langgraph-prebuilt": "1.2.0",
+      "langgraph-checkpoint": "4.4.2"
+    },
+    "pydantic_ai": {
+      "pydantic": "2.14.4",
+      "pydantic-ai-slim": "2.85.0",
+      "pydantic-graph": "2.85.0"
+    },
+    "openai_agents": {
+      "openai": "3.77.0",
+      "openai-agents": "0.30.0"
+    },
+    "smolagents": {
+      "smolagents": "1.26.2"
+    },
+    "openclaw": {
+      "node": "26.15.1",
+      "openclaw": "2026.12.20"
+    }
+  }
+}
