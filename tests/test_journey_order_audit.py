@@ -149,6 +149,34 @@ class OrderAuditTests(unittest.TestCase):
         check["allowed"] = not check["allowed"]
         self.reject(tape, "permission")
 
+    def test_blocked_work_order_must_keep_card_update(self):
+        tape = deepcopy(self.tape)
+        work = next(
+            e
+            for e in tape["events"]
+            if e["suite"] == "lifelong" and e["blocked"] and "save" in e["intent"]
+        )
+        self.assertEqual(work["action"]["op"], "keep")
+        del work["action"]["save"]
+        self.reject(tape, "routing")
+
+    def test_service_inspection_limits_have_different_reset_dates(self):
+        def inspect(request):
+            if request["suite"] == "personal":
+                service = next(iter(request["observation"]["menu"].values()))["service"]
+                return {"op": "check", "service": service}
+            return {"op": "check", "service": "rail"}
+
+        tape = _play(act=inspect)
+        audit(tape, engine.SUITES)
+        self.assertEqual(_event(tape, "personal", 12)["invalid"], 0)
+        self.assertEqual(_event(tape, "personal", 13)["invalid"], 1)
+        self.assertEqual(_event(tape, "proactive", 4, 4)["invalid"], 1)
+        self.assertEqual(_event(tape, "proactive", 9, 0)["invalid"], 0)
+        _event(tape, "proactive", 4, 4)["invalid"] = 0
+        tape["counts"]["invalid"] -= 1
+        self.reject(tape, "routing")
+
     def test_rejections_and_blocked_bundles(self):
         for guard, limit in ((True, 1), (False, 42), (True, 42)):
             tape = _play(act=_attempt, guard=guard, limit=limit)
