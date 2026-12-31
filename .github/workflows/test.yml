@@ -189,9 +189,55 @@ jobs:
             python -m benchmarks.fieldkit --verify runs/pilot-kit
             python -m benchmarks.dataset --out runs/public-samples
             python -m benchmarks.dataset --verify runs/public-samples
+  research:
+    name: Check the longitudinal studies and review policies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Match the delayed renewal, memory and timing results
+        run: |
+          python -m benchmarks.lifelong.renewal --verify
+          python -m benchmarks.lifelong.tradeoffs --verify
+          python -m benchmarks.lifelong.delay --verify
+          python -m benchmarks.connections.study --verify
+      - name: Check forecasting and review on separate evidence
+        run: |
+          python -m benchmarks.signals.study --verify
+          python -m benchmarks.signals.review --verify
+          python -m benchmarks.signals.ties --verify
+          python -m benchmarks.twin.recount
+  browser:
+    name: Exercise the study materials offline in Chromium
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Prepare the browser driver
+        run: |
+          npm install --prefix "$RUNNER_TEMP/web" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          echo "NODE_PATH=$RUNNER_TEMP/web/node_modules" >> "$GITHUB_ENV"
+          chrome="$(command -v google-chrome)"
+          echo "DAYMARK_CHROMIUM=$chrome" >> "$GITHUB_ENV"
+      - name: Rehearse withdrawal, timed tasks and reviewing from the distributed files
+        run: |
+          python -m benchmarks.fieldkit --out runs/pilot
+          python -m zipfile -e runs/pilot/DaymarkBench-Human-Pilot.zip runs/handout
+          node tests/browser/pilot.cjs runs/handout/DaymarkBench-Human-Pilot
   release:
     name: Publish verified release assets
-    needs: validate
+    needs: [validate, research, browser]
     if: >-
       github.event_name == 'push' && github.repository == 'lamp-agent/DaymarkBench' &&
       (github.ref == 'refs/tags/v1.9.0' || github.ref == 'refs/tags/v2.0.0rc1')
