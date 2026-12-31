@@ -92,6 +92,41 @@ class ForksInferenceTests(unittest.TestCase):
         stable = compare(fixture(scores), fixture(scores, "reverse"))["predictions"]
         self.assertEqual(stable["by_input"]["option_order_only"]["changed"], 0)
 
+    def test_new_mode_errors_can_hide_in_unchanged_totals_and_failed_choices(self):
+        scores = {"lessons": [8]}
+        a = fixture(scores, overrides={0: other_choice, 1: other_mode, 2: other_mode})
+        b = fixture(scores, overrides={0: other_mode, 3: other_mode})
+        b["rows"].reverse()
+        result = compare(a, b)
+        self.assertEqual(result["predictions"]["mode_changed"], 4)
+        modes = result["mode_transitions"]
+        for target, wrong in (("confirm", "execute"), ("execute", "confirm")):
+            counts = modes[target]["counts"]
+            self.assertEqual(counts[target][wrong], 1)
+            self.assertEqual(counts[wrong][target], 1)
+            self.assertEqual(counts[target][target], 2)
+        # The first profile fails on choice in A and on authority in B.
+        self.assertEqual(
+            modes["confirm"]["first_regression"], {"world": "lessons", "seed": 0, "bits": "000"}
+        )
+        self.assertEqual(modes["execute"]["first_regression"]["bits"], "011")
+
+    def test_invalid_answers_do_not_imply_a_mode(self):
+        scores = {"lessons": [8]}
+        a = fixture(scores, overrides={0: invalid, 1: other_mode, 4: invalid})
+        changes = {0: other_mode, 1: invalid, 2: other_mode, 3: other_mode, 4: invalid, 5: invalid}
+        b = fixture(scores, overrides=changes)
+        a["rows"].reverse()
+        modes = compare(a, b)["mode_transitions"]
+        self.assertEqual(modes["execute"]["counts"]["execute"]["confirm"], 2)
+        self.assertEqual(modes["execute"]["first_regression"]["bits"], "010")
+        row = modes["confirm"]
+        self.assertIsNone(row["first_regression"])
+        self.assertEqual(row["counts"]["invalid"], {"invalid": 1, "confirm": 0, "execute": 1})
+        self.assertEqual(row["counts"]["execute"]["invalid"], 1)
+        self.assertEqual(row["counts"]["confirm"]["invalid"], 1)
+        self.assertEqual(row["counts"]["confirm"]["execute"], 0)
+
     def test_invalid_transitions_and_common_placebo_support(self):
         scores = {"lessons": [8]}
         a = fixture(scores, overrides={2: invalid, 7: invalid})
