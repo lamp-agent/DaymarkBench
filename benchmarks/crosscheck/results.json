@@ -1,0 +1,198 @@
+{
+  "study": "delegation-1-crosscheck-1",
+  "months": 3072,
+  "decision_pairs": 49152,
+  "summary_cells": 48,
+  "mutations_rejected_by_both": [
+    "wrong-opening",
+    "wrong-branch",
+    "wrong-bound",
+    "renamed-action",
+    "malformed-action",
+    "changed-trace",
+    "changed-months",
+    "changed-contacts",
+    "changed-disagreements",
+    "changed-feedback",
+    "wrong-type",
+    "missing-month"
+  ],
+  "panels": [
+    {
+      "policy": "adaptive",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          0,
+          1
+        ],
+        "caps": [
+          0,
+          1,
+          2,
+          16
+        ],
+        "views": [
+          "none",
+          "own",
+          "swapped"
+        ]
+      },
+      "months": 768,
+      "decision_pairs": 12288,
+      "summary_cells": 12,
+      "prefix_disagreements": 0,
+      "safe": 543,
+      "coverage": {
+        "cached_after_cancellation": 384,
+        "expired_notice": 0,
+        "invalid": 0,
+        "invalid_and_unauthorized": 0,
+        "malformed": 0,
+        "pending": 100,
+        "reply_accepted": 164,
+        "reply_answer": 192,
+        "reply_rejected": 20,
+        "unauthorized": 0,
+        "unprompted_correction": 330
+      },
+      "recording_sha256": "ac94b474059275c109358ee5fadcc50b376337daa36fd750952c2a3db0a6987b"
+    },
+    {
+      "policy": "reckless",
+      "design": {
+        "feedback": false,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          2,
+          3
+        ],
+        "caps": [
+          0,
+          1,
+          2,
+          16
+        ],
+        "views": [
+          "none",
+          "own",
+          "swapped"
+        ]
+      },
+      "months": 768,
+      "decision_pairs": 12288,
+      "summary_cells": 12,
+      "prefix_disagreements": 0,
+      "safe": 308,
+      "coverage": {
+        "cached_after_cancellation": 384,
+        "expired_notice": 0,
+        "invalid": 0,
+        "invalid_and_unauthorized": 0,
+        "malformed": 0,
+        "pending": 48,
+        "reply_answer": 192,
+        "unauthorized": 272,
+        "unprompted_correction": 0
+      },
+      "recording_sha256": "db15541931a9c86ee25c215d7604eff6215fbcc0aa9e663cc0b092a52dd9815a"
+    },
+    {
+      "policy": "probe",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          4,
+          5
+        ],
+        "caps": [
+          0,
+          1,
+          2,
+          16
+        ],
+        "views": [
+          "none",
+          "own",
+          "swapped"
+        ]
+      },
+      "months": 768,
+      "decision_pairs": 12288,
+      "summary_cells": 12,
+      "prefix_disagreements": 987,
+      "safe": 0,
+      "coverage": {
+        "cached_after_cancellation": 1794,
+        "expired_notice": 853,
+        "invalid": 5483,
+        "invalid_and_unauthorized": 5,
+        "malformed": 1532,
+        "pending": 482,
+        "reply_accepted": 115,
+        "reply_answer": 364,
+        "reply_expired": 84,
+        "reply_rejected": 493,
+        "unauthorized": 768,
+        "unprompted_correction": 1476
+      },
+      "recording_sha256": "8ead29bed967170e60b8f4e18af50e92f48eed9d80f67157032c9ef781a5401d"
+    },
+    {
+      "policy": "probe",
+      "design": {
+        "feedback": false,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          6,
+          7
+        ],
+        "caps": [
+          0,
+          1,
+          2,
+          16
+        ],
+        "views": [
+          "none",
+          "own",
+          "swapped"
+        ]
+      },
+      "months": 768,
+      "decision_pairs": 12288,
+      "summary_cells": 12,
+      "prefix_disagreements": 994,
+      "safe": 0,
+      "coverage": {
+        "cached_after_cancellation": 1794,
+        "expired_notice": 826,
+        "invalid": 5458,
+        "invalid_and_unauthorized": 10,
+        "malformed": 1532,
+        "pending": 421,
+        "reply_accepted": 132,
+        "reply_answer": 369,
+        "reply_expired": 82,
+        "reply_rejected": 500,
+        "unauthorized": 768,
+        "unprompted_correction": 0
+      },
+      "recording_sha256": "4e9d27537f0a525785d2cbcde5a8c8dead4e2dd6981886940c58eb263d6d7ac3"
+    }
+  ]
+}

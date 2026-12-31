@@ -84,20 +84,20 @@ def _prepare(tag, root, fetch=False):
     return model, revision, files
 
 
-def _letters(tokenizer):
+def _letters(tokenizer, alphabet=_LETTERS):
     prefix = tokenizer.encode(_SUFFIX, add_special_tokens=False).ids
     ids = []
-    for letter in _LETTERS:
+    for letter in alphabet:
         tokens = tokenizer.encode(_SUFFIX + letter, add_special_tokens=False).ids
         ensure(
             len(tokens) == len(prefix) + 1 and tokens[:-1] == prefix, "expected one answer token"
         )
         ids.append(tokens[-1])
-    ensure(len(set(ids)) == len(_LETTERS), "answer tokens must be distinct")
+    ensure(len(set(ids)) == len(alphabet), "answer tokens must be distinct")
     return ids
 
 
-def load(tag, root):
+def load(tag, root, *, alphabet=_LETTERS, threads=2):
     """Return score(prompt) and path-independent metadata after checking all files."""
     root = Path(root)
     model, revision, files = _prepare(tag, root)
@@ -114,10 +114,11 @@ def load(tag, root):
     config = json.loads((root / "config.json").read_text(encoding="utf-8"))
     dim = config.get("head_dim") or config["hidden_size"] // config["num_attention_heads"]
     tokenizer = tokenizers.Tokenizer.from_file(str(root / "tokenizer.json"))
-    letters = _letters(tokenizer)
+    ensure(type(threads) is int and threads > 0, "expected positive CPU thread count")
+    letters = _letters(tokenizer, alphabet)
     options = ort.SessionOptions()
     options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
-    options.intra_op_num_threads = 2
+    options.intra_op_num_threads = threads
     options.inter_op_num_threads = 1
     options.enable_cpu_mem_arena = False
     options.enable_mem_pattern = False
@@ -137,9 +138,9 @@ def load(tag, root):
         "onnxruntime": ort.__version__,
         "tokenizers": tokenizers.__version__,
         "execution_mode": "sequential",
-        "intra_op_threads": "2",
+        "intra_op_threads": str(threads),
         "inter_op_threads": "1",
-        "format": "next-token-A-F",
+        "format": f"next-token-{alphabet[0]}-{alphabet[-1]}",
         "token_ids": ",".join(map(str, letters)),
     }
 
@@ -159,7 +160,10 @@ def load(tag, root):
                 feed[f"past_key_values.{layer}.{part}"] = empty
         logits = session.run(["logits"], feed)[0]
         values = logits[0, -1, letters].tolist()
-        ensure(len(values) == 6 and all(map(math.isfinite, values)), "invalid candidate logits")
+        ensure(
+            len(values) == len(letters) and all(map(math.isfinite, values)),
+            "invalid candidate logits",
+        )
         return values, n
 
     return score, metadata
