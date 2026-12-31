@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from daymark.live.catalog import ensure
@@ -11,8 +12,14 @@ from . import run, trace, verify
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "signals":
+        from .signals_cli import main as predict
+
+        return predict(argv[1:])
     cli = argparse.ArgumentParser(prog="daymark journey", description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
+    sub.add_parser("signals", help="forecast purchases from priorities on earlier work orders")
     start = sub.add_parser("run", help="start one assistant per gallery worker")
     start.add_argument("--agent", help="shared, reserve or a trusted local agent")
     start.add_argument("--label")
