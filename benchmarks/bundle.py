@@ -1,9 +1,14 @@
 """Build or verify the self-contained reports from a DaymarkBench source checkout."""
 
 import argparse
+import os
+import stat
 import subprocess
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from shutil import copyfileobj
+from tempfile import TemporaryDirectory
+from time import gmtime
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from daymark import __version__
 from daymark.delegation import engine, runner, viewer
@@ -54,21 +59,68 @@ def verify(directory):
     print(f"All {len(RENDERERS)} reports reproduced offline. No model or external data required.")
 
 
+def _entry(name, stamp, mode=0o100644):
+    """Use one UTC clock and Unix metadata, independent of the host and compressor."""
+    ensure("\0" not in name, "invalid archive path")
+    item = ZipInfo(name, stamp)
+    item.create_system = 3
+    item.external_attr = (mode << 16) | (0x10 if stat.S_ISDIR(mode) else 0)
+    item.compress_type = ZIP_STORED
+    return item
+
+
+def _copy_sources(source, out, stamp):
+    for item in source.infolist():
+        mode = item.external_attr >> 16
+        if item.is_dir():
+            mode = 0o40755
+        elif stat.S_ISLNK(mode):
+            mode = 0o120777
+        else:
+            mode = 0o100755 if mode & 0o111 else 0o100644
+        target = _entry(item.orig_filename, stamp, mode)
+        # Copy the stored bytes, including link targets, without extracting the tree.
+        with source.open(item) as reader, out.open(target, "w") as writer:
+            copyfileobj(reader, writer)
+
+
 def release(directory):
     """Archive only tracked sources at HEAD and append the same HTML files as the release."""
 
-    def git(*args):
-        return subprocess.check_output(["git", *args], cwd=ROOT)
+    def git(*args, env=None):
+        return subprocess.check_output(["git", *args], cwd=ROOT, env=env)
 
     ensure(not git("status", "--porcelain", "--untracked-files=no"), "tracked files changed")
     ensure(not git("ls-tree", "--name-only", "HEAD", "reports"), "reports already tracked")
     directory.mkdir(parents=True, exist_ok=False)
     archive = (directory / f"{NAME}.zip").resolve()
-    git("archive", "--format=zip", f"--prefix={NAME}/", f"--output={archive}", "HEAD")
-    with ZipFile(archive, "a", compression=ZIP_DEFLATED) as out:
-        for name, content in reports():
-            (directory / name).write_bytes(content)
-            out.writestr(f"{NAME}/reports/{name}", content)
+    revision, seconds = git("log", "-1", "--format=%H %ct", "HEAD").decode("ascii").split()
+    stamp = gmtime(int(seconds))[:6]
+    with TemporaryDirectory(dir=directory) as tmp:
+        # Git applies the committed .gitattributes (including export-ignore and
+        # export-subst). Its ZIP headers and platform defaults are not portable.
+        raw = (Path(tmp) / "source.zip").resolve()
+        git(
+            "-c",
+            "core.autocrlf=false",
+            "-c",
+            "core.eol=lf",
+            "-c",
+            f"core.attributesFile={os.devnull}",
+            "archive",
+            "--format=zip",
+            "-0",
+            f"--prefix={NAME}/",
+            f"--output={raw}",
+            revision,
+            env={**os.environ, "TZ": "UTC0", "GIT_ATTR_NOSYSTEM": "1"},
+        )
+        with ZipFile(raw) as source, ZipFile(archive, "x") as out:
+            out.comment = revision.encode("ascii")
+            _copy_sources(source, out, stamp)
+            for name, content in reports():
+                (directory / name).write_bytes(content)
+                out.writestr(_entry(f"{NAME}/reports/{name}", stamp), content)
     with ZipFile(archive) as check:
         ensure(check.testzip() is None, "corrupt release archive")
     print(f"Created {archive}")
