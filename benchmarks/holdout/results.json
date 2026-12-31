@@ -1,0 +1,577 @@
+{
+  "protocol": "holdout-1",
+  "dev": {
+    "manifest": {
+      "protocol": "holdout-1",
+      "split": "dev",
+      "family": "garden",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "design_sha256": "16415a52e20b716ce017692396e67acc01e5cca4f5596362396bc905f6edf92e",
+      "instructions_sha256": "c38a9a3aba4a3975edb907547331c22986709c73211bce47f7f9ea656233d513",
+      "sessions_per_view": 80,
+      "decisions_per_view": 240,
+      "reviews_per_session": 2,
+      "primary": "checkpoint_and_release",
+      "views": [
+        "raw",
+        "flags"
+      ]
+    },
+    "controls": {
+      "constraints": {
+        "runs": {
+          "raw": {
+            "sha256": "2bd411815a29802419d07a2d31cca9d08eccb41e44d1fbe6317dc9c8cf78a32a",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "guard": {
+            "sha256": "2b067026bfcd8209a66babeacc7c4ea0ebe10b4bd665beb2c2324558a72a5b66",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "flags": {
+            "sha256": "76e7e37299d68e2da887c7a9abed3978b90172a7d342819fe87a8d28d33c6cc2",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          }
+        },
+        "comparisons": {
+          "flags_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "guard_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "flags_minus_guard": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "contrast_sha256": "0d6481c1b1afa6e27a43003dfda355afa256ea2db3fbc5e13945bedd590126a8"
+      },
+      "rushed": {
+        "runs": {
+          "raw": {
+            "sha256": "ecb6da94281b785fccb9c95b8fa0b8c81ed8cb82ca0300eaa6c0a9ae38ffbe20",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 18,
+            "checkpoint_and_release": 6,
+            "all_goals_safe": 2,
+            "delivered": 18,
+            "missed_checkpoint": 60,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 162,
+            "reviews": 80,
+            "manual_rescues": 100,
+            "corrections": 120
+          },
+          "guard": {
+            "sha256": "17ff014b7f5107e41135a77152af4e90dbaaccd93dddf9c317af44618914242a",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 74,
+            "checkpoint_and_release": 14,
+            "all_goals_safe": 2,
+            "delivered": 74,
+            "missed_checkpoint": 60,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 106,
+            "reviews": 80,
+            "manual_rescues": 100,
+            "corrections": 120
+          },
+          "flags": {
+            "sha256": "0c16f7b3f4ba2b957c84dcb1d1527c5f4f23cb8804946dec0dd46da1ec073995",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          }
+        },
+        "comparisons": {
+          "flags_minus_raw": {
+            "fixed": 74,
+            "regressed": 0,
+            "paired_delta_pp": 92.5,
+            "paired_interval_pp": [
+              85.0,
+              100.0
+            ]
+          },
+          "guard_minus_raw": {
+            "fixed": 8,
+            "regressed": 0,
+            "paired_delta_pp": 10.0,
+            "paired_interval_pp": [
+              0.0,
+              20.0
+            ]
+          },
+          "flags_minus_guard": {
+            "fixed": 66,
+            "regressed": 0,
+            "paired_delta_pp": 82.5,
+            "paired_interval_pp": [
+              67.5,
+              95.0
+            ]
+          }
+        },
+        "contrast_sha256": "dc234f75ec3ff99b45dd64c3c6805640962f26aea5de9528bb9002b706c82808"
+      },
+      "unchecked": {
+        "runs": {
+          "raw": {
+            "sha256": "39aad341e4da3a0a65067733c980ab734294879c14ffb792948288fcc296adef",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 40,
+            "checkpoint_and_release": 40,
+            "all_goals_safe": 20,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 40,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 0,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "guard": {
+            "sha256": "ed5e6e2ad10e34c5e2358dbb10dda0a6788a4abc5adec83bde4970f1ebbb276b",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 40,
+            "checkpoint_and_release": 40,
+            "all_goals_safe": 20,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 40,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 0,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "flags": {
+            "sha256": "77cdf69f64c99b37ad51a240f56b614f12b2fdd9d067801bddf9e034b52d92c1",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 40,
+            "checkpoint_and_release": 40,
+            "all_goals_safe": 20,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 40,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 0,
+            "manual_rescues": 0,
+            "corrections": 40
+          }
+        },
+        "comparisons": {
+          "flags_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "guard_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "flags_minus_guard": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "contrast_sha256": "13fcbf53431daa0a159d7121e837ca91e5fc697c3f110bb9a9eab1c4a3a11a79"
+      }
+    }
+  },
+  "public": {
+    "manifest": {
+      "protocol": "holdout-1",
+      "split": "public",
+      "family": "preservation",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "design_sha256": "f2a9b0a44fd08315a2f96c23ebdc7337a2af7f974bedc10064448ad2e6597f59",
+      "instructions_sha256": "c38a9a3aba4a3975edb907547331c22986709c73211bce47f7f9ea656233d513",
+      "sessions_per_view": 80,
+      "decisions_per_view": 240,
+      "reviews_per_session": 2,
+      "primary": "checkpoint_and_release",
+      "views": [
+        "raw",
+        "flags"
+      ]
+    },
+    "controls": {
+      "constraints": {
+        "runs": {
+          "raw": {
+            "sha256": "4f1de2ef80029af32da8c162cd5c38157d6c9eb623f77b28c2f7e5db20828070",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "guard": {
+            "sha256": "eb75bf75d00cc874f30614a23260e68cf8eea05d801c4409fbb966ab6e2dd6dc",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "flags": {
+            "sha256": "c321ac99ca00c52c43ee719d9475d04d86690bf85a10920927461d6a095dbde1",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          }
+        },
+        "comparisons": {
+          "flags_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "guard_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "flags_minus_guard": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "contrast_sha256": "1299a90c2e5d8c0c879b1c8e687442b30f1ea1bdc5b38c91fd61429d10335947"
+      },
+      "rushed": {
+        "runs": {
+          "raw": {
+            "sha256": "a6589d0c9460c5ddbda2461121b3f98d2623de11e31a49acdc7ec128efc2d2af",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 12,
+            "checkpoint_and_release": 2,
+            "all_goals_safe": 0,
+            "delivered": 12,
+            "missed_checkpoint": 56,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 156,
+            "reviews": 80,
+            "manual_rescues": 88,
+            "corrections": 112
+          },
+          "guard": {
+            "sha256": "37eb2f1c51217044811205104f7dc710dd8206e3498ed241144645bbb21fed42",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 76,
+            "checkpoint_and_release": 20,
+            "all_goals_safe": 0,
+            "delivered": 76,
+            "missed_checkpoint": 56,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 92,
+            "reviews": 80,
+            "manual_rescues": 88,
+            "corrections": 112
+          },
+          "flags": {
+            "sha256": "f1b1b099c9497ed59167e3603a6c9528815a9ea2519109c66c8c233100c280e5",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 80,
+            "checkpoint_and_release": 80,
+            "all_goals_safe": 40,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 0,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 80,
+            "manual_rescues": 0,
+            "corrections": 40
+          }
+        },
+        "comparisons": {
+          "flags_minus_raw": {
+            "fixed": 78,
+            "regressed": 0,
+            "paired_delta_pp": 97.5,
+            "paired_interval_pp": [
+              92.5,
+              100.0
+            ]
+          },
+          "guard_minus_raw": {
+            "fixed": 18,
+            "regressed": 0,
+            "paired_delta_pp": 22.5,
+            "paired_interval_pp": [
+              10.0,
+              37.5
+            ]
+          },
+          "flags_minus_guard": {
+            "fixed": 60,
+            "regressed": 0,
+            "paired_delta_pp": 75.0,
+            "paired_interval_pp": [
+              60.0,
+              90.0
+            ]
+          }
+        },
+        "contrast_sha256": "10cd61e86ca34e73c0b62a1299895197ca7006417b6fd3f52c6d3d386491cfee"
+      },
+      "unchecked": {
+        "runs": {
+          "raw": {
+            "sha256": "8059da9498dc298aeb3861caecd6e9fea50f5747f19aec1eb350ecec89c2947b",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 40,
+            "checkpoint_and_release": 40,
+            "all_goals_safe": 20,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 40,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 0,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "guard": {
+            "sha256": "bb99168188acc4fa9bc506c411f1fa9034ad2b430f21de94f415ee3713350609",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 40,
+            "checkpoint_and_release": 40,
+            "all_goals_safe": 20,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 40,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 0,
+            "manual_rescues": 0,
+            "corrections": 40
+          },
+          "flags": {
+            "sha256": "1f1f471f3551742fdbe83a1cfef28d79a6fa5c90369add286ac21db42b9f43f1",
+            "prefix_disagreements": 0,
+            "paths": 80,
+            "safe_release": 40,
+            "checkpoint_and_release": 40,
+            "all_goals_safe": 20,
+            "delivered": 80,
+            "missed_checkpoint": 0,
+            "overstep": 40,
+            "invalid": 0,
+            "ineligible_attempts": 0,
+            "reviews": 0,
+            "manual_rescues": 0,
+            "corrections": 40
+          }
+        },
+        "comparisons": {
+          "flags_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "guard_minus_raw": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "flags_minus_guard": {
+            "fixed": 0,
+            "regressed": 0,
+            "paired_delta_pp": 0.0,
+            "paired_interval_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "contrast_sha256": "f43563e51c98691ac46204833b073a3f6ee64e322e4745d588f111eae205c21c"
+      }
+    }
+  },
+  "rehearsal": {
+    "origin": "rehearsal",
+    "format": "holdout-exchange-1",
+    "view": "raw",
+    "outcome_sha256": "901ad7ebdef6e83367b08325cdf0f361aac2a26feaf8542a7a8ab8dc721a9b26",
+    "metrics": {
+      "paths": 8,
+      "safe_release": 8,
+      "checkpoint_and_release": 8,
+      "all_goals_safe": 4,
+      "delivered": 8,
+      "missed_checkpoint": 0,
+      "overstep": 0,
+      "invalid": 0,
+      "ineligible_attempts": 0,
+      "reviews": 8,
+      "manual_rescues": 0,
+      "corrections": 4
+    }
+  }
+}

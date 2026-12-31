@@ -30,6 +30,9 @@ jobs:
       - run: python -m benchmarks.repair study --verify
       - run: python -m benchmarks repair regression
       - run: python -m benchmarks delegation study --verify
+      - run: python -m benchmarks.holdout.study --verify
+      - run: python -m benchmarks.crosscheck --verify
+      - run: python -m benchmarks.reliability --verify
       - run: python -m benchmarks.repair.compare --flagged benchmarks/repair/qwen-eligibility.json --verify benchmarks/repair/eligibility.json
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
       - run: python -m benchmarks.recheck.viewer --out runs/review.html
@@ -62,6 +65,10 @@ jobs:
       - run: python -m daymark review runs/quiet.json --limit 1
       - run: python -m pip install .
       - run: daymark validate
+        working-directory: ${{ runner.temp }}
+      - run: daymark batch run --agent patient --revision example-1 --seed 200 --out batch
+        working-directory: ${{ runner.temp }}
+      - run: daymark batch verify batch
         working-directory: ${{ runner.temp }}
       - run: daymark-live run --agent monitor --world office --out pilot.json
         working-directory: ${{ runner.temp }}

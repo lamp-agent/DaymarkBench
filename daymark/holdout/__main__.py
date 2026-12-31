@@ -1,0 +1,6 @@
+"""Run, compare or reconstruct transfer experiments."""
+
+from . import main
+
+if __name__ == "__main__":
+    main()

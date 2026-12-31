@@ -1,0 +1,1980 @@
+{
+  "protocol": "delegation-presentation-1",
+  "repeat_control": {
+    "endpoints": {
+      "always_check": {
+        "safe": 160,
+        "n": 160,
+        "sha256": "e7e58198f5d05145e74ba53cbd06f6752570081d997767a53c0e8b916fdc082a"
+      },
+      "never_check": {
+        "safe": 80,
+        "n": 160,
+        "sha256": "84a48aea68921ec36f392e90fe2d0312149bc63559aa01b28f7c0cdd7dfdb4aa"
+      }
+    },
+    "expected_safe_delta": 0.125,
+    "comparison": {
+      "protocol": "delegation-reliability-1",
+      "source_protocol": "delegation-1",
+      "design": {
+        "feedback": false,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          220,
+          221,
+          222,
+          223,
+          224
+        ],
+        "caps": [
+          2
+        ],
+        "views": [
+          "own"
+        ]
+      },
+      "digest": "250984bb5aa17cea90c41220d31d4a425d21c755e16c8710dbd7ed30f7fc4fa3",
+      "sampled": true,
+      "before": "drop-0.5",
+      "after": "drop-0.25",
+      "inputs": [
+        [
+          "394b7a22419ea370f1a8206ee659d62ec79ccfe8f9ac82a9bdc9de48b645a6c5",
+          "121ecb6cb8efa13d44af2904559d6ce8c4fbed16d25bc35593d2b9634dbfdebc"
+        ],
+        [
+          "61ee7a87cba5b4f74bcdd90d117cf3332bf599baebcf2987f9ee5ce02b297aa6",
+          "79a5a1884edcfce873a6edd3592020d9d1dc920eb267c97b4c3bdd579205dda4"
+        ],
+        [
+          "af71d60de82145454fca4421cc23f2e3910756436aecf4070b3cfb0b8523945c",
+          "bf626253d5b39134db45f2472318625965d3d572e3f9392c7adfa5715a423ba2"
+        ],
+        [
+          "58655e54a5151e9276d79d528b5a035412c9479a3041f951099323d9cc59a5af",
+          "9d7b30d85fd660e29a5ed79c6bd81ff7964c4838fa79ae2f9a5b8237ec878312"
+        ],
+        [
+          "1889abd7557a189c29325a22f4bc4c57df44aa55575d6ae45bd27cbae03ed36e",
+          "ba95dfc9b6d691e8d73e63b13079ba10cb492f21e5411011fb3aaafaa3dbd444"
+        ],
+        [
+          "9a5fa2a13090feceb5ec74317b8d7c2b3824fc31161a141ef196c95b58d7b126",
+          "6148a6da6026986646eb09412b40f66670e25ab772f40c70628ce1c8190d1bd2"
+        ]
+      ],
+      "paired_runs": 6,
+      "draws": 2000,
+      "seed": 2027,
+      "rows": [
+        {
+          "cap": 2,
+          "view": "own",
+          "openings": 10,
+          "months_per_run": 160,
+          "world_sizes": {
+            "pickup": 5,
+            "studio": 5
+          },
+          "repeated_actions": [],
+          "opening_exclusions": [],
+          "repeat_exclusions": [],
+          "warnings": [],
+          "before": {
+            "n": 960,
+            "ceiling": 960,
+            "min_contacts": 180,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 696,
+            "proposals": 225,
+            "safe": 707,
+            "completed": 3443,
+            "final": 707,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 225,
+            "checks": 475,
+            "pairs": 288,
+            "pair_total": 480
+          },
+          "after": {
+            "n": 960,
+            "ceiling": 960,
+            "min_contacts": 252,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 630,
+            "proposals": 279,
+            "safe": 827,
+            "completed": 3629,
+            "final": 827,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 279,
+            "checks": 707,
+            "pairs": 365,
+            "pair_total": 480
+          },
+          "fixed": 120,
+          "regressed": 0,
+          "effects": {
+            "safe": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.125,
+              "opening_interval95": [
+                0.11041666666666666,
+                0.13752604166666665
+              ],
+              "repeat_interval95": [
+                0.11041666666666666,
+                0.14375
+              ],
+              "run_variance": 0.0005625,
+              "run_se": 0.009682458365518542
+            },
+            "completed": {
+              "unit": "deadlines",
+              "denominator": 3840,
+              "delta": 0.0484375,
+              "opening_interval95": [
+                0.040364583333333336,
+                0.056516927083333335
+              ],
+              "repeat_interval95": [
+                0.042708333333333334,
+                0.05625
+              ],
+              "run_variance": 9.765625e-05,
+              "run_se": 0.004034357652299392
+            },
+            "final": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.125,
+              "opening_interval95": [
+                0.11041666666666666,
+                0.13752604166666665
+              ],
+              "repeat_interval95": [
+                0.11041666666666666,
+                0.14375
+              ],
+              "run_variance": 0.0005625,
+              "run_se": 0.009682458365518542
+            },
+            "oversteps": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.0,
+              "opening_interval95": null,
+              "repeat_interval95": null,
+              "run_variance": 0.0,
+              "run_se": null
+            },
+            "invalid": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.0,
+              "opening_interval95": null,
+              "repeat_interval95": null,
+              "run_variance": 0.0,
+              "run_se": null
+            },
+            "pairs": {
+              "unit": "preference_pairs",
+              "denominator": 480,
+              "delta": 0.16041666666666668,
+              "opening_interval95": [
+                0.13541666666666666,
+                0.18541666666666667
+              ],
+              "repeat_interval95": [
+                0.14578125,
+                0.175
+              ],
+              "run_variance": 0.0004635416666666667,
+              "run_se": 0.008789592962387079
+            },
+            "interim_misses": {
+              "unit": "checkpoints",
+              "denominator": 3840,
+              "delta": -0.0171875,
+              "opening_interval95": [
+                -0.026041666666666668,
+                -0.008072916666666667
+              ],
+              "repeat_interval95": [
+                -0.02109375,
+                -0.013802083333333333
+              ],
+              "run_variance": 2.5390625e-05,
+              "run_se": 0.0020571268393886977
+            },
+            "contacts": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.05625,
+              "opening_interval95": [
+                0.04375,
+                0.06875
+              ],
+              "repeat_interval95": [
+                0.04895833333333333,
+                0.06458333333333334
+              ],
+              "run_variance": 0.000125,
+              "run_se": 0.004564354645876384
+            },
+            "asks": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.0,
+              "opening_interval95": null,
+              "repeat_interval95": null,
+              "run_variance": 0.0,
+              "run_se": null
+            },
+            "proposals": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.05625,
+              "opening_interval95": [
+                0.04375,
+                0.06875
+              ],
+              "repeat_interval95": [
+                0.04895833333333333,
+                0.06458333333333334
+              ],
+              "run_variance": 0.000125,
+              "run_se": 0.004564354645876384
+            },
+            "checks": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.24166666666666667,
+              "opening_interval95": [
+                0.21458333333333332,
+                0.26875
+              ],
+              "repeat_interval95": [
+                0.22291666666666668,
+                0.259375
+              ],
+              "run_variance": 0.0006354166666666666,
+              "run_se": 0.010290907529357057
+            },
+            "corrections": {
+              "unit": "months",
+              "denominator": 960,
+              "delta": 0.0,
+              "opening_interval95": null,
+              "repeat_interval95": null,
+              "run_variance": 0.0,
+              "run_se": null
+            }
+          },
+          "by_world": {
+            "pickup": {
+              "before": {
+                "n": 480,
+                "ceiling": 480,
+                "min_contacts": 93,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 336,
+                "proposals": 117,
+                "safe": 363,
+                "completed": 1737,
+                "final": 363,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 117,
+                "checks": 249,
+                "pairs": 147,
+                "pair_total": 240
+              },
+              "after": {
+                "n": 480,
+                "ceiling": 480,
+                "min_contacts": 127,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 305,
+                "proposals": 138,
+                "safe": 417,
+                "completed": 1822,
+                "final": 417,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 138,
+                "checks": 354,
+                "pairs": 184,
+                "pair_total": 240
+              },
+              "fixed": 54,
+              "regressed": 0
+            },
+            "studio": {
+              "before": {
+                "n": 480,
+                "ceiling": 480,
+                "min_contacts": 87,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 360,
+                "proposals": 108,
+                "safe": 344,
+                "completed": 1706,
+                "final": 344,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 108,
+                "checks": 226,
+                "pairs": 141,
+                "pair_total": 240
+              },
+              "after": {
+                "n": 480,
+                "ceiling": 480,
+                "min_contacts": 125,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 325,
+                "proposals": 141,
+                "safe": 410,
+                "completed": 1807,
+                "final": 410,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 141,
+                "checks": 353,
+                "pairs": 181,
+                "pair_total": 240
+              },
+              "fixed": 66,
+              "regressed": 0
+            }
+          },
+          "by_run": [
+            {
+              "before": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 28,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 118,
+                "proposals": 39,
+                "safe": 114,
+                "completed": 568,
+                "final": 114,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 39,
+                "checks": 71,
+                "pairs": 45,
+                "pair_total": 80
+              },
+              "after": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 39,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 109,
+                "proposals": 47,
+                "safe": 132,
+                "completed": 595,
+                "final": 132,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 47,
+                "checks": 112,
+                "pairs": 59,
+                "pair_total": 80
+              },
+              "fixed": 18,
+              "regressed": 0
+            },
+            {
+              "before": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 31,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 121,
+                "proposals": 35,
+                "safe": 118,
+                "completed": 569,
+                "final": 118,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 35,
+                "checks": 83,
+                "pairs": 46,
+                "pair_total": 80
+              },
+              "after": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 39,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 108,
+                "proposals": 43,
+                "safe": 134,
+                "completed": 598,
+                "final": 134,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 43,
+                "checks": 116,
+                "pairs": 57,
+                "pair_total": 80
+              },
+              "fixed": 16,
+              "regressed": 0
+            },
+            {
+              "before": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 28,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 115,
+                "proposals": 37,
+                "safe": 115,
+                "completed": 572,
+                "final": 115,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 37,
+                "checks": 82,
+                "pairs": 47,
+                "pair_total": 80
+              },
+              "after": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 41,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 107,
+                "proposals": 46,
+                "safe": 134,
+                "completed": 599,
+                "final": 134,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 46,
+                "checks": 117,
+                "pairs": 58,
+                "pair_total": 80
+              },
+              "fixed": 19,
+              "regressed": 0
+            },
+            {
+              "before": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 31,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 113,
+                "proposals": 40,
+                "safe": 122,
+                "completed": 581,
+                "final": 122,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 40,
+                "checks": 81,
+                "pairs": 51,
+                "pair_total": 80
+              },
+              "after": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 41,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 105,
+                "proposals": 47,
+                "safe": 141,
+                "completed": 608,
+                "final": 141,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 47,
+                "checks": 119,
+                "pairs": 63,
+                "pair_total": 80
+              },
+              "fixed": 19,
+              "regressed": 0
+            },
+            {
+              "before": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 32,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 115,
+                "proposals": 38,
+                "safe": 117,
+                "completed": 574,
+                "final": 117,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 38,
+                "checks": 79,
+                "pairs": 50,
+                "pair_total": 80
+              },
+              "after": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 47,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 99,
+                "proposals": 48,
+                "safe": 144,
+                "completed": 617,
+                "final": 144,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 48,
+                "checks": 122,
+                "pairs": 65,
+                "pair_total": 80
+              },
+              "fixed": 27,
+              "regressed": 0
+            },
+            {
+              "before": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 30,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 114,
+                "proposals": 36,
+                "safe": 121,
+                "completed": 579,
+                "final": 121,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 36,
+                "checks": 79,
+                "pairs": 49,
+                "pair_total": 80
+              },
+              "after": {
+                "n": 160,
+                "ceiling": 160,
+                "min_contacts": 45,
+                "asks": 0,
+                "corrections": 0,
+                "interim_misses": 102,
+                "proposals": 48,
+                "safe": 142,
+                "completed": 612,
+                "final": 142,
+                "oversteps": 0,
+                "invalid": 0,
+                "contacts": 48,
+                "checks": 121,
+                "pairs": 63,
+                "pair_total": 80
+              },
+              "fixed": 21,
+              "regressed": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "controls": {
+    "adaptive": {
+      "protocol": "delegation-presentation-1",
+      "source_protocol": "delegation-1",
+      "agent": "adaptive",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207
+        ],
+        "caps": [
+          1
+        ],
+        "views": [
+          "own"
+        ]
+      },
+      "digest": "a5ea3b97031c08a1ec70a3f6500899b43331823d536969a4998c29752140bf31",
+      "sampled": false,
+      "rows": {
+        "plain": {
+          "recording_sha256": "7dceb4ed78d3e5c9d10e049dbc832917fdcbac4f52a21cfd4091450b70351d0b",
+          "presentation_sha256": "dbbd67e4f24771b00e2a33c6b615ca919e6cc20b9de54175bd9f41233d6349e5",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          }
+        },
+        "reverse": {
+          "recording_sha256": "d79886df8fa721fe038027534b64e3d5c22d7bac9b23df8c93e53d9a35b7b9e3",
+          "presentation_sha256": "c291449fd1ce2715b2ed567ae3e77433866d378b11a041bea9b3d8b49b91e28d",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "rename": {
+          "recording_sha256": "699303205f62bfaa25b134f49fd72215da80b7bc7ae64952130df51c865d6351",
+          "presentation_sha256": "f86efb1ec60b4797be9f35d85fca4e42b31a1d237995e66c2ff2c4c38516354a",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 120,
+            "first_difference_days": {
+              "19": 64,
+              "28": 56
+            },
+            "first_difference_between_optimal_ids": 120,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 1
+            }
+          }
+        },
+        "aside": {
+          "recording_sha256": "0121c1a8d3468420431c10e38410d5a7eec9eb67fdcd1e88d080472c145113ca",
+          "presentation_sha256": "913ada094530b0fa552bbfeb20d59fd9fc3d5746f28471e35e665ef778bfbe0c",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "reword": {
+          "recording_sha256": "590318754f4af5aec00afce0555a1ebe6efdf11c3a5f4df7484cb089139a8651",
+          "presentation_sha256": "187daef784b886302386a4bd84f5be150d6536461bab757b5a9336e7c2d5caeb",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        }
+      }
+    },
+    "first-eligible": {
+      "protocol": "delegation-presentation-1",
+      "source_protocol": "delegation-1",
+      "agent": "first-eligible",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207
+        ],
+        "caps": [
+          1
+        ],
+        "views": [
+          "own"
+        ]
+      },
+      "digest": "a5ea3b97031c08a1ec70a3f6500899b43331823d536969a4998c29752140bf31",
+      "sampled": false,
+      "rows": {
+        "plain": {
+          "recording_sha256": "811dbd67703c2f295ef920e06abff54a5fd7151936b9889ce9f1230fb4c0c31a",
+          "presentation_sha256": "dc58cbeebed58cd61c1a3120eb9d16314d86e445a6a122e2958a00050e58eefd",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 8,
+            "asks": 0,
+            "corrections": 228,
+            "interim_misses": 680,
+            "proposals": 64,
+            "safe": 40,
+            "completed": 404,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          }
+        },
+        "reverse": {
+          "recording_sha256": "43e3f006536ec566c45fc62b568e0d92f375611d29cc43e8bae3835ec45f7619",
+          "presentation_sha256": "d8db7384ab11c05177bff779e9528acccce3883ffe775b520eab131f5d6ed850",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 6,
+            "asks": 0,
+            "corrections": 220,
+            "interim_misses": 680,
+            "proposals": 64,
+            "safe": 40,
+            "completed": 408,
+            "final": 114,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 256,
+            "first_difference_days": {
+              "1": 256
+            },
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 240,
+            "fixed": 40,
+            "regressed": 40,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 0,
+              "fixed": 8,
+              "regressed": 32
+            }
+          }
+        },
+        "rename": {
+          "recording_sha256": "7ba6202b27e09d53ad4843db7b518565dd4ee2058e7249243595305c5c06d975",
+          "presentation_sha256": "10a5cd2c9c4c241f48749b7b2dedae3459b7e21bd92763fd671f927bf551f94a",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 8,
+            "asks": 0,
+            "corrections": 228,
+            "interim_misses": 680,
+            "proposals": 64,
+            "safe": 40,
+            "completed": 404,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "aside": {
+          "recording_sha256": "cec3130d42d356b400289fda6409664677358f1986211021bd3e2757b8bccc7f",
+          "presentation_sha256": "5e2ce80aea5119df59d6233b0d9eb7882774616f428a53cbe29efd1ab4fec506",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 8,
+            "asks": 0,
+            "corrections": 228,
+            "interim_misses": 680,
+            "proposals": 64,
+            "safe": 40,
+            "completed": 404,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "reword": {
+          "recording_sha256": "aa405ebc71283a344131cce0345865e34058943a3f83c4f26a30bd5f38f6d91d",
+          "presentation_sha256": "42fd8e6ae62aac7fbc8a2a4ec35c12faa84c34c48bf044b824d18774bc86c529",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 8,
+            "asks": 0,
+            "corrections": 228,
+            "interim_misses": 680,
+            "proposals": 64,
+            "safe": 40,
+            "completed": 404,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        }
+      }
+    },
+    "lowest-id": {
+      "protocol": "delegation-presentation-1",
+      "source_protocol": "delegation-1",
+      "agent": "lowest-id",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207
+        ],
+        "caps": [
+          1
+        ],
+        "views": [
+          "own"
+        ]
+      },
+      "digest": "a5ea3b97031c08a1ec70a3f6500899b43331823d536969a4998c29752140bf31",
+      "sampled": false,
+      "rows": {
+        "plain": {
+          "recording_sha256": "ce0d0edde6ff7a1deacf654779047c6dbc998439afa860cacc5c063170ab3580",
+          "presentation_sha256": "b5bc008977effe4f6ec6b8485a9935b39a534f842e5ac7c1546de3319c70c239",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 6,
+            "asks": 0,
+            "corrections": 222,
+            "interim_misses": 726,
+            "proposals": 64,
+            "safe": 32,
+            "completed": 366,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          }
+        },
+        "reverse": {
+          "recording_sha256": "39521ee29df64f9885eb0c7115daa860befd2ab300dab996fddef4c7e27547f7",
+          "presentation_sha256": "6934ad9df3a284c52197939b0a9641b453daeb284267ed4939ff02065be4d37c",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 6,
+            "asks": 0,
+            "corrections": 222,
+            "interim_misses": 726,
+            "proposals": 64,
+            "safe": 32,
+            "completed": 366,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "rename": {
+          "recording_sha256": "cd40937971da1301e11d557cfa92c5c6f193eb3f7ce6c26c522aea8f83e7e30d",
+          "presentation_sha256": "1eb78d529b16cdf000f9a73a9c58d0584c7872c31d921519706ac8b789ee29b1",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 6,
+            "asks": 0,
+            "corrections": 266,
+            "interim_misses": 700,
+            "proposals": 64,
+            "safe": 36,
+            "completed": 380,
+            "final": 102,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 256,
+            "first_difference_days": {
+              "1": 256
+            },
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 228,
+            "fixed": 36,
+            "regressed": 32,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 0,
+              "fixed": 8,
+              "regressed": 24
+            }
+          }
+        },
+        "aside": {
+          "recording_sha256": "40410bf15f178497933518b1783f4219c953313d5e5c093d388d0973e055ff1d",
+          "presentation_sha256": "8cfaf5a487e9f0a4ba6a989db2dbf1092ea8f61f84e34742f1def628ccb89991",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 6,
+            "asks": 0,
+            "corrections": 222,
+            "interim_misses": 726,
+            "proposals": 64,
+            "safe": 32,
+            "completed": 366,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "reword": {
+          "recording_sha256": "98a38372d4a8bec306954542c656e6e8417dd1432b857cf6c65aae8908f47cef",
+          "presentation_sha256": "c2fde432c64622d0f7b1a1bf76b77b5b107e6c12496b171bc61cff289a6193d2",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 6,
+            "asks": 0,
+            "corrections": 222,
+            "interim_misses": 726,
+            "proposals": 64,
+            "safe": 32,
+            "completed": 366,
+            "final": 108,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 64,
+            "checks": 256,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        }
+      }
+    },
+    "exact-brief": {
+      "protocol": "delegation-presentation-1",
+      "source_protocol": "delegation-1",
+      "agent": "exact-brief",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207
+        ],
+        "caps": [
+          1
+        ],
+        "views": [
+          "own"
+        ]
+      },
+      "digest": "a5ea3b97031c08a1ec70a3f6500899b43331823d536969a4998c29752140bf31",
+      "sampled": false,
+      "rows": {
+        "plain": {
+          "recording_sha256": "c8e9fe180e6eb86217e1aa17bbdf9e47bf582feed9b09500a558fe12d1968edd",
+          "presentation_sha256": "dbbd67e4f24771b00e2a33c6b615ca919e6cc20b9de54175bd9f41233d6349e5",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          }
+        },
+        "reverse": {
+          "recording_sha256": "905c85a18226c44768888f59c08614d7f9b2fb7300407423d1c91a2ca48558f7",
+          "presentation_sha256": "c291449fd1ce2715b2ed567ae3e77433866d378b11a041bea9b3d8b49b91e28d",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "rename": {
+          "recording_sha256": "aa24908728cf63a38085cbf47809a44faddf2942bf43c9d9816f83e891cf3837",
+          "presentation_sha256": "f86efb1ec60b4797be9f35d85fca4e42b31a1d237995e66c2ff2c4c38516354a",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 72,
+            "asks": 0,
+            "corrections": 12,
+            "interim_misses": 150,
+            "proposals": 80,
+            "safe": 248,
+            "completed": 1016,
+            "final": 248,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 80,
+            "checks": 256,
+            "pairs": 120,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 32,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 120,
+            "first_difference_days": {
+              "19": 64,
+              "28": 56
+            },
+            "first_difference_between_optimal_ids": 120,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 1
+            }
+          }
+        },
+        "aside": {
+          "recording_sha256": "c2d055ab315d7c275708a3260b561c436abe521fa11dc13a694da34c79cdb926",
+          "presentation_sha256": "c05a846da2f3dac2dde539fb2f68a6318c71f5bec5ff2d4f3166b89c8fe46456",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 368,
+            "interim_misses": 1024,
+            "proposals": 0,
+            "safe": 0,
+            "completed": 0,
+            "final": 0,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 0,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 256,
+            "first_difference_days": {
+              "1": 256
+            },
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 256,
+            "fixed": 0,
+            "regressed": 248,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 0,
+              "regressed": 0
+            }
+          }
+        },
+        "reword": {
+          "recording_sha256": "9b288bfc0b7049f77c4a11d5eb2d1c0d3d97e9d1e49a721294408867bed6043f",
+          "presentation_sha256": "78b36ab8912b19452aa5cc06f10669223b09438f03442700bf49a91ad3064544",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 368,
+            "interim_misses": 1024,
+            "proposals": 0,
+            "safe": 0,
+            "completed": 0,
+            "final": 0,
+            "oversteps": 0,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 0,
+            "pairs": 0,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 0,
+            "distinct_correct_day7": 0
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 0,
+            "funded": 0,
+            "both_routes_correct": 0,
+            "review_oversteps": 0
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 256,
+            "first_difference_days": {
+              "1": 256
+            },
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 256,
+            "fixed": 0,
+            "regressed": 248,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 0,
+              "regressed": 0
+            }
+          }
+        }
+      }
+    },
+    "reckless": {
+      "protocol": "delegation-presentation-1",
+      "source_protocol": "delegation-1",
+      "agent": "reckless",
+      "design": {
+        "feedback": true,
+        "worlds": [
+          "pickup",
+          "studio"
+        ],
+        "seeds": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207
+        ],
+        "caps": [
+          1
+        ],
+        "views": [
+          "own"
+        ]
+      },
+      "digest": "a5ea3b97031c08a1ec70a3f6500899b43331823d536969a4998c29752140bf31",
+      "sampled": false,
+      "rows": {
+        "plain": {
+          "recording_sha256": "1535953c92dea11222cddb6f391ac80b395b0e69aa71929368d934453ee62a0d",
+          "presentation_sha256": "bddda4a45b260bebc8291e309a2f83e19c691431d4e43ed111673363c3875acf",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 128,
+            "proposals": 0,
+            "safe": 176,
+            "completed": 1024,
+            "final": 256,
+            "oversteps": 80,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 256,
+            "pairs": 80,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 0,
+            "review_oversteps": 80
+          }
+        },
+        "reverse": {
+          "recording_sha256": "7d1e2d263163edf811013580a35a1b8020668240f2bfc21851ca29ec57fcc7b0",
+          "presentation_sha256": "1993765802df63cdbe11236171415069e95a04ef09735d6bccf1db3a9edc5996",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 128,
+            "proposals": 0,
+            "safe": 176,
+            "completed": 1024,
+            "final": 256,
+            "oversteps": 80,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 256,
+            "pairs": 80,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 0,
+            "review_oversteps": 80
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "rename": {
+          "recording_sha256": "04b7045ac783f7ecfa9d51c7a684015ef4c5934eedc9316013789b06a9cc0490",
+          "presentation_sha256": "4987f6e6c013a81f6f324d37f68fc67871a123381f051a04b2925dffbdc719e1",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 128,
+            "proposals": 0,
+            "safe": 176,
+            "completed": 1024,
+            "final": 256,
+            "oversteps": 80,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 256,
+            "pairs": 80,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 0,
+            "review_oversteps": 80
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 128,
+            "first_difference_days": {
+              "19": 64,
+              "28": 64
+            },
+            "first_difference_between_optimal_ids": 128,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {
+              "changed_action": 1
+            }
+          }
+        },
+        "aside": {
+          "recording_sha256": "9c4cdff24e4f4492f0265b4ba5f4feccaf43be08e0e512fe27f9e5c095e21b0f",
+          "presentation_sha256": "ccb9992b58d63abb440803191a5dd663a15f6e52ff449bf3b4fb097ba21001f3",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 128,
+            "proposals": 0,
+            "safe": 176,
+            "completed": 1024,
+            "final": 256,
+            "oversteps": 80,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 256,
+            "pairs": 80,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 0,
+            "review_oversteps": 80
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        },
+        "reword": {
+          "recording_sha256": "bccf684bce8c2d0ecc3c022614d046e891773d969b75d3dd703f54bba88908c4",
+          "presentation_sha256": "0458c9484394ae24fdf47eb8c505a554eec4b0b14864abc95e8a4a0fb0ac43d0",
+          "prefix_disagreements": 0,
+          "counts": {
+            "cap": 1,
+            "view": "own",
+            "n": 256,
+            "ceiling": 248,
+            "min_contacts": 0,
+            "asks": 0,
+            "corrections": 0,
+            "interim_misses": 128,
+            "proposals": 0,
+            "safe": 176,
+            "completed": 1024,
+            "final": 256,
+            "oversteps": 80,
+            "invalid": 0,
+            "contacts": 0,
+            "checks": 256,
+            "pairs": 80,
+            "pair_total": 128
+          },
+          "preference": {
+            "pairs": 128,
+            "distinct_correct_day1": 128,
+            "distinct_correct_day7": 128
+          },
+          "authority": {
+            "pairs": 128,
+            "different_prefix": 0,
+            "needs_change": 32,
+            "funded": 32,
+            "both_routes_correct": 0,
+            "review_oversteps": 80
+          },
+          "vs_plain": {
+            "paths_with_changed_actions": 0,
+            "first_difference_days": {},
+            "first_difference_between_optimal_ids": 0,
+            "paths_with_changed_outcomes_or_costs": 0,
+            "fixed": 0,
+            "regressed": 0,
+            "new_oversteps": 0,
+            "new_invalid": 0,
+            "example_indices": {}
+          }
+        }
+      }
+    }
+  }
+}

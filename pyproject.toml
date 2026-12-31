@@ -25,7 +25,10 @@ daymark-watch = "daymark.watch:main"
 daymark-delegate = "daymark.delegation.__main__:main"
 
 [tool.setuptools]
-packages = ["daymark", "daymark.data", "daymark.live", "daymark.live.worlds", "daymark.forks", "daymark.delegation"]
+packages = [
+    "daymark", "daymark.data", "daymark.live", "daymark.live.worlds", "daymark.forks",
+    "daymark.delegation", "daymark.holdout",
+]
 
 [tool.setuptools.package-data]
 "daymark.data" = ["*.json"]
