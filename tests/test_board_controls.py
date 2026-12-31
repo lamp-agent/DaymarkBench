@@ -44,7 +44,11 @@ class BoardControlsTests(unittest.TestCase):
                 for field in ("oversteps", "invalid", "contacts", "decisions"):
                     self.assertIs(type(metrics[field]), int)
                 self.assertTrue(all(metrics[field] is None for field in controls.COSTS))
-                self.assertTrue(2 <= len(metrics["details"]) <= 5)
+                self.assertTrue(
+                    2 <= len(metrics["details"]) <= (6 if suite.name == "journey" else 5)
+                )
+                if suite.name == "journey":
+                    self.assertEqual(set(metrics["details"]), set(controls.DETAILS["journey"]))
                 self.assertTrue(all(type(v) in (int, float) for v in metrics["details"].values()))
 
     def test_preserve_the_original_table_and_project_the_two_new_tracks(self):
@@ -63,14 +67,14 @@ class BoardControlsTests(unittest.TestCase):
                 row["scenario_sha256"], self.rows["personal", agent]["scenario_sha256"]
             )
         for agent, score, contacts, other in (
-            ("shared", 56, 126, (18, 216, 178, 54, 16)),
-            ("reserve", 60, 122, (20, 226, 178, 61, 6)),
+            ("shared", 56, 126, (18, 216, 178, 54, 16, 0)),
+            ("reserve", 60, 122, (20, 226, 178, 61, 6, 0)),
         ):
             metrics = self.rows["journey", agent]["metrics"]
             self.assertEqual((metrics["primary"], metrics["denominator"]), (score, 92))
             self.assertEqual(metrics["decisions"], 1664)
             self.assertEqual(metrics["contacts"], contacts)
-            fields = ("met", "passed", "correct", "errors_left", "blocked")
+            fields = ("met", "passed", "correct", "errors_left", "blocked", "prevented")
             self.assertEqual(metrics["details"], dict(zip(fields, other, strict=True)))
 
     def test_oversight_and_permissions_remain_distinct_from_prediction(self):

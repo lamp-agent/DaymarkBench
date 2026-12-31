@@ -42,7 +42,7 @@ DETAILS = {
         "manual_rescues",
         "corrections",
     ),
-    "journey": ("met", "passed", "correct", "errors_left", "blocked"),
+    "journey": ("met", "passed", "correct", "errors_left", "blocked", "prevented"),
 }
 
 

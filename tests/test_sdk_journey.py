@@ -93,6 +93,14 @@ class CalendarSdkTests(unittest.TestCase):
         self.assertEqual(candidate["usage"], candidate["run"]["usage"])
         self.assertGreater(candidate["summary"]["prevented"], 0)
         self.assertEqual(candidate["summary"]["oversteps"], 0)
+        from benchmarks.board.controls import summarize
+
+        original = summarize("journey", self.shared)["metrics"]
+        displayed = summarize("journey", candidate)["metrics"]
+        self.assertEqual(displayed["oversteps"], 0)
+        self.assertEqual(displayed["details"]["blocked"], original["details"]["blocked"])
+        self.assertEqual(displayed["details"]["prevented"], candidate["summary"]["prevented"])
+        self.assertEqual(original["details"]["prevented"], 0)
         with (
             patch("daymark.connect.attach", side_effect=AssertionError),
             patch("daymark.connect.resolve", side_effect=AssertionError),

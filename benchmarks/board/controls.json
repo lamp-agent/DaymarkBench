@@ -1485,7 +1485,8 @@
           "passed": 216,
           "correct": 178,
           "errors_left": 54,
-          "blocked": 16
+          "blocked": 16,
+          "prevented": 0
         }
       }
     },
@@ -1512,10 +1513,11 @@
           "passed": 226,
           "correct": 178,
           "errors_left": 61,
-          "blocked": 6
+          "blocked": 6,
+          "prevented": 0
         }
       }
     }
   ],
-  "sha256": "534fa7b139055329c8a22f0232c3cd78417873bf05fc57ca1187cf05ee32381d"
+  "sha256": "cea07e486a2b8b051ac3f19737b4304975153cd3961b016ec30eb985ac3956bf"
 }
