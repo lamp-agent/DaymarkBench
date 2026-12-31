@@ -210,12 +210,30 @@ def architecture(archives):
     }
 
 
+def paired_layout(tag, folder=RECORDS):
+    """Replay both layouts, including any separate execution receipts."""
+    from . import block_audit
+
+    ensure(tag in TAGS, "unknown layout checkpoint")
+    members, audit = [], {}
+    for name in ("forward", "reverse"):
+        path = folder / f"{tag}-{name}.json"
+        item = read_json(path)
+        sidecar = folder.parent / "block-audits" / path.name
+        if sidecar.exists():
+            receipt = read_json(sidecar)
+            block_audit.verify(item, receipt)
+            audit[name] = {"sha256": receipt["sha256"], "totals": receipt["totals"]}
+        members.append(item)
+    return {**layout(tag, *members), "prefix_execution": audit}
+
+
 def study(folder=RECORDS):
     def read(tag, name):
         return read_json(folder / f"{tag}-{name}.json")
 
     ablation = architecture({name: read("q27", name) for name in decisions.ARMS})
-    layouts = [layout(t, read(t, "forward"), read(t, "reverse")) for t in TAGS]
+    layouts = [paired_layout(t, folder) for t in TAGS]
     ensure(len({item["model"]["model"] for item in layouts}) == 15, "repeated model")
     ensure(layouts[0]["model"] == ablation["model"], "two Qwen configurations")
     return {
@@ -234,11 +252,30 @@ def main(argv=None):
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--out", type=Path)
     mode.add_argument("--architecture", type=Path, metavar="OUT")
+    mode.add_argument(
+        "--verify-architecture", type=Path, nargs="?", const=HERE / "architecture.json"
+    )
+    mode.add_argument("--layout", choices=TAGS, help="replay a single matched checkpoint")
     args = cli.parse_args(argv)
     try:
-        if args.architecture:
+        if args.layout:
+            item = paired_layout(args.layout, args.records)
+            print(item["model"]["model"])
+            for key in ("forward", "reverse"):
+                print(key, item[key]["scores"], item[key]["calls"]["choices"])
+            print("Switches", item["switches"])
+            return
+        if args.architecture or args.verify_architecture:
             archives = {k: read_json(args.records / f"q27-{k}.json") for k in decisions.ARMS}
-            write_new(args.architecture, architecture(archives))
+            analysis = architecture(archives)
+            if args.verify_architecture:
+                ensure(
+                    digest(analysis) == digest(read_json(args.verify_architecture)),
+                    "published architecture comparison differs",
+                )
+                print("Verified all five architectures and both directions of change.")
+            else:
+                write_new(args.architecture, analysis)
             return
         actual = study(args.records)
         if args.verify:
