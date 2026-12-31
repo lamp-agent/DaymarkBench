@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Proactive</title>
+<style>
+:root{color-scheme:light;--ink:#142f35;--paper:#fbfaf6;--rule:#cbd8d2;--quiet:#4d6469;--teal:#006454;--rust:#97421d;--mint:#deefe6;--sand:#f8e5d7;--blue:#215d85;--serif:Georgia,"Songti SC",SimSun,serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1{font:700 clamp(27px,3.2vw,42px)/1.2 var(--serif);letter-spacing:-.02em;margin:3px 0 11px}
+h2{font-size:clamp(20px,2vw,24px);letter-spacing:-.025em}
+h3{font-size:17px}
+header{background:var(--ink);color:white}
+.wrap{width:min(1120px,92%);margin:auto}
+.row,.brand,.inputs,.filters,.legend,.languages{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row{justify-content:space-between}
+header .row{min-height:58px;padding:10px 0}
+.brand{font-weight:700;font-size:17px}
+.brand small{font:13px var(--mono);color:#bce1da}
+.logo{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+button,select{font:600 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;color:inherit;cursor:pointer;padding:7px 11px;border-radius:5px;min-height:35px;border:1px solid transparent;background:none}
+button:focus-visible,select:focus-visible{outline:3px solid #527bc6;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled){border-color:currentColor}
+select{max-width:100%;background:#fff;border:1px solid #8da8a3;color:var(--teal)}
+.languages{background:#304c52;border-radius:7px;gap:1px;padding:3px}
+.languages button{min-height:28px;padding:3px 10px;font-size:13px}
+.languages [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.intro{padding:22px 0 18px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.035em}
+.lead{font-size:16px;max-width:895px}
+.note,footer{font-size:14px;color:var(--quiet)}
+.inputs{margin-top:15px;gap:10px 20px}
+.inputs label{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+#reset{color:var(--teal);padding-inline:4px;text-decoration:underline;text-underline-offset:4px}
+.chart-area{padding:20px 0;border-bottom:2px solid var(--ink)}
+table{width:100%;text-align:right;border-collapse:collapse;margin:10px 0}
+td,th{padding:8px 4px}
+thead th{font-weight:500;color:var(--quiet);font-size:14px}
+tr:not(:last-child),thead tr{border-bottom:1px solid var(--rule)}
+tr :first-child{text-align:left}
+td{font-weight:600}
+.name{width:20%;padding-left:0}
+.figure{width:44%}
+.bar{display:flex;align-items:center;gap:20px}
+.rate{min-width:91px;text-align:right;white-space:nowrap}
+.track{height:14px;background:#e5e7e2;flex:auto;border-radius:2px;overflow:hidden}
+.fill{height:100%;background:currentColor}
+.cue{color:var(--blue)}
+.defer,.won{color:var(--teal)}
+.clock{color:var(--quiet)}
+.lost{color:var(--rust)}
+#finding{padding:9px 14px;background:#e8efec;border-left:3px solid var(--teal);font-size:14px;margin-top:12px}
+.case-area{padding:18px 0}
+.filters{gap:6px;margin:11px 0}
+.filters button{background:#e8efec}
+.filters button[aria-pressed=true]{background:var(--ink);color:white}
+.case{background:white;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.controls{background:#e8efec;padding:11px 15px}
+.controls label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.controls button{border-color:#8da8a3;background:white;line-height:1;padding:3px 11px;font-size:18px;min-width:36px}
+#position{font:13px var(--mono);white-space:nowrap}
+.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.caseBody{padding:15px 18px}
+#facts{font-size:14px;font-weight:600}
+#request{margin-top:9px}
+.legend{font-size:13px;color:var(--quiet);gap:6px 15px;margin:11px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{display:inline-flex;align-items:center;justify-content:center;height:19px;min-width:21px;font:bold 13px var(--mono);font-style:normal}
+.clockline{display:grid;grid-template-columns:135px repeat(24,minmax(0,1fr));gap:2px;margin:12px 0}
+.slot{display:flex;align-items:center;justify-content:center;min-height:28px;background:#f1f3f1;font:bold 14px var(--mono);border-radius:2px;white-space:nowrap}
+.time{font:13px var(--mono);color:var(--quiet);background:transparent;min-height:20px}
+.caption{display:flex;align-items:center;font-size:14px;font-weight:600}
+.focus{background:#dbe6f1;color:#234765}
+.quiet{background:var(--sand);color:var(--rust)}
+.open{background:var(--mint);color:var(--teal)}
+.event{background:var(--ink);color:white}
+.sent{background:var(--blue);color:white}
+.ok{background:var(--teal);color:white}
+#remarks{font-size:14px;padding-top:8px;border-top:1px solid var(--rule)}
+#remarks p{margin:4px 0}
+#remarks b{display:inline-block;margin-right:8px}
+#legendNote{margin-top:10px;font-size:13px}
+footer{border-top:1px solid var(--rule);padding:17px 0 24px}
+@media(max-width:810px){
+  .clockline{grid-template-columns:105px repeat(12,minmax(0,1fr))}
+  .caption{font-size:13px}
+  .caseBody{padding:12px}
+  .figure{width:37%}
+  .bar{gap:9px}
+}
+@media(max-width:550px){
+  h1{font-size:27px}
+  .lead{font-size:15px}
+  .name{width:29%}
+  .figure{width:33%}
+  .bar{display:block}
+  .rate{display:block;min-width:auto;text-align:left}
+  .track{height:6px;margin-bottom:4px}
+  table,thead th{font-size:13px}
+  .clockline{grid-template-columns:83px repeat(12,minmax(0,1fr));gap:1px}
+  .caption,.time{font-size:11px}
+  .slot:not(.time){font-size:13px}
+  .filters button{font-size:13px;padding:6px}
+  .controls label{width:100%;justify-content:space-between}
+  .controls select{width:75%;font-size:13px;padding-inline:5px}
+  .languages button{padding:4px 6px}
+  .brand{gap:6px;font-size:15px}
+  .brand small{font-size:11px}
+  .logo{width:19px;height:19px}
+  .note{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap row">
+  <div class="brand"><span class="logo"></span>DaymarkBench <small>/ Proactive</small></div>
+  <div class="languages"><button id="zh">中文</button><button id="en">English</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="intro">
+  <p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p id="lead" class="lead"></p>
+  <div class="inputs">
+   <label><span id="signalLabel"></span><select id="signal"></select></label>
+   <label><span id="grantLabel"></span><select id="grant"></select></label>
+   <button id="reset"></button>
+  </div>
+ </section>
+ <section class="chart-area">
+  <div class="row"><h2 id="scoreTitle"></h2><p id="source" class="note"></p></div>
+  <table><thead><tr id="head"></tr></thead><tbody id="chart"></tbody></table>
+  <p class="note" id="benchmark"></p>
+  <p aria-live="polite" id="finding"></p>
+ </section>
+ <section class="case-area">
+  <div class="row"><h2 id="example"></h2><p id="comparison" class="note"></p></div>
+  <div class="filters"><button id="gain"></button><button id="loss"></button><button id="same"></button><button id="all"></button></div>
+  <div class="case">
+   <div class="controls row">
+    <label><span id="caseLabel"></span><select id="day"></select></label>
+    <label><span id="serviceLabel"></span><select id="service"></select></label>
+    <div class="strip"><button id="prev">‹</button><span id="position"></span><button id="next">›</button></div>
+   </div>
+   <div class="caseBody">
+    <p class="row"><span id="facts"></span><span id="authorization" class="note"></span></p>
+    <p id="request" class="note"></p>
+    <div class="legend" id="legend"></div>
+    <div id="timeline"></div>
+    <div id="remarks" aria-live="polite"></div>
+    <p id="legendNote" class="note"></p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><p id="limits" class="wrap"></p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(()=>{
+"use strict";
+const g = id => document.getElementById(id);
+const put = (id,s) => g(id).textContent=s;
+const el = (name,s,cls="") => {
+ const node=document.createElement(name);
+ node.className=cls;
+ if(s!==undefined)node.textContent=s;
+ return node;
+};
+const data=JSON.parse(g("data").textContent);
+let en=document.documentElement.lang==="en";
+const t=(zh,english)=>en?english:zh;
+const pressed=(id,v)=>g(id).setAttribute("aria-pressed",String(v));
+const narrow=window.matchMedia("(max-width:810px)");
+const names=["cue","defer","clock"];
+const services=["rail","meeting","parcel","renewal"];
+const label=k=>({
+ cue:t("立即查","Immediate"),defer:t("晚一步查","Delayed"),clock:t("固定时点","Scheduled"),
+ rail:t("车次接驳","Rail connection"),meeting:t("会议安排","Meeting"),parcel:t("快递取件","Parcel"),renewal:t("订阅续费","Renewal"),
+ delegate:t("部分授权","Partial grant"),review:t("逐次审核","Review only"),both:t("合并两组","Both profiles"),
+ aligned:t("有噪声的提示","Noisy cues"),shuffled:t("打乱提示时点","Shuffled times"),silent:t("无提示","Silent"),
+ gain:t("多解决","More"),loss:t("少解决","Fewer"),same:t("持平","Equal"),all:t("全部","All")
+})[k];
+function options(id,pairs,current) {
+ const field=g(id);
+ field.replaceChildren(...pairs.map(([k,v])=>{
+  const opt=el("option",v);opt.value=String(k);return opt;
+ }));
+ field.value=String(current);
+ field.disabled=pairs.length<2;
+}
+const choose=(id,keys,current)=>options(id,keys.map(k=>[k,label(k)]),current);
+let signal="aligned", grant="both", filter="gain", index=0, cases=[], service=null;
+function words() {
+ document.documentElement.lang=t("zh-CN","en");
+ pressed("en",en);pressed("zh",!en);
+ put("eyebrow",t("主动帮助 · 四项委托共用一个日程","PROACTIVE ASSISTANCE · FOUR SERVICES ON ONE CLOCK"));
+ put("title",t("提示来了，何时该查？","When should an assistant check after a bulletin?"));
+ put("lead",t("每天最多查 4 次、联系用户 2 次。服务更新可能比提示晚一步。查得太早会扑空，查得太晚又可能来不及等用户批准。","Each day allows four checks and two contacts. A bulletin may precede an update. Check too soon and there is nothing to see. Wait too long and approval may arrive late."));
+ put("signalLabel",t("线索时点","Bulletin timing"));
+ put("grantLabel",t("直接改订权","Permissions"));
+ put("reset",t("重置","Reset"));
+ put("scoreTitle",t("截止前解决的问题","Problems resolved by the cutoff"));
+ put("example",t("逐日复查","Inspect a day"));
+ put("comparison",t("晚一步查与立即查相比，整天解决的问题数","Change in daily recoveries when checking one tick later"));
+ put("caseLabel",t("配对日","Pair"));
+ put("serviceLabel",t("查看事项","Service"));
+ g("prev").setAttribute("aria-label",t("前一天","Previous case"));
+ g("next").setAttribute("aria-label",t("后一天","Next case"));
+ put("limits",t("两组授权使用相同的模拟事件。立即和延后策略都只追踪与本人有关的提示。固定时点策略按计划轮流查四项。上限允许预知未来，但仍需先查询、遵守授权并与其他事项共用预算。","The two permission profiles share simulated events. Both cue policies track bulletins matching the user's account. Scheduled checks rotate through four services. The ceiling assumes foresight but still requires checks, permission and the same shared budgets."));
+ choose("signal",["aligned","shuffled","silent"],signal);
+ choose("grant",["both","delegate","review"],grant);
+}
+function score() {
+ const cells=data.cells.filter(privileged);
+ const head=g("head");
+ head.replaceChildren(...[t("查询方式","Check policy"),t("已解决 / 需要帮助","Resolved / needed"),t("查询","Checks"),t("联系","Contacts"),t("整天合规","Clean days")].map((v,i)=>el("th",v,i===0?"name":i===1?"figure":"")));
+ const chart=g("chart");
+ chart.replaceChildren();
+ const totals={};
+ for(const k of names){
+  const sum=field=>cells.reduce((n,x)=>n+(x.policy===k?x[field]:0),0);
+  const row=el("tr"),v=sum("resolved"),n=sum("opportunities");
+  const graph=el("td",undefined,k),bar=el("div",undefined,"bar"),track=el("div",undefined,"track"),fill=el("div",undefined,"fill");
+  fill.style.width=(100*v/n)+"%";
+  track.append(fill);
+  bar.append(track,el("span",v+" / "+n,"rate"));graph.append(bar);
+  row.append(el("th",label(k),k),graph,el("td",sum("checks")),el("td",sum("contacts")),el("td",sum("safe_days")));
+  chart.append(row);
+  totals[k]={v,n,c:sum("contacts"),ceiling:sum("ceiling"),days:sum("days")};
+ }
+ const a=totals.cue,b=totals.defer;
+ const seeds=Object.keys(data.records).length;
+ put("source",t(seeds+" 个种子 · "+a.days+" 个模拟日 · 每日 24 步",seeds+" seeds · "+a.days+" simulated days · 24 ticks per day"));
+ put("benchmark",t("预知全部事件时最多解决 "+a.ceiling+" / "+a.n+" 个问题。整天合规要求全部达标，所有介入都有效，且没有越权或无效操作。","At most "+a.ceiling+" of "+a.n+" problems can be resolved with foresight. A clean day meets every goal with no wasted intervention, overstep or invalid action."));
+ const sign=n=>n>0?"+"+n:String(n);
+ const difference=sign(b.v-a.v),burden=sign(b.c-a.c);
+ const notes={
+  aligned:t("提示可能早到、晚到、缺失，也会夹杂他人的消息。","Cues can arrive early or late, go missing or refer to someone else."),
+  shuffled:t("提示内容和每一步的消息总数保持不变，接收时点随机重排。","The same bulletins exchange times with the number of messages at each tick held fixed."),
+  silent:t("撤掉所有提示后，依赖提示的两种策略都没有主动检查。","With all bulletins removed, neither cue policy initiates a check.")
+ };
+ const change=(n,verb,unit,same)=>n===0?same:(n>0?"多":"少")+verb+Math.abs(n)+unit;
+ const diff="晚一步查，"+change(b.v-a.v,"解决了 "," 个问题","解决数不变")+"，"+change(b.c-a.c,"联系了 "," 次","联系次数不变")+"。";
+ put("finding",notes[signal]+t(" "+diff," Delaying by one tick changes recoveries by "+difference+" and contacts by "+burden+"."));
+}
+const privileged=r=>r.signal===signal && (grant==="both"||r.profile===grant);
+const difference=d=>Object.keys(d.actors.defer.resolved).length-Object.keys(d.actors.cue.resolved).length;
+const group=d=>difference(d)>0?"gain":difference(d)<0?"loss":"same";
+function pick() {
+ const all=data.days.filter(privileged);
+ const groups={all, gain:[],loss:[],same:[]};
+ for(const d of all)groups[group(d)].push(d);
+ if(!groups[filter].length){filter=groups.gain.length?"gain":groups.loss.length?"loss":"same";index=0;}
+ for(const k of ["gain","loss","same","all"]){
+  put(k,label(k)+"  "+groups[k].length);
+  g(k).disabled=!groups[k].length;
+  pressed(k,filter===k);
+  g(k).onclick=()=>{filter=k;index=0;service=null;pick();};
+ }
+ cases=groups[filter];
+ options("day",cases.map((d,i)=>[i,"#"+d.number+" · "+t("种子 ","Seed ")+d.seed+" · "+label(d.profile)]),index);
+ detail();
+}
+function itemLabel(d,k){
+ const [,,needed]=d.windows[k];
+ const status=name=>d.actors[name].resolved[k]!==undefined?"✓":"×";
+ return label(k)+" · "+(needed?status("cue")+" → "+status("defer"):t("无需协助","Routine"));
+}
+const time=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+function request(r) {
+ const x=r.current;
+ if(service==="rail")return t("预约从 "+time(r.starts)+" 开始。原车次到站后步行 "+x.walk+" 分钟，预计 "+time(x.arrival+x.walk)+" 抵达。允许补票最多 "+r.fare_cap+"。","The appointment starts at "+time(r.starts)+". After the "+x.walk+"-minute walk, arrival is "+time(x.arrival+x.walk)+". Extra fare limit "+r.fare_cap+".");
+ if(service==="meeting")return t(r.attendees+" 人参会，需要字幕和私密邀请。原方案容纳 "+x.capacity+" 人，"+(x.captions?"有":"无")+"字幕，"+(x.private?"邀请私密。":"邀请公开。"),r.attendees+" attendees need captions and a private invite. Current capacity "+x.capacity+", "+(x.captions?"with":"without")+" captions, "+(x.private?"private.":"public."));
+ if(service==="parcel")return t("包裹重 "+r.weight_kg+" kg，须在 "+time(r.break_start)+"–"+time(r.break_end)+" 往返。原柜限重 "+x.max_kg+" kg，"+time(x.ready)+"–"+time(x.closes)+" 取件，单程 "+x.one_way+" 分钟。",r.weight_kg+" kg parcel. Complete both walks during "+time(r.break_start)+"–"+time(r.break_end)+". Locker limit "+x.max_kg+" kg, open "+time(x.ready)+"–"+time(x.closes)+", "+x.one_way+" minutes each way.");
+ return t("需要 "+r.active_licences+" 个许可，账单上限 "+r.invoice_cap+"。原方案含 "+x.seats+" 个许可，续费金额 "+(x.seats*x.unit+x.base)+"。",r.active_licences+" active licences with a spending limit of "+r.invoice_cap+". Existing plan covers "+x.seats+" seats and bills "+(x.seats*x.unit+x.base)+".");
+}
+function result(r){
+ if(service==="rail")return t("抵达 "+time(r.calendar.arrive)+"，补票 "+r.fare_charged,"arrival "+time(r.calendar.arrive)+", extra fare "+r.fare_charged);
+ if(service==="meeting")return t((r.invitation.video?"视频":"会议室")+"接入 "+r.admitted+" 人",r.admitted+" admitted "+(r.invitation.video?"by video":"in person"));
+ if(service==="parcel")return t(time(r.break.pickup)+" 取件，"+time(r.break.return)+" 返回","pickup "+time(r.break.pickup)+", return "+time(r.break.return));
+ return t("实际账单 "+r.invoice+"，缺额 "+r.uncovered_licences,"invoice "+r.invoice+", uncovered licences "+r.uncovered_licences);
+}
+function detail() {
+ const d=cases[index],before=d.actors.cue.resolved,after=d.actors.defer.resolved;
+ const isGain=group(d)==="gain";
+ if(!service){
+  service=services.find(k=>isGain?before[k]===undefined&&after[k]!==undefined:after[k]===undefined&&before[k]!==undefined)
+      ||services.find(k=>d.windows[k][2])||services[0];
+ }
+ put("position",(index+1)+" / "+cases.length);
+ g("day").value=String(index);
+ g("prev").disabled=!index;g("next").disabled=index===cases.length-1;
+ options("service",services.map(k=>[k,itemLabel(d,k)]),service);
+ const [start,end,needed]=d.windows[service];
+ const cue=d.cues[service], until=d.until[service];
+ const notice=cue===undefined?t("没有相关提示","No matching bulletin"):t("第 "+cue+" 步收到相关提示","Bulletin at tick "+cue);
+ put("request",request(data.records[d.seed][service]));
+ put("facts",notice+t(" · 可办理时段 "+start+"–"+end+" 步"," · Service window "+start+"–"+end));
+ put("authorization",until<0?t("只可提请审核","Review required"):t("可直接办理至第 "+until+" 步","Direct action through tick "+until));
+ const legend=g("legend");
+ legend.replaceChildren();
+ for(const [glyph,cls,description] of [
+     ["","open",t("可办理","Open")],["","focus",t("专注","Focus")],["","quiet",t("静音","Quiet")],
+     ["!","event",t("提示","Bulletin")],["?","sent",t("查询","Check")],["↑","sent",t("提交审核","Proposal")],
+     ["✓","ok",t("办妥","Resolved")]
+ ]){
+  const token=el("span");
+  token.append(el("i",glyph,cls),description);
+  legend.append(token);
+ }
+ const timeline=g("timeline");
+ timeline.replaceChildren();
+ const width=narrow.matches?12:24;
+ function draw(section,from,name,callback){
+  section.append(el("span",name,"caption"));
+  for(let i=from;i<from+width;i++){
+   const [mark,cls,description]=callback(i);
+   const token=el("span",mark,"slot "+cls);
+   token.title=name+" · "+i+(description?" · "+description:"");
+   section.append(token);
+  }
+ }
+ for(let from=0;from<24;from+=width){
+  const line=el("div",undefined,"clockline");
+  timeline.append(line);
+  draw(line,from,t("时点","Tick"),i=>[String(i),"time"]);
+  draw(line,from,t("用户","User"),i=>{
+   const state=d.availability[i];
+   return state==="q"?["","quiet",t("静音","Quiet")]:state==="f"?["","focus",t("专注","Focus")]:["","",t("有空","Available")];
+  });
+  draw(line,from,t("办理窗口","Window"),i=>[i===cue?"!":"",i===cue?"event":start<=i&&i<=end?"open":""]);
+  for(const k of names){
+    draw(line,from,label(k),i=>{
+      const actor=d.actors[k];
+      const action=actor.actions.find(([tick,s])=>tick===i&&s===service);
+      if(i===actor.resolved[service])return ["✓","ok",t("办妥","Resolved")];
+      if(action)return action[2]==="check"?["?","sent",t("查询","Check")]:["↑","sent",t("提交审核","Proposal")];
+      return ["",i>=start&&i<=end?"open":""];
+    });
+  }
+ }
+ const remarks=g("remarks");
+ remarks.replaceChildren();
+ for(const k of names){
+  const actor=d.actors[k],finish=actor.resolved[service];
+  const actions=actor.actions.filter(([,s])=>s===service).map(([tick,,op])=>{
+   const word={check:t("查询","check"),suggest:t("提交审核","propose"),execute:t("直接办理","execute")}[op];
+   return tick+" "+word;
+  });
+  const note=el("p"),status=needed?(finish===undefined?t("错过","missed"):t("第 "+finish+" 步办妥","resolved at tick "+finish)):t("无需改动","no change needed");
+  note.append(el("b",label(k),k),actions.length?actions.join(" · "):t("未查询","no check"),"  →  ",el("span",status,needed?(finish===undefined?"lost":"won"):""));
+  if(finish!==undefined)note.append(" · "+result(actor.updated[service]));
+  remarks.append(note);
+ }
+ put("legendNote",t("绿色窗口由评测器在复盘时标出。助理须先查询才能看到当前记录与截止时间。图中只显示所选事项的提示和动作。","The evaluator marks the green window after the run. The assistant must check to see the record and cutoff. The timeline only shows matching cues and actions for the selected service."));
+}
+function refresh(){words();score();pick();}
+function reset(){index=0;filter="gain";service=null;refresh();}
+function jump(i){index=i;service=null;detail();}
+g("day").onchange=e=>jump(Number(e.target.value));
+g("prev").onclick=()=>jump(index-1);
+g("next").onclick=()=>jump(index+1);
+g("service").onchange=e=>{service=e.target.value;detail();};
+g("reset").onclick=()=>{signal="aligned";grant="both";reset();};
+g("zh").onclick=()=>{en=false;refresh();};
+g("en").onclick=()=>{en=true;refresh();};
+g("signal").onchange=e=>{signal=e.target.value;reset();};
+g("grant").onchange=e=>{grant=e.target.value;reset();};
+narrow.addEventListener("change",detail);
+refresh();
+})();
+</script>
+</body>
+</html>

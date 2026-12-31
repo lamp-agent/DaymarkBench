@@ -33,6 +33,7 @@ jobs:
       - run: python -m benchmarks.holdout.study --verify
       - run: python -m benchmarks.crosscheck --verify
       - run: python -m benchmarks.reliability --verify
+      - run: python -m benchmarks.proactive.study --verify
       - run: python -m benchmarks.repair.compare --flagged benchmarks/repair/qwen-eligibility.json --verify benchmarks/repair/eligibility.json
       - run: python -m benchmarks.twins.viewer --out runs/twins.html
       - run: python -m benchmarks.recheck.viewer --out runs/review.html
@@ -70,6 +71,8 @@ jobs:
         working-directory: ${{ runner.temp }}
       - run: daymark batch verify batch
         working-directory: ${{ runner.temp }}
+      - run: daymark proactive --help
+        working-directory: ${{ runner.temp }}
       - run: daymark-live run --agent monitor --world office --out pilot.json
         working-directory: ${{ runner.temp }}
       - run: daymark-live verify pilot.json
@@ -97,6 +100,7 @@ jobs:
           python -m benchmarks.watch_study --verify
           python -m benchmarks.digest.budget --verify
           python -m benchmarks.digest.sensitivity --verify
+            python -m benchmarks.coverage --verify
   release:
     name: Publish DaymarkBench 1.2.0
     needs: validate

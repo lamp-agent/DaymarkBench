@@ -76,14 +76,21 @@ def _review(cases, path, limit):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
-    if argv[:1] == ["batch"]:
-        from .delegation import batch
-
-        return batch.main(argv[1:])
+    routes = {
+        "batch": ("delegation.batch", "checkpoint or verify repeated delegation sessions"),
+        "delegation": ("delegation.__main__", "recurring reservations under contact limits"),
+        "reliability": ("delegation.reliability", "compare paired openings and repeats"),
+        "holdout": ("holdout", "run public transfer tasks and review blind submissions"),
+        "proactive": ("proactive", "evaluate the timing and consequences of interventions"),
+    }
+    if argv and argv[0] in routes:
+        module = importlib.import_module(f"daymark.{routes[argv[0]][0]}")
+        return module.main(argv[1:])
     cli = argparse.ArgumentParser(prog="daymark", description="DaymarkBench paired decision replay")
     cli.add_argument("--version", action="version", version=__version__)
     sub = cli.add_subparsers(required=True, dest="command")
-    sub.add_parser("batch", help="checkpoint or verify repeated delegation sessions")
+    for command, (_, help_text) in routes.items():
+        sub.add_parser(command, help=help_text)
     sub.add_parser("validate", help="check the bundled scenarios and print their fingerprint")
     launch = sub.add_parser("run", help="evaluate a baseline or trusted Python adapter")
     launch.add_argument("--agent", default="first", help="first (default), quiet or module:factory")
