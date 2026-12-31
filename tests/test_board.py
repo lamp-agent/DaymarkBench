@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from benchmarks.board import data, site
+from benchmarks.board import comparisons, data, research, site
 from daymark import sdk, submission
 from daymark.live.runner import write_new
 from examples.sdk_agent import Observer
@@ -118,3 +118,48 @@ class BoardTests(unittest.TestCase):
         self.assertEqual(facts["selection"]["eligible"], 938)
         self.assertEqual(facts["selection"]["gain"]["decision"], "inconclusive")
         self.assertEqual(facts["selection"]["errors"]["fair"], 1582)
+        menu = facts["menu"]["checkpoints"]
+        self.assertEqual(len(menu), 15)
+        constant = menu["smol2_17"]
+        self.assertEqual(
+            [(constant[k]["dates"], constant[k]["edits"]) for k in ("forward", "reverse")],
+            [(0, 3), (78, 15)],
+        )
+        flowers = facts["recovery"]["examples"]["inspection"]
+        self.assertEqual((flowers["first_locked"], flowers["first_failure"]), (2, 14))
+        recording = flowers["modes"]["recorded"]
+        repair = flowers["modes"]["nearest"]
+        self.assertEqual(recording["violations"], [26, 28])
+        self.assertFalse(recording["passed"])
+        self.assertEqual(repair["changed"], [3, 26, 30])
+        self.assertTrue(repair["passed"])
+        self.assertEqual(
+            facts["recovery"]["examples"]["deadline"]["modes"]["latest"]["changed"],
+            [7, 17, 30],
+        )
+        timing = facts["timing"]["rates"]
+        self.assertEqual([r["slack"]["safe"] for r in timing.values()], [232, 222, 207, 182, 132])
+        cross = facts["signals"]["cells"]["P"]
+        self.assertEqual([cross[k]["errors_found"] for k in ("P", "I")], [393, 438])
+        self.assertEqual((cross["min"], cross["max"]), (38, 62))
+        survey = facts["survey"]["submissions"]
+        for model, change in (("a", 164), ("r", -27)):
+            figures = survey[model]["options"]["4"]
+            self.assertEqual(figures["reviews"], 8232)
+            self.assertEqual(figures["support"] - figures["self"], change)
+
+    def test_studies_reject_misaligned_comparisons(self):
+        signal = research._load("signals/review.json")
+        ties = research._load("signals/ties.json")
+        signal["summary"]["cells"]["PI"]["correct"] += 1
+        signal["summary"]["cells"]["PI"]["errors_left"] -= 1
+        with self.assertRaisesRegex(ValueError, "changed a prediction"):
+            comparisons.signals(signal, ties)
+        survey = research._load("twin/second_opinion.json")
+        survey["submissions"]["r"]["budgets"][1]["reviews"] += 1
+        with self.assertRaisesRegex(ValueError, "unmatched survey"):
+            comparisons.retests(survey)
+        timing = research._load("connections/results.json")
+        timing["summary"]["timing"]["25"]["slack"]["expected_counts"]["safe"] += 1
+        with self.assertRaisesRegex(ValueError, "timing cell"):
+            comparisons.timing(timing)

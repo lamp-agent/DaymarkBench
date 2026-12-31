@@ -240,6 +240,10 @@ jobs:
           python -m benchmarks.fieldkit --out runs/pilot
           python -m zipfile -e runs/pilot/DaymarkBench-Human-Pilot.zip runs/handout
           node tests/browser/pilot.cjs runs/handout/DaymarkBench-Human-Pilot
+      - name: Exercise the complete offline site in English and Chinese
+        run: |
+          python -m benchmarks.board --out runs/browser-site --complete
+          node tests/browser/board.cjs runs/browser-site
   release:
     name: Publish verified release assets
     needs: [validate, research, browser]

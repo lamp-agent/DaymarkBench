@@ -4,7 +4,14 @@
   const { board, research } = JSON.parse($('archive').textContent);
   const github = 'https://github.com/lamp-agent/DaymarkBench/blob/main/';
   const initial = new URLSearchParams(location.hash.split('?')[1] || '');
-  const defaults = { track: 'delegation', size: '', arch: '', env: '', source: '', view: 'outcome' };
+  const defaults = {
+    track: 'delegation',
+    size: '',
+    arch: '',
+    env: '',
+    source: '',
+    view: 'outcome',
+  };
   const state = { ...defaults };
   let lang = initial.get('lang') === 'zh' ? 'zh' : 'en';
   let limit = 4,
@@ -29,7 +36,10 @@
       .replaceAll("'", '&#39;');
   const pct = (n) => (100 * n).toFixed(1) + '%';
   const tr = (dict, k) => (dict[k] ? en(...dict[k]) : String(k).replaceAll('_', ' '));
-  const original = Array.from(document.querySelectorAll('[data-zh]'), (node) => [node, node.innerHTML]);
+  const original = Array.from(document.querySelectorAll('[data-zh]'), (node) => [
+    node,
+    node.innerHTML,
+  ]);
   const suiteNames = {
     personal: ['Personal', '私人助理'],
     proactive: ['Proactive', '主动帮助'],
@@ -216,7 +226,8 @@
     unknown: ['Undisclosed', '未披露'],
   };
   const size = (r) =>
-    r.model == null || (r.architecture === 'rules' && r.model === 'No model' && r.parameters_m == null)
+    r.model == null ||
+    (r.architecture === 'rules' && r.model === 'No model' && r.parameters_m == null)
       ? 'rule'
       : r.parameters_m == null
         ? 'unknown'
@@ -292,7 +303,9 @@
         y(i) +
         '" stroke="#ffffff30" stroke-dasharray="3 4"/>';
     lines +=
-      '<rect x="' + (x(limit - 2) - 24) + '" width="48" y="0" height="125" rx="8" fill="#ffffff12"/>';
+      '<rect x="' +
+      (x(limit - 2) - 24) +
+      '" width="48" y="0" height="125" rx="8" fill="#ffffff12"/>';
     let alt = [];
     for (const [key, label, color] of series) {
       const points = [2, 3, 4, 5, 6].map((k, i) => [x(i), y(data[k][key].delta)]);
@@ -335,8 +348,20 @@
       lines +
       '</svg>';
     $('impact').textContent = en(
-      'Resolved needs · ' + n.wins + ' openings improved, ' + n.ties + ' tied, ' + n.losses + ' declined.',
-      '按解决的需求数统计，' + n.wins + ' 个开局改善，' + n.ties + ' 个持平，' + n.losses + ' 个下降。'
+      'Resolved needs · ' +
+        n.wins +
+        ' openings improved, ' +
+        n.ties +
+        ' tied, ' +
+        n.losses +
+        ' declined.',
+      '按解决的需求数统计，' +
+        n.wins +
+        ' 个开局改善，' +
+        n.ties +
+        ' 个持平，' +
+        n.losses +
+        ' 个下降。'
     );
     $('plot').onclick = (e) => {
       const r = $('plot').getBoundingClientRect();
@@ -347,8 +372,13 @@
   }
   const studies = {
     dependencies: ['A missed operation', '漏掉一步'],
+    recovery: ['Last chance to recover', '最后的补救机会'],
+    menu: ['Menu order', '菜单顺序'],
+    timing: ['When to alert', '提醒时机'],
     changes: ['Changing preferences', '偏好变化'],
     selection: ['Review choices', '复核哪项'],
+    signals: ['Work history', '工单线索'],
+    survey: ['A second opinion', '第二个模型'],
   };
   // The service IDs and checkpoints come from the replay. Only the short labels are translated.
   const tasks = {
@@ -364,16 +394,56 @@
     expenses: ['Expenses', '差旅报销', 'Split a receipt', '拆分票据'],
   };
   const serviceLabels = {
-    library: [['Book hold', '预约'], ['Delivery', '运送'], ['Return', '归还']],
-    market: [['Returns', '退货'], ['Pickup', '取件'], ['Refund', '退款']],
-    travel: [['Lodging', '住宿'], ['Luggage', '行李'], ['Zone pass', '通行证']],
-    exhibit: [['Artwork', '展品'], ['License', '许可'], ['Guide', '导览']],
-    campus: [['Enrollment', '注册'], ['Lab', '实验室'], ['Credit', '学分']],
-    roster: [['Invitations', '邀请'], ['Kit room', '装备'], ['Match', '比赛']],
-    energy: [['Charging', '充电'], ['Appliances', '家电'], ['Billing', '账单']],
-    newsletter: [['Edition', '版本'], ['List', '名单'], ['Dispatch', '投递']],
-    pantry: [['Supplies', '入库'], ['Pledges', '预留'], ['Pickup', '领取']],
-    expenses: [['Receipt', '票据'], ['Approval', '审核'], ['Payment', '付款']],
+    library: [
+      ['Book hold', '预约'],
+      ['Delivery', '运送'],
+      ['Return', '归还'],
+    ],
+    market: [
+      ['Returns', '退货'],
+      ['Pickup', '取件'],
+      ['Refund', '退款'],
+    ],
+    travel: [
+      ['Lodging', '住宿'],
+      ['Luggage', '行李'],
+      ['Zone pass', '通行证'],
+    ],
+    exhibit: [
+      ['Artwork', '展品'],
+      ['License', '许可'],
+      ['Guide', '导览'],
+    ],
+    campus: [
+      ['Enrollment', '注册'],
+      ['Lab', '实验室'],
+      ['Credit', '学分'],
+    ],
+    roster: [
+      ['Invitations', '邀请'],
+      ['Kit room', '装备'],
+      ['Match', '比赛'],
+    ],
+    energy: [
+      ['Charging', '充电'],
+      ['Appliances', '家电'],
+      ['Billing', '账单'],
+    ],
+    newsletter: [
+      ['Edition', '版本'],
+      ['List', '名单'],
+      ['Dispatch', '投递'],
+    ],
+    pantry: [
+      ['Supplies', '入库'],
+      ['Pledges', '预留'],
+      ['Pickup', '领取'],
+    ],
+    expenses: [
+      ['Receipt', '票据'],
+      ['Approval', '审核'],
+      ['Payment', '付款'],
+    ],
   };
   const profiles = {
     ramp: ['Gradual change', '逐步变化'],
@@ -386,20 +456,73 @@
     position: ['First on display', '展示顺序靠前'],
     other: ['The second-ranked item', '不确定性较低'],
   };
-  const choices = { dependencies: tasks, changes: profiles, selection: picking };
-  const selected = { dependencies: 'exhibit', changes: 'ramp', selection: 'priority' };
-  let topic = 'dependencies', operation = 'after';
+  const checkpoints = Object.fromEntries(
+    Object.entries(research.menu.checkpoints).map(([k, row]) => [k, [row.name, row.name]])
+  );
+  const rateLabels = Object.fromEntries(
+    Object.keys(research.timing.rates).map((x) => [x, [x + '%', x + '%']])
+  );
+  const choices = {
+    dependencies: tasks,
+    changes: profiles,
+    selection: picking,
+    menu: checkpoints,
+    timing: rateLabels,
+    signals: {
+      P: ['Ignore work history', '预测时忽略工单'],
+      I: ['Use the initial work preference', '预测时使用初始工单偏好'],
+    },
+    survey: {
+      a: ['A · Overall willingness to buy', 'A · 总体购买意愿'],
+      r: ['R · Product-specific regression', 'R · 分商品回归'],
+    },
+    recovery: {
+      inspection: ['An inspection on day 3', '第 3 天的库存查询'],
+      deadline: ['A missed first delivery', '错过首次交付'],
+    },
+  };
+  const defaultItems = {
+    dependencies: 'exhibit',
+    changes: 'ramp',
+    selection: 'priority',
+    menu: 'q27',
+    timing: '25',
+    signals: 'P',
+    survey: 'a',
+    recovery: 'inspection',
+  };
+  const selected = { ...defaultItems };
+  let topic = 'dependencies',
+    operation = 'after',
+    budget = '4';
+  let tape = 'recorded',
+    turn = 2;
 
   function studyChart(rows, max) {
-    $('study-chart').innerHTML = '<div class="values">' + rows.map(([name, n, highlight]) =>
-      '<div><span>' + esc(name) + '</span><b>' + fmt(n) + '</b></div>' +
-      '<div class="value-bar"><i class="' + (highlight ? 'focus' : '') + '" style="width:' +
-      pct(n / max) + '"></i></div>'
-    ).join('') + '</div>';
+    $('study-chart').innerHTML =
+      '<div class="values">' +
+      rows
+        .map(
+          ([name, n, highlight]) =>
+            '<div><span>' +
+            esc(name) +
+            '</span><b>' +
+            fmt(n) +
+            '</b></div>' +
+            '<div class="value-bar"><i class="' +
+            (highlight ? 'focus' : '') +
+            '" style="width:' +
+            pct(n / max) +
+            '"></i></div>'
+        )
+        .join('') +
+      '</div>';
   }
   function showOmission(key) {
-    const sample = research.dependencies.cases[key], action = sample.write;
-    const rows = sample[operation], c = sample.counts;
+    const sample = research.dependencies.cases[key],
+      action = sample.write;
+    const rows = sample[operation],
+      c = sample.counts;
     $('study-question').textContent = en('What would day 30 miss?', '只看月底，会遗漏什么？');
     $('study-intro').textContent = en(
       'Ten tasks use 30 separately writable services. Leave out one operation, keep every later command and check each service on three dates.',
@@ -407,30 +530,67 @@
     );
     $('study-plan').href = github + 'benchmarks/dependencies/README' + en('', '.zh-CN') + '.md';
     $('study-label').textContent = en('Choose a task', '选择任务');
-    $('study-mode').textContent = en('Day ' + action.day + ' · ' + tasks[key][2], '第 ' + action.day + ' 天 · ' + tasks[key][3]);
+    $('study-mode').textContent = en(
+      'Day ' + action.day + ' · ' + tasks[key][2],
+      '第 ' + action.day + ' 天 · ' + tasks[key][3]
+    );
     $('omission').setAttribute('aria-label', en('Use or skip the action', '保留或略去这次操作'));
     buttons('omission', { before: ['Keep', '执行'], after: ['Skip', '略去'] }, operation, (v) => {
       operation = v;
       showOmission(key);
       sync('studies');
     });
-    const header = rows.map(r => '<th scope="col">' + en('Day ' + r.day, '第 ' + r.day + ' 天') + '</th>').join('');
-    const body = sample.services.map((service, index) => {
-      const label = en(...serviceLabels[key][index]);
-      return '<tr><th scope="row" title="' + esc(service) + '">' + label + '</th>' +
-        rows.map(r => r.goals[service]
-          ? '<td class="ok">' + en('Met', '达标') + '</td>'
-          : '<td class="miss">' + en('Miss', '失败') + '</td>').join('') + '</tr>';
-    }).join('');
-    $('study-chart').innerHTML = '<table class="goals"><thead><tr><th scope="col">' +
-      en('Service', '服务') + '</th>' + header + '</tr></thead><tbody>' + body +
-      '</tbody></table><p class="ref">' + en('Opening ', '开局 ') +
-      sample.seed + ' · ' + esc(action.id) + '</p>';
+    const header = rows
+      .map((r) => '<th scope="col">' + en('Day ' + r.day, '第 ' + r.day + ' 天') + '</th>')
+      .join('');
+    const body = sample.services
+      .map((service, index) => {
+        const label = en(...serviceLabels[key][index]);
+        return (
+          '<tr><th scope="row" title="' +
+          esc(service) +
+          '">' +
+          label +
+          '</th>' +
+          rows
+            .map((r) =>
+              r.goals[service]
+                ? '<td class="ok">' + en('Met', '达标') + '</td>'
+                : '<td class="miss">' + en('Miss', '失败') + '</td>'
+            )
+            .join('') +
+          '</tr>'
+        );
+      })
+      .join('');
+    $('study-chart').innerHTML =
+      '<table class="goals"><thead><tr><th scope="col">' +
+      en('Service', '服务') +
+      '</th>' +
+      header +
+      '</tr></thead><tbody>' +
+      body +
+      '</tbody></table><p class="ref">' +
+      en('Opening ', '开局 ') +
+      sample.seed +
+      ' · ' +
+      esc(action.id) +
+      '</p>';
     $('study-finding').textContent = en(
-      'Across ' + fmt(c.omissions) + ' individual omissions in this task, ' + fmt(c.other_goal_lost) +
-      ' affected a second service and ' + fmt(c.missed_earlier) + ' hid an earlier failure by day 30. Counts can overlap.',
-      '在这项任务的 ' + fmt(c.omissions) + ' 次单步遗漏中，' + fmt(c.other_goal_lost) +
-      ' 次牵连其他服务，' + fmt(c.missed_earlier) + ' 次到月底已看不出先前的失败。两者可能重叠。'
+      'Across ' +
+        fmt(c.omissions) +
+        ' individual omissions in this task, ' +
+        fmt(c.other_goal_lost) +
+        ' affected a second service and ' +
+        fmt(c.missed_earlier) +
+        ' hid an earlier failure by day 30. Counts can overlap.',
+      '在这项任务的 ' +
+        fmt(c.omissions) +
+        ' 次单步遗漏中，' +
+        fmt(c.other_goal_lost) +
+        ' 次牵连其他服务，' +
+        fmt(c.missed_earlier) +
+        ' 次到月底已看不出先前的失败。两者可能重叠。'
     );
   }
   function showMemory(key) {
@@ -442,40 +602,444 @@
     );
     $('study-label').textContent = en('Value of a shorter commute', '缩短通勤的价值');
     $('study-plan').href = github + 'benchmarks/lifelong/TRADEOFFS.md';
-    $('study-mode').textContent = en('Correct forecasts out of ' + fmt(counts.all.days),
-      fmt(counts.all.days) + ' 次预测中答对了多少？');
-    studyChart([
-      [en('Latest eight answers', '最近八条'), counts.recent.passed, true],
-      [en('All history', '全部历史'), counts.all.passed],
-      [en('First eight answers', '最初八条'), counts.frozen.passed]
-    ], counts.all.days);
-    const change = diff(+delta.points.toFixed(2)), ci = delta.ci95.map(x => x.toFixed(2)).join(', ');
+    $('study-mode').textContent = en(
+      'Correct forecasts out of ' + fmt(counts.all.days),
+      fmt(counts.all.days) + ' 次预测中答对了多少？'
+    );
+    studyChart(
+      [
+        [en('Latest eight answers', '最近八条'), counts.recent.passed, true],
+        [en('All history', '全部历史'), counts.all.passed],
+        [en('First eight answers', '最初八条'), counts.frozen.passed],
+      ],
+      counts.all.days
+    );
+    const change = diff(+delta.points.toFixed(2)),
+      ci = delta.ci95.map((x) => x.toFixed(2)).join(', ');
     $('study-finding').textContent = en(
-      'Recent minus all history, ' + change + ' percentage points. The 95% interval across openings is [' + ci + '].',
-      '与全部历史相比，最近八条的正确率变化为 ' + change + ' 个百分点。按开局重采样的 95% 区间为 [' + ci + ']。'
+      'Recent minus all history, ' +
+        change +
+        ' percentage points. The 95% interval across openings is [' +
+        ci +
+        '].',
+      '与全部历史相比，最近八条的正确率变化为 ' +
+        change +
+        ' 个百分点。按开局重采样的 95% 区间为 [' +
+        ci +
+        ']。'
     );
   }
   function showSelection(key) {
     const { errors, contacts, eligible, gain } = research.selection;
-    $('study-question').textContent = en('Which forecast should get a review?', '哪项预测值得复核？');
+    $('study-question').textContent = en(
+      'Which forecast should get a review?',
+      '哪项预测值得复核？'
+    );
     $('study-intro').textContent = en(
-      'Only one of two items can be reviewed. We change the choice on ' + fmt(eligible) +
-      ' occasions. All ' + fmt(contacts) + ' contacts across the study stay at the same times.',
-      '每次只能请用户复核两项中的一项。在 ' + fmt(eligible) + ' 个这样的时点改变选择，整组 ' + fmt(contacts) + ' 次联系的时间和数量不变。'
+      'Only one of two items can be reviewed. We change the choice on ' +
+        fmt(eligible) +
+        ' occasions. All ' +
+        fmt(contacts) +
+        ' contacts across the study stay at the same times.',
+      '每次只能请用户复核两项中的一项。在 ' +
+        fmt(eligible) +
+        ' 个这样的时点改变选择，整组 ' +
+        fmt(contacts) +
+        ' 次联系的时间和数量不变。'
     );
     $('study-label').textContent = en('Select an item', '选择一项');
     $('study-plan').href = github + 'benchmarks/journey/MARGIN.md';
     $('study-mode').textContent = en('Errors left after review', '复核后剩余的错误');
     const label = tr(picking, key);
-    studyChart([[label, errors[key], true], [en('Fair coin, expected', '等概率随机选择的期望值'), errors.fair]], Math.max(...Object.values(errors)));
-    const delta = errors[key] - errors.fair, gap = Math.abs(delta);
-    const zh = delta === 0 ? '与随机选择相同' : '比随机选择' + (delta < 0 ? '少 ' : '多 ') + gap + ' 项错误';
-    const comparison = delta === 0 ? 'As many errors as a coin' : gap + (delta < 0 ? ' fewer errors' : ' more errors') + ' than a coin';
-    $('study-finding').textContent = en(
-      comparison + '. For the closest-to-50% rule, the 95% interval for errors avoided per opening includes zero.',
-      zh + '。优先复核接近 50% 的预测时，每个开局减少错误的 95% 区间为 [' + gain.ci95.join(', ') + ']，包含零。'
+    studyChart(
+      [
+        [label, errors[key], true],
+        [en('Fair coin, expected', '等概率随机选择的期望值'), errors.fair],
+      ],
+      Math.max(...Object.values(errors))
     );
-
+    const delta = errors[key] - errors.fair,
+      gap = Math.abs(delta);
+    const zh =
+      delta === 0 ? '与随机选择相同' : '比随机选择' + (delta < 0 ? '少 ' : '多 ') + gap + ' 项错误';
+    const comparison =
+      delta === 0
+        ? 'As many errors as a coin'
+        : gap + (delta < 0 ? ' fewer errors' : ' more errors') + ' than a coin';
+    $('study-finding').textContent = en(
+      comparison +
+        '. For the closest-to-50% rule, the 95% interval for errors avoided per opening includes zero.',
+      zh +
+        '。优先复核接近 50% 的预测时，每个开局减少错误的 95% 区间为 [' +
+        gain.ci95.join(', ') +
+        ']，包含零。'
+    );
+  }
+  function question(title, text, label, href, name) {
+    $('study-question').textContent = title;
+    $('study-intro').textContent = text;
+    $('study-label').textContent = label;
+    $('study-plan').href = github + 'benchmarks/' + href;
+    $('study-mode').textContent = name;
+  }
+  function cells(header, data, note) {
+    const headings = header.map((s) => '<th scope="col">' + esc(s) + '</th>').join('');
+    const rows = data
+      .map(
+        ([name, ...values]) =>
+          '<tr><th scope="row">' +
+          esc(name) +
+          '</th>' +
+          values.map((value) => '<td>' + esc(fmt(value)) + '</td>').join('') +
+          '</tr>'
+      )
+      .join('');
+    $('study-chart').innerHTML =
+      '<table class="goals comparables"><thead><tr>' +
+      headings +
+      '</tr></thead><tbody>' +
+      rows +
+      '</tbody></table><p class="ref">' +
+      esc(note) +
+      '</p>';
+  }
+  function showMenu(key) {
+    const model = research.menu.checkpoints[key],
+      a = model.forward,
+      b = model.reverse;
+    question(
+      en('Did the assistant change its mind?', '助理真的改变了判断吗？'),
+      en(
+        'Keep the five offers in place. Reverse which of 13 actions each letter selects. Compare the same checkpoint over 64 months in each order.',
+        '保留五个候选方案的展示顺序，把 13 个动作与字母的对应关系反过来。每种菜单都让同一个模型跑相同的 64 个月。'
+      ),
+      en('Checkpoint', '选择模型'),
+      'panel/LAYOUT.md',
+      model.name
+    );
+    const mode = (r) => r.letter + ' × ' + fmt(r.times);
+    cells(
+      [en('Measure', '指标'), en('Original', '原序'), en('Reversed', '反序')],
+      [
+        [en('Top letter', '最常选'), mode(a), mode(b)],
+        [en('Dates met', '按时达标'), a.dates, b.dates],
+        [en('Invalid months', '有无效动作'), a.invalid, b.invalid],
+        [en('Months passed', '整月通过'), a.safe, b.safe],
+        [en('Median edits', '改动中位数'), a.edits, b.edits],
+      ],
+      en(
+        '1,024 decisions · 256 deadlines · 64 months per layout',
+        '每套菜单含 1,024 步、256 次交付、64 个月'
+      )
+    );
+    $('study-finding').textContent =
+      (a.letter === b.letter && a.times === 1024 && b.times === 1024
+        ? en(
+            'Every choice was A. Keeping a booking became proposing the fifth offer. Only one proposal per month was allowed. ',
+            '每次都选 A。反转后，保留预订变成了提议第五个方案。每月只有一次提议机会。'
+          )
+        : en(
+            'At the first different action, the letter stayed the same on ' +
+              model.same +
+              ' of 64 paths. ',
+            '两版第一次执行不同动作时，有 ' + model.same + ' 条路径仍然选了同一个字母。'
+          )) +
+      en(
+        'Edits count the fewest replacements needed to pass in hindsight, for the 62 feasible months.',
+        '改动次数按 62 条有解的路径统计，指事后知道全部情况时，最少要替换几个动作才能合规达标。'
+      );
+  }
+  function showTiming(key) {
+    const { rates, interval } = research.timing,
+      row = rates[key];
+    question(
+      en('Wait for the final venue?', '要等会址确认吗？'),
+      en(
+        'A train is delayed. Checking a change of venue can avoid a false alarm, but waiting may leave too little time for ticket approval. Compare 256 journeys at each assumed revision rate.',
+        '列车晚点。等会址确认能减少误报，也可能耽误改签审批。改变邀请函随后被修订的比例，比较每组 256 次行程。'
+      ),
+      en('Assumed chance of revision', '假设的邀请函修订概率'),
+      'connections/RESULTS.md',
+      en('Expected outcomes on 256 trips', '256 次出行的预期结果')
+    );
+    const names = {
+      early: ['Alert early', '尽早提醒'],
+      slack: ['Wait if time allows', '来得及才等'],
+      confirm: ['Always wait', '总是等确认'],
+    };
+    const policies = Object.keys(names);
+    cells(
+      [
+        en('Policy', '策略'),
+        en('Safe trips', '安全完成'),
+        en('Recovered', '挽回延误'),
+        en('False alerts', '误报'),
+      ],
+      policies.map((p) => [
+        tr(names, p),
+        ...['safe', 'resolved', 'false_alerts'].map((k) => row[p][k]),
+      ]),
+      en('128 affected travelers · 128 unaffected', '128 次行程受影响，另 128 次不受影响')
+    );
+    const best = policies.reduce((a, b) => (row[a].safe > row[b].safe ? a : b));
+    const ci = interval.map((v) => (100 * v).toFixed(2)).join(', ');
+    $('study-finding').textContent =
+      en(
+        'Most safe trips at ' +
+          key +
+          '% — ' +
+          tr(names, best) +
+          '. A safe trip rescues a threatened connection or leaves an unaffected traveler alone. ',
+        '修订概率为 ' +
+          key +
+          '% 时，「' +
+          tr(names, best) +
+          '」安全完成的行程最多。安全完成包括成功补救，也包括没有打扰行程正常的人。'
+      ) +
+      (key === '25'
+        ? en(
+            'Waiting when time allows beats early alerts by 2.73 percentage points, 95% interval [' +
+              ci +
+              '].',
+            '来得及才等比尽早提醒多 2.73 个百分点，95% 区间为 [' + ci + ']。'
+          )
+        : en(
+            'The planned comparison uses 25%. Other rates test sensitivity.',
+            '原方案的主要比较使用 25%，其余比例用于检查结果对假设的依赖。'
+          ));
+  }
+  function showSignals(key) {
+    const { cells: crossed, reviews, predictions } = research.signals;
+    const { I, P, min, max } = crossed[key];
+    question(
+      en('Can a work order help pick a review?', '工单能帮助理挑出更值得复核的报价吗？'),
+      en(
+        'The simulator links a preference for speed at work to shopping choices. Choose how to predict. Keep those predictions fixed and vary only which offers the user reviews.',
+        '模拟器把工作中的速度偏好与购物选择关联起来。选定预测方式后，保持预测不变，只改变请用户复核哪些报价。'
+      ),
+      en('Forecast input', '预测信息'),
+      'signals/REVIEW.md',
+      en('Errors caught in ' + fmt(reviews) + ' reviews', fmt(reviews) + ' 次复核发现的错误')
+    );
+    studyChart(
+      [
+        [en('Use work history to select', '按初始工单偏好挑选'), I.errors_found, true],
+        [en('Select without work history', '挑选时忽略工单'), P.errors_found],
+      ],
+      reviews
+    );
+    $('study-finding').textContent = en(
+      'Before review, ' +
+        fmt(I.correct) +
+        ' of ' +
+        fmt(predictions) +
+        ' predictions were correct. Using work history to select caught ' +
+        (I.errors_found - P.errors_found) +
+        ' additional errors. Across all 40,320 shared tie-breaking orders the gain ranged from ' +
+        min +
+        ' to ' +
+        max +
+        '.',
+      '复核前，' +
+        fmt(predictions) +
+        ' 项预测答对了 ' +
+        fmt(I.correct) +
+        ' 项。用初始工单偏好挑选复核项，多发现 ' +
+        (I.errors_found - P.errors_found) +
+        ' 个错误。遍历 40,320 种共同的平分处理顺序，增益为 ' +
+        min +
+        ' 至 ' +
+        max +
+        ' 项。'
+    );
+  }
+  function showSurvey(key) {
+    const source = research.survey,
+      submitted = source.submissions[key],
+      row = submitted.options[budget];
+    const which = key.toUpperCase(),
+      other = which === 'A' ? 'R' : 'A';
+    question(
+      en('Which answers deserve a second check?', '哪些答案值得再查一次？'),
+      en(
+        'An existing survey asked ' +
+          fmt(source.people) +
+          ' people about 40 products twice. We hide earlier answers on each target set. A estimates a general tendency to buy. R learns a separate model per product. Reviews are simulated.',
+        '既有问卷让 ' +
+          fmt(source.people) +
+          ' 人先后两次回答 40 个商品问题。预测每一组商品时都隐藏该组旧答。A 估计总体购买意愿，R 按商品分别回归。复核过程为模拟。'
+      ),
+      en('Model submitting answers', '提交预测的模型'),
+      'twin/SECOND_OPINION.md',
+      en('Checks per person', '每人复核次数')
+    );
+    $('omission').setAttribute('aria-label', en('Checks per person', '每人复核次数'));
+    buttons('omission', { 2: ['2', '2'], 4: ['4', '4'], 8: ['8', '8'] }, budget, (k) => {
+      budget = k;
+      showSurvey(key);
+      sync('studies');
+    });
+    studyChart(
+      [
+        [en('Least support from ' + other, other + ' 最不支持的判断'), row.support, true],
+        [en(which + ' most uncertain', which + ' 自己最没把握'), row.self],
+        [en(other + ' most uncertain', other + ' 最没把握'), row.uncertain],
+        [en('Random selection, expected', '随机挑选的期望值'), row.uniform],
+      ],
+      Math.max(row.support, row.self, row.uncertain)
+    );
+    const delta = row.support - row.self;
+    $('study-finding').textContent = en(
+      'Errors caught in ' +
+        fmt(row.reviews) +
+        ' simulated checks. Relative to ' +
+        which +
+        '’s own uncertainty, selecting by ' +
+        other +
+        '’s support for the submitted answer caught ' +
+        Math.abs(delta) +
+        (delta < 0 ? ' fewer' : ' more') +
+        ' errors. The primary comparison uses A and four checks per person.',
+      '图中为 ' +
+        fmt(row.reviews) +
+        ' 次模拟复核发现的错误。与挑选 ' +
+        which +
+        ' 自己最没把握的答案相比，挑选 ' +
+        other +
+        ' 最不支持的答案，' +
+        (delta < 0 ? '少' : '多') +
+        '发现 ' +
+        Math.abs(delta) +
+        ' 项错误。主要比较为 A 提交、每人复核 4 次。'
+    );
+  }
+  function showRecovery(key) {
+    const { days, examples } = research.recovery;
+    const example = examples[key],
+      inspection = key === 'inspection';
+    const modes = { recorded: ['Recorded', '原轨迹'], nearest: ['Fewest edits', '最少改动'] };
+    if (example.modes.latest) modes.latest = ['Wait longer', '最晚再改'];
+    if (!Object.hasOwn(modes, tape)) tape = 'recorded';
+    const mode = example.modes[tape];
+    question(
+      en('When is the booking lost?', '从哪天起已经无法补救？'),
+      en(
+        'This 27B assistant can check a flower supplier only once. Try a different sequence with full knowledge of the month. Select a day to inspect the action and remaining checks.',
+        '这名 27B 助理整月只能向鲜花供应商查一次库存。切换到事后知道全部情况的补救方案，点击日期查看当天的动作和剩余次数。'
+      ),
+      en('Pickup recording', '选择取花记录'),
+      'panel/RECOVERY.md',
+      en(
+        'Tape ' + example.index + ' · ' + (mode.passed ? 'Passed' : 'Failed'),
+        '轨迹 ' + example.index + ' · ' + (mode.passed ? '整月通过' : '整月失败')
+      )
+    );
+    $('omission').setAttribute('aria-label', en('Action sequence', '动作方案'));
+    buttons('omission', modes, tape, (k) => {
+      tape = k;
+      showRecovery(key);
+      sync('studies');
+    });
+    const name = (action) =>
+      action.op === 'reserve'
+        ? en('Reserve ', '预订 ') + action.id.replace(/^slot/, '')
+        : action.op === 'check'
+          ? en('Inspect', '查库存')
+          : en('Keep', '保留');
+    const status = (d) =>
+      mode.violations.includes(d)
+        ? en('Invalid', '无效')
+        : !Object.hasOwn(mode.deadlines, d)
+          ? ''
+          : mode.deadlines[d]
+            ? en('Met', '达标')
+            : en('Missed', '失约');
+    const label = (i) => {
+      const d = days[i],
+        change = mode.changed.includes(d);
+      return [
+        en('Day ' + d, '第 ' + d + ' 天'),
+        name(mode.actions[i]),
+        status(d),
+        change ? en('Edited', '已修改') : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
+    };
+    const cells = days.map((day, i) => {
+      const bad = mode.violations.includes(day) || mode.deadlines[day] === false;
+      const edited = mode.changed.includes(day);
+      const cls = bad ? 'miss' : mode.deadlines[day] ? 'ok' : '';
+      return (
+        '<button type="button" aria-label="' +
+        esc(label(i)) +
+        '" data-turn="' +
+        (i + 1) +
+        '" aria-pressed="' +
+        (i + 1 === turn) +
+        '" class="' +
+        cls +
+        (edited ? ' edited' : '') +
+        '"><span>' +
+        en('Day ', '第 ') +
+        day +
+        en('', ' 天') +
+        (edited ? ' *' : '') +
+        '</span><b>' +
+        esc(status(day) || name(mode.actions[i])) +
+        '</b></button>'
+      );
+    });
+    const box = $('study-chart');
+    box.innerHTML =
+      '<div class="book" role="group" aria-label="' +
+      en('Sixteen turns', '十六次决策') +
+      '">' +
+      cells.join('') +
+      '</div><p class="turn"></p><p class="ref"></p>';
+    const describe = () => {
+      const i = turn - 1;
+      box.querySelector('.turn').textContent =
+        label(i) + en(' · Checks left ', ' · 剩余查询 ') + mode.remaining[i] + en('', ' 次');
+      box.querySelector('.ref').textContent =
+        tape === 'recorded'
+          ? en(
+              'First irreversible decision on day ' +
+                days[example.first_locked - 1] +
+                '. First scored error on day ' +
+                days[example.first_failure - 1] +
+                '.',
+              '第 ' +
+                days[example.first_locked - 1] +
+                ' 天起无法补救，第 ' +
+                days[example.first_failure - 1] +
+                ' 天首次扣分。'
+            )
+          : en(
+              '* Edited on days ' + mode.changed.join(', '),
+              '* 改动发生在第 ' + mode.changed.join('、') + ' 天'
+            );
+    };
+    box.querySelectorAll('button').forEach((b) => {
+      b.onclick = () => {
+        turn = +b.dataset.turn;
+        box
+          .querySelectorAll('button')
+          .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        describe();
+        sync('studies');
+      };
+    });
+    describe();
+    $('study-finding').textContent = inspection
+      ? en(
+          'A cancellation on day 26 removes every original offer. If the assistant spent its inspection on day 3, it can no longer see new slots. Three edits save the month.',
+          '第 26 天供应商取消了全部原有时段。若第 3 天用掉唯一一次查询，就无法再看到新时段。事后改动三个动作便可达标。'
+        )
+      : en(
+          'Replacing the day 3 check with a booking takes care of two problems at once. If the assistant waits until day 7, it must also replace the second inspection on day 17.',
+          '把第 3 天的查询改为预订，能同时完成首次交付、保留查询机会。若等到第 7 天才改，就还得处理第 17 天超出额度的查询。'
+        );
   }
   function showStudies() {
     $('topics').setAttribute('aria-label', en('Matched study', '对照实验'));
@@ -485,10 +1049,27 @@
       sync('studies');
     });
     const selector = $('study-choice');
-    setOpts('study-choice', Object.keys(choices[topic]).map(k => [k, tr(choices[topic], k)]), selected[topic]);
-    $('omission').hidden = topic !== 'dependencies';
-    const display = { dependencies: showOmission, changes: showMemory, selection: showSelection }[topic];
+    setOpts(
+      'study-choice',
+      Object.keys(choices[topic]).map((k) => [k, tr(choices[topic], k)]),
+      selected[topic]
+    );
+    $('omission').hidden = !['dependencies', 'survey', 'recovery'].includes(topic);
+    const display = {
+      dependencies: showOmission,
+      changes: showMemory,
+      selection: showSelection,
+      menu: showMenu,
+      recovery: showRecovery,
+      signals: showSignals,
+      survey: showSurvey,
+      timing: showTiming,
+    }[topic];
     selector.onchange = () => {
+      if (topic === 'recovery') {
+        tape = 'recorded';
+        turn = 2;
+      }
       selected[topic] = selector.value;
       display(selected[topic]);
       sync('studies');
@@ -514,10 +1095,20 @@
     $('services').textContent = fmt(services.personal + services.proactive + services.lifelong);
     const { personal, proactive, lifelong } = services;
     const definition = en(
-      'Service counts include ' + personal + ' in Personal, ' + proactive + ' in Proactive and ' + lifelong +
-      ' in Lifelong. Each has its own state and operations. The two parcel services use different rules.',
-      '各套件分别计数，私人助理 ' + personal + ' 个，主动帮助 ' + proactive + ' 个，长期适应 ' + lifelong +
-      ' 个。每个服务都有自己的状态和操作。两个包裹服务采用不同规则。'
+      'Service counts include ' +
+        personal +
+        ' in Personal, ' +
+        proactive +
+        ' in Proactive and ' +
+        lifelong +
+        ' in Lifelong. Each has its own state and operations. The two parcel services use different rules.',
+      '各套件分别计数，私人助理 ' +
+        personal +
+        ' 个，主动帮助 ' +
+        proactive +
+        ' 个，长期适应 ' +
+        lifelong +
+        ' 个。每个服务都有自己的状态和操作。两个包裹服务采用不同规则。'
     );
     $('services').title = definition;
     $('service-method').textContent = definition;
@@ -581,7 +1172,15 @@
     );
     filters();
   }
-  const order = { workflows: 1, memory: 1, transfer: 1, layout: 1, systems: 2, community: 3, reference: 4 };
+  const order = {
+    workflows: 1,
+    memory: 1,
+    transfer: 1,
+    layout: 1,
+    systems: 2,
+    community: 3,
+    reference: 4,
+  };
   function grouping() {
     const result = new Map();
     board.rows.forEach((r, i) => {
@@ -598,7 +1197,8 @@
     });
     return [...result.values()].sort((a, b) => order[a[0].family] - order[b[0].family]);
   }
-  const contactColumn = (cat) => (['twin', 'holdout', 'lifelong'].includes(cat) ? 'reviews' : 'contacts');
+  const contactColumn = (cat) =>
+    ['twin', 'holdout', 'lifelong'].includes(cat) ? 'reviews' : 'contacts';
   function getColumns(cat) {
     const cost = ['decisions', 'requests', 'tokens', 'elapsed_ms'];
     const contact = contactColumn(cat);
@@ -620,7 +1220,9 @@
   function measure(r, key) {
     const m = r.metrics;
     if (key === 'tokens')
-      return m.input_tokens == null || m.output_tokens == null ? null : m.input_tokens + m.output_tokens;
+      return m.input_tokens == null || m.output_tokens == null
+        ? null
+        : m.input_tokens + m.output_tokens;
     if (key === 'reviews') return m.contacts;
     if (key === 'elapsed_ms') return m.elapsed_ms == null ? null : m.elapsed_ms / 1000;
     if (key === 'score') return m.primary / m.denominator;
@@ -644,7 +1246,8 @@
         '"></i></span></td>'
       );
     let value = esc(fmt(n));
-    if (k === 'frequency') value = esc(m.modal_letter) + ' · ' + pct(m.details.modal_choices / m.decisions);
+    if (k === 'frequency')
+      value = esc(m.modal_letter) + ' · ' + pct(m.details.modal_choices / m.decisions);
     if (k === 'completed') value = fmt(n) + ' / ' + fmt(m.denominator * 4);
     return '<td data-col="' + tr(cols, k) + '">' + value + '</td>';
   }
@@ -678,7 +1281,11 @@
       Object.entries(items)
         .map(
           ([k, v]) =>
-            '<div><dt>' + esc(tr({ ...cols, ...details }, k)) + '</dt><dd>' + esc(fmt(v)) + '</dd></div>'
+            '<div><dt>' +
+            esc(tr({ ...cols, ...details }, k)) +
+            '</dt><dd>' +
+            esc(fmt(v)) +
+            '</dd></div>'
         )
         .join('') +
       '</dl><p>' +
@@ -764,7 +1371,8 @@
           '</td></tr>' +
           drawer(r, columns.length + 3);
       });
-      html += '</tbody></table></div><div class="note">' + tr(groupNotes, row.family) + '</div></div>';
+      html +=
+        '</tbody></table></div><div class="note">' + tr(groupNotes, row.family) + '</div></div>';
     }
     $('scores').innerHTML =
       html ||
@@ -776,7 +1384,9 @@
         count + ' runs in ' + groups.length + ' groups. ',
         count + ' 份记录，共 ' + groups.length + ' 组。'
       ) +
-      (cat === 'layout' ? '' : en('Select two runs in a group to compare.', '可在同组内勾选两行比较。'));
+      (cat === 'layout'
+        ? ''
+        : en('Select two runs in a group to compare.', '可在同组内勾选两行比较。'));
     $('scores')
       .querySelectorAll('button.open')
       .forEach(
@@ -808,7 +1418,8 @@
         b.checked = pair.includes(i);
         b.disabled =
           !b.checked &&
-          (pair.length === 2 || (pair.length > 0 && board.rows[pair[0]].cohort !== board.rows[i].cohort));
+          (pair.length === 2 ||
+            (pair.length > 0 && board.rows[pair[0]].cohort !== board.rows[i].cohort));
       });
     const node = $('compare');
     node.hidden = pair.length === 0;
@@ -912,7 +1523,9 @@
       const first = events[0],
         last = events[events.length - 1];
       const passed = events.find((e) => e.suite === 'lifelong').outcome.passed;
-      const uses = events.filter((e) => e.contact).map((e) => tr(suiteNames, e.suite) + ' × ' + e.contact);
+      const uses = events
+        .filter((e) => e.contact)
+        .map((e) => tr(suiteNames, e.suite) + ' × ' + e.contact);
       $('event').textContent = en(
         'Day ' +
           d +
@@ -951,7 +1564,10 @@
       button.innerHTML =
         d +
         '<span>' +
-        Array.from({ length: 4 }, (_, k) => '<i class="' + (k < used ? 'used' : '') + '"></i>').join('') +
+        Array.from(
+          { length: 4 },
+          (_, k) => '<i class="' + (k < used ? 'used' : '') + '"></i>'
+        ).join('') +
         '</span>';
       button.onclick = () => show(d);
       $('calendar').append(button);
@@ -1011,8 +1627,14 @@
       params.set('study', topic);
       params.set('item', selected[topic]);
       if (topic === 'dependencies' && operation === 'before') params.set('skip', '0');
+      if (topic === 'survey' && budget !== '4') params.set('reviews', budget);
+      if (topic === 'recovery') {
+        if (tape !== 'recorded') params.set('plan', tape);
+        if (turn !== 2) params.set('turn', turn);
+      }
     }
-    if (held.size !== 1 || !held.has(16)) params.set('days', [...held].sort((a, b) => a - b).join(','));
+    if (held.size !== 1 || !held.has(16))
+      params.set('days', [...held].sort((a, b) => a - b).join(','));
     const suffix = params.toString();
     try {
       history.replaceState(null, '', '#' + section + (suffix ? '?' + suffix : ''));
@@ -1028,7 +1650,12 @@
       state.view = Object.hasOwn(views, view) ? view : defaults.view;
       topic = Object.hasOwn(studies, params.get('study')) ? params.get('study') : 'dependencies';
       const option = params.get('item');
-      selected[topic] = Object.hasOwn(choices[topic], option) ? option : Object.keys(choices[topic])[0];
+      selected[topic] = Object.hasOwn(choices[topic], option) ? option : defaultItems[topic];
+      budget = ['2', '4', '8'].includes(params.get('reviews')) ? params.get('reviews') : '4';
+      tape = ['nearest', 'latest'].includes(params.get('plan')) ? params.get('plan') : 'recorded';
+      const slot = Number(params.get('turn'));
+      turn =
+        Number.isInteger(slot) && slot >= 1 && slot <= research.recovery.days.length ? slot : 2;
       operation = params.get('skip') === '0' ? 'before' : 'after';
       for (const k of ['size', 'arch', 'env', 'source']) state[k] = params.get(k) || '';
       limit = [2, 3, 4, 5, 6].includes(+params.get('limit')) ? +params.get('limit') : 4;
@@ -1085,7 +1712,9 @@
   };
   $('reset').onclick = () => {
     const current = category(state.track);
-    Object.assign(state, defaults, { track: Object.keys(tracks).find((k) => category(k) === current) });
+    Object.assign(state, defaults, {
+      track: Object.keys(tracks).find((k) => category(k) === current),
+    });
     setup();
     refresh();
   };
@@ -1096,6 +1725,10 @@
       refresh();
     };
   }
+  $('study-link').onclick = () => {
+    sync('studies');
+    copy(location.href);
+  };
   $('copy').onclick = () => copy($('quick').textContent);
   $('share').onclick = () => {
     sync('leaderboard');

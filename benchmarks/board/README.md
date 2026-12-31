@@ -14,7 +14,15 @@ Open `runs/web/index.html`. The directory also contains `scores.json`, local HTM
 
 ## Use the matched studies
 
-In [Studies](https://lamp-agent.github.io/DaymarkBench/#studies), switch one action on or off in [ten tasks](../dependencies/README.md). Read across each row to see whether a failed goal recovers. Two further views compare [three history windows](../lifelong/TRADEOFFS.md) with identical feedback and [review choices](../journey/MARGIN.md) at identical contact times. The link in the address bar preserves the current study, option and language. The controls read published evidence offline.
+You can open [Studies](https://lamp-agent.github.io/DaymarkBench/#studies?study=dependencies&item=exhibit) in either language. Each control reads local evidence. The URL retains the language, selected example and intervention. Try these questions.
+
+* [What breaks after a missed action?](https://lamp-agent.github.io/DaymarkBench/#studies?study=dependencies&item=exhibit) Compare nine service states across three deadlines for each of [ten tasks](../dependencies/README.md).
+* [Which history survives a preference change?](https://lamp-agent.github.io/DaymarkBench/#studies?study=changes&item=ramp) Compare [three memory windows](../lifelong/TRADEOFFS.md) with identical weekly feedback.
+* [Which forecast is worth checking?](https://lamp-agent.github.io/DaymarkBench/#studies?study=selection&item=priority) Keep [contact dates](../journey/MARGIN.md) fixed. Then separate the effects of a [prediction and the choice of what to review](https://lamp-agent.github.io/DaymarkBench/#studies?study=signals&item=P).
+* [When should the assistant speak?](https://lamp-agent.github.io/DaymarkBench/#studies?study=timing&item=25) Vary how often the meeting invitation changes. Compare needs resolved, false alerts and safe outcomes.
+* [Can an agent meet more deadlines by always choosing A?](https://lamp-agent.github.io/DaymarkBench/#studies?study=menu&item=smol2_17) Reverse the menu and inspect how often the agent makes invalid requests and how many changes it needs to finish.
+* [When was recovery still possible?](https://lamp-agent.github.io/DaymarkBench/#studies?study=recovery&item=inspection&plan=nearest&turn=14) Start on day 26. Switch to the original actions and revisit day 3 to see what happened to the only inventory check. The alternative is a hindsight calculation.
+* [Does a second opinion help?](https://lamp-agent.github.io/DaymarkBench/#studies?study=survey&item=a&reviews=4) Change the number of reviews or swap the two forecasters. The records come from an [existing survey](../twin/SECOND_OPINION.md).
 
 ## Read a row
 
@@ -39,4 +47,8 @@ Update the existing `gh-pages` branch in a separate clean checkout. Copy the con
 
 在仓库根目录运行上面三条命令，打开 `runs/web/index.html`，选择“中文”。完整目录可以离线使用。提交公开结果请参考[中文指南](../../docs/submit.zh-CN.md)。
 
-在[对照实验](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh)里，可以切换十个任务，比较漏掉一步后第 10、20、30 天的服务状态。另两项实验分别固定每周反馈和联系时点，考察保留多少历史、该复核哪一项。地址栏可以保留当前选择。
+在[对照实验](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=dependencies&item=exhibit)里，可以比较十个任务漏掉一步后第 10、20、30 天的服务状态，也能比较同一组反馈下的记忆策略、不同干预时机，以及把有限的复核机会用在哪些预测上。地址栏保留语言、实验与当前选项。
+
+* 打开[第 26 天的库存检查](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=recovery&item=inspection&plan=nearest&turn=14)，切回原记录，再看第 3 天。两次检查之间相隔 23 天，只有一次检查额度。替代方案使用了事后已知的信息。
+* 查看[始终选 A 的模型](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=menu&item=smol2_17)。反转菜单后多完成了多少次交付？需要修改多少步才能合规完成整个月？
+* 在[已有问卷](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=survey&item=a&reviews=4)上交换预测者与复核者，或改变每人复核的题数。数据来自既有研究，与新试点分开。

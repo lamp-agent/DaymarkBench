@@ -7,6 +7,8 @@ from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json
 from daymark.proactive.services import SERVICES as ALERTS
 
+from . import comparisons
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -91,8 +93,14 @@ def reviews(study):
 
 
 def studies():
+    distances = _load("panel/recovery.json")
     return {
         "dependencies": service_cases(_load("dependencies/results.json")),
         "changes": history(_load("lifelong/tradeoffs.json")),
         "selection": reviews(_load("journey/margin.json")),
+        "menu": comparisons.menu(read_json(ROOT / "panel/results.json"), distances),
+        "recovery": comparisons.trajectories(distances),
+        "timing": comparisons.timing(_load("connections/results.json")),
+        "signals": comparisons.signals(_load("signals/review.json"), _load("signals/ties.json")),
+        "survey": comparisons.retests(_load("twin/second_opinion.json")),
     }
