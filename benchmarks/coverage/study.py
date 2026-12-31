@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
+from re import fullmatch
 
 from benchmarks import crosscheck
 from daymark.delegation import VERSION, engine, policies, runner
@@ -22,6 +23,14 @@ DEADLINES = (7, 14, 21, 30)
 FACTORS = ("profile", "scope", "withdraw", "shock")
 BRANCHES = tuple(product((0, 1), repeat=4))
 HEADER = b"path_id\tdeadlines_met_7_14_21_30\tsafe\tcontacts\ttrace_sha256\n"
+SHARD_FIELDS = {
+    "world",
+    "seed_start",
+    "seed_stop_exclusive",
+    "rows_sha256",
+    "runs_sha256",
+    "counts",
+}
 
 
 def _other_panels():
@@ -201,6 +210,70 @@ def build(directory):
     return manifest
 
 
+def _check_index(lines, shard, location, traces):
+    """Check an ordered shard against its rows, including shards skipped by replay."""
+    counts = Counter(safe=0, contacts=0, completed=0, final=0)
+    pairs = Counter()
+    full_but_unsafe = safe_contacts = 0
+    prior = len(traces)
+    for line in lines:
+        path, _, fields = line.partition(b"\t")
+        # The fixed design allows at most one contact. Require canonical LF rows.
+        match = fullmatch(rb"([01]{4})\t([01])\t([01])\t([0-9a-f]{64})\n", fields)
+        ensure(match is not None, f"{path.decode()}: invalid path fields")
+        mask, passed, contacts, trace = match.groups()
+        safe = int(passed)
+        ensure(not safe or mask == b"1111", f"{path.decode()}: safe month missed a deadline")
+        counts["safe"] += safe
+        counts["completed"] += mask.count(b"1")
+        counts["final"] += int(mask.endswith(b"1"))
+        counts["contacts"] += int(contacts)
+        full_but_unsafe += mask == b"1111" and not safe
+        safe_contacts += safe * int(contacts)
+        # The first bit varies the profile within each opening and treatment.
+        _, seed, bits = path.split(b"/")
+        pairs[seed, bits[1:]] += safe
+        traces.add(bytes.fromhex(trace.decode()))
+    paths = len(lines)
+    counts.update(
+        paths=paths,
+        openings=paths // len(BRANCHES),
+        decisions=paths * len(CALENDAR),
+        pair_total=len(pairs),
+        pairs=sum(n == 2 for n in pairs.values()),
+    )
+    saved = shard["counts"]
+    for key, value in counts.items():
+        ensure(saved.get(key) == value, f"{location}: indexed {key} differs from manifest")
+
+    # Exact values for the remaining fields require the expanded trajectories.
+    bounds = {
+        "ceiling": paths,
+        "min_contacts": safe_contacts,
+        "oversteps": paths - counts["safe"],
+        "invalid": paths - counts["safe"],
+        "asks": counts["contacts"],
+        "proposals": counts["contacts"],
+        "checks": paths,
+        "corrections": paths * len(DEADLINES),
+        "interim_misses": paths * len(DEADLINES),
+        "observation_sequences": len(traces) - prior,
+        "deadline_and_grant_sequences": paths,
+        "attribute_and_grant_sequences": paths,
+    }
+    ensure(
+        set(saved) == counts.keys() | bounds.keys()
+        and all(type(v) is int and v >= 0 for v in saved.values())
+        and all(saved[key] <= limit for key, limit in bounds.items())
+        and saved["ceiling"] >= counts["safe"]
+        and saved["oversteps"] + saved["invalid"] >= full_but_unsafe
+        and saved["asks"] + saved["proposals"] == counts["contacts"]
+        and saved["observation_sequences"] >= counts["openings"]
+        and saved["attribute_and_grant_sequences"] <= saved["deadline_and_grant_sequences"],
+        f"{location}: inconsistent shard counts",
+    )
+
+
 def verify(directory=ARCHIVE, *, smoke=False):
     """Regenerate both ledgers on all openings, or one shard per world in smoke mode."""
     saved = read_json(directory / "manifest.json")
@@ -213,6 +286,16 @@ def verify(directory=ARCHIVE, *, smoke=False):
         ensure(source.readline(192) == HEADER, "wrong path header")
         for (world, start, stop), expected in zip(_shards(), shards, strict=True):
             location = f"{world}/{start}"
+            ensure(
+                type(expected) is dict
+                and set(expected) == SHARD_FIELDS
+                and type(expected["seed_start"]) is int
+                and type(expected["seed_stop_exclusive"]) is int
+                and type(expected["counts"]) is dict
+                and type(expected["runs_sha256"]) is str
+                and fullmatch("[0-9a-f]{64}", expected["runs_sha256"]) is not None,
+                f"{location}: invalid shard",
+            )
             ensure(
                 (expected["world"], expected["seed_start"], expected["seed_stop_exclusive"])
                 == (world, start, stop),
@@ -239,6 +322,8 @@ def verify(directory=ARCHIVE, *, smoke=False):
                     block == trace and digest(expected) == digest(actual),
                     f"{location}: replay mismatch",
                 )
+            if smoke:
+                _check_index(lines, expected, location, seen["traces"])
         ensure(not source.read(1), "extra path after last shard")
     ensure(digest(saved) == digest(_manifest(shards, index)), "manifest mismatch")
     return saved

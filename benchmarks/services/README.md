@@ -1,5 +1,7 @@
 # Personal assistance across ten domains
 
+[What does a day-30 check miss?](../dependencies/README.md) · [十个领域的遗漏实验](../dependencies/README.zh-CN.md)
+
 The original four cases and their twelve services remain the default.
 Use `--case all` for ten cases and 30 separately writable services. Each
 case offers four branches per opening. These records keep the concrete list

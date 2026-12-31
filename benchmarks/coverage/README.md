@@ -34,7 +34,11 @@ The catalog freezes `delegation-1`, seeds 50000–50431 inclusive and one policy
 | Rehearsal studio | 432 | 6,912 | 5,206 | 24,802 / 27,648 | 5,823 |
 | Total | 864 | 13,824 | 10,518 | 49,788 / 55,296 | 11,382 |
 
-Full verification runs 221,184 decisions, one opening at a time. The primary simulator and an independent ledger must agree on every recorded month. The verifier checks the calendar, actions on identical visible prefixes, trace hashes, index order and counts. Each of 108 shards covers eight consecutive seeds in one world. The manifest records the SHA-256 of each shard’s raw TSV rows and of the ordered list of run hashes, plus the hash of the entire LF-terminated index. Smoke mode checks the whole index and replays only the first shard per world, 256 paths.
+Each of 108 shards covers eight consecutive seeds in one world. The manifest records the SHA-256 of each shard’s raw TSV rows and of the ordered list of run hashes, plus the hash of the entire LF-terminated index.
+
+**Smoke mode** reads all 13,824 rows and replays the first shard per world, 256 paths in total. It checks row order, field formats, index hashes and the one-contact limit. It recounts openings, paths, scheduled decisions, deadlines met, final-day successes, safe months and contacts for each shard. It also matches the two profiles under each treatment and counts how often both pass. These subtotals must agree with the manifest for each shard, each world and the full index. A safe month must meet all four deadlines.
+
+**Full verification** runs all 221,184 decisions, one opening at a time. The primary simulator and a separately implemented ledger must agree on each month. Use this mode to verify the actual actions, permissions, visible histories, trace and run hashes, and distinct sequence counts across the whole catalog. Outside the replayed sample, smoke mode can check only consistency with the index and bounds on fields that depend on the full trajectories.
 
 ## What differs between paths?
 
