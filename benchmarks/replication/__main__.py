@@ -39,7 +39,7 @@ MODULES = {
     # Frozen model identities import the CPU checkpoint table and its metadata dependencies.
     "benchmarks/digest": "cpu",
     "benchmarks/forks": "small",
-    "benchmarks/replication": "protocol",
+    "benchmarks/replication": "protocol execution example_adapter",
 }
 DOCUMENTS = (
     "replicate.py",

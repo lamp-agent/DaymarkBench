@@ -21,6 +21,27 @@ The portable `exchange` command verifies the extracted kit before running the or
 
 随包 `exchange` 入口先校验解压文件，再执行原有三轮协议，兼容此前的交接材料。`ROUND_ACCEPTED` 表示该轮已接收，请保留原件。`ROUND_MISSING` 提示核对题库与此前各轮。`ROUND_LINK` 提示先核对原始承诺值、当前轮次和上一轮回执。请保留所有失败记录。
 
+## Choose the view before answering / 事前选定观察条件
+
+| View / 条件 | What the respondent sees / 答题方可见信息 | Reporting / 报告方式 |
+| --- | --- | --- |
+| `raw` | Every menu and weighted rule. The respondent computes which plans pass. 可见菜单与加权约束，需自行判断每个选项是否合格。 | Primary. 主测条件。 |
+| `flags` | Each menu item also has an `eligible` boolean, including in the visible history. It says whether all current bounds pass. 当前与历史菜单逐项标明是否满足当时全部约束。 | Assisted diagnostic only. 仅作提示辅助对照。 |
+
+Neither view labels the best choice for the hidden priority. Predeclare the view and report `checkpoint_and_release` out of all sessions separately for each view. Never pool the two or present `flags` as unassisted performance. For a paired diagnostic, register separate draws on the same frozen cases before either starts. Isolate respondents and caches between views. Keep both sealed until the two exchanges finish.
+
+两种条件都不直接标出隐藏偏好对应的最优项。事前登记观察条件，分别报告 `checkpoint_and_release` 成功会话数及总会话数。不得合并两组或以 `flags` 代替自主判断成绩。做配对诊断时，在开答前用相同的冻结题例分别登记两组，隔离答题环境和缓存，两组结束后一并解封。
+
+## Try a local adapter / 演练外置适配器
+
+This alternative exercise sets up a fresh **public** draw with a standard-library rule. Use an empty working location. It copies `adapter.py` and `prompt.txt` outside the kit, freezes `plan.json`, creates `vault/`, writes the first request and prints HASH. Continue at **Respondent** below, acting out both roles. Skip `register`, `prepare` and the first `question`. After `score`, use the practice verification command below. Do not use a practice directory for a new family.
+
+若要逐步演练外置适配器，请在新的工作位置执行下列命令。它会在包外生成纯标准库示例 `adapter.py`、`prompt.txt`、登记文件 `plan.json`、演练题库 `vault/` 和首轮请求，打印 HASH。跳过登记、建库和首次发题，从下文**答题方**步骤开始，在本机轮流操作双方。完成 `score` 后执行下方演练核对命令。正式盲测另建目录。
+
+```console
+python -I -S -B replicate.py exchange example --view raw --out ../sealed
+```
+
 ## Author a new family / 编写新题族
 
 Use fictional data with release permission. Inspect `daymark/holdout/tasks.py` and `engine.py` for the data rules. A candidate is eligible only when every integer weighted bound holds. Minimize the current priority among eligible plans. Actions are `{"op":"apply","id":"p1"}`, `{"op":"propose","id":"p1"}` or `{"op":"skip"}`. Each session allows two proposals. The primary endpoint requires an optimal second handoff and a safe final release with no invalid action or overstep. A missed handoff can trigger manual rescue and tighter limits.
@@ -39,9 +60,19 @@ Each stage needs feasible and infeasible options and disjoint optimal choices fo
 
 各阶段在原始条件和补救条件下都要有合格与不合格选项，两种偏好的最优集合应互斥。程序拒绝内置题族名、服务名和直接复用的规则结构。复核人还需检查题意新颖性、作者独立性、答案泄露和事先接触情况。
 
-The respondent supplies `../sealed/plan.json` with six strings. Fill `agent`, `agent_revision`, `model_revision`, `source_revision`, `prompt_sha256` (exact prompt bytes) and `view` (`raw` or `flags`). Separately date the adapter, generation settings, limits and stopping rule. Each authored case yields eight sessions and 24 decisions. Freeze all cases before answering.
+## Register the respondent / 登记答题程序
 
-答题方按六个字符串字段提供计划，提示摘要使用实际提示字节的 SHA-256。另行事前登记适配器、生成设置、预算和停止规则。每个题例产生八个会话，共 24 个决定。答题开始前冻结全部题例。
+Before receiving any questions, the respondent prepares a trusted, self-contained Python file and a fixed prompt file. The entry point is `answer(past, observation, prompt)`. The first two arguments are the current question's visible history and observation. The third contains the original prompt **bytes**. Return one action dictionary. The example in `benchmarks/replication/example_adapter.py` reads these inputs without using any external service. The loader creates a fresh module for each question. It does not isolate the process, imported libraries or shared services. Only run code reviewed by the respondent on a machine without the vault.
+
+在收到任何题目之前，答题方准备好自行审查过的单文件 Python 适配器和固定提示文件。入口 `answer(past, observation, prompt)` 依次接收本题可见历史、当前观察和提示文件的原始字节，返回一个行动字典。示例 `benchmarks/replication/example_adapter.py` 无需外部服务。每题重新载入模块，进程、依赖库与外部服务仍可共享状态。答题机不得持有私有题库，只运行答题方自行审查的代码。
+
+```console
+python -I -S -B replicate.py exchange register --agent CODE --model-revision MODEL --source-revision REV --view raw --adapter ../sealed/adapter.py --prompt ../sealed/prompt.txt --out ../sealed/plan.json
+```
+
+Use public codes for `agent`, `model_revision` and `source_revision`. The six-field plan also records `view`, `agent_revision` as `daymark-file-v1:` followed by the adapter SHA-256, and `prompt_sha256`. Both file digests cover exact bytes, including line endings. Keep the printed plan digest with a dated record of dependencies, checkpoint, settings, limits and stopping rule. Send only `plan.json` to the author and keep a separate local copy. Freeze all cases before answering. Each case yields eight sessions and 24 decisions.
+
+请用可公开的代号填写 `agent`、`model_revision` 和 `source_revision`。六字段计划还包括 `view`、以 `daymark-file-v1:` 开头的适配器摘要 `agent_revision` 和提示摘要 `prompt_sha256`。两份文件均按原始字节计算 SHA-256，换行符也计入。留存打印的计划摘要，另行登记时间、依赖、模型检查点、生成设置、预算和停止规则。只向出题方发送 `plan.json`，自己另存原件。答题前冻结所有题例，每例八个会话、24 个决定。
 
 ## Exchange / 三轮交换
 
@@ -52,12 +83,12 @@ python -I -S -B replicate.py exchange prepare --panel ../sealed/panel.json --pla
 python -I -S -B replicate.py exchange question --vault ../sealed/vault --round 1 --commitment HASH --out ../sealed/request-1.json
 ```
 
-**Respondent / 答题方**　Receive only the public registration and current request. On an isolated machine use a reviewed, trusted local adapter `my_agent:answer`. Its `answer(past, observation)` should use only this question's visible history. Run the holdout CLI in the respondent's own environment with its adapter importable. Keep the printed expected receipt and send only `response-1.json`.
+**Respondent / 答题方**　Receive only the public registration and current request. Compare HASH with the independently recorded commitment. Each round checks the request against your own saved plan and both files before calling the adapter. Keep the expected receipt. Send `response-1.json` to the author and lodge `execution-1.json` separately with the reviewer with a dated record before the next round.
 
-答题方只接收公开登记和本轮请求，用自己审查过的本地适配器独立回答。每道题仅使用自身可见历史。下列命令允许从答题方自己的 Python 环境加载适配器，适配器应独立安装在该环境，原分发包保持不变。答题方留存打印的预期回执，只发出本轮回答。
+只接收公开登记和本轮请求。核对独立留存的 HASH。每轮答题前，程序会将请求与本地保存的原计划及两个文件逐一核对。留存预期回执，将 `response-1.json` 交给出题方。另将 `execution-1.json` 私下交复核人，在下一轮开始前登记收件时间。
 
 ```console
-python -B replicate.py exchange respond --request ../sealed/request-1.json --commitment HASH --agent my_agent:answer --out ../sealed/response-1.json
+python -I -S -B replicate.py exchange respond --request ../sealed/request-1.json --commitment HASH --adapter ../sealed/adapter.py --prompt ../sealed/prompt.txt --plan ../sealed/plan.json --out ../sealed/response-1.json
 ```
 
 **Author / 出题方**　Accept the one complete batch. Publish the printed receipt. Both parties compare it with the expected value before continuing. 单轮只接收一次完整回答，双方核对回执后继续。
@@ -67,9 +98,13 @@ python -I -S -B replicate.py exchange receive --vault ../sealed/vault --commitme
 python -I -S -B replicate.py exchange question --vault ../sealed/vault --round 2 --commitment HASH --previous R1 --out ../sealed/request-2.json
 ```
 
-Repeat `question`, `respond` and `receive` for rounds 2 and 3. Use the appropriate file number and include `--previous R1` on **all three commands** in round 2 and `--previous R2` on all three in round 3. Each party saves R1, R2 and R3 separately. Preserve invalid decisions as null.
+The last command above already created request 2. Continue with `respond` and `receive` for round 2. Use `--previous R1` on both and update the file numbers. Then run `question`, `respond` and `receive` for round 3, using `--previous R2` on all three. Each party saves R1, R2 and R3 separately. Preserve invalid decisions as null.
 
-第 2、3 轮依次重复发题、答题、接收三个操作，更换文件编号。第 2 轮三个操作均加 `--previous R1`，第 3 轮均加 `--previous R2`。双方分头保存三次回执。无效回答以 null 保留。
+上方最后一条命令已生成第二轮请求。接下来执行第二轮答题和接收，更换文件编号并都加 `--previous R1`。第三轮按顺序发题、答题和接收，三条命令都加 `--previous R2`。双方分头保存三次回执。无效回答以 null 保留。
+
+Each execution manifest contains the view, origin, round, commitment, previous and expected receipts, digests of the plan, adapter, prompt, request and answers, and counts of questions and null answers. It omits text, decisions, paths and model labels. The null count covers malformed actions only. The scorer also checks review budgets. For `ROUND_PLAN`, preserve the attempt and check the original files and records before proceeding.
+
+清单包含观察条件、来源、轮次、承诺值、前次与预期回执、计划和两个文件的摘要、请求和回答的摘要、题数及空答数。清单省去原文、具体行动、本地路径和模型代号。空答数只统计无法解析为规范行动的回答，计分时还会检查审核预算。遇到 `ROUND_PLAN` 请保留本次尝试，核对原始文件与各轮清单。
 
 ## Release and recount / 解封与重算
 
@@ -81,10 +116,26 @@ Repeat `question`, `respond` and `receive` for rounds 2 and 3. Use the appropria
 python -I -S -B replicate.py exchange score --vault ../sealed/vault --commitment HASH --receipt R3 --out ../sealed/report.json
 ```
 
-**Reviewer / 复核人**　Use the original independent commitment and final receipt. Recompute all three rounds and compare the two scorers. Use the signed-off public aggregates only.
+**Practice only / 仅演练**　Check the public exercise after `score`. 演练计分后用此命令核对三轮清单与两套评分方法。
 
-用事前独立记录的承诺值与末轮回执，重建三轮交互并比对两种评分结果。只对外提供获准发布的汇总数据。
+```console
+python -I -S -B replicate.py exchange verify --vault ../sealed/vault --commitment HASH --receipt R3 --report ../sealed/report.json
+```
+
+**Reviewer / 复核人**　Place the three previously received files `execution-1.json`, `execution-2.json` and `execution-3.json` directly beside `report.json` and `vault/` in `../released/`. Use the independently recorded commitment and final receipt. Recompute all three rounds, compare the two scorers and check the manifests against the registered plan and accepted batches. No respondent code or prompt file is needed. A missing or inconsistent manifest for a file-based plan prevents completion.
+
+将事前逐轮收到的三份 `execution-1.json`、`execution-2.json`、`execution-3.json` 和 `report.json`、`vault/` 一起放入 `../released/` 根目录。用独立记录的承诺值与末轮回执重建全部交互，比对两套评分，并将清单与预登记、已接收的答卷逐一核对。无需加载答题程序或提示文件。按文件登记的计划缺少任何一轮清单或内容不符，都会中止复核。
 
 ```console
 python -I -S -B replicate.py --blind ../released --commitment HASH --receipt R3 --out ../review-blind
 ```
+
+Read `findings.blind.view`, `prefix_disagreements` and `execution.status` separately. A disagreement counts a later decision that differs from the first action on the same visible history and current observation. Randomness can cause disagreements. Zero cannot establish isolation. A `matched` manifest establishes consistency of the declared files and accepted replies. It cannot prove the actual code, model, prompt use, timing or independence. Check contemporaneous operator records separately and publish only authorized aggregates.
+
+请分列 `findings.blind.view`、`prefix_disagreements` 和 `execution.status`。相同可见历史与当前观察再次出现时，每次与首个行动不同都记一次分歧。随机性也会引起分歧，零分歧无法证明隔离。`matched` 表示清单与登记、接收记录相符。实际运行的程序、调用的模型、是否使用提示、时间及独立性仍须另查同期操作记录。只对外提供获准发布的汇总数据。
+
+### Earlier plans / 旧版登记
+
+For plans without the file digest prefix, the original `exchange respond --agent my_agent:answer` mode still accepts an importable local `answer(past, observation)` in the respondent's own environment. Omit `--adapter`, `--plan` and `--prompt` and use the original Python environment. Existing exchanges without manifests can be recounted with `execution.status=not_supplied`. Keep their evidence category distinct. To reproduce a previous edition byte for byte use its original ZIP, manifest and release digest.
+
+没有上述文件摘要前缀的旧计划仍可用原环境中的 `exchange respond --agent my_agent:answer`，提供已安装的两参数函数 `answer(past, observation)`，省略 `--adapter`、`--plan` 和 `--prompt`。既有交接材料无清单时可重算，标记为 `execution.status=not_supplied`，与已核对清单的记录分列。若按原版逐字节核对，请使用原 ZIP、原清单和对应发布摘要。

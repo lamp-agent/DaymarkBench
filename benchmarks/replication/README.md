@@ -58,9 +58,15 @@ python -I -S -B replicate.py --inference ../fresh --out ../review-inference
 
 The comparator rejects copies of either frozen archive. It retains new timings and token counts separately from the comparison of normalized answers, model identity, action traces and paired outcomes. Matching the primary count can still hide different answers. Return the two new JSON records through the agreed private channel. Keep caches local. The reviewer checks acquisition provenance separately.
 
+Read the strict result and the text comparison together. The original `prompt_answers_sha256` hashes acquisition keys and normalized answers. Those keys include model metadata, server version and design. A server change can therefore produce a strict difference even when all rendered prompts and answers match.
+
+For each arm, `findings.inference.prompt_comparison` compares distinct pairs of system and user text regenerated from the recorded actions. It excludes model and server metadata. `prompts_sha256` covers the sorted text-pair fingerprints and `prompt_letters_sha256` covers their mapping to normalized letters or `invalid`. Read `changed_answers` over `shared_prompts`. An early change can alter later inputs, so `only_frozen` and `only_new` count unmatched prompts separately. Each distinct prompt counts once, even across multiple decisions. No raw model completions are available.
+
 ## 4. Optional L3 · New author and respondent
 
-Follow [the three-round exchange](BLIND.md) in separate environments. Only the author holds hidden assignments until the agreed release. Exclude rehearsals, published tasks and reused families. Report the result separately from the frozen 27B experiment.
+Follow [the three-round exchange](BLIND.md) in separate environments. Only the author holds hidden assignments until the agreed release. Choose `raw` for the primary test. The assisted `flags` view adds an eligibility label to every candidate. Report each view separately, with prefix disagreements and the status of the three execution manifests. Exclude rehearsals, published tasks and reused families. Report the result separately from the frozen 27B experiment.
+
+To try a standard-library adapter, run `python -I -S -B replicate.py exchange example --out ../sealed` and follow the respondent steps in the guide. For a new draw, use `exchange register` before any questions. Keep the practice files separate.
 
 ## Rebuild from the source repository
 

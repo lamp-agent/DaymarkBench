@@ -6,12 +6,12 @@ from pathlib import Path
 from benchmarks.crosscheck import verify as crosscheck
 from benchmarks.panel import identity, recording
 from daymark import lifelong, proactive, services, twin
-from daymark.delegation import reliability
+from daymark.delegation import reliability, runner
 from daymark.holdout import blind
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json
 
-from . import VERSION
+from . import VERSION, execution
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "benchmarks/panel/records"
@@ -123,7 +123,56 @@ def controls():
     return result
 
 
-def compare_panel(directory=None):
+def prompt_answers(archive, episodes):
+    """Index normalized letters by rendered text alone, once per distinct prompt."""
+    design = archive["design"]
+    identity_key = digest([recording.VERSION, archive["model"], design])
+    original = {key: letter for key, letter, *_ in archive["responses"]}
+    answers = {}
+
+    def resolve(system, user):
+        key = digest([identity_key, system, user])
+        ensure(key in original, "prompt missing from acquisition")
+        letter = original[key]
+        answers[digest([system, user])] = letter
+        return letter
+
+    for episode in episodes:
+        actor = recording.Assistant(design["arm"], design["layout"], resolve)
+        for step in episode["steps"]:
+            ensure(actor.act(step["observation"]) == step["action"], "rendered action differs")
+    ensure(len(answers) == len(archive["responses"]), "prompt map differs")
+    return answers
+
+
+def compare_prompts(frozen, fresh):
+    """Separate changes of prompt coverage from letter changes on shared prompts."""
+
+    def describe(mapping):
+        return {
+            "prompts_sha256": digest(sorted(mapping)),
+            "prompt_letters_sha256": digest(mapping),
+            "prompts": len(mapping),
+        }
+
+    ensure(frozen.keys() == fresh.keys() == RAW.keys(), "missing acquisition arm")
+    results = {}
+    for arm, before in frozen.items():
+        after = fresh[arm]
+        common = before.keys() & after.keys()
+        results[arm] = {
+            "frozen": describe(before),
+            "new": describe(after),
+            "shared_prompts": len(common),
+            "changed_answers": sum(before[k] != after[k] for k in common),
+            "only_frozen": len(before) - len(common),
+            "only_new": len(after) - len(common),
+            "identical": before == after,
+        }
+    return results
+
+
+def compare_panel(directory=None, *, prompts=None):
     """Re-render every prompt and pass the resulting actions to two transition implementations."""
     frozen = directory is None
     base = RECORDS if frozen else Path(directory)
@@ -143,6 +192,8 @@ def compare_panel(directory=None):
         model = data["model"]
         report = recording.replay(data)
         ensure(report["design"] == DESIGN, "wrong delegation openings")
+        if prompts is not None:
+            prompts[arm] = prompt_answers(data, runner.verify(report)["episodes"])
         audit = crosscheck(report)
         ensure(audit["months"] == 128 and audit["decisions"] == 2048, "incomplete comparison")
         reports[arm] = report
@@ -169,8 +220,8 @@ def compare_panel(directory=None):
     }
 
 
-def reference():
-    return {"protocol": VERSION, "controls": controls(), "primary": compare_panel()}
+def reference(*, prompts=None):
+    return {"protocol": VERSION, "controls": controls(), "primary": compare_panel(prompts=prompts)}
 
 
 def released(directory, commitment, receipt):
@@ -184,6 +235,9 @@ def released(directory, commitment, receipt):
         "commitment": commitment,
         "final_receipt": receipt,
         "sessions": verified["registration"]["sessions"],
+        "view": verified["registration"]["plan"]["view"],
+        "prefix_disagreements": verified["prefix_disagreements"],
+        "execution": execution.check(root / "vault", verified, root),
         "outcome_sha256": verified["outcome_sha256"],
         "report_sha256": digest(verified),
         "metrics": verified["metrics"],

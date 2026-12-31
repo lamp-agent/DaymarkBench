@@ -45,11 +45,14 @@ footer{border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
 <p>L1 evidence can be byte-identical. Verify each team's independence separately.</p>
 <p lang="zh">L1 证据可能逐字节相同。请分别核查各团队的独立性。</p>
 <article><b>L2</b><div><h2>Repeat inference · <span lang="zh">独立推理</span></h2>
-<p>Use the specified local checkpoint and new caches. Follow the guide for both arms.</p>
-<p lang="zh">按指南在团队本机分别采集 Instant 和 Ledger，比较回答与配对结果。</p></div></article>
+<p>Use the specified local checkpoint and new caches. Compare answers on shared prompts separately from runtime changes.</p>
+<p lang="zh">按指南在团队本机分别采集 Instant 和 Ledger，分开核对共有提示上的改答和运行环境变化。</p></div></article>
 <article><b>L3</b><div><h2>Author new blind tasks · <span lang="zh">外部新题盲测</span></h2>
 <p><a href="BLIND.md">Three-round exchange / 三轮交换</a> · Separate author, respondent and reviewer.</p>
-<p lang="zh">分离出题、答题与复核角色。公开演练不计入团队数。</p></div></article>
+<p lang="zh">分离出题、答题与复核角色。公开演练不计入团队数。</p>
+<p>Use raw for the primary test. Flags reveal eligibility per candidate. Try the public adapter in a new practice directory.</p>
+<p lang="zh">主测选用 raw，flags 会逐项标明是否合格。在新目录演练公开适配器。</p>
+<code>python -I -S -B replicate.py exchange example --out ../sealed</code></div></article>
 <footer><a href="REVIEW.md">Return evidence / 回执与审核</a><a href="DISCREPANCY.template.md">Report a difference / 差异表</a>
 <a href="TASKS.json">Tasks</a><a href="EXPECTED.json">Reference</a><a href="MANIFEST.json">Manifest</a></footer>
 </main></body>

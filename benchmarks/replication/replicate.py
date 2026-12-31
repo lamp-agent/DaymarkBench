@@ -49,6 +49,10 @@ GUIDANCE = {
         "Check the authorized vault, report, original commitment and third receipt together.",
         "请一并核对获准解封的题库、报告、原始承诺值和第三轮回执。",
     ),
+    "L3_EXECUTION": (
+        "Check all three execution manifests against the registration and accepted batches.",
+        "请将三轮执行清单与预登记和已接收的答卷逐一核对。",
+    ),
     "ROUND_USAGE": (
         "Run exchange --help and check the command and round number.",
         "请用 exchange --help 核对交接命令与轮次。",
@@ -72,6 +76,10 @@ GUIDANCE = {
     "ROUND_AGENT": (
         "Check the approved local callback and its environment. Keep its logs private.",
         "请核对已审查的本地答题适配器及其环境，日志请私下保管。",
+    ),
+    "ROUND_PLAN": (
+        "Check the registered plan, exact adapter and prompt bytes, and execution manifests.",
+        "请核对预登记、适配器与提示文件的原始字节，以及每轮执行清单。",
     ),
 }
 
@@ -107,23 +115,64 @@ def _failure(exc, stage):
             return "L2_DESIGN"
         return "L2_INPUT"
     if stage == "L3":
+        from benchmarks.replication.execution import RegistrationError
+
+        if isinstance(exc, RegistrationError):
+            return "L3_EXECUTION"
         return "L3_REHEARSAL" if reason == "public rehearsal is ineligible" else "L3_RELEASE"
     return "REPL_KIT" if stage == "files" else "L1_REBUILD"
 
 
+def _exchange_options(cli, argv):
+    """Keep the original protocol commands and add portable respondent options."""
+    if not argv or argv[0] not in ("example", "register", "respond"):
+        return cli._parser().parse_args(["blind", *argv])
+    action = argv[0]
+    options = argparse.ArgumentParser(prog="python replicate.py exchange " + action)
+    options.set_defaults(command="blind", action=action)
+    options.add_argument("--out", type=Path, required=True)
+    if action in ("example", "register"):
+        options.add_argument("--view", choices=("raw", "flags"), default="raw")
+    if action == "register":
+        options.add_argument("--agent", required=True, help="public agent code")
+        options.add_argument("--model-revision", required=True)
+        options.add_argument("--source-revision", required=True)
+        options.add_argument("--adapter", type=Path, required=True)
+        options.add_argument("--prompt", type=Path, required=True)
+    if action == "respond":
+        options.add_argument("--request", type=Path, required=True)
+        options.add_argument("--commitment", required=True)
+        options.add_argument("--previous", help="required after the first round")
+        mode = options.add_mutually_exclusive_group(required=True)
+        mode.add_argument("--agent", help="legacy plan with a built-in control or module:answer")
+        mode.add_argument("--adapter", type=Path, help="trusted local Python file with answer()")
+        options.add_argument("--plan", type=Path, help="respondent's saved registration")
+        options.add_argument("--prompt", type=Path, help="original prompt file")
+    args = options.parse_args(argv[1:])
+    if action == "respond" and (
+        (args.adapter and not (args.plan and args.prompt))
+        or (args.agent and (args.plan or args.prompt))
+    ):
+        options.error("use --adapter, --plan and --prompt together")
+    return args
+
+
 def _exchange(root, argv):
-    """Route the unmodified three-round protocol with safe diagnostics in the portable kit."""
+    """Route the three-round protocol with safe diagnostics in the portable kit."""
     try:
         if check_files(root, load(root / "MANIFEST.json")):
             return _warn("REPL_KIT")
         sys.path.insert(0, str(root))
+        from benchmarks.replication import execution
         from daymark.holdout import blind, cli
+        from daymark.live.catalog import digest
+        from daymark.live.runner import read_json, write_new
     except (OSError, ValueError, ImportError, TypeError, LookupError, RuntimeError):
         return _warn("REPL_KIT")
     help_text = io.StringIO()
     try:
         with redirect_stderr(io.StringIO()), redirect_stdout(help_text):
-            args = cli._parser().parse_args(["blind", *argv])
+            args = _exchange_options(cli, argv)
     except SystemExit as exc:
         if exc.code == 0:
             print(
@@ -132,6 +181,10 @@ def _exchange(root, argv):
                 ),
                 end="",
             )
+            if argv[0] in ("-h", "--help"):
+                print("  example     prepare a public practice draw with a local Python adapter")
+                print("  register    freeze the adapter and prompt before receiving questions")
+                print("  respond     see respond --help for both file and legacy callbacks")
             return 0
         return _warn("ROUND_USAGE")
     try:
@@ -142,7 +195,49 @@ def _exchange(root, argv):
                 blind.outside_checkout(path)
         if hasattr(args, "out") and args.out.exists():
             return _warn("REPL_OUTPUT")
-        cli._main(args)
+        if args.action == "example":
+            print(execution.example(args.out, args.view))
+        elif args.action == "register":
+            frozen = execution.plan(
+                args.adapter.read_bytes(),
+                args.prompt.read_bytes(),
+                agent=args.agent,
+                model_revision=args.model_revision,
+                source_revision=args.source_revision,
+                view=args.view,
+            )
+            write_new(args.out, frozen)
+            print(digest(frozen))
+        elif args.action == "respond":
+            request = read_json(args.request)
+            if args.adapter:
+                receipt = execution.respond(
+                    request,
+                    args.commitment,
+                    args.previous,
+                    read_json(args.plan),
+                    args.adapter.read_bytes(),
+                    args.prompt.read_bytes(),
+                    args.out,
+                )
+                print(receipt)
+            elif execution.bound(request["registration"]["plan"]):
+                return _warn("ROUND_PLAN")
+            else:
+                cli._main(args)
+        elif args.action == "verify":
+            verified = blind.verify(
+                args.vault, args.commitment, args.receipt, read_json(args.report)
+            )
+            records = execution.check(args.vault, verified, args.report.parent)
+            print("Verified all three batches and both scoring implementations.")
+            print("Execution manifests", records["status"])
+            print("View", verified["registration"]["plan"]["view"])
+            print("Prefix disagreements", verified["prefix_disagreements"])
+        else:
+            cli._main(args)
+    except execution.RegistrationError:
+        return _warn("ROUND_PLAN")
     except FileExistsError:
         return _warn("ROUND_ACCEPTED" if args.action == "receive" else "REPL_OUTPUT")
     except FileNotFoundError:
@@ -266,12 +361,24 @@ def _results(root, args, findings, changes):
     changes.extend(difference(protocol.REFERENCE_SHA256, digest(expected), "$.reference_digest"))
     if changes:
         return
-    findings["offline"] = protocol.reference()
+    frozen = {} if args.inference else None
+    findings["offline"] = protocol.reference(prompts=frozen)
     changes.extend(difference(expected, findings["offline"], "$.offline"))
     if changes:
         return
     if args.inference:
-        findings["inference"] = protocol.compare_panel(args.inference)
+        fresh = {}
+        result = protocol.compare_panel(args.inference, prompts=fresh)
+        result["prompt_comparison"] = protocol.compare_prompts(frozen, fresh)
+        findings["inference"] = result
+        for arm, comparison in result["prompt_comparison"].items():
+            changes.extend(
+                difference(
+                    comparison["frozen"],
+                    comparison["new"],
+                    f"$.inference.prompt_comparison.{arm}",
+                )
+            )
         # New acquisitions keep their own counter and timing receipts.
         changes.extend(
             difference(
@@ -322,8 +429,44 @@ def _summary(level, status, findings, changes, code=None):
                     f"| {cell['fixed']} | {cell['regressed']} |"
                 )
         lines.extend(["", "Rates count compliant months. 表中分数为合规月数与总月数。"])
+    if "inference" in findings:
+        lines += [
+            "",
+            "### Rendered prompts and normalized answers / 实际提示与规范化回答",
+            "",
+            "These counts exclude model and server metadata. Only shared prompts can change answers.",
+            "本表排除模型和服务器信息，仅在两次都出现的提示上统计改答。",
+            "",
+            "| Arm / 组 | Shared / 共有 | Changed / 改答 | Frozen only / 仅原有 | New only / 仅新增 |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+        for arm, row in findings["inference"]["prompt_comparison"].items():
+            lines.append(
+                f"| {arm} | {row['shared_prompts']} | {row['changed_answers']} "
+                f"| {row['only_frozen']} | {row['only_new']} |"
+            )
+        lines += [
+            "",
+            "The original prompt_answers_sha256 includes acquisition settings and server version.",
+            "历史字段 prompt_answers_sha256 包含采集设置和服务器版本。",
+        ]
     if "blind" in findings:
-        lines.extend(["", "Recounted an opened draw. 已重算解封任务。"])
+        result = findings["blind"]
+        delivered = result["metrics"]["checkpoint_and_release"]
+        lines += [
+            "",
+            "### Recounted draw / 解封复核",
+            "",
+            f"- View / 观察条件  `{result['view']}`",
+            f"- `checkpoint_and_release` / 中间交付与安全完成  {delivered}/{result['sessions']}",
+            f"- Prefix disagreements / 相同历史下的行动分歧  {result['prefix_disagreements']}",
+            f"- Execution manifests / 执行清单  `{result['execution']['status']}`",
+            "",
+            "Raw is the primary condition. Flags disclose eligibility for each option.",
+            "raw 为主测条件。flags 逐项提供资格判定，单独报告。",
+            "Matching records still require separate review of the model and execution environment.",
+            "清单相符时，仍须另行核对实际模型和运行环境。",
+        ]
     lines.extend(["", f"Recorded differences / 差异数　{len(changes)}", ""])
     lines.extend(f"- `{row['path']}`" for row in changes)
     if code:
