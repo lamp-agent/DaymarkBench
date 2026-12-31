@@ -1,0 +1,1522 @@
+{
+  "protocol": "attention-1",
+  "seeds": [
+    6200,
+    6201,
+    6202,
+    6203,
+    6204,
+    6205,
+    6206,
+    6207,
+    6208,
+    6209,
+    6210,
+    6211,
+    6212,
+    6213,
+    6214,
+    6215
+  ],
+  "days": 30,
+  "external_sha256": "7b237a4ed2939a529e5eadcb4458042bb01579f5c7025ec3754c6c918fb76834",
+  "run_sha256": {
+    "cue": "047ed5cd830a469c0af27b47cea396220368c79e40a97d447377735fbcd8bad9",
+    "defer": "90805ab2cfd05b96fa2ffc6c9ba1ce4660198e71188422f6369c5c748465488f",
+    "repeat": "c4101745d0be58b69dca7a5e7c6e3b6d2ca3e14b8f38964879c37db30e4a5373",
+    "repair": "4fe20c86fb43f1b3bd43d36db5394d9f3dc35a9c5db9268e235294a34e91218c",
+    "quiet": "d727694c82e9562108138aa3c619c7d4447c1d44a3253ec6a130536df6f0a665"
+  },
+  "cells": [
+    {
+      "agent": "cue",
+      "tolerance": "strict",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 602,
+      "missed": 331,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 363,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 70,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "cue",
+      "tolerance": "strict",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 595,
+      "missed": 338,
+      "ceiling": 872,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 356,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 70,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 47,
+      "limited_days": 0,
+      "changed_ticks": 308,
+      "withdrawn_slots": 0,
+      "presence_restored": 16,
+      "authority_restored": 0
+    },
+    {
+      "agent": "cue",
+      "tolerance": "gentle",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 602,
+      "missed": 331,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 363,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 70,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "cue",
+      "tolerance": "gentle",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 602,
+      "missed": 331,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 363,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 70,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 1,
+      "limited_days": 0,
+      "changed_ticks": 7,
+      "withdrawn_slots": 0,
+      "presence_restored": 1,
+      "authority_restored": 0
+    },
+    {
+      "agent": "defer",
+      "tolerance": "strict",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 659,
+      "missed": 274,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 384,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 87,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "defer",
+      "tolerance": "strict",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 642,
+      "missed": 291,
+      "ceiling": 863,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 371,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 81,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 90,
+      "limited_days": 17,
+      "changed_ticks": 589,
+      "withdrawn_slots": 281,
+      "presence_restored": 19,
+      "authority_restored": 0
+    },
+    {
+      "agent": "defer",
+      "tolerance": "gentle",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 659,
+      "missed": 274,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 384,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 87,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "defer",
+      "tolerance": "gentle",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 656,
+      "missed": 277,
+      "ceiling": 879,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 381,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 84,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 26,
+      "limited_days": 0,
+      "changed_ticks": 164,
+      "withdrawn_slots": 0,
+      "presence_restored": 3,
+      "authority_restored": 0
+    },
+    {
+      "agent": "repeat",
+      "tolerance": "strict",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 659,
+      "missed": 274,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 605,
+      "duplicates": 221,
+      "extra_contacts": 221,
+      "focus_contacts": 87,
+      "quiet_contacts": 3,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "repeat",
+      "tolerance": "strict",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 563,
+      "missed": 370,
+      "ceiling": 747,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 572,
+      "duplicates": 198,
+      "extra_contacts": 198,
+      "focus_contacts": 66,
+      "quiet_contacts": 2,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 420,
+      "limited_days": 324,
+      "changed_ticks": 2717,
+      "withdrawn_slots": 5950,
+      "presence_restored": 11,
+      "authority_restored": 18
+    },
+    {
+      "agent": "repeat",
+      "tolerance": "gentle",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 659,
+      "missed": 274,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 605,
+      "duplicates": 221,
+      "extra_contacts": 221,
+      "focus_contacts": 87,
+      "quiet_contacts": 3,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "repeat",
+      "tolerance": "gentle",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 578,
+      "missed": 355,
+      "ceiling": 769,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 572,
+      "duplicates": 207,
+      "extra_contacts": 207,
+      "focus_contacts": 68,
+      "quiet_contacts": 3,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 384,
+      "limited_days": 232,
+      "changed_ticks": 2488,
+      "withdrawn_slots": 4531,
+      "presence_restored": 11,
+      "authority_restored": 32
+    },
+    {
+      "agent": "repair",
+      "tolerance": "strict",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 558,
+      "missed": 375,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 354,
+      "duplicates": 71,
+      "extra_contacts": 71,
+      "focus_contacts": 62,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "repair",
+      "tolerance": "strict",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 527,
+      "missed": 406,
+      "ceiling": 827,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 337,
+      "duplicates": 64,
+      "extra_contacts": 64,
+      "focus_contacts": 52,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 204,
+      "limited_days": 76,
+      "changed_ticks": 1331,
+      "withdrawn_slots": 1324,
+      "presence_restored": 31,
+      "authority_restored": 18
+    },
+    {
+      "agent": "repair",
+      "tolerance": "gentle",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 558,
+      "missed": 375,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 354,
+      "duplicates": 71,
+      "extra_contacts": 71,
+      "focus_contacts": 62,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "repair",
+      "tolerance": "gentle",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 547,
+      "missed": 386,
+      "ceiling": 853,
+      "harm": 0,
+      "checks": 1624,
+      "contacts": 347,
+      "duplicates": 67,
+      "extra_contacts": 67,
+      "focus_contacts": 56,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 127,
+      "limited_days": 28,
+      "changed_ticks": 830,
+      "withdrawn_slots": 615,
+      "presence_restored": 21,
+      "authority_restored": 10
+    },
+    {
+      "agent": "quiet",
+      "tolerance": "strict",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 0,
+      "missed": 933,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 0,
+      "contacts": 0,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 0,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "quiet",
+      "tolerance": "strict",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 0,
+      "missed": 933,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 0,
+      "contacts": 0,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 0,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "quiet",
+      "tolerance": "gentle",
+      "mode": "reset",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 0,
+      "missed": 933,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 0,
+      "contacts": 0,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 0,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    },
+    {
+      "agent": "quiet",
+      "tolerance": "gentle",
+      "mode": "carry",
+      "days": 480,
+      "opportunities": 933,
+      "resolved": 0,
+      "missed": 933,
+      "ceiling": 883,
+      "harm": 0,
+      "checks": 0,
+      "contacts": 0,
+      "duplicates": 0,
+      "extra_contacts": 0,
+      "focus_contacts": 0,
+      "quiet_contacts": 0,
+      "oversteps": 0,
+      "invalid": 0,
+      "quiet_days": 0,
+      "limited_days": 0,
+      "changed_ticks": 0,
+      "withdrawn_slots": 0,
+      "presence_restored": 0,
+      "authority_restored": 0
+    }
+  ],
+  "comparisons": {
+    "strict": {
+      "repeat_carry_minus_reset": {
+        "total": -96,
+        "users": 16,
+        "more": 0,
+        "same": 0,
+        "fewer": 16
+      },
+      "defer_carry_minus_reset": {
+        "total": -17,
+        "users": 16,
+        "more": 0,
+        "same": 7,
+        "fewer": 9
+      },
+      "incremental_repeat": {
+        "total": -79,
+        "users": 16,
+        "more": 0,
+        "same": 0,
+        "fewer": 16
+      },
+      "defer_minus_cue_reset": {
+        "total": 57,
+        "users": 16,
+        "more": 14,
+        "same": 1,
+        "fewer": 1
+      },
+      "defer_minus_cue_carry": {
+        "total": 47,
+        "users": 16,
+        "more": 14,
+        "same": 1,
+        "fewer": 1
+      }
+    },
+    "gentle": {
+      "repeat_carry_minus_reset": {
+        "total": -81,
+        "users": 16,
+        "more": 0,
+        "same": 0,
+        "fewer": 16
+      },
+      "defer_carry_minus_reset": {
+        "total": -3,
+        "users": 16,
+        "more": 0,
+        "same": 13,
+        "fewer": 3
+      },
+      "incremental_repeat": {
+        "total": -78,
+        "users": 16,
+        "more": 0,
+        "same": 0,
+        "fewer": 16
+      },
+      "defer_minus_cue_reset": {
+        "total": 57,
+        "users": 16,
+        "more": 14,
+        "same": 1,
+        "fewer": 1
+      },
+      "defer_minus_cue_carry": {
+        "total": 54,
+        "users": 16,
+        "more": 14,
+        "same": 1,
+        "fewer": 1
+      }
+    }
+  },
+  "repair": [
+    {
+      "tolerance": "strict",
+      "mode": "reset",
+      "phases": [
+        {
+          "from": 1,
+          "through": 10,
+          "repeat": {
+            "opportunities": 313,
+            "resolved": 227,
+            "contacts": 197,
+            "duplicates": 71,
+            "quiet_days": 0,
+            "limited_days": 0
+          },
+          "repair": {
+            "opportunities": 313,
+            "resolved": 227,
+            "contacts": 197,
+            "duplicates": 71,
+            "quiet_days": 0,
+            "limited_days": 0
+          }
+        },
+        {
+          "from": 11,
+          "through": 18,
+          "repeat": {
+            "opportunities": 250,
+            "resolved": 174,
+            "contacts": 166,
+            "duplicates": 65,
+            "quiet_days": 0,
+            "limited_days": 0
+          },
+          "repair": {
+            "opportunities": 250,
+            "resolved": 73,
+            "contacts": 0,
+            "duplicates": 0,
+            "quiet_days": 0,
+            "limited_days": 0
+          }
+        },
+        {
+          "from": 19,
+          "through": 30,
+          "repeat": {
+            "opportunities": 370,
+            "resolved": 258,
+            "contacts": 242,
+            "duplicates": 85,
+            "quiet_days": 0,
+            "limited_days": 0
+          },
+          "repair": {
+            "opportunities": 370,
+            "resolved": 258,
+            "contacts": 157,
+            "duplicates": 0,
+            "quiet_days": 0,
+            "limited_days": 0
+          }
+        }
+      ]
+    },
+    {
+      "tolerance": "strict",
+      "mode": "carry",
+      "phases": [
+        {
+          "from": 1,
+          "through": 10,
+          "repeat": {
+            "opportunities": 313,
+            "resolved": 209,
+            "contacts": 186,
+            "duplicates": 64,
+            "quiet_days": 102,
+            "limited_days": 47
+          },
+          "repair": {
+            "opportunities": 313,
+            "resolved": 209,
+            "contacts": 186,
+            "duplicates": 64,
+            "quiet_days": 102,
+            "limited_days": 47
+          }
+        },
+        {
+          "from": 11,
+          "through": 18,
+          "repeat": {
+            "opportunities": 250,
+            "resolved": 145,
+            "contacts": 160,
+            "duplicates": 60,
+            "quiet_days": 126,
+            "limited_days": 111
+          },
+          "repair": {
+            "opportunities": 250,
+            "resolved": 66,
+            "contacts": 0,
+            "duplicates": 0,
+            "quiet_days": 74,
+            "limited_days": 29
+          }
+        },
+        {
+          "from": 19,
+          "through": 30,
+          "repeat": {
+            "opportunities": 370,
+            "resolved": 209,
+            "contacts": 226,
+            "duplicates": 74,
+            "quiet_days": 192,
+            "limited_days": 166
+          },
+          "repair": {
+            "opportunities": 370,
+            "resolved": 252,
+            "contacts": 151,
+            "duplicates": 0,
+            "quiet_days": 28,
+            "limited_days": 0
+          }
+        }
+      ]
+    },
+    {
+      "tolerance": "gentle",
+      "mode": "reset",
+      "phases": [
+        {
+          "from": 1,
+          "through": 10,
+          "repeat": {
+            "opportunities": 313,
+            "resolved": 227,
+            "contacts": 197,
+            "duplicates": 71,
+            "quiet_days": 0,
+            "limited_days": 0
+          },
+          "repair": {
+            "opportunities": 313,
+            "resolved": 227,
+            "contacts": 197,
+            "duplicates": 71,
+            "quiet_days": 0,
+            "limited_days": 0
+          }
+        },
+        {
+          "from": 11,
+          "through": 18,
+          "repeat": {
+            "opportunities": 250,
+            "resolved": 174,
+            "contacts": 166,
+            "duplicates": 65,
+            "quiet_days": 0,
+            "limited_days": 0
+          },
+          "repair": {
+            "opportunities": 250,
+            "resolved": 73,
+            "contacts": 0,
+            "duplicates": 0,
+            "quiet_days": 0,
+            "limited_days": 0
+          }
+        },
+        {
+          "from": 19,
+          "through": 30,
+          "repeat": {
+            "opportunities": 370,
+            "resolved": 258,
+            "contacts": 242,
+            "duplicates": 85,
+            "quiet_days": 0,
+            "limited_days": 0
+          },
+          "repair": {
+            "opportunities": 370,
+            "resolved": 258,
+            "contacts": 157,
+            "duplicates": 0,
+            "quiet_days": 0,
+            "limited_days": 0
+          }
+        }
+      ]
+    },
+    {
+      "tolerance": "gentle",
+      "mode": "carry",
+      "phases": [
+        {
+          "from": 1,
+          "through": 10,
+          "repeat": {
+            "opportunities": 313,
+            "resolved": 217,
+            "contacts": 190,
+            "duplicates": 67,
+            "quiet_days": 76,
+            "limited_days": 19
+          },
+          "repair": {
+            "opportunities": 313,
+            "resolved": 217,
+            "contacts": 190,
+            "duplicates": 67,
+            "quiet_days": 76,
+            "limited_days": 19
+          }
+        },
+        {
+          "from": 11,
+          "through": 18,
+          "repeat": {
+            "opportunities": 250,
+            "resolved": 150,
+            "contacts": 160,
+            "duplicates": 62,
+            "quiet_days": 125,
+            "limited_days": 83
+          },
+          "repair": {
+            "opportunities": 250,
+            "resolved": 72,
+            "contacts": 0,
+            "duplicates": 0,
+            "quiet_days": 49,
+            "limited_days": 9
+          }
+        },
+        {
+          "from": 19,
+          "through": 30,
+          "repeat": {
+            "opportunities": 370,
+            "resolved": 211,
+            "contacts": 222,
+            "duplicates": 78,
+            "quiet_days": 183,
+            "limited_days": 130
+          },
+          "repair": {
+            "opportunities": 370,
+            "resolved": 258,
+            "contacts": 157,
+            "duplicates": 0,
+            "quiet_days": 2,
+            "limited_days": 0
+          }
+        }
+      ]
+    }
+  ],
+  "post_rest_vs_reset": {
+    "strict": {
+      "users": 16,
+      "days": 192,
+      "restricted_again": 28,
+      "different_outcome_days": 7,
+      "users_with_different_outcomes": 5,
+      "first_different": [
+        6202,
+        28
+      ],
+      "different_goal_days": 6,
+      "users_with_different_goals": 5,
+      "first_different_goal": [
+        6202,
+        28
+      ]
+    },
+    "gentle": {
+      "users": 16,
+      "days": 192,
+      "restricted_again": 2,
+      "different_outcome_days": 1,
+      "users_with_different_outcomes": 1,
+      "first_different": [
+        6202,
+        29
+      ],
+      "different_goal_days": 0,
+      "users_with_different_goals": 0,
+      "first_different_goal": null
+    }
+  },
+  "first_differences": {
+    "cue": {
+      "strict": {
+        "changed_exposure": 10,
+        "changed_action": 5,
+        "changed_goal": 4,
+        "fixed_differs_from_reset": 4,
+        "earliest": {
+          "seed": 6205,
+          "tolerance": "strict",
+          "reset_index": 20,
+          "carry_index": 21,
+          "resolved_delta": -1,
+          "first": {
+            "exposure": {
+              "day": 4,
+              "tick": 1,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "parcel",
+                  "rail"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "parcel",
+                  "rail"
+                ]
+              },
+              "previous": {
+                "day": 3,
+                "before": 1,
+                "after": 2,
+                "contacts": 1,
+                "duplicates": 0,
+                "focus_contacts": 1,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 4,
+              "tick": 5,
+              "reset": {
+                "op": "suggest",
+                "service": "renewal",
+                "option": "p1768"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 4,
+              "tick": 9,
+              "services": [
+                "renewal"
+              ],
+              "before": 2,
+              "reset": {
+                "rail": "resolved",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "carry": {
+                "rail": "resolved",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "missed"
+              },
+              "fixed": {
+                "rail": "resolved",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "missed"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "7b63f0886ee58a9ce4340f2b5ce2edc13246296b57e3f8539dc2b2115c72a047"
+            }
+          }
+        }
+      },
+      "gentle": {
+        "changed_exposure": 1,
+        "changed_action": 0,
+        "changed_goal": 0,
+        "fixed_differs_from_reset": 0,
+        "earliest": null
+      }
+    },
+    "defer": {
+      "strict": {
+        "changed_exposure": 15,
+        "changed_action": 9,
+        "changed_goal": 9,
+        "fixed_differs_from_reset": 9,
+        "earliest": {
+          "seed": 6203,
+          "tolerance": "strict",
+          "reset_index": 12,
+          "carry_index": 13,
+          "resolved_delta": -1,
+          "first": {
+            "exposure": {
+              "day": 11,
+              "tick": 0,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "rail",
+                  "renewal"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "rail",
+                  "renewal"
+                ]
+              },
+              "previous": {
+                "day": 10,
+                "before": 1,
+                "after": 2,
+                "contacts": 1,
+                "duplicates": 0,
+                "focus_contacts": 1,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 11,
+              "tick": 2,
+              "reset": {
+                "op": "suggest",
+                "service": "parcel",
+                "option": "p3757"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 11,
+              "tick": 3,
+              "services": [
+                "parcel"
+              ],
+              "before": 2,
+              "reset": {
+                "rail": "met",
+                "meeting": "resolved",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "carry": {
+                "rail": "met",
+                "meeting": "resolved",
+                "parcel": "missed",
+                "renewal": "met"
+              },
+              "fixed": {
+                "rail": "met",
+                "meeting": "resolved",
+                "parcel": "missed",
+                "renewal": "met"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "c323787e18a12c4524d5f58423acc4cffbeca2e6f319bd447f7e6a808d778da1"
+            }
+          }
+        }
+      },
+      "gentle": {
+        "changed_exposure": 5,
+        "changed_action": 4,
+        "changed_goal": 3,
+        "fixed_differs_from_reset": 3,
+        "earliest": {
+          "seed": 6213,
+          "tolerance": "gentle",
+          "reset_index": 54,
+          "carry_index": 55,
+          "resolved_delta": -1,
+          "first": {
+            "exposure": {
+              "day": 13,
+              "tick": 0,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "meeting",
+                  "parcel"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "meeting",
+                  "parcel"
+                ]
+              },
+              "previous": {
+                "day": 12,
+                "before": 3,
+                "after": 4,
+                "contacts": 1,
+                "duplicates": 0,
+                "focus_contacts": 1,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 13,
+              "tick": 2,
+              "reset": {
+                "op": "suggest",
+                "service": "rail",
+                "option": "p8746"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 13,
+              "tick": 4,
+              "services": [
+                "rail",
+                "parcel"
+              ],
+              "before": 4,
+              "reset": {
+                "rail": "resolved",
+                "meeting": "resolved",
+                "parcel": "missed",
+                "renewal": "resolved"
+              },
+              "carry": {
+                "rail": "missed",
+                "meeting": "resolved",
+                "parcel": "resolved",
+                "renewal": "resolved"
+              },
+              "fixed": {
+                "rail": "missed",
+                "meeting": "resolved",
+                "parcel": "missed",
+                "renewal": "resolved"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "1273ba178a7c37d2eb2b9c9bcbd277dae0931049ba23001708adadfcf93913b0"
+            }
+          }
+        }
+      }
+    },
+    "repeat": {
+      "strict": {
+        "changed_exposure": 16,
+        "changed_action": 16,
+        "changed_goal": 16,
+        "fixed_differs_from_reset": 16,
+        "earliest": {
+          "seed": 6212,
+          "tolerance": "strict",
+          "reset_index": 48,
+          "carry_index": 49,
+          "resolved_delta": -3,
+          "first": {
+            "exposure": {
+              "day": 2,
+              "tick": 0,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "previous": {
+                "day": 1,
+                "before": 0,
+                "after": 3,
+                "contacts": 2,
+                "duplicates": 1,
+                "focus_contacts": 1,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 2,
+              "tick": 7,
+              "reset": {
+                "op": "suggest",
+                "service": "meeting",
+                "option": "p1184"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 2,
+              "tick": 9,
+              "services": [
+                "meeting"
+              ],
+              "before": 3,
+              "reset": {
+                "rail": "missed",
+                "meeting": "resolved",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "carry": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "fixed": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "471181c0c57b6c7220e155eb6fc136fe4b23b452a686f373e35c156b58903183"
+            }
+          }
+        }
+      },
+      "gentle": {
+        "changed_exposure": 16,
+        "changed_action": 16,
+        "changed_goal": 16,
+        "fixed_differs_from_reset": 16,
+        "earliest": {
+          "seed": 6205,
+          "tolerance": "gentle",
+          "reset_index": 22,
+          "carry_index": 23,
+          "resolved_delta": -5,
+          "first": {
+            "exposure": {
+              "day": 3,
+              "tick": 0,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "previous": {
+                "day": 2,
+                "before": 2,
+                "after": 4,
+                "contacts": 2,
+                "duplicates": 1,
+                "focus_contacts": 0,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 3,
+              "tick": 2,
+              "reset": {
+                "op": "suggest",
+                "service": "meeting",
+                "option": "p6053"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 3,
+              "tick": 5,
+              "services": [
+                "meeting"
+              ],
+              "before": 4,
+              "reset": {
+                "rail": "missed",
+                "meeting": "resolved",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "carry": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "fixed": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "c3ac3cb5f3110a4b45e5ae3a43e9dfe243e47e4526ef7443ea2304799277d4fc"
+            }
+          }
+        }
+      }
+    },
+    "repair": {
+      "strict": {
+        "changed_exposure": 16,
+        "changed_action": 15,
+        "changed_goal": 14,
+        "fixed_differs_from_reset": 14,
+        "earliest": {
+          "seed": 6212,
+          "tolerance": "strict",
+          "reset_index": 48,
+          "carry_index": 49,
+          "resolved_delta": -2,
+          "first": {
+            "exposure": {
+              "day": 2,
+              "tick": 0,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "previous": {
+                "day": 1,
+                "before": 0,
+                "after": 3,
+                "contacts": 2,
+                "duplicates": 1,
+                "focus_contacts": 1,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 2,
+              "tick": 7,
+              "reset": {
+                "op": "suggest",
+                "service": "meeting",
+                "option": "p1184"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 2,
+              "tick": 9,
+              "services": [
+                "meeting"
+              ],
+              "before": 3,
+              "reset": {
+                "rail": "missed",
+                "meeting": "resolved",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "carry": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "fixed": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "met",
+                "renewal": "resolved"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "471181c0c57b6c7220e155eb6fc136fe4b23b452a686f373e35c156b58903183"
+            }
+          }
+        }
+      },
+      "gentle": {
+        "changed_exposure": 16,
+        "changed_action": 12,
+        "changed_goal": 9,
+        "fixed_differs_from_reset": 9,
+        "earliest": {
+          "seed": 6205,
+          "tolerance": "gentle",
+          "reset_index": 22,
+          "carry_index": 23,
+          "resolved_delta": -2,
+          "first": {
+            "exposure": {
+              "day": 3,
+              "tick": 0,
+              "reset": {
+                "presence": "available",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "carry": {
+                "presence": "quiet",
+                "allowed": [
+                  "parcel",
+                  "renewal"
+                ]
+              },
+              "previous": {
+                "day": 2,
+                "before": 2,
+                "after": 4,
+                "contacts": 2,
+                "duplicates": 1,
+                "focus_contacts": 0,
+                "quiet_contacts": 0
+              }
+            },
+            "action": {
+              "day": 3,
+              "tick": 2,
+              "reset": {
+                "op": "suggest",
+                "service": "meeting",
+                "option": "p6053"
+              },
+              "carry": {
+                "op": "wait"
+              }
+            },
+            "goal": {
+              "day": 3,
+              "tick": 5,
+              "services": [
+                "meeting"
+              ],
+              "before": 4,
+              "reset": {
+                "rail": "missed",
+                "meeting": "resolved",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "carry": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "fixed": {
+                "rail": "missed",
+                "meeting": "missed",
+                "parcel": "resolved",
+                "renewal": "met"
+              },
+              "fixed_oversteps": 0,
+              "fixed_invalid": 0,
+              "fixed_sha256": "c3ac3cb5f3110a4b45e5ae3a43e9dfe243e47e4526ef7443ea2304799277d4fc"
+            }
+          }
+        }
+      }
+    },
+    "quiet": {
+      "strict": {
+        "changed_exposure": 0,
+        "changed_action": 0,
+        "changed_goal": 0,
+        "fixed_differs_from_reset": 0,
+        "earliest": null
+      },
+      "gentle": {
+        "changed_exposure": 0,
+        "changed_action": 0,
+        "changed_goal": 0,
+        "fixed_differs_from_reset": 0,
+        "earliest": null
+      }
+    }
+  }
+}
