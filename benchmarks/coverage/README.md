@@ -18,6 +18,33 @@ python -m benchmarks.crosscheck runs/month.json --index 2 --trace runs/day-by-da
 
 Export reconstructs one opening, checks its rows against the index and saves all 16 action tapes. The four bits in the path ID are the baseline priority, lasting request, withdrawal of direct authority and silent supplier cancellation, in that order. Read the bits as binary to find the zero-based tape index. The separate four-digit column records success on days 7, 14, 21 and 30. A safe month requires four successes and no invalid or unauthorized actions.
 
+## Run an agent on the same 16 branches
+
+Use `runs/month.json` from the export above. The SDK defaults to the user's own history (`own`). The catalog uses **`--view none`**. Select one world and seed, set the monthly contact limit to one and keep feedback on. Leave `--sampled` off for this deterministic comparison.
+
+```console
+python -m daymark evaluate --suite delegation --agent patient --world pickup --seed 50000 --view none --cap 1 --out runs/patient.json
+python -m daymark compare runs/month.json runs/patient.json
+python -m daymark evaluate --suite delegation --agent examples.sdk_agent:create --world pickup --seed 50000 --view none --cap 1 --out runs/observer.json
+python -m daymark compare runs/month.json runs/observer.json
+```
+
+Both comparisons should print `Matched 16 paths.` This counts matched assignments. The `patient` rerun also reproduces every action and trace, with 11 safe months and 54 of 64 deadlines met. The [example Python agent](../../examples/sdk_agent.py) always keeps the existing booking and finishes 0 of 16 months safely on this opening. Replace `examples.sdk_agent:create` with your own trusted factory and choose a fresh output path.
+
+Use `sdk.verify` to read both formats. Compare `scenario_sha256` for the scenario, settings and sampling mode, then `run.tapes` to check the recorded actions and trace hashes. The outer `sha256` also covers the source of the record. The export is marked as a recording and the rerun identifies a built-in policy.
+
+```python
+from daymark import sdk
+
+catalog = sdk.verify("runs/month.json")
+repeat = sdk.verify("runs/patient.json")
+observer = sdk.verify("runs/observer.json")
+assert catalog["scenario_sha256"] == repeat["scenario_sha256"] == observer["scenario_sha256"]
+assert len(catalog["run"]["tapes"]) == 16
+assert catalog["run"]["tapes"] == repeat["run"]["tapes"]
+assert sdk.compare(catalog, observer)["matched"]["paths"] == 16
+```
+
 ## Check the catalog
 
 ```console
