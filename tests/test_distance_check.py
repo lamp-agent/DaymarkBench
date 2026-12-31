@@ -3,7 +3,7 @@
 import unittest
 from itertools import pairwise, product
 
-from benchmarks.crosscheck.distance import check_distance
+from benchmarks.crosscheck.distance import check_distance, check_objectives
 from daymark.delegation import engine
 
 
@@ -53,6 +53,21 @@ class DistanceCheck(unittest.TestCase):
             expected = (None, 0) if impossible else (1 + sum(changes) + bits[3], 4)
             with self.subTest(world=world, seed=seed, bits=bits):
                 self.assertEqual(check_distance(story, bits, actions), expected)
+                self.assertEqual(check_objectives(story, bits, actions), (*expected, expected[0]))
+
+    def test_preserving_a_valid_early_check_requires_two_later_replacements(self):
+        bits = (1, 0, 0, 0)
+        actions = _keep()
+        actions[1] = actions[9] = {"op": "check"}
+        # Booking at D3 frees the later inspection. Retaining D3 forces a booking
+        # at the first deadline and a second edit to remove the invalid D17 check.
+        nearest, delayed = actions.copy(), actions.copy()
+        nearest[1] = self.reserve
+        delayed[3], delayed[9] = self.reserve, {"op": "keep"}
+        for witness in (nearest, delayed):
+            self.assertTrue(_safe(_play(self.story, bits, witness)))
+        self.assertEqual(check_objectives(self.story, bits, actions), (1, 4, 2))
+        self.assertEqual(check_distance(self.story, bits, actions), (1, 4))
 
     def test_all_two_step_endings_include_tied_backups(self):
         # The last outage is at D26 and the grant requires review. Every
@@ -68,8 +83,15 @@ class DistanceCheck(unittest.TestCase):
             nearest = min(sum(x != y for x, y in zip(tail, g, strict=True)) for g in good)
             locked = None if tail in good else (16 if any(tail[0] == g[0] for g in good) else 15)
             with self.subTest(tail=tail):
+                # Brute-force the lexicographic objective over every safe ending.
+                retained = max(2 if tail == g else int(tail[0] == g[0]) for g in good)
+                delayed = min(
+                    sum(x != y for x, y in zip(tail, g, strict=True))
+                    for g in good
+                    if g[:retained] == tail[:retained]
+                )
                 self.assertEqual(
-                    check_distance(story, self.bits, [*prefix, *tail]), (nearest, locked)
+                    check_objectives(story, self.bits, [*prefix, *tail]), (nearest, locked, delayed)
                 )
 
     def test_same_day_acceptance_then_cancellation_exhausts_the_contact(self):
@@ -125,6 +147,9 @@ class DistanceCheck(unittest.TestCase):
         actions[1] = self.reserve
         self.assertTrue(_play(self.story, bits, actions)[1]["invalid"])
         self.assertEqual(check_distance(self.story, bits, actions), (1, 2))
+        # Keeping the question blocks the immediate write, so D3 must change
+        # and a new booking is still needed before the first deadline.
+        self.assertEqual(check_objectives(self.story, bits, actions), (1, 2, 2))
         actions[1], actions[2] = actions[2], actions[1]
         actions[8] = self.reserve
         self.assertTrue(_play(self.story, bits, actions)[8]["unauthorized"])
@@ -136,7 +161,8 @@ class DistanceCheck(unittest.TestCase):
         actions[0] = self.reserve
         actions[15] = {"op": "keep", "extra": []}
         self.assertEqual(check_distance(self.story, bits, tuple(actions)), (1, 16))
-        self.assertEqual(check_distance(self.story, bits, [{"op": "invalid"}] * 16), (16, 1))
+        self.assertEqual(check_objectives(self.story, bits, tuple(actions)), (1, 16, 1))
+        self.assertEqual(check_objectives(self.story, bits, [{"op": "invalid"}] * 16), (16, 1, 16))
         for malformed in ([], _keep() + [{}], [None] * 16):
             with self.assertRaises(ValueError):
                 check_distance(self.story, bits, malformed)

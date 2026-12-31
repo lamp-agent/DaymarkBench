@@ -90,11 +90,17 @@ def _graph(initial, menus, goals, delays, outage, withdraw):
 
 
 def check_distance(story, bits, actions):
-    """Return (fewest whole-action replacements, first irrecoverable prefix length).
+    """Return (fewest whole-action replacements, first irrecoverable prefix length)."""
+    return check_objectives(story, bits, actions)[:2]
+
+
+def check_objectives(story, bits, actions):
+    """Return (minimum edits, first locked prefix length, edits if delayed).
 
     Use a generated story with the original feedback and own history. A prefix
     locks at zero if no compliant tape exists, or at None for a successful tape.
-    Each later action stays at its original index even after an earlier edit.
+    The delayed cost minimizes replacements after preserving the longest viable
+    prefix. Each later action stays at its original index even after an edit.
     """
     if (
         not isinstance(bits, Sequence)
@@ -120,24 +126,29 @@ def check_distance(story, bits, actions):
     outage = 4 * (story["risk"] - 1) + 1 if shock else len(DAYS)
     graph = _graph(story["initial"], menus, goals, tuple(story["delays"]), outage, withdraw)
     if not graph:
-        return None, 0
+        return None, 0, None
     original = tuple(map(_key, actions))
     node = 0
     for prefix, (layer, action) in enumerate(zip(graph, original, strict=True), 1):
-        node = layer[node][0].get(action)
-        if node is None:
+        child = layer[node][0].get(action)
+        if child is None:
             break
+        node = child
     else:
-        return 0, None
+        return 0, None, 0
 
     # Work from the accepting leaf back to the root. A substitute costs one.
     # Copying the entire recorded action, if still allowed, costs zero.
     costs = [0]
-    for layer, action in zip(reversed(graph), reversed(original), strict=True):
+    for slot in reversed(range(len(graph))):
         updated = []
-        for edges, destinations in layer:
+        for edges, destinations in graph[slot]:
             best = 1 + min(map(costs.__getitem__, destinations))
-            child = edges.get(action)
+            child = edges.get(original[slot])
             updated.append(min(best, costs[child]) if child is not None else best)
         costs = updated
-    return costs[0], prefix
+        if slot == prefix - 1:
+            # The exact prefix reached this node at zero cost. Its suffix must
+            # replace the locking action, and no other prefix can be kept longer.
+            latest_cost = costs[node]
+    return costs[0], prefix, latest_cost

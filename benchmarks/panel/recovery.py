@@ -8,7 +8,7 @@ from itertools import product
 from pathlib import Path
 
 from benchmarks.crosscheck import ledger
-from benchmarks.crosscheck.distance import check_distance
+from benchmarks.crosscheck.distance import check_objectives
 from daymark.delegation import engine
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json, write_new
@@ -56,7 +56,6 @@ def measure(graph, actions):
     first = next((j for j, s in enumerate(steps, 1) if _failure(s)), None)
     solution = graph.solve(actions)
     cost, lock = solution.minimum_edits, solution.first_locked
-    ensure(check_distance(graph.story, graph.bits, actions) == (cost, lock), "solvers disagree")
     ensure((first is None) == (cost == 0) == (lock is None), "zero cost differs from compliance")
     ensure(lock is None or lock <= first, "failed prefix still viable")
     early = bool(lock and lock < first)
@@ -64,6 +63,10 @@ def measure(graph, actions):
         sum(a != b for a, b in zip(actions, solution.latest, strict=True))
         if cost is not None
         else None
+    )
+    ensure(
+        check_objectives(graph.story, graph.bits, actions) == (cost, lock, latest_cost),
+        "solvers disagree",
     )
     row = {
         "minimum_edits": cost,
