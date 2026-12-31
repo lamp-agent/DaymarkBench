@@ -91,6 +91,7 @@ def main(argv=None):
         "human": ("human", "prepare, blind and analyze an offline oversight trial"),
         "services": ("services", "follow a month of work across twelve services"),
         "scenario": ("scenarios", "author and replay a private task from a JSON description"),
+        "submit": ("submission", "build or verify an entry for a public track"),
     }
     if argv and argv[0] in routes:
         module = importlib.import_module(f"daymark.{routes[argv[0]][0]}")
