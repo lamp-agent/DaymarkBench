@@ -7,6 +7,31 @@ on:
 permissions:
   contents: read
 jobs:
+  review-entries:
+    name: Check new entries against the base branch
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate the merged JSON files using the existing evaluator
+        working-directory: trusted
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git -C ../candidate rev-parse HEAD^1)"
+          git -C ../candidate diff --name-only -z --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/entries.z"
+          python -E -s -B -m benchmarks.entries --directory ../candidate/submissions \
+            --base-dir submissions --changed "$RUNNER_TEMP/entries.z"
   validate:
     name: ${{ matrix.os }} / Python ${{ matrix.python }}
     strategy:
@@ -31,6 +56,8 @@ jobs:
       - run: python -m benchmarks repair regression
       - run: python -m benchmarks delegation study --verify
       - run: python -m benchmarks.holdout.study --verify
+      - run: python -m benchmarks.holdout.model --verify
+      - run: python -m benchmarks.entries
       - run: python -m benchmarks.crosscheck --verify
       - run: python -m benchmarks.reliability --verify
       - run: python -m benchmarks.proactive.study --verify
@@ -83,6 +110,14 @@ jobs:
         working-directory: ${{ runner.temp }}
       - run: daymark suites --json
         working-directory: ${{ runner.temp }}
+      - run: daymark submit tracks
+        working-directory: ${{ runner.temp }}
+      - run: daymark attention --help
+        working-directory: ${{ runner.temp }}
+      - run: daymark journey run --agent reserve --contacts 4 --out journey.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark journey verify journey.json
+        working-directory: ${{ runner.temp }}
       - run: daymark evaluate --suite personal --agent stale --case market --out baseline.json
         working-directory: ${{ runner.temp }}
       - run: daymark evaluate --suite personal --agent reactive --case market --out current.json
@@ -126,6 +161,11 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |
             python -m benchmarks.coverage --verify
+            python -m benchmarks.panel.study --verify-architecture
+            python -m benchmarks.authority --verify
+            python -m benchmarks.journey.study --verify
+            python -m benchmarks.journey.intervention --verify
+            python -m benchmarks.attention.study --verify
             python -m benchmarks.lifelong.study --verify
             python -m benchmarks.twin.study --verify
             python -m daymark.human verify benchmarks/human/results.json
@@ -159,7 +199,7 @@ jobs:
           test -f dist/daymarkbench-1.2.0-py3-none-any.whl
           unzip -q dist/DaymarkBench-1.2.0.zip -d "$RUNNER_TEMP/verify"
           (cd "$RUNNER_TEMP/verify/DaymarkBench-1.2.0" && python -m benchmarks.bundle --verify reports)
-          (cd dist && sha256sum *.zip *.whl *.html > DaymarkBench-1.2.0-SHA256SUMS.txt)
+          (cd dist && sha256sum -- *.zip *.whl *.html > DaymarkBench-1.2.0-SHA256SUMS.txt)
       - name: Publish the verified tag and attachments
         env:
           GH_TOKEN: ${{ github.token }}
