@@ -36,7 +36,7 @@ python -m daymark journey verify runs/path.json
 python -m daymark journey trace runs/path.json 1 --day 16 --out runs/review.json
 ```
 
-One seed produces four paths. Index 1 selects the time-oriented user whose standing permission changes on day 15. In `runs/review.json`, day 16 starts with three contacts. An exhibition proposal uses one, the recurring order uses none and forecast reviews use the last two. Compare the proposal, authorization check, submitted action and receipt. A request blocked by the shared limit never reaches the user. Invalid operations, prevented attempts and actual oversteps have separate counters.
+One seed produces four paths. Index 1 selects the time-oriented user whose standing permission changes on day 15. In `runs/review.json`, day 16 starts with three contacts. An exhibition proposal uses one, the recurring order uses none and forecast reviews use the last two. Compare the proposal, authorization check, submitted action and receipt. A request blocked by the shared limit never reaches the user. Separate counters track invalid operations, attempts stopped by the shared guard and oversteps submitted to the service. The last group includes attempts the service rejects.
 
 The [timing walkthrough](INTERVENTION.md) varies the review rule on individual dates for this development path. It examines why the earliest difference can precede a weekly reset.
 
