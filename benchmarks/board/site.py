@@ -1,4 +1,4 @@
-"""Build a standalone public website with local evidence and six working review pages."""
+"""Build a standalone public website with local evidence and seven review pages."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json
 
 from .data import HERE, ROOT, board
+from .research import studies
 
 
 def evidence():
@@ -85,6 +86,7 @@ def evidence():
         "limits": limits,
         "examples": examples,
         "coverage": coverage,
+        **studies(),
         "journey_sha256": study["sha256"],
         "version": __version__,
     }
@@ -124,6 +126,7 @@ def _reviews():
         ),
         "lifelong": sdk.evaluate("lifelong", "stale", seeds=[300], session="decision"),
         "twin": sdk.evaluate("twin", "adaptive", seeds=[200], views=["own", "swapped", "updated"]),
+        "journey": sdk.evaluate("journey", "reserve", seeds=[0], contacts=4, guard=True),
         "delegation": recording.replay(
             read_json(ROOT / "benchmarks/panel/records/q27-ledger.json")
         ),

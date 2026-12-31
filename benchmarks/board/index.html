@@ -23,6 +23,7 @@
   <nav>
    <a href="#leaderboard" data-zh="排行榜">Leaderboard</a>
    <a href="#case" data-zh="追踪决策">Case study</a>
+   <a href="#studies" data-zh="对照实验">Studies</a>
    <a href="#reports" data-zh="轨迹报告">Reports</a>
    <a href="#run" data-zh="开始评测">Get started</a>
   </nav>
@@ -62,7 +63,7 @@
  <div class="scope">
   <dl class="wrap facts">
    <div><dt data-zh="核心评测">Core suites</dt><dd>4</dd></div>
-   <div><dt data-zh="有状态的服务">Stateful services</dt><dd>22</dd></div>
+   <div><dt data-zh="有状态的服务">Stateful services</dt><dd id="services"></dd></div>
    <div><dt data-zh="持续委托路径">Delegation paths</dt><dd id="paths"></dd></div>
    <div><dt data-zh="最长模拟天数">Longest run in days</dt><dd>365</dd></div>
    <div><dt data-zh="已完成双排列的模型">Paired checkpoints</dt><dd id="checkpoints"></dd></div>
@@ -99,6 +100,7 @@
   </div>
   <details class="methods">
    <summary data-zh="怎样阅读名次与来源">How to read ranks and sources</summary>
+   <p id="service-method"></p>
    <p data-zh="只在同一组内按任务成功比例排序，同分同名次。每组固定任务、输入、预算、运行类型和采样方式。菜单排列实验按检查点列出，不作跨运行时排名。报价预测按每份报价计算，一次决策包含八份报价。">Ranks use the task outcome within the selected group, with equal ranks for ties. A group fixes the task, inputs, budget, family of runs and sampling mode. Menu-order tests are listed by checkpoint without cross-runtime ranks. Twin scores count individual offers, with eight offers per decision.</p>
    <p data-zh="公开赛道的回放能核对决策及后果。社区提交的团队、模型和开销由提交者声明。当前没有外部保密评测结果。模拟中的联系次数不能换算成真人耗时。">Replay checks actions and consequences on public tasks. Teams, model identities and costs in community entries are self-reported. There are no published external private-test results. Simulated contacts do not measure human time.</p>
   </details>
@@ -124,15 +126,33 @@
    </div>
   </div>
  </section>
+ <section class="wrap section" id="studies" aria-labelledby="study-title">
+  <p class="kicker"><span class="number">03</span><span data-zh="比较实验">Matched studies</span></p>
+  <h2 id="study-title" data-zh="换一个条件，结果会怎样？">What changes the outcome?</h2>
+  <div class="segment" id="topics" role="group"></div>
+  <div class="study-grid">
+   <div class="study-controls">
+    <h3 id="study-question"></h3>
+    <p id="study-intro"></p>
+    <label for="study-choice"><span id="study-label"></span><select id="study-choice"></select></label>
+    <a id="study-plan" class="textlink" data-zh="查看方法和数据 ↗">Methods and data ↗</a>
+   </div>
+   <div class="study-out" aria-live="polite" aria-atomic="true">
+    <div class="study-heading"><h3 id="study-mode"></h3><div class="segment" id="omission" role="group"></div></div>
+    <div id="study-chart"></div>
+    <p id="study-finding"></p>
+   </div>
+  </div>
+ </section>
  <section id="reports" class="wrap section" aria-labelledby="report-title">
-  <p class="kicker"><span class="number">03</span><span data-zh="逐步检查">Decision by decision</span></p>
+  <p class="kicker"><span class="number">04</span><span data-zh="逐步检查">Decision by decision</span></p>
   <h2 id="report-title" data-zh="打开一份原始轨迹">Inspect a trace</h2>
   <p class="context" data-zh="每个报告都包含当时可见的信息、助理的选择和模拟器的后续记录。可下载后离线打开。">See what was visible, what the assistant chose and what happened next. Each report also works offline.</p>
   <div id="examples"></div>
  </section>
  <section class="how" id="run" aria-labelledby="run-title">
   <div class="wrap section">
-   <p class="kicker"><span class="number">04</span><span data-zh="从本地开始">Run locally</span></p>
+   <p class="kicker"><span class="number">05</span><span data-zh="从本地开始">Run locally</span></p>
    <div class="run-grid">
     <div>
      <h2 id="run-title" data-zh="接入自己的助理">Bring your assistant</h2>
@@ -148,6 +168,8 @@ daymark report run.json --out report.html</code></pre>
    </div>
    <div class="resources">
     <a href="https://github.com/lamp-agent/DaymarkBench/releases" data-zh="下载 SDK 和离线包 ↗">SDK and offline kits ↗</a>
+    <a data-path="benchmarks/workflows/RESULTS.md" data-zh="五套工作流 ↗">Five workflows ↗</a>
+    <a data-path="benchmarks/panel/DRAWS.md" data-zh="重复采样 ↗">Repeated inference ↗</a>
     <a data-path="benchmarks/journey/MARGIN.md" data-zh="同等联系次数对照 ↗">Matched review study ↗</a>
     <a data-path="benchmarks/coverage/README.md" data-zh="路径目录 ↗">Path catalog ↗</a>
     <a data-path="benchmarks/fieldkit/README.md" data-zh="真人试点包 ↗">Human pilot kit ↗</a>

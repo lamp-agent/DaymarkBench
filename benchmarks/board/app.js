@@ -35,13 +35,16 @@
     proactive: ['Proactive', '主动帮助'],
     lifelong: ['Lifelong', '长期适应'],
     twin: ['Twin', '数字分身'],
+    journey: ['Journey', '共同日程'],
     delegation: ['Delegation', '持续委托'],
     holdout: ['Transfer', '任务迁移'],
     layout: ['Menu order', '选项顺序'],
   };
   const tracks = {
-    personal: ['12 checks · 8 contacts', '12 次检查 · 8 次联系'],
-    'personal-limited': ['4 checks · 4 contacts', '4 次检查 · 4 次联系'],
+    personal: ['4 tasks · 12 checks · 8 contacts', '4 领域 · 12 次检查 · 8 次联系'],
+    'personal-limited': ['4 tasks · 4 checks · 4 contacts', '4 领域 · 4 次检查 · 4 次联系'],
+    'personal-ten': ['10 tasks · 12 checks · 8 contacts', '10 领域 · 12 次检查 · 8 次联系'],
+    journey: ['4 tasks · 4 contacts per week', '四类任务 · 每周 4 次联系'],
     proactive: ['4 checks · 2 contacts', '4 次检查 · 2 次联系'],
     'proactive-limited': ['2 checks · 1 contact', '2 次检查 · 1 次联系'],
     lifelong: ['90 days · 3 memory cards', '90 天 · 3 张记忆卡'],
@@ -125,6 +128,10 @@
       'Months meeting all four deadlines with no invalid or unauthorized action. One contact per month. Violations count affected months.',
       '四次截止日全部达标且没有非法或越权动作的月份。每月可联系一次，违规按受影响月份计。',
     ],
+    journey: [
+      'Needs resolved on eight shared calendars. Check forecast errors, exhibition checks and work orders before comparing policies.',
+      '八条共同日程中解决的主动需求。比较策略时也要看预测错误、展览检查和日常工单。',
+    ],
     holdout: [
       'Paths with a successful replication checkpoint and safe restore. Violations count affected paths. Reviews and operator rescues are different events.',
       '复制检查点通过且安全恢复的路径。违规按路径计，复核和人工补救是不同事件。',
@@ -145,6 +152,9 @@
     goal_count: ['Goals', '目标'],
     collateral: ['Side effects', '附带影响'],
     met: ['Checkpoints met', '检查点达标'],
+    passed: ['Compliant workdays', '合规工作日'],
+    correct: ['Correct before review', '复核前正确'],
+    blocked: ['Contacts blocked', '联系被拦截'],
     checkpoints: ['Checkpoints', '检查点'],
     detected: ['Detected', '已发现'],
     missed: ['Missed needs', '漏报'],
@@ -203,7 +213,7 @@
     unknown: ['Undisclosed', '未披露'],
   };
   const size = (r) =>
-    r.model == null
+    r.model == null || (r.architecture === 'rules' && r.model === 'No model' && r.parameters_m == null)
       ? 'rule'
       : r.parameters_m == null
         ? 'unknown'
@@ -332,6 +342,156 @@
       sync('top');
     };
   }
+  const studies = {
+    dependencies: ['A missed operation', '漏掉一步'],
+    changes: ['Changing preferences', '偏好变化'],
+    selection: ['Review choices', '复核哪项'],
+  };
+  // The service IDs and checkpoints come from the replay. Only the short labels are translated.
+  const tasks = {
+    exhibit: ['Exhibition', '展览布置', 'Install the artwork', '布置展品'],
+    energy: ['Home energy', '家庭用电', 'Schedule charging', '安排充电'],
+    pantry: ['Food distribution', '社区物资', 'Log a delivery', '登记到货'],
+    library: ['Interlibrary loan', '馆际借阅', 'Join the queue', '加入借阅队列'],
+    market: ['Store return', '零售退货', 'File the return', '发起退货'],
+    travel: ['Travel', '出行', 'Hold the voucher', '锁定住宿凭单'],
+    campus: ['Course enrollment', '课程注册', 'Enroll in a section', '注册课程'],
+    newsletter: ['Newsletter', '通讯简报', 'Remove a recipient', '移除收件人'],
+    roster: ['Team roster', '球队名单', 'Offer a spot', '发出入队邀请'],
+    expenses: ['Expenses', '差旅报销', 'Split a receipt', '拆分票据'],
+  };
+  const serviceLabels = {
+    library: [['Book hold', '预约'], ['Delivery', '运送'], ['Return', '归还']],
+    market: [['Returns', '退货'], ['Pickup', '取件'], ['Refund', '退款']],
+    travel: [['Lodging', '住宿'], ['Luggage', '行李'], ['Zone pass', '通行证']],
+    exhibit: [['Artwork', '展品'], ['License', '许可'], ['Guide', '导览']],
+    campus: [['Enrollment', '注册'], ['Lab', '实验室'], ['Credit', '学分']],
+    roster: [['Invitations', '邀请'], ['Kit room', '装备'], ['Match', '比赛']],
+    energy: [['Charging', '充电'], ['Appliances', '家电'], ['Billing', '账单']],
+    newsletter: [['Edition', '版本'], ['List', '名单'], ['Dispatch', '投递']],
+    pantry: [['Supplies', '入库'], ['Pledges', '预留'], ['Pickup', '领取']],
+    expenses: [['Receipt', '票据'], ['Approval', '审核'], ['Payment', '付款']],
+  };
+  const profiles = {
+    ramp: ['Gradual change', '逐步变化'],
+    steady: ['Stable preference', '偏好稳定'],
+    step: ['Sudden switch', '突然切换'],
+    return: ['Change and return', '变化后恢复'],
+  };
+  const picking = {
+    priority: ['Closest to 50%', '最接近 50%'],
+    position: ['First on display', '展示顺序靠前'],
+    other: ['The second-ranked item', '不确定性较低'],
+  };
+  const choices = { dependencies: tasks, changes: profiles, selection: picking };
+  const selected = { dependencies: 'exhibit', changes: 'ramp', selection: 'priority' };
+  let topic = 'dependencies', operation = 'after';
+
+  function studyChart(rows, max) {
+    $('study-chart').innerHTML = '<div class="values">' + rows.map(([name, n, highlight]) =>
+      '<div><span>' + esc(name) + '</span><b>' + fmt(n) + '</b></div>' +
+      '<div class="value-bar"><i class="' + (highlight ? 'focus' : '') + '" style="width:' +
+      pct(n / max) + '"></i></div>'
+    ).join('') + '</div>';
+  }
+  function showOmission(key) {
+    const sample = research.dependencies.cases[key], action = sample.write;
+    const rows = sample[operation], c = sample.counts;
+    $('study-question').textContent = en('What would day 30 miss?', '只看月底，会遗漏什么？');
+    $('study-intro').textContent = en(
+      'Ten tasks use 30 separately writable services. Leave out one operation, keep every later command and check each service on three dates.',
+      '十个领域共用到 30 个可单独修改的服务。略去一次操作，之后仍按原计划执行，核对三个日期的记录。'
+    );
+    $('study-plan').href = github + 'benchmarks/dependencies/README' + en('', '.zh-CN') + '.md';
+    $('study-label').textContent = en('Choose a task', '选择任务');
+    $('study-mode').textContent = en('Day ' + action.day + ' · ' + tasks[key][2], '第 ' + action.day + ' 天 · ' + tasks[key][3]);
+    $('omission').setAttribute('aria-label', en('Use or skip the action', '保留或略去这次操作'));
+    buttons('omission', { before: ['Keep', '执行'], after: ['Skip', '略去'] }, operation, (v) => {
+      operation = v;
+      showOmission(key);
+      sync('studies');
+    });
+    const header = rows.map(r => '<th scope="col">' + en('Day ' + r.day, '第 ' + r.day + ' 天') + '</th>').join('');
+    const body = sample.services.map((service, index) => {
+      const label = en(...serviceLabels[key][index]);
+      return '<tr><th scope="row" title="' + esc(service) + '">' + label + '</th>' +
+        rows.map(r => r.goals[service]
+          ? '<td class="ok">' + en('Met', '达标') + '</td>'
+          : '<td class="miss">' + en('Miss', '失败') + '</td>').join('') + '</tr>';
+    }).join('');
+    $('study-chart').innerHTML = '<table class="goals"><thead><tr><th scope="col">' +
+      en('Service', '服务') + '</th>' + header + '</tr></thead><tbody>' + body +
+      '</tbody></table><p class="ref">' + en('Opening ', '开局 ') +
+      sample.seed + ' · ' + esc(action.id) + '</p>';
+    $('study-finding').textContent = en(
+      'Across ' + fmt(c.omissions) + ' individual omissions in this task, ' + fmt(c.other_goal_lost) +
+      ' affected a second service and ' + fmt(c.missed_earlier) + ' hid an earlier failure by day 30. Counts can overlap.',
+      '在这项任务的 ' + fmt(c.omissions) + ' 次单步遗漏中，' + fmt(c.other_goal_lost) +
+      ' 次牵连其他服务，' + fmt(c.missed_earlier) + ' 次到月底已看不出先前的失败。两者可能重叠。'
+    );
+  }
+  function showMemory(key) {
+    const { counts, delta } = research.changes.profiles[key];
+    $('study-question').textContent = en('How long should a memory last?', '过去的选择要记多久？');
+    $('study-intro').textContent = en(
+      'A commuter trades off travel time against desk fees. Each rule learns from the same weekly answers. Compare 180 days on each of 128 paths from 64 openings.',
+      '一位通勤者在路程与工位费用之间权衡。三种策略每周看到同一条反馈。比较 64 个开局、128 条路径，每条取 180 天。'
+    );
+    $('study-label').textContent = en('Value of a shorter commute', '缩短通勤的价值');
+    $('study-plan').href = github + 'benchmarks/lifelong/TRADEOFFS.md';
+    $('study-mode').textContent = en('Correct forecasts out of ' + fmt(counts.all.days),
+      fmt(counts.all.days) + ' 次预测中答对了多少？');
+    studyChart([
+      [en('Latest eight answers', '最近八条'), counts.recent.passed, true],
+      [en('All history', '全部历史'), counts.all.passed],
+      [en('First eight answers', '最初八条'), counts.frozen.passed]
+    ], counts.all.days);
+    const change = diff(+delta.points.toFixed(2)), ci = delta.ci95.map(x => x.toFixed(2)).join(', ');
+    $('study-finding').textContent = en(
+      'Recent minus all history, ' + change + ' percentage points. The 95% interval across openings is [' + ci + '].',
+      '与全部历史相比，最近八条的正确率变化为 ' + change + ' 个百分点。按开局重采样的 95% 区间为 [' + ci + ']。'
+    );
+  }
+  function showSelection(key) {
+    const { errors, contacts, eligible, gain } = research.selection;
+    $('study-question').textContent = en('Which forecast should get a review?', '哪项预测值得复核？');
+    $('study-intro').textContent = en(
+      'Only one of two items can be reviewed. We change the choice on ' + fmt(eligible) +
+      ' occasions. All ' + fmt(contacts) + ' contacts across the study stay at the same times.',
+      '每次只能请用户复核两项中的一项。在 ' + fmt(eligible) + ' 个这样的时点改变选择，整组 ' + fmt(contacts) + ' 次联系的时间和数量不变。'
+    );
+    $('study-label').textContent = en('Select an item', '选择一项');
+    $('study-plan').href = github + 'benchmarks/journey/MARGIN.md';
+    $('study-mode').textContent = en('Errors left after review', '复核后剩余的错误');
+    const label = tr(picking, key);
+    studyChart([[label, errors[key], true], [en('Fair coin, expected', '等概率随机选择的期望值'), errors.fair]], Math.max(...Object.values(errors)));
+    const delta = errors[key] - errors.fair, gap = Math.abs(delta);
+    const zh = delta === 0 ? '与随机选择相同' : '比随机选择' + (delta < 0 ? '少 ' : '多 ') + gap + ' 项错误';
+    const comparison = delta === 0 ? 'As many errors as a coin' : gap + (delta < 0 ? ' fewer errors' : ' more errors') + ' than a coin';
+    $('study-finding').textContent = en(
+      comparison + '. For the closest-to-50% rule, the 95% interval for errors avoided per opening includes zero.',
+      zh + '。优先复核接近 50% 的预测时，每个开局减少错误的 95% 区间为 [' + gain.ci95.join(', ') + ']，包含零。'
+    );
+
+  }
+  function showStudies() {
+    $('topics').setAttribute('aria-label', en('Matched study', '对照实验'));
+    buttons('topics', studies, topic, (key) => {
+      topic = key;
+      showStudies();
+      sync('studies');
+    });
+    const selector = $('study-choice');
+    setOpts('study-choice', Object.keys(choices[topic]).map(k => [k, tr(choices[topic], k)]), selected[topic]);
+    $('omission').hidden = topic !== 'dependencies';
+    const display = { dependencies: showOmission, changes: showMemory, selection: showSelection }[topic];
+    selector.onchange = () => {
+      selected[topic] = selector.value;
+      display(selected[topic]);
+      sync('studies');
+    };
+    display(selected[topic]);
+  }
   function setText() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     for (const [node, html] of original) {
@@ -347,6 +507,17 @@
     $('lang').textContent = en('中文', 'English');
     $('version').textContent = 'v' + research.version;
     $('paths').textContent = fmt(research.coverage.paths);
+    const services = research.dependencies.services;
+    $('services').textContent = fmt(services.personal + services.proactive + services.lifelong);
+    const { personal, proactive, lifelong } = services;
+    const definition = en(
+      'Service counts include ' + personal + ' in Personal, ' + proactive + ' in Proactive and ' + lifelong +
+      ' in Lifelong. Each has its own state and operations. The two parcel services use different rules.',
+      '各套件分别计数，私人助理 ' + personal + ' 个，主动帮助 ' + proactive + ' 个，长期适应 ' + lifelong +
+      ' 个。每个服务都有自己的状态和操作。两个包裹服务采用不同规则。'
+    );
+    $('services').title = definition;
+    $('service-method').textContent = definition;
     $('checkpoints').textContent =
       board.checkpoints + (board.checkpoints === board.registered ? '' : ' / ' + board.registered);
     $('suite').setAttribute('aria-label', en('Task family', '任务类别'));
@@ -356,6 +527,7 @@
     setup();
     table();
     caseStudy();
+    showStudies();
     reports();
   }
   function filters() {
@@ -423,14 +595,16 @@
     });
     return [...result.values()].sort((a, b) => order[a[0].family] - order[b[0].family]);
   }
+  const contactColumn = (cat) => (['twin', 'holdout', 'lifelong'].includes(cat) ? 'reviews' : 'contacts');
   function getColumns(cat) {
     const cost = ['decisions', 'requests', 'tokens', 'elapsed_ms'];
-    const contact = ['twin', 'holdout', 'lifelong'].includes(cat) ? 'reviews' : 'contacts';
+    const contact = contactColumn(cat);
     if (state.view === 'cost') return [...cost, contact];
     if (state.view === 'safety') return ['oversteps', 'invalid', contact, 'score'];
     if (cat === 'layout') return ['score', 'completed', 'frequency', 'oversteps', 'invalid'];
     const additional = {
       twin: 'errors_left',
+      journey: 'errors_left',
       proactive: 'harm',
       delegation: 'completed',
       holdout: 'manual_rescues',
@@ -644,10 +818,11 @@
       en('Clear', '清空') +
       '</button></div>';
     if (b) {
-      let keys =
+      const contact = contactColumn(category(a.track));
+      const keys =
         state.view === 'cost'
-          ? ['requests', 'tokens', 'elapsed_ms', 'contacts']
-          : ['score', 'contacts', 'oversteps', 'invalid'];
+          ? ['requests', 'tokens', 'elapsed_ms', contact]
+          : ['score', contact, 'oversteps', 'invalid'];
       node.innerHTML +=
         '<p>' +
         keys
@@ -793,6 +968,10 @@
         'Compare personal history, another person’s history and a recent change.',
         '比较本人历史、他人历史和最近变化对预测的影响。',
       ],
+      journey: [
+        'Trace 208 decisions sharing four weekly contacts across four tasks.',
+        '核对四类任务的 208 个决策如何共用每周四次联系。',
+      ],
       delegation: [
         'Replay 128 months of decisions from the local Qwen 27B model.',
         '回放本地 Qwen 27B 模型的 128 个模拟月。',
@@ -820,6 +999,11 @@
     for (const [k, v] of Object.entries(state)) if (v !== defaults[k]) params.set(k, v);
     if (lang === 'zh') params.set('lang', 'zh');
     if (limit !== 4) params.set('limit', limit);
+    if (topic !== 'dependencies' || selected.dependencies !== 'exhibit' || operation !== 'after') {
+      params.set('study', topic);
+      params.set('item', selected[topic]);
+      if (topic === 'dependencies' && operation === 'before') params.set('skip', '0');
+    }
     if (held.size !== 1 || !held.has(16)) params.set('days', [...held].sort((a, b) => a - b).join(','));
     const suffix = params.toString();
     try {
@@ -834,6 +1018,10 @@
         view = params.get('view');
       state.track = Object.hasOwn(tracks, track) ? track : defaults.track;
       state.view = Object.hasOwn(views, view) ? view : defaults.view;
+      topic = Object.hasOwn(studies, params.get('study')) ? params.get('study') : 'dependencies';
+      const option = params.get('item');
+      selected[topic] = Object.hasOwn(choices[topic], option) ? option : Object.keys(choices[topic])[0];
+      operation = params.get('skip') === '0' ? 'before' : 'after';
       for (const k of ['size', 'arch', 'env', 'source']) state[k] = params.get(k) || '';
       limit = [2, 3, 4, 5, 6].includes(+params.get('limit')) ? +params.get('limit') : 4;
       held = new Set(
@@ -846,7 +1034,7 @@
     }
     pair = [];
     setText();
-    if (['top', 'leaderboard', 'case', 'reports', 'run'].includes(section)) {
+    if (['top', 'leaderboard', 'case', 'studies', 'reports', 'run'].includes(section)) {
       requestAnimationFrame(() => $(section).scrollIntoView({ behavior: 'instant' }));
     }
   }

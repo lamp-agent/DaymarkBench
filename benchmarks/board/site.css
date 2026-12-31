@@ -854,6 +854,150 @@ td.score {
   font-size: 14px;
   min-height: 48px;
 }
+#topics {
+  margin-top: 24px;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 6%;
+  align-items: start;
+  margin-top: 30px;
+}
+.study-controls h3 {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+#study-intro {
+  margin-block: 12px 22px;
+  color: var(--slate);
+}
+.study-controls label {
+  display: block;
+  max-width: 345px;
+  margin-bottom: 14px;
+}
+#study-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#study-plan:hover {
+  text-decoration: underline;
+}
+.study-out {
+  background: var(--sheet);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: clamp(18px, 2.2vw, 30px);
+}
+.study-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.study-heading h3 {
+  text-wrap: balance;
+}
+#omission {
+  width: auto;
+}
+#omission button {
+  min-width: 58px;
+}
+#study-chart {
+  margin-block: 18px;
+}
+.goals {
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+  margin: -4px;
+  width: calc(100% + 8px);
+}
+.goals th,
+.goals td {
+  border: 0;
+  text-align: center;
+  padding: 10px 6px;
+  white-space: normal;
+  font-size: 14px;
+}
+.goals th:first-child {
+  text-align: left;
+  width: 32%;
+  padding-left: 0;
+  overflow-wrap: anywhere;
+}
+.goals thead th {
+  font-size: 13px;
+  padding-block: 3px 7px;
+}
+.goals td {
+  border-radius: 5px;
+  font-weight: 580;
+}
+.goals .ok {
+  background: #e8f1e6;
+  color: var(--accent);
+}
+.goals .miss {
+  background: #fbe2d2;
+  color: #923b1c;
+}
+#study-chart .ref {
+  font: 12px/1.5 var(--mono);
+  color: var(--slate);
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.values > div:not(.value-bar) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+}
+.values b {
+  font-size: 22px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.value-bar {
+  background: var(--fog);
+  border-radius: 3px;
+  height: 10px;
+  margin: 4px 0 12px;
+}
+.value-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8d9f93;
+}
+.value-bar .focus {
+  background: var(--accent);
+}
+#study-finding {
+  padding-top: 15px;
+  border-top: 1px solid var(--hair);
+  color: var(--slate);
+  font-size: 15px;
+  line-height: 1.55;
+}
+#studies + section {
+  border-top: 1px solid var(--hair);
+}
+#examples a:last-child:nth-child(7) {
+  grid-column: 1 / -1;
+}
+#examples a:last-child:nth-child(7) span {
+  max-width: 76ch;
+}
 #examples {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1006,6 +1150,7 @@ footer span:first-child {
     justify-self: start;
   }
   .case-grid,
+  .study-grid,
   .run-grid {
     gap: 4%;
   }
@@ -1036,6 +1181,7 @@ footer span:first-child {
     padding: 6px 0 12px;
   }
   .case-grid,
+  .study-grid,
   .run-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1074,6 +1220,35 @@ footer span:first-child {
   }
 }
 @media (max-width: 640px) {
+  #topics button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #omission button {
+    padding: 7px 12px;
+  }
+  .study-controls h3 {
+    font-size: 21px;
+  }
+  .study-out {
+    padding: 16px;
+  }
+  .goals th,
+  .goals td,
+  .goals thead th {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .goals th:first-child {
+    width: 30%;
+  }
+  .study-grid {
+    margin-top: 22px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
   .wrap {
     width: 91%;
   }
@@ -1214,14 +1389,14 @@ footer span:first-child {
     padding: 12px 14px;
     gap: 4px;
   }
-  table,
-  tbody {
+  #scores table,
+  #scores tbody {
     display: block;
   }
-  table thead {
+  #scores table thead {
     display: none;
   }
-  tr:not(.detail) {
+  #scores tr:not(.detail) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 0.94fr));
     position: relative;
@@ -1229,7 +1404,7 @@ footer span:first-child {
     gap: 10px;
     padding: 14px;
   }
-  tr:not(.detail) > td {
+  #scores tr:not(.detail) > td {
     display: block;
     min-width: 0;
     max-width: none;
@@ -1240,7 +1415,7 @@ footer span:first-child {
     font-size: 14px;
     overflow-wrap: anywhere;
   }
-  tr:not(.detail) > td:nth-child(2) {
+  #scores tr:not(.detail) > td:nth-child(2) {
     grid-column: 1/-1;
     grid-row: 1;
     padding: 0 29px 0 22px;
@@ -1332,6 +1507,7 @@ footer span:first-child {
     font-size: 14px;
   }
   .case-grid,
+  .study-grid,
   .run-grid {
     gap: 24px;
   }
@@ -1391,6 +1567,7 @@ footer span:first-child {
   }
   .group,
   .ledger,
+  .study-out,
   .experiment {
     break-inside: avoid;
   }

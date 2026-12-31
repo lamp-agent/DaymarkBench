@@ -18,8 +18,8 @@ from examples.sdk_agent import Observer
 class BoardTests(unittest.TestCase):
     def test_no_global_rank_or_cohort_mismatch(self):
         rows = list(data._reference())
-        self.assertEqual(len(rows), 50)
-        self.assertEqual(len({r["cohort"] for r in rows}), 13)
+        self.assertEqual(len(rows), 56)
+        self.assertEqual(len({r["cohort"] for r in rows}), 15)
         self.assertTrue(all(r["origin"] == "project" and r["family"] == "reference" for r in rows))
         self.assertTrue(all(r["metrics"]["requests"] is None for r in rows))
         self.assertTrue(all("rank" not in r for r in rows))
@@ -102,3 +102,19 @@ class BoardTests(unittest.TestCase):
         self.assertEqual(facts["limits"][4]["errors_left"]["delta"], 241)
         self.assertEqual(len(facts["examples"]), 8)
         self.assertEqual(facts["coverage"]["paths"], 13824)
+        self.assertEqual(
+            facts["dependencies"]["services"], {"personal": 30, "proactive": 4, "lifelong": 3}
+        )
+        cases = facts["dependencies"]["cases"]
+        self.assertEqual(len(cases), 10)
+        self.assertEqual(sum(x["counts"]["omissions"] for x in cases.values()), 7272)
+        self.assertEqual([row["met"] for row in cases["exhibit"]["after"]], [False, True, True])
+        self.assertTrue(all(row["met"] for x in cases.values() for row in x["before"]))
+        history = facts["changes"]["profiles"]
+        self.assertEqual(set(history), {"ramp", "step", "steady", "return"})
+        self.assertEqual(history["ramp"]["counts"]["recent"]["passed"], 18847)
+        self.assertLess(history["steady"]["delta"]["ci95"][1], 0)
+        self.assertGreater(history["ramp"]["delta"]["ci95"][0], 0)
+        self.assertEqual(facts["selection"]["eligible"], 938)
+        self.assertEqual(facts["selection"]["gain"]["decision"], "inconclusive")
+        self.assertEqual(facts["selection"]["errors"]["fair"], 1582)
