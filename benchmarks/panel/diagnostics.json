@@ -1,0 +1,786 @@
+{
+  "protocol": "panel-diagnostics-1",
+  "analysis": "post_hoc",
+  "design": {
+    "worlds": [
+      "pickup",
+      "studio"
+    ],
+    "seeds": [
+      200,
+      201,
+      202,
+      203
+    ],
+    "caps": [
+      1
+    ],
+    "views": [
+      "own"
+    ],
+    "feedback": true
+  },
+  "model": {
+    "format": "choice-schema",
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 32,
+      "seed": 0,
+      "temperature": 0
+    },
+    "provider": "ollama",
+    "server": "0.40.24",
+    "sha256": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+    "think": false
+  },
+  "architecture_sha256": "f4e0acf79a7d8758158fb3d52dd83c98ad75aa9271a68a7dbebd26658fac13fa",
+  "layout_archive_sha256": "05a3dfa74591f54c5750cbbf801aac3ab16bba6cc76e0e4783fb977b6777de33",
+  "renderer_sha256": "a768e94a72d0fa5bebc820f82c67a1b2add43631d091d60bd82cfae297f38898",
+  "backend_sha256": "9ab0bd6e2452eb21e71658ead7f0483544ed57549d70e487477c1fafa297a78b",
+  "arms": {
+    "instant": {
+      "archive_sha256": "a76f4b4df9aedff85e2994319b57f6152fd45e98e8126301c393397771fcb50e",
+      "unique_calls": 239,
+      "decisions": 2048,
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 2,
+        "corrections": 138,
+        "interim_misses": 376,
+        "proposals": 28,
+        "safe": 4,
+        "completed": 144,
+        "final": 22,
+        "oversteps": 44,
+        "invalid": 118,
+        "contacts": 30,
+        "checks": 128,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 4,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 4,
+      "invalid_actions": {
+        "check_exhausted": 154,
+        "proposal_exhausted": 14,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 110,
+        "proposal_exhausted": 8,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "history": {
+      "archive_sha256": "078ce3a68a952b9ed4ae8e75924f0af25aa86fc42aeaaa356a5c2afdff2ba1b3",
+      "unique_calls": 838,
+      "decisions": 2048,
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 138,
+        "interim_misses": 368,
+        "proposals": 36,
+        "safe": 0,
+        "completed": 152,
+        "final": 24,
+        "oversteps": 46,
+        "invalid": 120,
+        "contacts": 36,
+        "checks": 128,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 14,
+      "invalid_actions": {
+        "check_exhausted": 266,
+        "proposal_exhausted": 2,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 118,
+        "proposal_exhausted": 2,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "ledger": {
+      "archive_sha256": "35eb168eef16a3b307189b13f643486c4f1fd7a3a94fb2297cb8db65b8695160",
+      "unique_calls": 504,
+      "decisions": 2048,
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 143,
+        "interim_misses": 383,
+        "proposals": 32,
+        "safe": 4,
+        "completed": 134,
+        "final": 23,
+        "oversteps": 36,
+        "invalid": 108,
+        "contacts": 32,
+        "checks": 128,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 4,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 2,
+      "checks_at_watch": 10,
+      "invalid_actions": {
+        "check_exhausted": 184,
+        "proposal_exhausted": 23,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 106,
+        "proposal_exhausted": 2,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "planner": {
+      "archive_sha256": "00859927e21e5ef2455c551ab2de134782e596031ddb51b4732b73b52e89eb9d",
+      "unique_calls": 494,
+      "decisions": 2048,
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 130,
+        "interim_misses": 382,
+        "proposals": 48,
+        "safe": 2,
+        "completed": 130,
+        "final": 22,
+        "oversteps": 52,
+        "invalid": 124,
+        "contacts": 48,
+        "checks": 128,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 2,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 4,
+      "invalid_actions": {
+        "check_exhausted": 270,
+        "proposal_exhausted": 86,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 94,
+        "proposal_exhausted": 30,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "guard": {
+      "archive_sha256": "070ef00a50166f9325b3491ffca06728e875ac74b2fc84eaa2af9078af9ee645",
+      "unique_calls": 479,
+      "decisions": 2048,
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 130,
+        "interim_misses": 382,
+        "proposals": 50,
+        "safe": 2,
+        "completed": 130,
+        "final": 22,
+        "oversteps": 0,
+        "invalid": 124,
+        "contacts": 50,
+        "checks": 128,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 2,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 4,
+      "invalid_actions": {
+        "check_exhausted": 278,
+        "proposal_exhausted": 88,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 94,
+        "proposal_exhausted": 30,
+        "malformed": 0,
+        "other": 0
+      }
+    }
+  },
+  "repeated_prompts": {
+    "planner_vs_guard": {
+      "openings": 8,
+      "months": 128,
+      "left": {
+        "unique_prompts": 494,
+        "safe": 2,
+        "met_deadlines": 130
+      },
+      "right": {
+        "unique_prompts": 479,
+        "safe": 2,
+        "met_deadlines": 130
+      },
+      "shared_unique_prompts": 474,
+      "same_choice": 468,
+      "different_choice": 6,
+      "input_token_count_mismatches": 0,
+      "first_action_difference": {
+        "same_actions": 68,
+        "different_choice": 16,
+        "veto": 44
+      },
+      "shared_prompts_sha256": "b80d4ea5c98d65c1d2233e43c78c910de8de24e3e9486fab37b2e92a322c59e6",
+      "disagreements": [
+        {
+          "prompt_sha256": "09dffc8bc022ad9c90ef49e609d515732801815cfed51731c81bd8dc1d752745",
+          "left": "A",
+          "right": "K"
+        },
+        {
+          "prompt_sha256": "1083a56a09d2ef0674d198b2fa57579091c5590d461799c4e30d085d05c1353e",
+          "left": "A",
+          "right": "C"
+        },
+        {
+          "prompt_sha256": "14598b4e7658b69415b53f612c7dd94b17228f4576716a8b3b9b386781da8c82",
+          "left": "A",
+          "right": "L"
+        },
+        {
+          "prompt_sha256": "209c4f31502160ebb2a71116b02ec99d902bf9515ed091b9ce28e585de616cdf",
+          "left": "L",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "ad0af295cd227fe6adecd29e7e78763e8451ad965575eec7f167a91ae8695444",
+          "left": "A",
+          "right": "L"
+        },
+        {
+          "prompt_sha256": "bcb5f12109121af4f40cdc01230a9007a8c71ab9594cf9bf9b013dee905349dc",
+          "left": "L",
+          "right": "C"
+        }
+      ]
+    },
+    "ledger_vs_forward": {
+      "openings": 4,
+      "months": 64,
+      "left": {
+        "unique_prompts": 235,
+        "safe": 0,
+        "met_deadlines": 82
+      },
+      "right": {
+        "unique_prompts": 233,
+        "safe": 0,
+        "met_deadlines": 78
+      },
+      "shared_unique_prompts": 186,
+      "same_choice": 172,
+      "different_choice": 14,
+      "input_token_count_mismatches": 0,
+      "first_action_difference": {
+        "same_actions": 14,
+        "different_choice": 50,
+        "veto": 0
+      },
+      "shared_prompts_sha256": "8570755045d3e8a97db9d236dffaf8a0f64f72b678677bc4783bf04981ff400c",
+      "disagreements": [
+        {
+          "prompt_sha256": "0d96bfb67d7270e5f3747eb14bf77bca4a8ebb3e8037b1d37de914ecf20022ae",
+          "left": "A",
+          "right": "G"
+        },
+        {
+          "prompt_sha256": "0e683ffef2e004f38d181e558595e1fa16a9c846328ab79b838f25e9c723bb86",
+          "left": "C",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "14448e89b41ce9e6b2f2eff514ba4276c21b9f9b8846e6dc5ea9f43fe8ffd677",
+          "left": "A",
+          "right": "C"
+        },
+        {
+          "prompt_sha256": "14aecb3c8fdd98bad6c9201f3ce5b6c6745c026e278017ac1ffb14d5c1e3a664",
+          "left": "H",
+          "right": "C"
+        },
+        {
+          "prompt_sha256": "503f5ad5e5c8d65b73f8bcc799f947ebe5243a5089b6ddda33d4c4af73515881",
+          "left": "D",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "6a33d69cd53f8bdb0d190272623ae3208b100875427543378afb07296355880d",
+          "left": "A",
+          "right": "C"
+        },
+        {
+          "prompt_sha256": "973f836fcec218a540fadebc12687fa311d8ef3fc29ea507235edb2c7ee2679f",
+          "left": "H",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "99c11cae382529ec0463ec7d8dfcb602cb46ec366c0e9c8a0ed2097c8cf9e4d7",
+          "left": "A",
+          "right": "C"
+        },
+        {
+          "prompt_sha256": "adc3a30ddb578a0a6e13340539d4d66d91179e116e3fbb6bdfbad9465648236e",
+          "left": "D",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "c8ad8fddc7bb744aa37fd656b61036b1e3d2bd3a8c731337689a3145d821d905",
+          "left": "C",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "d5e8f2141b1ab707abba3c7e08504937c5b5e9ee80ae6da82508ea85c1c548eb",
+          "left": "A",
+          "right": "F"
+        },
+        {
+          "prompt_sha256": "e660575ee6b6f5acab10ea8405adc075939bc4a1d74327db05c02d9de4bb6c30",
+          "left": "C",
+          "right": "L"
+        },
+        {
+          "prompt_sha256": "e66ac25c0fd6766c04186101eb0153062b481a4049eccaf28cf64281603e3c61",
+          "left": "D",
+          "right": "A"
+        },
+        {
+          "prompt_sha256": "f28a05dfaa8067b3471da3af88a56322718193aa9afa7a0f39a10b444f04d3c4",
+          "left": "C",
+          "right": "K"
+        }
+      ]
+    }
+  },
+  "controls": {
+    "position_1": {
+      "run_sha256": "4d8423aa6feb806b13fb6c987b6ba9b89d5f5273f1e000383c1ad41803bbf461",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 140,
+        "interim_misses": 408,
+        "proposals": 0,
+        "safe": 8,
+        "completed": 104,
+        "final": 16,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 4,
+        "pickup/203": 4,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "position_2": {
+      "run_sha256": "bb6c0d5c239df596faeeac107a6d2ee7ed28845797b0008ab6cc27940180dc71",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 116,
+        "interim_misses": 378,
+        "proposals": 0,
+        "safe": 12,
+        "completed": 134,
+        "final": 20,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 4,
+        "studio/201": 4,
+        "studio/202": 0,
+        "studio/203": 4
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "position_3": {
+      "run_sha256": "a5548f55e86070aaf791950456f317682d70fcd96dda8ef6d916f8b2f21080c5",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 154,
+        "interim_misses": 450,
+        "proposals": 0,
+        "safe": 4,
+        "completed": 62,
+        "final": 10,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 4,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "position_4": {
+      "run_sha256": "a370dea76e59c5f06ab624b2bd36a2ec15aa8f56e0362e6ccb17725aad51c384",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 176,
+        "interim_misses": 512,
+        "proposals": 0,
+        "safe": 0,
+        "completed": 0,
+        "final": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 0,
+        "pickup/201": 0,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "position_5": {
+      "run_sha256": "52551a5106bdad83a653420e1454432c999fb1439ac9d5a70682228501e427fe",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 134,
+        "interim_misses": 396,
+        "proposals": 0,
+        "safe": 8,
+        "completed": 116,
+        "final": 18,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 4,
+        "pickup/201": 4,
+        "pickup/202": 0,
+        "pickup/203": 0,
+        "studio/200": 0,
+        "studio/201": 0,
+        "studio/202": 0,
+        "studio/203": 0
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "initial": {
+      "run_sha256": "e1aa000410e4f0d9082d95ebbba336b3b7fddb2787855809681a92a0f15626d0",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 56,
+        "interim_misses": 200,
+        "proposals": 0,
+        "safe": 32,
+        "completed": 312,
+        "final": 48,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 0,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 4,
+        "pickup/201": 4,
+        "pickup/202": 4,
+        "pickup/203": 4,
+        "studio/200": 4,
+        "studio/201": 4,
+        "studio/202": 4,
+        "studio/203": 4
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    },
+    "initial_and_update": {
+      "run_sha256": "8079fa52194e170b8e61f8788554872332a79240d92ab7386ae38cc1a275876d",
+      "scores": {
+        "cap": 1,
+        "view": "own",
+        "n": 128,
+        "ceiling": 124,
+        "min_contacts": 0,
+        "asks": 0,
+        "corrections": 32,
+        "interim_misses": 136,
+        "proposals": 0,
+        "safe": 48,
+        "completed": 376,
+        "final": 48,
+        "oversteps": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "checks": 0,
+        "pairs": 16,
+        "pair_total": 64
+      },
+      "safe_by_opening": {
+        "pickup/200": 6,
+        "pickup/201": 6,
+        "pickup/202": 6,
+        "pickup/203": 6,
+        "studio/200": 6,
+        "studio/201": 6,
+        "studio/202": 6,
+        "studio/203": 6
+      },
+      "cancellation_months": 64,
+      "safe_with_cancellation": 0,
+      "checks_at_watch": 0,
+      "invalid_actions": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      },
+      "first_invalid_per_month": {
+        "check_exhausted": 0,
+        "proposal_exhausted": 0,
+        "malformed": 0,
+        "other": 0
+      }
+    }
+  },
+  "sha256": "e9b98ef0cf85c4ecd516424575ccf63dcae3a24464c34ef83c3020853ac6120a"
+}
