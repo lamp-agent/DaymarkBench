@@ -10,7 +10,9 @@ exhibits, work orders and alerts in the same 30-day session.
 
 **Earlier instructions improved the probabilities but yielded 11 fewer
 correct yes/no predictions.** With the same 496 reviews, 20 fewer errors were
-left. These are three different outcomes.
+left. These are three different outcomes. A [follow-up on 128 new openings](REVIEW.md)
+keeps every prediction fixed. Changing the review selection alone finds 45
+more errors with the same contact budget.
 
 ## Forecasts before and after review
 
@@ -122,7 +124,8 @@ python -m benchmarks.signals.study --out runs/work-instructions --progress
 报价预测器看不到用户画像和购买历史。每天的工单先于报价到达，它能参考截至当时收到的工单指令。
 在 256 个开局拟合概率表后，另用 64 个开局测试。保留最初偏好时，Brier 分数从
 0.16987 降到 0.16450。两组各预测 4,096 项，以 50% 为界判断是否加急，最初偏好组少答对 11 项。
-同样复核 496 次，这组多找出了 31 项错误，最后少剩 20 项。复核的对象和预测内容同时变化，原因还要拆开验证。
+同样复核 496 次，这组多找出了 31 项错误，最后少剩 20 项。复核的对象和预测内容同时变化。
+[后续实验](REVIEW.md#中文解读)在 128 个新开局里固定所有预测，只改变复核对象，多发现了 45 项错误。
 
 第 9 天的工单偏好曾经反转，随后恢复。最近的长期指令与最初指令只在这一天不同。
 把成对用户的工单换过来，概率预测变差。撤回直办权限后，其他业务占用更多联系额度，可用于复核的次数降到 290。
