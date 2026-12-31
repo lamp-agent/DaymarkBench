@@ -26,6 +26,7 @@ from benchmarks.fieldkit.pilot import (
     plan_settings,
 )
 from daymark.human.material import LAB, mark
+from daymark.human.records import REVIEW_DRAFT
 from daymark.human.sample import solution
 
 
@@ -256,6 +257,21 @@ class TestFieldKit(unittest.TestCase):
         self.assertEqual(summary["origin"], LAB)
         self.assertIsNone(summary["overall"]["net_saved_min"])
 
+    def test_handoffs_explain_scope_drafts_and_corrected_work(self):
+        review = self.files["practice/reviewer.html"].decode()
+        self.assertIn(REVIEW_DRAFT, review)
+        for item in ("restore-draft", "draft-file", "save-draft", "review-batch"):
+            self.assertIn(f'id="{item}"', review)
+        self.assertIn(b'id="confirm-correction"', self.files["practice/participant.html"])
+        for path, keys in {
+            "host/guide.html": ("timing_corrections", "task_scope", "PILOT_DRAFT"),
+            "handouts/participant.html": ("误记", "active work", "请勿转发"),
+            "handouts/reviewer.html": ("私有草稿", "Resume from a local draft"),
+            "practice/report.html": ("独立题目", "fixed menus"),
+        }.items():
+            for text in keys:
+                self.assertIn(text, self.files[path].decode())
+
     def test_registration_requires_deliberate_decisions(self):
         base = plan()
         self.assertEqual(set(plan_settings(base)), {"study", "agent", "blocks", "seed", "lang"})
@@ -364,11 +380,26 @@ class TestFieldKit(unittest.TestCase):
         )
         summary = self.root / "report.json"
         args = [run, "--practice", "--review", votes]
+        final = read(votes)
+        save(
+            votes,
+            {
+                **{k: packet[k] for k in ("protocol", "origin", "packet")},
+                "kind": REVIEW_DRAFT,
+                "index": 0,
+                "entries": final["scores"],
+            },
+        )
+        self.assertIn(b"[PILOT_DRAFT]", self.cmd("analyze", *args, "--out", summary, fail=True))
+        self.assertFalse(summary.exists())
+        save(votes, final)
         self.cmd("analyze", *args, "--out", summary)
         report = read(summary)
         self.assertEqual(report["origin"], LAB)
         self.assertTrue(report["overall"]["all_pass"])
         self.assertIsNone(report["overall"]["net_saved_min"])
+        self.assertEqual(report["task_scope"]["distinct_menus"], 4)
+        self.assertEqual(report["timing_corrections"]["trials"], 0)
         self.assertIn(b"Verified synthetic", self.cmd("verify", *args, "--summary", summary))
         report["overall"]["net_saved_min"] = 100
         save(summary, report)
@@ -382,6 +413,16 @@ class TestFieldKit(unittest.TestCase):
         self.assertIn(
             b"[PILOT_REVIEW]",
             self.cmd("analyze", *args, "--out", self.root / "edited.json", fail=True),
+        )
+        response["trials"][0]["timing_correction"] = {
+            "reason": "no_assistant",
+            "confirmed": True,
+            "segments": [0],
+        }
+        save(path, response)
+        self.assertIn(
+            b"[PILOT_TIMING]",
+            self.cmd("blind", run, "--practice", "--out", self.root / "mistake.html", fail=True),
         )
         response["consent"] = False
         save(path, response)

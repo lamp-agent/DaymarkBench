@@ -151,6 +151,10 @@ def participant():
                 "Open only your own worksheet. A synthetic label means practice only. Keep the file, names, account details, other tasks and real orders out of assistant conversations.",
                 warn=True,
             ),
+            p(
+                "其他人可能拿到相同题目。请勿转发文件、讨论题目或分享答案。提前见过题目或答案时，请先告诉主持人。",
+                "Others may receive the same tasks. Keep files, questions and decisions private. Tell the coordinator before starting if you have seen the material or an answer.",
+            ),
         ),
         card(
             "每一题",
@@ -172,6 +176,10 @@ def participant():
                     "提交自己的决定，或放弃这一题。使用过助理时填写联系次数。可选择报告费力程度。放弃与超时都会保留该题用时。",
                     "Submit your decision or give up on that task. Record contacts if you used an assistant. Effort ratings are optional. Giving up or timing out keeps the time spent.",
                 ),
+            ),
+            p(
+                "发出请求就算使用了助理。若没发请求却误点了计时按钮，选“没用”后核对并确认误记。原记录保留，误记时段按人工处理。计入后达到 8 分钟会按超时计。仍可随时退出。",
+                "A sent request counts as use. If you never sent one but tapped an assistant timer, choose No and check the segments. Confirmed mistakes count as active work and the original record remains. Reaching eight active minutes counts as a timeout. You can still leave at any time.",
             ),
         ),
         card(
@@ -249,11 +257,29 @@ def reviewer():
             ),
         ),
         card(
+            "暂停和继续",
+            "Taking a break",
+            steps(
+                (
+                    "任何一项都可以点“下载私有草稿”。确认已保存后再关页。草稿只含批次、题目代号、进度和判断，不能提交计分。",
+                    "Use Save private draft on any item. Check the file before closing. A draft contains batch and item codes, progress and decisions. It cannot be scored.",
+                ),
+                (
+                    "重新打开同一份评审页，核对批次，重新确认独立性，点“从本地草稿继续”。载入本人的最新草稿，核对进度再继续。",
+                    "Reopen the same page, check the batch code, confirm independence again and select Resume from a local draft. Choose your latest draft and check progress.",
+                ),
+                (
+                    "草稿仅由你保管。材料变更、撤回或任务结束时按约定清理各份副本。请勿将草稿发给主持人或他人。",
+                    "Keep drafts private. Remove copies as agreed when material changes, someone withdraws or the review ends. Never send a draft to the coordinator or another reviewer.",
+                ),
+            ),
+        ),
+        card(
             "交回评审结果",
             "Returning the review",
             p(
-                "全部完成后下载评审 JSON，按约定单独交给主持人。页面不上传数据。导出前不要刷新。若材料变更，由主持人重新发放。",
-                "Download the review JSON when finished and return it privately. The page sends nothing. Avoid refreshing before export. Ask for a fresh packet if the material changes.",
+                "全部完成后点“下载最终评审 JSON”，按约定单独交给主持人。页面不上传数据。导出前不要刷新。若材料变更，由主持人重新发放。",
+                "Choose Download final review JSON when finished and return it privately. The page sends nothing. Avoid refreshing before export. Ask for a fresh packet if the material changes.",
             ),
             p(
                 "退出会清空页面。另按现场约定处理已下载文件、交出副本及纸质笔记。",
@@ -334,6 +360,10 @@ def report(summary):
             p(
                 "先在每个名额内平均两对差值，再等权平均。至少 8 个名额才展示以整人为单位重抽 2,000 次的探索性区间，种子为 42。",
                 "Average each slot’s two differences, then weight slots equally. Exploratory intervals start at eight slots with 2,000 whole-person resamples using seed 42.",
+            ),
+            p(
+                "两类任务合计只有四套固定候选。增加人数会增加配对观察，不会增加独立题目。区间仅反映给定题目下的人员差异，未重抽题目或重新随机分配。正式报告还需核对计时纠偏带来的人工时间增量和新增超时。",
+                "Both task families together use four fixed menus. More people add paired observations without adding independent tasks. Intervals reflect variation among people given these tasks. They do not resample menus or repeat the block allocation. In a field report also inspect active time and timeouts added by confirmed timer corrections.",
             ),
             '<div class="links">'
             + link("summary.json", "合成摘要 JSON", "Synthetic JSON", toggle=False)

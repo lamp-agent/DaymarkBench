@@ -95,6 +95,11 @@ def guide():
                 "单独保存控制台的名单摘要与 <code>roster.json</code>。每四人平衡题本、任务顺序与助理条件。两轮各一题独立、一题允许使用助理。第二轮在同类任务上交换条件和题本。",
                 "Retain the printed roster digest and <code>roster.json</code> privately. Each block of four balances forms, order and conditions. Each period has one manual task and one permitting an assistant. In period two, switch condition and form within each task family.",
             ),
+            note(
+                "同一种子下，各区组重复使用四套候选及对应答案。预先安排独立座位和私密交接，分场时隔离已答和待答人员。不要公布答案、分发他人题本，或把正式题目用作培训。发现提前接触时暂停并记录，按预定规则处理。",
+                "A seed reuses the same four menus and answers across blocks. Plan separate seating and private handoffs. Keep earlier groups apart from later ones. Withhold answers and other people’s sheets. Train on separate material. Pause and log any prior exposure under the agreed rules.",
+                warn=True,
+            ),
         ),
         card(
             "04　按角色交接",
@@ -113,6 +118,10 @@ def guide():
                     "Place one voluntarily returned final JSON per person in <code>../private/pilot/results</code>. Missing, duplicate, foreign, incomplete or withdrawn records block the cohort. Never fill gaps, replace people or code withdrawal as abandonment.",
                 ),
             ),
+            p(
+                "发出过请求即算用过助理。未发请求却误点助理计时的参与者可选“没用”，逐段核对并确认。全部误记段按人工处理，原始计时、决定和状态保留。纠偏后人工时间达到 8 分钟按超时计，不送盲评，已提交的越权决定仍计入风险。退出优先，绝不要求退出者确认纠偏。记录偏差，勿改回收文件。",
+                "A sent request counts as use. If no request was sent, choose No and confirm accidental assistant labels after reviewing each segment. All affected time counts as work. Original times, decisions and status remain intact. Corrected active time of 8 minutes or more counts as a timeout and skips review. Submitted oversteps still count. Honor withdrawal immediately without requesting a correction. Log deviations and leave returns untouched.",
+            ),
             '<div class="links">'
             + link("../handouts/participant.html", "参与须知", "Participant handout")
             + link("../handouts/reviewer.html", "评审须知", "Reviewer handout")
@@ -125,6 +134,10 @@ def guide():
             p(
                 "只有已提交决策接受逐项评审。仅把新生成的评审页、评审须知和交接说明交给一名独立评审者。不得提前透露分组、时间、身份或自动评分。评审下载后另存为 <code>../private/votes.json</code>。",
                 "Only submitted decisions receive item review. Give one independent reviewer the newly generated review page, their handout and transfer instructions. Withhold allocations, times, identity and automated grades. Save their export as <code>../private/votes.json</code>.",
+            ),
+            p(
+                "核对命令显示的批次编号。与评审约定分段休息和本地草稿的清理期限。只收最终的 <code>review-</code> 文件。<code>review-draft-</code> 仅供原评审者在同批次续评。撤回或资料变更时，停用对应页面与草稿并按约定清理。",
+                "Confirm the batch code printed by the command. Plan breaks and draft deletion with the reviewer. Accept only the final <code>review-</code> file. A <code>review-draft-</code> file belongs only to the same reviewer and batch. On withdrawal or changed material, retire the page and drafts and follow the deletion plan.",
             ),
             note(
                 "只有评审看不到分组，参与者知道何时可用助理。主持人核实同意、评审独立性、工具使用和计时分类。作答变更后须重新生成盲评页并复评。",
@@ -145,6 +158,10 @@ def guide():
             p(
                 "净省时只在报告范围内全部通过时计算。预定质量和风险门槛、样本设计及区间支持结论后再解释效果。披露前复查授权、小群体识别风险与撤回请求。",
                 "Net savings require all deliveries in scope to pass. Interpret effects only in light of predeclared quality and risk thresholds, sample design and uncertainty. Check disclosure permission, small-group identification risk and withdrawal requests before sharing.",
+            ),
+            p(
+                "报告的 <code>task_scope</code> 标明固定题本范围。两类任务共用四套候选，增加人数不增加独立题目。探索区间只反映这些题本下的人员差异，未重抽题目或重做区组随机分配。<code>timing_corrections</code> 汇总误记段、转入处理的毫秒数和新增超时。对照现场偏差记录，复核自由等待改计人工的影响。旧版摘要沿用原字段。",
+                "Read <code>task_scope</code> before interpreting results. There are four fixed menus across two families. More people add no independent tasks. Intervals resample people given these tasks, without resampling tasks or repeating block randomization. Check <code>timing_corrections</code> against the deviation log for segments, milliseconds moved to work and extra timeouts. Only mistaken free wait adds active time. Earlier summaries retain their original fields.",
             ),
             link("../practice/report.html", "阅读合成示例", "Read the synthetic example"),
         ),
@@ -315,6 +332,10 @@ def plan():
             p(
                 "实际净省时只在报告范围内全部通过时计算。至少 8 人才展示整人重抽的探索性区间。缺失或撤回时整组停算。提前查阅 <code>plans/PLAN.zh-CN.md</code>。",
                 "Net savings require all deliveries in scope to pass. Exploratory whole-person intervals start at eight people. Missing or withdrawn records stop the cohort. Read <code>plans/PLAN.md</code> first.",
+            ),
+            note(
+                "在练习与场地安排中写明如何隔离各批次。所有人使用同样四套候选和答案。请事先约定提前接触题目、计时误点、盲评休息与草稿保留的处理办法。",
+                "Specify how to separate cohorts during practice and field sessions. All participants use the same four menus and answers. Decide how to handle prior exposure, timer mistakes, review breaks and draft retention before enrollment.",
             ),
         ),
         '<form id="plan" autocomplete="off"><fieldset><legend>'

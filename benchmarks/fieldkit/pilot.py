@@ -54,6 +54,14 @@ GUIDANCE = {
         "Use the independent votes for this exact batch. If returns changed, blind again and obtain a fresh review.",
         "请使用本批次对应的独立评审记录。如果作答有变，请重新生成盲评页并复评。",
     ),
+    "PILOT_DRAFT": (
+        "Ask the same reviewer to reopen this batch, load their private draft and complete the final review. Never submit a draft.",
+        "请原评审者重新打开同一批次，载入私有草稿并完成评审。草稿不能计分。",
+    ),
+    "PILOT_TIMING": (
+        "Check the untouched export and the site deviation log. Count confirmed accidental assistant phases as work. Never edit the clock.",
+        "核对原始导出与现场偏差记录。本人确认的助理阶段误记按人工处理计入。不得修改计时记录。",
+    ),
     "PILOT_INDEPENDENCE": (
         "Stop scoring. Confirm an independent reviewer and request a new review. Do not edit the attestation.",
         "请停止计分。确认评审人独立后重新评审，不得改写声明。",
@@ -92,6 +100,10 @@ def _failure(stage, exc):
         return "PILOT_OUTPUT"
     if reason == "no consent":
         return "PILOT_WITHDRAWN"
+    if reason == "review draft is not a final submission":
+        return "PILOT_DRAFT"
+    if "timing correction" in reason or reason == "agent activity without use":
+        return "PILOT_TIMING"
     if reason == "missing independent review attestation":
         return "PILOT_INDEPENDENCE"
     if reason == "summary differs":
@@ -357,12 +369,16 @@ def _prepare(args):
 
 
 def _confirm_plan(args, roster):
+    from daymark.human.material import ORIGINAL_TEMPLATE, original_edition
     from daymark.live.catalog import digest
     from daymark.live.runner import read_json
 
     if args.practice:
         require(args.plan is None, "do not mix field plans and rehearsal data")
-        require(digest(roster) == digest(practice_roster()), "different rehearsal")
+        expected = practice_roster()
+        if roster["template_sha256"] == ORIGINAL_TEMPLATE:
+            expected = original_edition(expected)
+        require(digest(roster) == digest(expected), "different rehearsal")
         return getattr(args, "lang", None) or "zh"
     require(
         args.plan is not None and getattr(args, "lang", None) is None,
@@ -379,7 +395,8 @@ def _confirm_plan(args, roster):
 
 def _inspect(args, folder, origin):
     """Check all outgoing materials without reading or asking for any participant returns."""
-    from daymark.human.material import restore
+    from daymark.human.material import ORIGINAL_TEMPLATE, restore
+    from daymark.human.view import original_page_matches
     from daymark.live.runner import read_json
 
     roster = read_json(folder / "roster.json")
@@ -390,15 +407,20 @@ def _inspect(args, folder, origin):
     actual = {
         p.name for p in pages.iterdir() if p.name not in (".DS_Store", "Thumbs.db", "desktop.ini")
     }
-    for filename, html in _worksheets(assignments, language):
+    original = roster["template_sha256"] == ORIGINAL_TEMPLATE
+    for index, (filename, html) in enumerate(_worksheets(assignments, language)):
         path = pages / filename
         expected = html.encode("utf-8")
         require(
             filename in actual
             and path.is_file()
             and not path.is_symlink()
-            and path.stat().st_size == len(expected)
-            and path.read_bytes() == expected,
+            and path.stat().st_size <= 1_000_000
+            and (
+                original_page_matches(path.read_bytes(), assignments[index], language)
+                if original
+                else path.read_bytes() == expected
+            ),
             "outgoing worksheet missing or changed, pause distribution",
         )
         actual.remove(filename)
@@ -445,6 +467,9 @@ def _run(args):
         packet = blind(roster, receipts, origin)
         write_text(out, render(packet, args.lang))
         print(f"{origin} | {len(packet['items'])} submitted decisions for independent review")
+        print(
+            f"Review batch {packet['packet'][:12]} | Share only the new blinded page and handout."
+        )
         return
     review = read_json(_external(args.review))
     summary = analyze(roster, receipts, review, origin)

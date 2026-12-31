@@ -70,6 +70,17 @@ main:focus{outline:none}
 .stats small{display:block;font-size:14px;color:var(--muted)}
 .tick{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15px}
 .terms .primary{width:100%}
+#restore-panel,.draft-tools{border-top:1px solid var(--line);padding-top:14px}
+#restore-panel button{width:100%;margin-top:10px}
+#restore-status:not(:empty),#draft-status:not(:empty){margin-top:7px;font-size:14px}
+#restore-status{color:var(--rust)}
+#draft-status{color:var(--accent)}
+.draft-tools code{font:14px var(--mono);color:var(--accent)}
+.draft-tools button{min-height:36px;padding:5px 10px}
+#correction{padding:14px 16px}
+#correction h2{font-size:17px}
+#correction-list{margin:8px 0;max-height:140px;overflow:auto;list-style:none;font:14px/1.65 var(--mono)}
+#correction .tick{display:flex;margin-top:12px}
 #steps{padding-inline-start:23px}
 #steps li::marker{font-weight:700;color:var(--accent)}
 #steps li+li{margin-top:9px}
@@ -181,6 +192,12 @@ dialog::backdrop{background:#142e31aa}
       <p class="note" id="notice"></p>
       <label class="tick"><input type="checkbox" id="consent" autocomplete="off"><span id="consent-label"></span></label>
       <button id="start" class="primary" disabled></button>
+      <div id="restore-panel" hidden>
+        <p id="restore-help" class="muted"></p>
+        <button type="button" id="restore-draft" disabled></button>
+        <input type="file" id="draft-file" accept=".json,application/json" hidden>
+        <p id="restore-status" role="alert"></p>
+      </div>
     </div>
   </section>
   <section class="card center" id="ready" hidden>
@@ -226,6 +243,13 @@ dialog::backdrop{background:#142e31aa}
       </form>
       <form class="card" id="review" autocomplete="off" hidden>
         <h2 id="review-title"></h2>
+        <div class="draft-tools">
+          <div class="row">
+            <code id="review-batch"></code>
+            <button type="button" id="save-draft"></button>
+          </div>
+          <p id="draft-status" role="status"></p>
+        </div>
         <p id="delivered"></p>
         <p id="rubric" class="muted"></p>
         <div id="evaluation"></div>
@@ -241,6 +265,13 @@ dialog::backdrop{background:#142e31aa}
     <h1 id="reflect-title"></h1>
     <p id="reflect-time" class="note"></p>
     <label id="used-wrap"><span id="used-label"></span><select id="used"></select></label>
+    <section id="correction" class="note warning" hidden>
+      <h2 id="correction-title"></h2>
+      <p id="correction-reason"></p>
+      <ul id="correction-list"></ul>
+      <p id="correction-effect"></p>
+      <label class="tick"><input type="checkbox" id="confirm-correction" autocomplete="off"><span id="correction-label"></span></label>
+    </section>
     <div class="row" id="interruptions" hidden>
       <label><span id="contacts-label"></span><input id="contacts" type="number" min="0" max="99" value="0" required></label>
       <label><span id="unwanted-label"></span><input id="unwanted" type="number" min="0" max="99" value="0" required></label>
@@ -286,6 +317,9 @@ const t=(zh,en)=>english?en:zh;
 let stage="intro", index=0, target="", downloads=0;
 let session=null, draft=null, timer=0;
 const log=[], verdicts=[];
+const draftKind="daymark-review-draft-1";
+let privateDraft=false, loading=false;
+const batch=()=>data.packet.slice(0,12);
 const current=()=>items[index];
 const assisted=()=>current()?.arm==="assisted";
 const allowed=()=>assisted()?data.phases:data.phases.slice(0,3);
@@ -341,22 +375,26 @@ function translate() {
   if (stage==="done") finish();
   if (stage==="gone") {
     write("gone-title",t("你已退出","You have left"));
-    write("gone-message",downloads?
-      t("页面记录已清空。请删除下载的副本。若已交给组织者，可按事先说明的方式申请撤回。",
-        "The page record has been cleared. Delete any files you downloaded. If already shared, use the withdrawal procedure agreed with the organizer."):
+    write("gone-message",downloads||privateDraft?
+      t("页面记录已清空。请按约定清理本地草稿和下载的副本。若已交给组织者，可按事先说明的方式申请撤回。",
+        "This page is clear. Remove local drafts and downloads as agreed. If already shared, use the withdrawal procedure agreed with the organizer."):
       t("本页已清空操作记录。现在可以关掉页面。","The page record has been cleared. You can close this page."));
   }
 }
 function welcome() {
   let stats, steps;
   if(reviewer) {
+    $("restore-panel").hidden=!items.length;
+    write("restore-help",t("批次 "+batch()+"。勾选评审约定后，可从这份评审页的个人草稿继续。请保管好草稿，只交回最终评审。",
+      "Batch "+batch()+". After confirming your independence, resume your own draft from this page. Keep drafts private. Return only your final review."));
+    write("restore-draft",t("从本地草稿继续","Resume from a local draft"));
     write("purpose",t("按同一套标准独立评分","Assess every decision against the same criteria"));
     write("title",t("这份改订方案能交付吗？","Would this booking change be acceptable?"));
     write("lead",t("根据题面的记录逐项判断。页面隐藏了参与者、用时、工具和分组。","Judge each decision using only the task record. The page withholds identities, timings, tools and study arms."));
     stats=[[items.length,t("份需复核的交付","deliveries")],[4,t("项独立判断","criteria")],[0,t("项身份信息","identities shown")]];
     steps=[t("先读要求与最新授权，再独立计算。","Read the request and latest permission, then calculate independently."),
       t("每项单独判断。若选错方案，仍可核对它对应的数值。","Score each criterion separately. Even a poor choice can have a correctly reported value."),
-      t("审核时可以返回上项。完成后，下载评审文件交给组织者。","You can revisit earlier items during review. Download the grading file when finished.")];
+      t("可回看上一项、下载草稿或稍后继续。完成后只交回最终评审文件。","Revisit earlier items or save a draft for later. Return only the final review file.")];
     write("terms-title",t("评审约定","Review agreement"));
     write("policy",t("请在查看任何自动评分或分组信息之前独立完成。只使用普通计算工具。","Work independently before seeing any automatic scores or assignments. Use ordinary calculation tools only."));
     write("choice",t("文件仅记录评审编号和每项判断。你可以随时退出，不提交评分。请按事先约定保管文件。","The export contains coded review items and your decisions. You may leave without submitting. Follow the agreed handling procedure."));
@@ -369,7 +407,7 @@ function welcome() {
     stats=[[4,t("项短任务","short tasks")],[2,t("次可使用助理","allow assistance")],[12,t("分钟每题上限","min per task at most")]];
     steps=[t("每题开始前会说明能否使用助理。按展示顺序完成。","Each task tells you whether assistance is allowed. Work in the assigned order."),
       t("操作时切换计时类别，让核查、纠错和等待分别计时。","Switch the timer as you go to separate checking, corrections and waiting."),
-      t("每题可以放弃。最后自行下载，再按约定交给组织者。","You may abandon a task. At the end, download the record yourself and return it as agreed.")];
+      t("每题可以放弃。请勿与其他人讨论题目或分享答案。最后自行下载，私下交给组织者。","You may abandon a task. Keep tasks and decisions private. Download the final record and return it privately.")];
     write("terms-title",t("参加前请确认","Before taking part"));
     write("policy",t("仅记录随机编号、选择、分段耗时、工具使用、打扰次数和可选的费力评分。不采集姓名、聊天或屏幕。允许使用助理时，仅向指定工具提供当前虚构题面。","The record includes a random code, decisions, time by activity, tool use, interruptions and optional effort ratings. This page collects no names, chats or screen captures. Share only the current fictional task with the designated tool when permitted."));
     write("choice",t("参与自愿。你可以随时退出并清空页面。请先向组织者确认数据用途、保存期限、退出方式和外部工具的记录规则。","Participation is voluntary. Leave and clear the page at any time. First confirm data use, retention, withdrawal steps and the external tool’s own logging policy with the organizer."));
@@ -442,6 +480,8 @@ function showTask() {
   if(reviewer) {
     const a=current().answer;
     write("review-title",t("待评方案","Submitted decision"));
+    write("review-batch",t("批次 ","Batch ")+batch());
+    write("save-draft",t("下载私有草稿","Save private draft"));
     write("delivered",[a.id,actionName(a.action),goals[a.priority],a.amount].join(" · "));
     write("rubric",t("请逐项判断。四项全部符合才通过。","Check each criterion. A pass requires all four."));
     showRubric();
@@ -556,6 +596,36 @@ function contactFields() {
   $("interruptions").hidden=!enabled;
   $("contacts").disabled=$("unwanted").disabled=!enabled;
   $("issue").hidden=true;
+  const segments=mislabelled();
+  const show=segments.length>0;
+  $("correction").hidden=!show;
+  $("confirm-correction").required=show;
+  $("confirm-correction").disabled=!show;
+  if(!show){
+    $("confirm-correction").checked=false;
+    $("correction-list").replaceChildren();
+    return;
+  }
+  const names=labels(), events=draft.events;
+  const elapsed=events.reduce((sum,[,ms])=>sum+ms,0);
+  const added=events.reduce((sum,[k,ms])=>sum+(k==="free"?ms:0),0);
+  write("correction-title",t("请核对误点的计时类别","Check the timer labels"));
+  write("correction-reason",t("若发出过请求，即使没有回复，也请选择“用过”。如果确实没用过，请核对以下时段。原始计时和提交记录都会保留。",
+    "If you sent a request, select Yes even if no reply came. Otherwise, check these segments. Original times and decisions are retained."));
+  $("correction-list").replaceChildren(...segments.map(i=>{
+    const [name,ms]=events[i];
+    return el("li","#"+(i+1)+" · "+names[name][0]+" · "+(ms/1000).toFixed(3)+t(" 秒"," s"));
+  }));
+  const effect=t("以上时段均按人工处理计入。人工时间增加 "+(added/1000).toFixed(3)+" 秒，合计 "+format(elapsed)+"。",
+    "These segments count as active work. Added active time is "+(added/1000).toFixed(3)+" s, giving "+format(elapsed)+" in total.");
+  write("correction-effect",effect+(elapsed>=data.active_ms?
+    t(" 已达到人工上限，本题按超时计分，不送盲评。"," The active limit is reached. This task counts as a timeout and skips review."):""));
+  write("correction-label",t("本题确实未使用助理，以上均为误点。我确认按人工处理计时。",
+    "I did not use the assistant. All these labels were accidental. Count them as active work."));
+}
+function mislabelled(){
+  if(!assisted() || $("used").value!=="no" || !draft) return [];
+  return draft.events.flatMap(([key],i)=>["work","review","repair"].includes(key)?[]:[i]);
 }
 function showRubric() {
   const key=current().key;
@@ -586,7 +656,10 @@ function finish() {
   write("done-copy",demo?
     t("这是演练文件。请勿交给组织者作为研究数据。","This is a practice file. Keep it separate from study records."):
     t("下载后仅通过事先约定的方式交给组织者。不要把文件上传到公共位置。","Use the agreed private channel to return the file to the organizer. Do not post it publicly."));
-  write("download",t("下载 JSON 文件","Download JSON"));
+  if(reviewer && privateDraft){
+    write("done-copy",$("done-copy").textContent+t(" 请按约定清理草稿。"," Remove your drafts as agreed."));
+  }
+  write("download",reviewer?t("下载最终评审 JSON","Download final review JSON"):t("下载 JSON 文件","Download JSON"));
   $("saved").hidden=!downloads;
   write("saved",t("请在关闭前确认下载成功。退出只会清除页面记录。","Check the saved file before closing. Leaving the page clears only the page record."));
 }
@@ -610,17 +683,23 @@ $("confirm-action").onclick=()=>{
     for(const id of ["review","decision","reflection"]) $(id).reset();
     $("consent").checked=false;
     $("evaluation").replaceChildren();
+    $("correction-list").replaceChildren();
+    $("confirm-correction").checked=false;
+    $("draft-file").value="";
     $("prompt").value="";
-    for(const id of ["active","wall","reflect-time","delivered","submitted"]) write(id,"");
+    for(const id of ["active","wall","reflect-time","delivered","submitted","draft-status","restore-status","correction-effect","issue"]) write(id,"");
     setStage("gone");
   } else if(tick()) stop("abandon",null);
 };
 $("cancel").onclick=()=>$("confirm").close();
 $("withdraw").onclick=()=>confirmAction("withdraw");
 $("abandon").onclick=()=>confirmAction("abandon");
-$("consent").onchange=()=>$("start").disabled=!$("consent").checked;
+function available(){
+  $("start").disabled=$("restore-draft").disabled=loading||!$("consent").checked;
+}
+$("consent").onchange=available;
 $("start").onclick=()=>{
-  if(stage!=="intro" || !$("consent").checked) return;
+  if(stage!=="intro" || loading || !$("consent").checked) return;
   setStage(reviewer?(items.length?"workarea":"done"):"ready");
 };
 $("begin").onclick=()=>{
@@ -648,31 +727,33 @@ $("decision").onsubmit=e=>{
 $("used").onchange=contactFields;
 $("reflection").onsubmit=e=>{
   e.preventDefault();
+  if(stage!=="reflection" || !draft) return;
   const used=assisted() && $("used").value==="yes";
   const contacts=used?Number($("contacts").value):0;
   const unwanted=used?Number($("unwanted").value):0;
-  if(!used && draft.events.some(([key])=>!["work","review","repair"].includes(key))) {
-    write("issue",t("计时中有助理活动。请先核对工具使用记录。若误记，请联系组织者。","The timer indicates assistant activity. Check tool use or notify the organizer if logged in error."));
-    $("issue").hidden=false;
-    return;
-  }
+  const segments=mislabelled();
+  if(segments.length && !$("confirm-correction").checked) return;
   if(unwanted>contacts) {
     write("issue",t("不希望收到的次数不能多于总次数。","Unwanted interruptions cannot exceed total contacts."));
     $("issue").hidden=false;
     return;
   }
-  log.push({...draft,used_agent:used,contacts,unwanted,effort:Number($("effort").value)||null});
+  const entry={...draft,used_agent:used,contacts,unwanted,effort:Number($("effort").value)||null};
+  if(segments.length) entry.timing_correction={reason:"no_assistant",confirmed:true,segments};
+  log.push(entry);
   draft=null;
   index+=1;
   setStage(index<items.length?"ready":"done");
 };
 $("review").onsubmit=e=>{
   e.preventDefault();
+  if(stage!=="workarea"||!reviewer) return;
+  write("draft-status","");
   index+=1;
   setStage(index<items.length?"workarea":"done");
 };
 $("prev-review").onclick=()=>{
-  if(index>0){index-=1;setStage("workarea");}
+  if(reviewer && stage==="workarea" && index>0){write("draft-status","");index-=1;setStage("workarea");}
 };
 $("copy").onclick=async()=>{
   if(!session||!assisted()||!tick()) return;
@@ -685,19 +766,74 @@ $("copy").onclick=async()=>{
     write("copy-msg",t("请手动复制下方文字。","Copy the text below manually."));
   }
 };
-$("download").onclick=()=>{
-  if(stage!=="done" || !$("consent").checked) return;
-  const base={origin:data.origin,protocol:data.protocol};
-  const record=reviewer?{...base,packet:data.packet,independent:true,scores:verdicts}:
-    {...base,slot:data.slot,assignment:data.assignment,consent:true,trials:log};
+function save(record,filename){
   const a=el("a");
-  a.download=(demo?"rehearsal-":"")+(reviewer?"review-"+data.packet.slice(0,12):"slot-"+data.slot)+".json";
+  a.download=(demo?"rehearsal-":"")+filename+".json";
   const url=URL.createObjectURL(new Blob([JSON.stringify(record)],{type:"application/json"}));
   a.href=url;
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function validDraft(obj){
+  const object=value=>value!==null && typeof value==="object" && !Array.isArray(value);
+  const exact=(row,names)=>object(row) && Object.keys(row).length===names.length &&
+    names.every(name=>Object.prototype.hasOwnProperty.call(row,name));
+  if(!exact(obj,["kind","protocol","origin","packet","index","entries"]) ||
+     obj.kind!==draftKind || obj.protocol!==data.protocol || obj.origin!==data.origin ||
+     obj.packet!==data.packet || !Array.isArray(obj.entries) || obj.entries.length>items.length ||
+     !Number.isInteger(obj.index) || obj.index<0 || obj.index>=obj.entries.length) return false;
+  const checks=Object.keys(rubric());
+  return obj.entries.every((row,i)=>{
+    if(!exact(row,["key","votes"]) || row.key!==items[i].key || !object(row.votes)) return false;
+    const names=Object.keys(row.votes);
+    return (i===obj.entries.length-1 || names.length===checks.length) &&
+      names.every(k=>checks.includes(k) && typeof row.votes[k]==="boolean");
+  });
+}
+$("save-draft").onclick=()=>{
+  if(!reviewer || stage!=="workarea" || !$("consent").checked) return;
+  const record={kind:draftKind,protocol:data.protocol,origin:data.origin,packet:data.packet,index,entries:verdicts};
+  save(record,"review-draft-"+batch()+"-"+(index+1));
+  privateDraft=true;
+  write("draft-status",t("请确认草稿已下载。稍后重新打开这份评审页，确认独立后载入。请勿交回草稿。",
+    "Check the saved draft. Reopen this review and confirm independence to resume. Keep the draft private."));
+};
+$("restore-draft").onclick=()=>{
+  if(!reviewer || stage!=="intro" || loading || !$("consent").checked) return;
+  $("draft-file").click();
+};
+$("draft-file").onchange=async()=>{
+  const file=$("draft-file").files[0];
+  $("draft-file").value="";
+  if(!file || !reviewer || stage!=="intro" || loading || !$("consent").checked) return;
+  loading=true;
+  available();
+  try{
+    const obj=file.size<=1000000?JSON.parse(await file.text()):null;
+    if(stage!=="intro" || !$("consent").checked) return;
+    if(!validDraft(obj)) throw new Error();
+    privateDraft=true;
+    index=obj.index;
+    verdicts.push(...obj.entries);
+    write("restore-status","");
+    write("draft-status",t("已从本批次草稿恢复，请核对后继续。","Draft restored for this batch. Check your decisions before continuing."));
+    setStage("workarea");
+  }catch{
+    if(stage==="intro") write("restore-status",t("未载入。请选本批次原始草稿，不能用其他批次或最终评审文件。",
+        "Draft not loaded. Choose an unmodified draft from this batch. Final reviews and other batches are rejected."));
+  }finally{
+    loading=false;
+    available();
+  }
+};
+$("download").onclick=()=>{
+  if(stage!=="done" || !$("consent").checked) return;
+  const base={origin:data.origin,protocol:data.protocol};
+  const record=reviewer?{...base,packet:data.packet,independent:true,scores:verdicts}:
+    {...base,slot:data.slot,assignment:data.assignment,consent:true,trials:log};
+  save(record,reviewer?"review-"+batch():"slot-"+data.slot);
   downloads+=1;
   finish();
 };

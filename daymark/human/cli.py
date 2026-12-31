@@ -76,6 +76,17 @@ def _read(run):
 def _show(result):
     row = result["overall"]
     print(f"{result['origin']} | {row['n']} slots | {row['paired_tasks']} paired tasks")
+    print(
+        "Two task families share four menus across people. Intervals resample people "
+        "on these fixed tasks only. More participants do not add independent tasks."
+    )
+    if "timing_corrections" in result:
+        changes = result["timing_corrections"]
+        print(
+            f"Confirmed timing corrections in {changes['trials']} trials | "
+            f"+{changes['added_active_ms']} active ms | "
+            f"{changes['additional_timeouts']} additional timeouts"
+        )
     for name, data in row["arms"].items():
         print(
             f"{name} | passed {data['outcomes']['pass']}/{data['n']} | "

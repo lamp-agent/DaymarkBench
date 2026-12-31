@@ -12,6 +12,8 @@ from daymark.live.catalog import digest, ensure
 from . import ACTIVE_MS, ARMS, CHECKS, PHASES, PROTOCOL, WALL_MS
 
 TEMPLATE = Path(__file__).with_name("workbook.html")
+# The original field sheets and the published rehearsal remain independently replayable.
+ORIGINAL_TEMPLATE = "5b534529ec81b10f93daf1b25c95813d2905cb0581ad0f5168cc8b066bac70fd"
 LAB = "synthetic"
 FIELD = "field"
 
@@ -126,10 +128,20 @@ def manifest(*, study, agent, blocks, seed, plan_sha256, nonce, origin=FIELD):
     return {**roster, "sha256": digest(roster)}
 
 
+def original_edition(roster):
+    """Reconstruct the first edition's commitment without trusting a submitted template."""
+    original = {k: v for k, v in roster.items() if k != "sha256"}
+    original["template_sha256"] = ORIGINAL_TEMPLATE
+    return {**original, "sha256": digest(original)}
+
+
 def restore(roster, origin):
     """Refuse changed rosters, changed materials or mixed field and synthetic inputs."""
     ensure(type(roster) is dict and type(roster.get("settings")) is dict, "invalid roster")
     settings = roster["settings"]
     ensure(settings.get("origin") == origin, "data origin mismatch")
-    ensure(digest(roster) == digest(manifest(**settings)), "roster or task material changed")
+    expected = manifest(**settings)
+    if roster.get("template_sha256") == ORIGINAL_TEMPLATE:
+        expected = original_edition(expected)
+    ensure(digest(roster) == digest(expected), "roster or task material changed")
     return list(assignments(settings))

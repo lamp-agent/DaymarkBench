@@ -5,7 +5,7 @@ from daymark.live.catalog import digest
 
 from . import ACTIVE_MS, PROTOCOL, WALL_MS
 from .analysis import analyze
-from .material import LAB, assignments, manifest, mark
+from .material import LAB, assignments, manifest, mark, original_edition
 from .records import blind
 
 
@@ -35,6 +35,8 @@ def synthetic():
         plan_sha256=digest(["synthetic", PROTOCOL]),
         nonce="0" * 32,
     )
+    # Preserve the exact worksheet commitment and vote packet of the published example.
+    roster = original_edition(roster)
     pages = list(assignments(roster["settings"]))
     receipts = []
     for index, page in enumerate(pages):

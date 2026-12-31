@@ -24,6 +24,8 @@ The coordinator receives **DaymarkBench-Human-Pilot.zip** and **DaymarkBench-Hum
 
 The reviewer is blind to assignment, timing and identity. Participants necessarily know when they may use an assistant. The coordinator handles the roster. Keep all three roles' files apart. Each rehearsal uses the same public practice worksheets, so choose a separate workspace for each drill.
 
+Reviewers can save a private draft on any item. Check the file before closing. To resume, reopen the same page, check the batch code, confirm independence again and select the latest personal draft. Send the coordinator only the final review JSON. Submitting a draft for scoring returns `PILOT_DRAFT`. Follow the agreed removal procedure for old pages, drafts and transferred copies on exit, withdrawal or reissue.
+
 See the error-code guide in `host/guide.html` if a check stops. `PILOT_WITHDRAWN` requires stopping this cohort and following the withdrawal procedure. Never replace a missing record or edit consent.
 
 Open `host/guide.html` for the full sequence. A coordinator can allocate four synthetic worksheets, collect the practice returns and prepare a new independent review. Use `--practice` at every step. Store all outputs in a sibling private directory. The first worksheet is the same file shown on the start page.
@@ -44,7 +46,13 @@ python pilot.py inspect ../private/pilot --plan ../private/plan.json
 
 Before distributing anything, compare the roster digest with the one saved during allocation. The read-only `inspect` command checks the original plan and every outgoing worksheet without opening participant returns.
 
+Each seed reuses four menus and their answers across both task families and all blocks. Use different training material. Separate earlier groups from later ones, keep decisions private and withhold worksheets from others. Agree in advance how to pause, log and handle prior exposure.
+
 The site supplies and discloses any approved assistant. This kit never contacts participants or runs a model. Give each person only their assigned page. Keep the roster, identity key, responses and votes private. Follow the guide for collection, independent review, scoring and replay. Missing or withdrawn records stop cohort reporting. Active work is capped at eight minutes per task, elapsed time at twelve. Report net savings only when every delivery in scope passes.
+
+Any sent request counts as assistant use. Participants who sent none but selected an assistant timer may choose No and confirm the mistaken segments. The original events, decision and status stay intact. Confirmed segments count as work. Only mistaken free wait increases active time. Reaching eight active minutes counts as a timeout and skips review. Submitted oversteps still count. Withdrawal remains available throughout.
+
+New reports include `timing_corrections` with segment counts, milliseconds moved to work by category and additional timeouts. Read `task_scope` before interpreting intervals. They measure variation among people given four fixed menus. More people add no independent tasks. Resampling does not repeat the block allocation. Earlier worksheets, returns and reviews remain verifiable and previous reports retain their original fields.
 
 `host/longitudinal.html` outlines separate, optional visits on days 1, 7 and 28. They require a separate plan and consent. The four-task pilot measures effort during the session.
 

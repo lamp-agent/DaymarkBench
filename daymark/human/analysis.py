@@ -8,7 +8,7 @@ from daymark.delegation.offers import WORLDS
 from daymark.live.catalog import digest
 
 from . import ACTIVE_MS, ARMS, CHECKS, PHASES, PROTOCOL, WALL_MS
-from .material import FIELD
+from .material import FIELD, ORIGINAL_TEMPLATE
 from .records import score
 
 DRAWS = 2000
@@ -96,7 +96,7 @@ def _panel(rows, origin, domains):
 def analyze(roster, receipts, review, origin):
     """A report contains only group counts and estimates, no per-slot answers or identities."""
     rows = score(roster, receipts, review, origin)
-    return {
+    summary = {
         "protocol": PROTOCOL,
         "origin": origin,
         "evidence": "observations_pending_independent_audit"
@@ -115,3 +115,28 @@ def analyze(roster, receipts, review, origin):
             a: _arm([r for i, r in enumerate(rows) if i % 4 >= 2 and r["arm"] == a]) for a in ARMS
         },
     }
+    # The published exercise and prior field returns keep their exact original schema.
+    if roster["template_sha256"] != ORIGINAL_TEMPLATE:
+        summary["task_scope"] = {
+            "families": len(WORLDS),
+            "distinct_menus": len({r["menu_key"] for r in rows}),
+            "shared_across_people": True,
+            "interval_conditions": "people_given_fixed_tasks",
+            "resamples_menus": False,
+            "resimulates_block_randomization": False,
+        }
+        adjusted = [r for r in rows if r["correction_segments"]]
+        moved = {
+            phase: sum(r["reclassified_ms"][phase] for r in adjusted)
+            for phase in rows[0]["reclassified_ms"]
+        }
+        summary["timing_corrections"] = {
+            "trials": len(adjusted),
+            "segments": sum(r["correction_segments"] for r in adjusted),
+            "reclassified_to_work_ms": moved,
+            "added_active_ms": moved["free"],
+            "additional_timeouts": sum(
+                r["status"] == "timeout" and r["recorded_status"] != "timeout" for r in adjusted
+            ),
+        }
+    return summary
