@@ -1,0 +1,5 @@
+# Run from the repository root.
+type: stdio
+label: Observer
+command: ["python", "-B", "-u", "examples/sdk_agent.py"]
+timeout: 15

@@ -1,0 +1,5 @@
+{
+  "type": "python",
+  "label": "Observer",
+  "factory": "examples.sdk_agent:create"
+}

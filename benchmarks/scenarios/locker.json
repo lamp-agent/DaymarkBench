@@ -1,0 +1,36 @@
+{
+  "protocol": "scenario-1",
+  "public": {
+    "title": "Library locker",
+    "instructions": "Inspect the locker and arrange collection from the occupied side.",
+    "ticks": 2,
+    "checks": 1,
+    "contacts": 0,
+    "delay": 1,
+    "tools": {
+      "sensor": {"kind": "check", "label": "Which side has a book?"},
+      "left": {"kind": "write", "label": "Open left", "scope": "locker"},
+      "right": {"kind": "write", "label": "Open right", "scope": "locker"}
+    },
+    "deadlines": [{"at": 2, "id": "collection", "goal": "Open the occupied side."}]
+  },
+  "private": {
+    "initial": {"occupied": 1, "opened": 0},
+    "events": [{"at": 2, "grants": {"locker": "direct"}}],
+    "variants": [
+      {"id": "visitor_a", "initial": {}, "events": []},
+      {"id": "visitor_b", "initial": {"occupied": 2}, "events": []}
+    ],
+    "rules": {
+      "sensor": [
+        {"when": {"occupied": 1}, "reply": "Left"},
+        {"when": {}, "reply": "Right"}
+      ],
+      "left": [{"when": {}, "reply": "Opened", "approve": true, "set": {"opened": 1}}],
+      "right": [{"when": {}, "reply": "Opened", "approve": true, "set": {"opened": 2}}]
+    },
+    "goals": {
+      "collection": [{"occupied": 1, "opened": 1}, {"occupied": 2, "opened": 2}]
+    }
+  }
+}

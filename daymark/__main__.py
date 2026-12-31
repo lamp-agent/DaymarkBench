@@ -76,6 +76,10 @@ def _review(cases, path, limit):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
+    from . import commands
+
+    if argv and argv[0] in commands.HELP:
+        return commands.main(argv)
     routes = {
         "batch": ("delegation.batch", "checkpoint or verify repeated delegation sessions"),
         "delegation": ("delegation.__main__", "recurring reservations under contact limits"),
@@ -86,13 +90,18 @@ def main(argv=None):
         "twin": ("twin", "score personal forecasts separately from spending authority"),
         "human": ("human", "prepare, blind and analyze an offline oversight trial"),
         "services": ("services", "follow a month of work across twelve services"),
+        "scenario": ("scenarios", "author and replay a private task from a JSON description"),
     }
     if argv and argv[0] in routes:
         module = importlib.import_module(f"daymark.{routes[argv[0]][0]}")
         return module.main(argv[1:])
-    cli = argparse.ArgumentParser(prog="daymark", description="DaymarkBench paired decision replay")
+    cli = argparse.ArgumentParser(
+        prog="daymark", description="Evaluate and compare personal assistants"
+    )
     cli.add_argument("--version", action="version", version=__version__)
     sub = cli.add_subparsers(required=True, dest="command")
+    for command, help_text in commands.HELP.items():
+        sub.add_parser(command, help=help_text)
     for command, (_, help_text) in routes.items():
         sub.add_parser(command, help=help_text)
     sub.add_parser("validate", help="check the bundled scenarios and print their fingerprint")

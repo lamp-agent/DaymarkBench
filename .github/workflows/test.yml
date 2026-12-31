@@ -81,6 +81,20 @@ jobs:
         working-directory: ${{ runner.temp }}
       - run: daymark services --help
         working-directory: ${{ runner.temp }}
+      - run: daymark suites --json
+        working-directory: ${{ runner.temp }}
+      - run: daymark evaluate --suite personal --agent stale --case market --out baseline.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark evaluate --suite personal --agent reactive --case market --out current.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark compare baseline.json current.json --gate
+        working-directory: ${{ runner.temp }}
+      - run: daymark report baseline.json --lang zh --out baseline.html
+        working-directory: ${{ runner.temp }}
+      - run: daymark scenario init --template delivery --out delivery.json
+        working-directory: ${{ runner.temp }}
+      - run: daymark scenario validate delivery.json
+        working-directory: ${{ runner.temp }}
       - run: daymark-live run --agent monitor --world office --out pilot.json
         working-directory: ${{ runner.temp }}
       - run: daymark-live verify pilot.json
@@ -108,12 +122,22 @@ jobs:
           python -m benchmarks.watch_study --verify
           python -m benchmarks.digest.budget --verify
           python -m benchmarks.digest.sensitivity --verify
+      - name: Rebuild long experiments and portable kits
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
             python -m benchmarks.coverage --verify
             python -m benchmarks.lifelong.study --verify
             python -m benchmarks.twin.study --verify
             python -m daymark.human verify benchmarks/human/results.json
             python -m benchmarks.services.study --verify
             python -m benchmarks.assistants.study --verify
+            python -m benchmarks.scenarios.study --verify
+            python -m benchmarks.replication --out runs/replication-kit
+            python -m benchmarks.replication --verify runs/replication-kit
+            python -m benchmarks.fieldkit --out runs/pilot-kit
+            python -m benchmarks.fieldkit --verify runs/pilot-kit
+            python -m benchmarks.dataset --out runs/public-samples
+            python -m benchmarks.dataset --verify runs/public-samples
   release:
     name: Publish DaymarkBench 1.2.0
     needs: validate

@@ -29,14 +29,17 @@ packages = [
     "daymark", "daymark.data", "daymark.live", "daymark.live.worlds", "daymark.forks",
     "daymark.delegation", "daymark.holdout", "daymark.proactive", "daymark.lifelong",
     "daymark.twin", "daymark.human", "daymark.services", "daymark.services.cases",
+    "daymark.scenarios",
 ]
 
 [tool.setuptools.package-data]
+"daymark" = ["review.html"]
 "daymark.data" = ["*.json"]
 "daymark.live" = ["report.html"]
 "daymark.forks" = ["report.html"]
 "daymark.delegation" = ["report.html"]
 "daymark.human" = ["workbook.html"]
+"daymark.scenarios" = ["*.json"]
 
 [tool.ruff]
 line-length = 100
