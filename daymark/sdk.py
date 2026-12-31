@@ -83,8 +83,18 @@ def _sampling(name, run):
 
 def _outline(name, run):
     if name == "delegation":
-        ensure(len(run["summary"]) == 1, "choose one budget and history view per SDK report")
-        return run["summary"][0]
+        cells = run["summary"]
+        if len(cells) == 1:
+            return cells[0]
+        # A branch in two budgets is counted twice. Retain the underlying cells in the run.
+        return {
+            "condition_cells": len(cells),
+            **{
+                key: sum(cell[key] for cell in cells)
+                for key in cells[0]
+                if key not in ("cap", "view")
+            },
+        }
     return run["metrics" if name == "holdout" else "summary"]
 
 
@@ -174,10 +184,6 @@ def evaluate(
     config = deepcopy(options)
     if suite == "delegation":
         config = {"worlds": ["pickup", "studio"], "views": ["own"], "caps": [1], **config}
-        ensure(
-            len(config["views"]) == len(config["caps"]) == 1,
-            "choose a single view and contact budget, or use daymark delegation",
-        )
     if suite == "holdout":
         ensure(not sampled, "holdout records prefix disagreements on every run")
     else:
@@ -198,6 +204,28 @@ def evaluate(
 _suite = suite
 
 
+def provenance(data):
+    """Describe evidence carried by an already verified record."""
+    repair = data["run"].get("last_action_repair")
+    if repair is not None:
+        return {"kind": "last_action_repair", "source_sha256": repair["source_sha256"]}
+    if data["adapter"]["kind"] == "builtin":
+        return {"kind": "reference_control"}
+    return {"kind": "recorded_actions"}
+
+
+def _control(spec, run):
+    """A claimed built-in must match the installed control. Never resolve a user entry point."""
+    allowed = spec.controls()
+    ensure(run["agent"] in allowed, "unknown reference control")
+    name = allowed[allowed.index(run["agent"])]
+    settings = deepcopy(_design(spec.name, run))
+    if spec.name not in ("holdout", "lifelong"):
+        settings["sampled"] = run["sampled"]
+    reference = spec.engine.run(name, **settings)
+    ensure(digest(reference) == digest(run), "claimed reference control differs from playback")
+
+
 def _check(data):
     ensure(type(data) is dict, "expected a JSON report object")
     if data.get("protocol") == PROTOCOL:
@@ -207,6 +235,8 @@ def _check(data):
         checked = spec.engine.verify(run)
         rebuilt = _package(spec, run, data["adapter"], data["measurements"])
         ensure(digest(data) == digest(rebuilt), "evaluation differs from the verified recording")
+        if data["adapter"]["kind"] == "builtin":
+            _control(spec, run)
     else:
         name = next((k for k, v in _TASKS.items() if v[1] == data.get("protocol")), None)
         ensure(name is not None, "unrecognized evaluation protocol")

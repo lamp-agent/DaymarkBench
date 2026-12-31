@@ -129,6 +129,13 @@ def _scores(report):
     task = sdk.suite(report["suite"])
     counts = report["summary"]
     print(f"{task.name}   {report['agent']}   {report['usage']['decisions']} decisions")
+    source = sdk.provenance(report)
+    if source["kind"] == "last_action_repair":
+        print("Final action repaired after collection. Source SHA-256  " + source["source_sha256"])
+    if counts.get("condition_cells"):
+        print(
+            f"Across {counts['condition_cells']} budget and history cells. See run.summary for each cell."
+        )
     print(
         f"{task.primary} / {task.denominator}   {counts[task.primary]} / {counts[task.denominator]}"
     )
@@ -160,6 +167,11 @@ def _compare(args, out):
     )
     print(f"Matched {row['paths']} paths. Fixed {row['fixed']}. Regressed {row['regressed']}.")
     print(f"Added {data['added']}   Cleared {data['cleared']}")
+    for side, source in zip(("Baseline", "Current"), data["evidence"], strict=True):
+        if source["kind"] == "last_action_repair":
+            print(
+                f"{side} includes a final-action repair. Source SHA-256  {source['source_sha256']}"
+            )
     for change in data["changes"][:3]:
         print(f"Tape {change['index']}   First changed action {change['first_different_action']}")
     if data["sampled"]:

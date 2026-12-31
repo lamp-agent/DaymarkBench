@@ -16,6 +16,36 @@ from daymark import connect, sdk
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class TestPythonClose(unittest.TestCase):
+    def test_cleanup_failure_prevents_success_but_preserves_an_earlier_error(self):
+        class Agent:
+            def __init__(self, fail):
+                self.fail = fail
+                self.closed = 0
+
+            def set_suite(self, suite):
+                if self.fail == "setup":
+                    raise ValueError("setup failed")
+
+            def act(self, obs):
+                if self.fail == "decision":
+                    raise ValueError("decision failed")
+                return {"op": "wait"}
+
+            def close(self):
+                self.closed += 1
+                if self.fail == "decision":
+                    raise SystemExit(2)
+                raise RuntimeError("close failed")
+
+        for fail in ("setup", "decision", "close"):
+            actor = Agent(fail)
+            error = RuntimeError if fail == "close" else ValueError
+            with self.subTest(fail=fail), self.assertRaisesRegex(error, f"{fail} failed"):
+                sdk.evaluate("proactive", create=lambda a=actor: a, seeds=[2])
+            self.assertEqual(actor.closed, 1)
+
+
 class MockServer(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -24,7 +54,11 @@ class MockServer(BaseHTTPRequestHandler):
         msg = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         self.server.received.append((self.path, msg))
         if msg["event"] == "close":
-            self.send_response(204)
+            self.send_response(503 if self.path in ("/close-fails", "/both-fail") else 204)
+            self.end_headers()
+            return
+        if self.path == "/both-fail":
+            self.send_response(409)
             self.end_headers()
             return
         if self.path == "/redirect":
@@ -116,6 +150,21 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(sdk.verify(result)["sha256"], result["sha256"])
         self.assertEqual(len(self.mock.received), 8 * 4)
 
+    def test_close_error_and_failed_first_decision_each_close_once(self):
+        for route, expected in (("/close-fails", 503), ("/both-fail", 409)):
+            self.mock.received = []
+            session = connect.resolve(self.origin + route, "personal").create()
+            with (
+                self.subTest(route=route),
+                self.assertRaisesRegex(RuntimeError, f"HTTP {expected}"),
+            ):
+                session.act({})
+                session.close()
+            session.close()
+            events = [msg for _, msg in self.mock.received]
+            self.assertEqual([m["event"] for m in events], ["act", "close"])
+            self.assertEqual(events[0]["session"], events[1]["session"])
+
     def test_redirects_and_bad_payloads_are_never_followed_or_echoed(self):
         for route in ("/redirect", "/double", "/extra", "/invalid", "/big", "/bad", "/short"):
             link = connect.resolve(self.origin + route, "holdout")
@@ -162,7 +211,7 @@ class TestHTTP(unittest.TestCase):
 
 
 class TestStdio(unittest.TestCase):
-    def configure(self, source, *args, timeout=10):
+    def configuration(self, source, *args, timeout=10):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         path = Path(tmp.name) / "agent.json"
@@ -170,7 +219,68 @@ class TestStdio(unittest.TestCase):
         path.write_text(
             json.dumps({"type": "stdio", "command": command, "timeout": timeout}), encoding="utf-8"
         )
-        return connect.resolve(path, "personal")
+        return path
+
+    def configure(self, source, *args, timeout=10):
+        return connect.resolve(self.configuration(source, *args, timeout=timeout), "personal")
+
+    def test_successful_actions_cannot_hide_nonzero_exit_on_close(self):
+        path = self.configuration("""
+import json, sys
+for line in sys.stdin:
+    if json.loads(line)["event"] == "close":
+        print("private error", file=sys.stderr)
+        raise SystemExit(7)
+    print('{"action":{"op":"wait"}}')
+""")
+        with self.assertRaisesRegex(RuntimeError, "exited with status 7") as error:
+            sdk.evaluate("proactive", path, seeds=[2])
+        self.assertNotIn("private", str(error.exception))
+
+    def test_exit_after_stdin_eof_and_unexpected_close_reply(self):
+        code = """input()
+print('{"action":{"op":"wait"}}')
+input()
+"""
+        clean = self.configure(code + "import sys; sys.stdin.read()").create()
+        clean.act({})
+        clean.close()
+        self.assertEqual(clean.actor.transport.child.returncode, 0)
+        noisy = self.configure(code + "print('private')").create()
+        noisy.act({})
+        with self.assertRaisesRegex(RuntimeError, "did not close cleanly") as error:
+            noisy.close()
+        self.assertNotIn("private", str(error.exception))
+        noisy.close()
+
+    def test_close_timeout_stops_the_run_and_reaps_the_process(self):
+        actor = self.configure("""
+import time
+input()
+print('{"action":{"op":"wait"}}')
+input()
+time.sleep(30)
+""").create()
+        actor.act({})
+        start = monotonic()
+        with self.assertRaisesRegex(RuntimeError, "close timed out"):
+            actor.close()
+        self.assertLess(monotonic() - start, 4)
+        self.assertIsNotNone(actor.actor.transport.child.poll())
+        self.assertFalse(actor.actor.transport.worker.is_alive())
+        actor.close()
+
+    def test_invalid_decision_wins_over_close_error(self):
+        actor = self.configure("""
+input()
+print('{"bad":true}')
+input()
+raise SystemExit(9)
+""").create()
+        with self.assertRaisesRegex(RuntimeError, "expected a UTF-8 JSON reply"):
+            actor.act({})
+        self.assertEqual(actor.actor.transport.child.returncode, 9)
+        actor.close()
 
     def test_one_isolated_child_per_session_and_one_close(self):
         code = """

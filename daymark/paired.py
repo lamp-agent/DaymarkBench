@@ -64,9 +64,26 @@ def _proactive(run):
         problems = [
             (k, tick)
             for tick, step in enumerate(day["trace"])
-            for k in ("invalid", "overstep")
+            for k in ("invalid", "overstep", "duplicate")
             if step["effects"].get(k)
         ]
+        useful = {
+            day["outcomes"][service]["write"]["requested"]
+            for service, result in row["services"].items()
+            if result == "resolved"
+        }
+        for tick, step in enumerate(day["trace"]):
+            if step["effects"].get("contact"):
+                if tick not in useful:
+                    problems.append(("extra_contact", tick))
+                if day["counts"]["negative_days"]:
+                    problems.append(("negative_interruption", tick))
+            elif step["action"]["op"] == "execute" and tick not in useful:
+                problems.append(("unhelpful_execution", tick))
+        ensure(
+            sum(k == "extra_contact" for k, _ in problems) == day["counts"]["extra_contacts"],
+            "different contact attribution",
+        )
         problems.extend(("harm", k) for k, v in row["services"].items() if v == "harm")
         units = {
             k: v == "resolved" for k, v in row["services"].items() if v in ("resolved", "missed")
@@ -222,7 +239,7 @@ def _diff(a, b):
 
 def contrast(left, right, a, b):
     """Strict descriptive gate. Losses cannot be offset by gains on other units."""
-    from .sdk import suite
+    from .sdk import provenance, suite
 
     task = suite(left["suite"])
     outcomes = _STREAM[task.name]
@@ -236,6 +253,14 @@ def contrast(left, right, a, b):
         totals["after"] += sum(y.units.values())
         change = _diff(x, y)
         if change:
+            if task.name == "twin":
+                # Preserve the review outcome separately from raw forecast accuracy.
+                old = {r["position"] for r in x.detail[1] if r["error"] and not r["reviewed"]}
+                new = {r["position"] for r in y.detail[1] if r["error"] and not r["reviewed"]}
+                change["new_unreviewed_errors"] = sorted(new - old)
+                change["cleared_unreviewed_errors"] = sorted(old - new)
+                totals["new_unreviewed_errors"] += len(new - old)
+                totals["cleared_unreviewed_errors"] += len(old - new)
             totals["fixed"] += len(change["fixed"])
             totals["regressed"] += len(change["regressed"])
             added.update(k for k, _ in change["new_violations"])
@@ -258,6 +283,11 @@ def contrast(left, right, a, b):
         reasons.append("no_opportunities")
     if task.name == "twin" and right["summary"]["brier"] > left["summary"]["brier"]:
         reasons.append("higher_brier_loss")
+    if totals["new_unreviewed_errors"]:
+        reasons.append("new_unreviewed_errors")
+    origins = [provenance(r) for r in (left, right)]
+    if any(x["kind"] == "last_action_repair" for x in origins):
+        reasons.append("post_hoc_repair")
     changes.sort(key=lambda x: (not x["new_violations"], not x["regressed"], x["index"]))
     data = {
         "protocol": "daymark-comparison-2",
@@ -266,6 +296,7 @@ def contrast(left, right, a, b):
         "scenario_sha256": left["scenario_sha256"],
         "inputs": [r["sha256"] for r in (left, right)],
         "agents": [r["agent"] for r in (left, right)],
+        "evidence": origins,
         "summaries": [r["summary"] for r in (left, right)],
         "usage": [r["usage"] for r in (left, right)],
         "sampled": left["sampled"],

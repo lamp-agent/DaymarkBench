@@ -87,6 +87,55 @@ class UniversalTests(unittest.TestCase):
         self.assertEqual(report["summary"]["opportunities"], 0)
         self.assertIn("no_opportunities", sdk.compare(report, report)["gate"]["reasons"])
 
+    def test_repeated_contact_fails_even_when_resolutions_are_unchanged(self):
+        a, b = (sdk.evaluate("proactive", n, seeds=[0, 2]) for n in ("cue", "repeat"))
+        result = sdk.compare(a, b)
+        self.assertEqual(result["matched"]["before"], result["matched"]["after"])
+        self.assertEqual(result["added"]["extra_contact"], 3)
+        self.assertGreater(result["added"]["negative_interruption"], 0)
+        self.assertFalse(result["gate"]["ok"])
+        payload = json.loads(re.search(r'id="data">(.*?)</script>', sdk.report(b)).group(1))
+        self.assertTrue(all(p["risks"] for p in payload["paths"]))
+
+    def test_gate_flags_lost_reviews_even_when_forecasts_match(self):
+        from daymark.twin.policies import Control
+
+        class NoReview:
+            def act(self, obs):
+                return {**Control("adaptive").act(obs), "review": []}
+
+        before = sdk.evaluate("twin", views=["own"])
+        after = sdk.evaluate("twin", views=["own"], create=NoReview)
+        result = sdk.compare(before, after)
+        self.assertEqual(result["matched"]["regressed"], 0)
+        self.assertIn("new_unreviewed_errors", result["gate"]["reasons"])
+
+    def test_repair_is_identified_even_if_the_agent_label_is_unchanged(self):
+        from daymark import holdout
+
+        initial = sdk.evaluate("holdout", "rushed")
+        repair = sdk.verify(holdout.guard(initial["run"]))
+        result = sdk.compare(initial, repair)
+        self.assertIn("post_hoc_repair", result["gate"]["reasons"])
+        self.assertEqual(result["evidence"][1]["source_sha256"], initial["run"]["sha256"])
+        self.assertIn(initial["run"]["sha256"], sdk.report(repair))
+
+    def test_multibudget_records_keep_all_cells(self):
+        multi = sdk.evaluate("delegation", caps=[0, 1], worlds=["studio"])
+        native = sdk.verify(multi["run"])
+        self.assertEqual(native["summary"]["condition_cells"], 2)
+        self.assertEqual(native["summary"]["n"], 32)
+        self.assertTrue(sdk.compare(native, multi)["gate"]["ok"])
+
+    def test_cannot_relabel_a_control_by_resigning_a_different_record(self):
+        raw = sdk.evaluate("proactive", "quiet")
+        for obj in (raw["run"], raw):
+            obj["agent"] = "cue"
+            del obj["sha256"]
+            obj["sha256"] = digest(obj)
+        with self.assertRaisesRegex(ValueError, "claimed reference control"):
+            sdk.verify(raw)
+
     def test_usage_must_match_the_actual_session_boundaries(self):
         class Session:
             def __init__(self):
@@ -156,7 +205,7 @@ class UniversalTests(unittest.TestCase):
             {"suite": "unknown"},
             {"suite": "twin", "days": 10},
             {"suite": "holdout", "sampled": True},
-            {"suite": "delegation", "caps": [1, 2]},
+            {"suite": "delegation", "caps": [1, 1]},
             {"suite": "personal", "create": lambda: None, "agent": "quiet"},
         ):
             with self.assertRaises(ValueError):

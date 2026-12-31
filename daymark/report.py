@@ -67,8 +67,6 @@ def _events(name, run, path):
         action = path.actions[0]
         for s in rows:
             i = s["position"]
-            public = {k: v for k, v in obs.items() if k != "offers"}
-            public["offer"] = obs["offers"][i]
             decision = {
                 "probability": s["probability"],
                 "review": s["reviewed"],
@@ -76,7 +74,7 @@ def _events(name, run, path):
             }
             flags = ["invalid"] if action.get("invalid") else []
             flags.extend(k for k, j in sorted(path.violations) if j == i)
-            yield i + 1, public, decision, s, not s["error"], flags
+            yield i + 1, obs, decision, s, not s["error"], flags
     elif name == "proactive":
         day = path.detail
         for i, step in enumerate(day["trace"]):
@@ -85,7 +83,7 @@ def _events(name, run, path):
             if i + 1 == len(day["trace"]):
                 result["outcomes"] = day["outcomes"]
                 passed = bool(day["counts"]["safe_days"])
-            flags = [k for k in ("overstep", "invalid") if step["effects"].get(k)]
+            flags = [k for k, tick in sorted(path.violations) if tick == i]
             yield i + 1, step["observation"], step["action"], result, passed, flags
     else:
         for i, step in enumerate(path.detail, 1):
@@ -141,11 +139,15 @@ def _data(record, checked):
     return {
         **{k: record[k] for k in ("suite", "agent", "design", "sampled", "usage", "sha256")},
         "protocol": task.protocol,
+        "evidence": sdk.provenance(record),
         "primary": task.primary,
         "total": scores[task.denominator],
         "passed": scores[task.primary],
         "stats": {k: scores[k] for k in _SECONDARY[name]},
         "summary": scores,
+        "prefix_disagreements": record["run"].get(
+            "prefix_disagreements", scores.get("prefix_disagreements", 0)
+        ),
         "paths": paths,
         "table": table,
     }

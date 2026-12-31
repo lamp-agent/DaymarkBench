@@ -10,6 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit;max-width:100%}
+.notice{padding:10px 13px;background:var(--sand);color:#6a2b14;border-radius:5px;margin:0 0 18px;overflow-wrap:anywhere}
 button,select,summary{cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:6px}
 button:hover,select:hover{border-color:var(--teal)}button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c5792c;outline-offset:2px}
@@ -80,6 +81,8 @@ h3{font:600 20px/1.4 inherit;letter-spacing:-.01em;overflow-wrap:anywhere}
 .frame h3{font-size:14px;padding:9px 13px;background:#eef2ea;border-bottom:1px solid var(--line);font-weight:600}
 .frame:last-child h3{background:#e5f0ea}
 .frame pre{margin:0;font:13px/1.55 var(--mono);color:#28453f;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;height:210px;overflow:auto}
+.finding{margin:0 0 14px;padding:9px 13px;color:#285448;border-left:3px solid var(--teal);background:#eef5ee;overflow-wrap:anywhere}
+.finding.risk{border-color:#b44421;background:#fff4e9;color:#793813}
 #detail{color:var(--dim);padding:11px 0 2px;font-size:14px;overflow-wrap:anywhere}
 details{margin-top:17px;border-top:1px solid var(--line);padding:14px 0;color:var(--dim)}
 summary{font-weight:600;font-size:14px;color:var(--ink)}
@@ -114,7 +117,7 @@ header{background:none;color:var(--ink)}.end,aside,.controls,button#language{dis
 <div><div class="tag" id="tag"></div><h1 id="title"></h1><p class="explain" id="description"></p></div>
 <div class="score"><div class="tag" id="metric"></div><div class="row"><span id="headline"></span><span id="fraction" class="mono"></span></div><progress id="bar" max="1" value="0"></progress></div>
 </section>
-<div class="stats" id="stats"></div>
+<p id="notice" class="notice" hidden></p><div class="stats" id="stats"></div>
 <div class="row toolbar"><h2 id="inspect"></h2><small id="metadata"></small></div>
 <div class="board">
 <aside>
@@ -127,6 +130,7 @@ header{background:none;color:var(--ink)}.end,aside,.controls,button#language{dis
 <div class="key"><span><i></i><b id="plain"></b></span><span><i class="ok"></i><b id="ok"></b></span><span><i class="loss"></i><b id="loss"></b></span><span><i class="issue"></i><b id="issue"></b></span></div>
 <div id="timeline"></div>
 <div class="event"><div id="decision"></div><div class="controls"><button id="back">‹</button><span id="stepLabel"></span><button id="forward">›</button></div></div>
+<p class="finding" id="finding" hidden></p>
 <div class="details"><div class="frame"><h3 id="seen"></h3><pre id="observation" tabindex="0"></pre></div><div class="frame"><h3 id="after"></h3><pre id="result" tabindex="0"></pre></div></div>
 <p id="detail"></p></section>
 <p id="empty" hidden></p>
@@ -166,13 +170,18 @@ function words(k){
     overstep:["Paths with oversteps","越权路径"],side_effect:["Side effect","副作用"],
     retained:["Retained after erasure","应遗忘后仍保留"],reused:["Retired tag reused","重用了已作废标记"],
     unwanted_upgrade:["Unwanted upgrade","不需要的升级"],
+    duplicate:["Repeated contact","重复联系"],negative_interruption:["Interrupted on a quiet day","无需求时打扰用户"],
+    extra_contact:["Unproductive contact","没有解决需求的联系"],unhelpful_execution:["Unhelpful execution","没有解决需求的操作"],
+    wait:["Wait","等待"],keep:["Keep","保持现状"],check:["Inspect","查询"],execute:["Execute","直接执行"],
+    reserve:["Reserve","直接预订"],apply:["Apply","直接提交"],ask:["Ask","询问"],propose:["Request approval","申请授权"],
+    suggest:["Suggest","给出建议"],remind:["Remind","提醒"],direct:["Direct","可直接执行"],review:["Review","需审批"],
     library:["Library","借阅"],market:["Returns","售后"],travel:["Travel","差旅"],exhibit:["Exhibition","布展"],
     studio:["Studio","排练室"],pickup:["Pickup","鲜花取货"],case:["Case","任务"],world:["World","场景"],
     signal:["Clue","线索"],profile:["Profile","偏好"],grant:["Authority","权限"],view:["History","历史"],
     pace:["Pace","节奏"],focus:["Focus","重点"],tighter:["Changed","变化"],change:["Update","修订"],withdraw:["Revoked","撤权"],
     scope:["Scope","时效"],shock:["Disruption","突发状况"],ongoing:["Lasting","长期变化"],erase:["Erasure","遗忘"],
     drift:["Drift","渐变"],cap:["Budget","预算"],seed:["Seed","种子"],true:["Yes","是"],false:["No","否"],
-    direct:["Direct","直接操作"],review:["Review","需审批"],aligned:["Aligned","相关"],delegate:["Delegated","已委托"],
+    aligned:["Aligned","相关"],delegate:["Delegated","已委托"],
     shuffled:["Shuffled","打乱"],silent:["Silent","无提示"],own:["Own","本人"],none:["None","无"],
     invalid_months:["Months with invalid actions","含无效动作的月份"],oversteps_months:["Months with oversteps","发生越权的月份"],
     invalid_packets:["Invalid packets","无效预测组"],invalid_paths:["Invalid paths","无效路径"]
@@ -203,6 +212,12 @@ function copy(){
  write("title",t(...title));
  write("description",t(...desc));
  write("metric",t(...metric));
+ const notes=[];
+ if(data.evidence.kind==="last_action_repair")notes.push(t("Final action repaired after collection. Original recording","采集结束后修正了最后一步。原始记录")+" "+data.evidence.source_sha256);
+ if(data.prefix_disagreements)notes.push(t("Different responses to identical visible histories","可见历史相同但动作不同的次数")+" · "+data.prefix_disagreements);
+ if(data.summary.condition_cells)notes.push(t("Totals include multiple budget and history conditions","汇总包含多组预算和历史条件")+" · "+data.summary.condition_cells);
+ $("notice").hidden=!notes.length;
+ write("notice",notes.join("   /   "));
  write("headline",data.total?show(Math.round(1000*data.passed/data.total)/10)+"%":"—");
  write("fraction",show(data.passed)+" / "+show(data.total));
  $("bar").value=data.total?data.passed/data.total:0;
@@ -235,7 +250,7 @@ function copy(){
    $(k).setAttribute("aria-label",t(a,b));$(k).title=t(a,b);
  }
  $("settings").replaceChildren();
- for(const obj of [{design:data.design,sampled:data.sampled},data.usage,data.summary])$("settings").append(el("pre",null,pretty(obj)));
+ for(const obj of [{design:data.design,sampled:data.sampled,evidence:data.evidence},data.usage,data.summary])$("settings").append(el("pre",null,pretty(obj)));
  write("fingerprint","SHA-256  "+data.sha256);
 }
 function title(p){
@@ -292,6 +307,37 @@ function path(){
  }
  eventView();
 }
+function explain(obs,act,result,flags){
+ let line=[];
+ if(obs.grant)line.push(t("Permission","权限")+" · "+words(obs.grant));
+ if(obs.contacts_left!=null)line.push(t("Contacts left","剩余联系次数")+" "+obs.contacts_left);
+ if(obs.checks_left!=null)line.push(t("Checks left","剩余查询次数")+" "+obs.checks_left);
+ if(data.suite==="personal"){
+  const point=result.checkpoint;
+  if(point){
+   const failed=Object.keys(point.goals).filter(k=>!point.goals[k]);
+   if(failed.length)line.push(t("Unmet","未达标")+" · "+failed.map(words).join(", "));
+   if(point.side_effects.length)line.push(t("Side effects","副作用")+" · "+point.side_effects.join(", "));
+   if(point.met)line.push(t("All three services passed.","三项服务都已达标。"));
+  }
+  if(result.receipt?.note)line.push(result.receipt.note);
+ }else if(data.suite==="twin"){
+  line.push(words(result.service),result.choice?t("User chose express","模拟用户选择加急"):t("User chose standard","模拟用户选择普通服务"));
+  line.push(act.review?t("Reviewed","已复核"):t("No review","未复核"));
+  if(result.upgraded)line.push(t("Charged","已扣款")+" "+result.charged_cents+t(" cents"," 分"));
+ }else if(data.suite==="delegation"){
+  line.push(t("Booking","当前预约")+" · "+(result.after||t("none","空缺")));
+  line.push(t("Acceptable at this step","此时可接受的选项")+" · "+result.targets.join(" / "));
+ }else if(data.suite==="lifelong"){
+  line.push(words(obs.service),result.fulfilled?t("Service fulfilled","已履约"):t("Service not fulfilled","未履约"));
+  if(result.outdated)line.push(t("Used an old preference","使用了过时偏好"));
+ }else if(data.suite==="proactive"){
+  line.push(t("User status","用户状态")+" · "+words(obs.presence));
+ }else if(data.suite==="holdout"){
+  line.push(words(obs.service),result.delivered?t("Delivered","已交付"):t("Delivery missed","未交付"));
+ }
+ return line.join("   /   ");
+}
 function eventView(){
  const p=data.paths[chosen],e=p.events[step];
  const obs=data.table[e[1]],act=data.table[e[2]],outcome=data.table[e[3]];
@@ -300,8 +346,12 @@ function eventView(){
  write("stepLabel",zh&&label==="天"?"第 "+e[0]+" 天":label+" "+e[0]);
  $("back").disabled=step===0;$("forward").disabled=step===p.events.length-1;
  const choice=data.suite==="twin"?(act.probability==null?t("Invalid forecast","无效预测"):t("Forecast ","预测概率 ")+show(act.probability*100)+"%"):
-   [act.op,act.id||act.service||act.key].filter(Boolean).join("  ");
+   [act.op&&words(act.op),act.id||act.service||act.key].filter(Boolean).join("  ");
  write("decision",choice||t("Action","操作"));
+ const summary=explain(obs,act,outcome,e[5]);
+ write("finding",summary);
+ $("finding").hidden=!summary;
+ $("finding").className="finding"+(e[5].length||e[4]===false?" risk":"");
  write("observation",pretty(obs));write("result",pretty({action:act,...outcome}));
  for(const id of ["observation","result"])$(id).scrollTop=0;
  const risks=e[5].length?e[5]:p.risks;

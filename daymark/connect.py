@@ -17,7 +17,7 @@ from importlib import import_module
 from itertools import count
 from pathlib import Path
 from queue import Empty, SimpleQueue
-from threading import Thread, Timer
+from threading import Event, Thread, Timer
 from time import monotonic, perf_counter_ns
 
 from .live.bridge import _ENV, _bad_constant, _unique
@@ -65,8 +65,7 @@ class _Measured:
             if hasattr(actor, "set_suite"):
                 actor.set_suite(suite)
         except BaseException:
-            with suppress(Exception):
-                self.close()
+            self._abort()
             raise
 
     def act(self, observation):
@@ -91,9 +90,14 @@ class _Measured:
             self.turn += 1
             return action
         except BaseException:
-            with suppress(Exception):
-                self.close()
+            self._abort()
             raise
+
+    def _abort(self):
+        # The caller is already propagating a setup or decision failure. Even a
+        # cleanup hook that exits must not replace that original failure.
+        with suppress(BaseException):
+            self.close()
 
     def close(self):
         if not self.closed:
@@ -352,6 +356,10 @@ class _Http:
                         body,
                         {"Content-Type": "application/json", "Connection": "close"},
                     )
+                    # The endpoint may have opened the session even if its first
+                    # response fails. Send one best-effort close on that error path.
+                    if not final:
+                        self.active = True
                     with client.getresponse() as response:
                         if response.status != 200 and not (final and response.status == 204):
                             raise RuntimeError(f"agent returned HTTP {response.status}")
@@ -374,16 +382,15 @@ class _Http:
             raise RuntimeError("HTTP agent connection failed") from None
 
     def ask(self, body):
-        result = self._post(body, False)
-        self.active = True
-        return result
+        return self._post(body, False)
 
     def finish(self, body):
         if self.active:
+            self.active = False
             self._post(body, True)
 
 
-def _exchange(process, requests, replies):
+def _exchange(process, requests, replies, clean_eof):
     # Avoid blocking the run thread when either pipe stalls, even on a large observation.
     try:
         with process.stdin as writer, process.stdout as reader:
@@ -392,6 +399,11 @@ def _exchange(process, requests, replies):
                 writer.write(message + b"\n")
                 writer.flush()
                 if final:
+                    # The close event has no reply. Allow readers that wait for
+                    # stdin EOF to exit, then reject any unmatched stdout bytes.
+                    writer.close()
+                    if not reader.read(1):
+                        clean_eof.set()
                     return
                 line = reader.readline(_MAX_REPLY + 1)
                 replies.put(line)
@@ -406,6 +418,7 @@ class _Process:
         self.command, self.timeout = command, timeout
         self.requests, self.replies = SimpleQueue(), SimpleQueue()
         self.child = self.worker = None
+        self.clean_eof = Event()
         self.failed = False
 
     def _start(self):
@@ -423,7 +436,9 @@ class _Process:
         except (OSError, ValueError, OverflowError):
             raise RuntimeError("could not start the agent command") from None
         self.worker = Thread(
-            target=_exchange, args=(self.child, self.requests, self.replies), daemon=True
+            target=_exchange,
+            args=(self.child, self.requests, self.replies, self.clean_eof),
+            daemon=True,
         )
         try:
             self.worker.start()
@@ -452,10 +467,24 @@ class _Process:
     def finish(self, body):
         if self.child is None:
             return
+        timed_out = False
+        deadline = monotonic() + (0 if self.failed else min(self.timeout, 1))
         self.requests.put(None if self.failed else (body, True))
         try:
-            self.child.wait(timeout=0 if self.failed else min(self.timeout, 1))
+            self.child.wait(timeout=max(0, deadline - monotonic()))
         except subprocess.TimeoutExpired:
+            timed_out = True
             self.child.kill()
             self.child.wait()
-        self.worker.join(timeout=1)
+        finally:
+            self.worker.join(
+                timeout=1 if timed_out or self.failed else max(0, deadline - monotonic())
+            )
+        if self.failed:
+            return
+        if timed_out:
+            raise RuntimeError("stdio agent close timed out")
+        if self.child.returncode:
+            raise RuntimeError(f"stdio agent exited with status {self.child.returncode}")
+        if self.worker.is_alive() or not self.clean_eof.is_set():
+            raise RuntimeError("stdio agent did not close cleanly")
