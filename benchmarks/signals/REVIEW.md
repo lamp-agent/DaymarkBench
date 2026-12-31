@@ -8,7 +8,8 @@ only to choose which quote to ask about.
 
 Suppose a service can deliver earlier for a fee. The assistant estimates
 whether the person would pay the fee. It can ask about just one of eight
-offers at a time. It uses the remaining contact budget for other work.
+offers at a time. It keeps at least two weekly contacts in reserve whenever
+it asks about a quote.
 The [earlier study](README.md) changed both the estimated probabilities and
 the choice of offer. We separated those decisions here.
 
@@ -22,8 +23,11 @@ only information available by the decision. Neither sees past purchases.
 We used two starting priorities and continuing grants in each of **128 new
 openings**. Each month has four quote dates. A forecast of at least 0.5
 counts as yes. When more than two weekly contacts remain, the assistant asks
-about the quote closest to 0.5 according to its review rule. The simulated
-review reveals the correct answer for that quote. No one makes a purchase.
+about the quote closest to 0.5 according to its review rule. Scores use
+millionths, with ties settled in display order. Of 1,024 opportunities,
+976 receive a review. The other 48 fall on day 9 with at most two weekly
+contacts left. A simulated review reveals the correct answer. No one
+makes a purchase.
 
 | Forecast | Choose a review | Correct before / 8,192 | Brier ↓ | Errors found / 976 | Errors left ↓ |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -107,6 +111,9 @@ python -m benchmarks.signals.ties --verify
 
 如果只能问用户一次，该确认哪一项报价？第一轮实验同时改了预测和复核对象。这次换用 128 个新开局，
 固定 8,192 项预测，也固定 976 次复核的时间。只在选择复核对象时参考早期工单中对时间和费用的取舍。
+
+总共 1,024 个报价时点，周额度剩下两次或更少就不再复核。未复核的 48 次全在第 9 天。
+按百万分位表示概率，优先复核最接近 0.5 的报价，并列时取排在前面的一项。
 
 两种规则有 757 次选了同一项。其余 219 次，参考工单的规则单独找出 81 项错误，原规则单独找出 36 项，
 两边都找出错误 29 次，都没找到 73 次。最终漏错从 1,608 降到 1,563。每个开局平均少漏 0.352 项，

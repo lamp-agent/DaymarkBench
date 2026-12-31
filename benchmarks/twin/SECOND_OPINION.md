@@ -7,9 +7,11 @@ them scores of 0.10 and 0.49, with a yes cutoff of 0.50. Which answer
 should the user check? The second model is less confident about the offer
 at 0.49. It has a much stronger reason to doubt the existing **yes** at 0.10.
 
-**Using this distinction caught 164 more wrong predictions in 8,232 checks**
-in the primary comparison. Applying the same strategy with the roles of
-the two estimates reversed caught 27 fewer. The original forecast matters.
+Our primary comparison uses the **submitting model's own uncertainty**
+as the starting point. Checking the answers least supported by a second
+model caught **164 more mistakes in 8,232 checks**. Reversing the two roles
+caught 27 fewer. The example above contrasts two ways of using the second
+model, a separate comparison reported below.
 
 ## What the assistant knows
 
