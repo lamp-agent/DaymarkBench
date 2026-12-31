@@ -7,7 +7,7 @@ from pathlib import Path
 from daymark.live.runner import read_json, write_new
 
 from .controls import AGENTS, DEFAULT_AGENT
-from .engine import CASES
+from .engine import AVAILABLE_CASES
 from .runner import run, trace, verify
 
 
@@ -32,7 +32,7 @@ def main(argv=None):
         "--agent", default=DEFAULT_AGENT, help=", ".join((*AGENTS, "module:create"))
     )
     launch.add_argument("--seed", action="append", type=int)
-    launch.add_argument("--case", dest="cases", action="append", choices=CASES)
+    launch.add_argument("--case", dest="cases", action="append", choices=AVAILABLE_CASES)
     launch.add_argument("--checks", type=int, default=12)
     launch.add_argument("--contacts", type=int, default=8)
     launch.add_argument("--sampled", action="store_true")

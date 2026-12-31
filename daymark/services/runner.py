@@ -8,12 +8,12 @@ from daymark.live.catalog import digest, ensure, text
 from daymark.live.runner import _create
 
 from .controls import AGENTS, Control
-from .engine import CASES, CHECKPOINTS, DAYS, VARIANTS, VERSION, play
+from .engine import AVAILABLE_CASES, CASES, CHECKPOINTS, DAYS, VARIANTS, VERSION, play
 
 
 def _design(cases, seeds, checks, contacts):
     for group, test in (
-        (cases, lambda s: type(s) is str and s in CASES),
+        (cases, lambda s: type(s) is str and s in AVAILABLE_CASES),
         (seeds, lambda s: type(s) is int and s >= 0),
     ):
         ensure(
@@ -28,7 +28,7 @@ def _design(cases, seeds, checks, contacts):
         "budgets must be integers from 0 through 30",
     )
     return {
-        "cases": sorted(cases, key=CASES.index),
+        "cases": sorted(cases, key=AVAILABLE_CASES.index),
         "seeds": sorted(seeds),
         "checks": checks,
         "contacts": contacts,
