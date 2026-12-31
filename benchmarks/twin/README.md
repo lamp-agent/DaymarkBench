@@ -4,6 +4,8 @@
 
 **Two methods get about 84% right. Which answers should we review first?** A survey of 2,058 people lets us compare forecasts with their later choices. Permission needs a separate check. An assistant can anticipate a choice correctly and still spend more than the user authorized.
 
+[Which answers would a second model ask about?](SECOND_OPINION.md) With the person's earlier answers hidden for each set of target products, choosing reviews by how strongly a second model opposed the existing decision caught 164 more errors in the same 8,232 checks. Reversing the models' roles lost 27.
+
 Run these commands from the repository root using Python 3.10 or later and the standard library.
 
 ```console
@@ -30,7 +32,7 @@ Four checks each give 8,232 reviews. The simulator selects answers closest to 50
 
 The [fixed analysis plan](https://github.com/lamp-agent/DaymarkBench/blob/8c550b0b5a7d1dca23ccaa2dfb08811ac2140a9f/benchmarks/twin/PLAN.md) matches people within an evaluation fold on product, price in cents and exact number of earlier yes answers. A peer was available for 76,575 responses from 2,055 people. Each matched response receives equal weight. On this subset, Brier loss is **0.12301** for the intended recipient, **0.16909** for the pooled peer forecast and **0.19375** in expectation for one uniformly drawn peer.
 
-The intended recipient's reduction in loss relative to the peer average is 0.04608, with a descriptive 95% participant jackknife interval of [0.04395, 0.04822]. Point estimates are positive in each participant fold and product half. The profile model scores 0.16252 on the same matched responses. Substituting a peer can be worse than omitting the product history, so the 0.04608 difference would overstate the gain from collecting personal records.
+The intended recipient's reduction in loss relative to the peer average is 0.04608, with a descriptive 95% participant jackknife interval of [0.04395, 0.04822]. Point estimates are positive in each participant fold and product half. The profile model scores 0.16252 on the same matched responses. Its count band includes the target's earlier answer in the total. Substituting a peer can be worse than using only the count band and offer, so the 0.04608 difference would overstate the gain from collecting personal records.
 
 For each prediction we estimate offer and profile priors from other people's earlier choices. We transfer a single weight for the earlier answer from other people's retests on the other product half. Each jackknife replicate drops all 40 responses of one participant and recomputes peer means and eligibility while holding products, folds and fitted parameters fixed. This public cohort also appears in [earlier personalization studies](../twins/README.md) and [Recheck](../recheck/README.md). Both response sets in the release use Wave 4 wording. They cannot independently confirm the original questions and prices. The outcomes are stated choices without actual purchases or delegated authority.
 

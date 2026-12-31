@@ -1,0 +1,275 @@
+{
+  "protocol": "twin-review-1",
+  "plan_sha256": "57f784ef1ab5a6a8cee5aac753ae8691d9a121e0637cf0500f986582bf5e947a",
+  "model_sha256": "d6ed558a375b751160a5e0ddfa5922713971a9592a7ae67428ce599685477466",
+  "fold_sha256": "3f332e173f63e8498cb3054d76c5affd2d93e43b1d9195a2534fcd2a5ea32416",
+  "dataset": "LLM-Digital-Twin/Twin-2K-500",
+  "revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "manifest_sha256": "2bc384a5bee6b96f197450b5d332b17d1e781627a82979c4e9fcf29a38bf0501",
+  "submissions": {
+    "a": {
+      "correct": 63048,
+      "errors_before": 19272,
+      "answers": 82320,
+      "budgets": [
+        {
+          "per_half": 1,
+          "reviews": 4116,
+          "uniform_found": 963.6,
+          "selectors": {
+            "self": {
+              "found": 1953,
+              "left": 17319,
+              "boundary_ties": 7
+            },
+            "uncertain": {
+              "found": 1922,
+              "left": 17350,
+              "boundary_ties": 0
+            },
+            "support": {
+              "found": 2115,
+              "left": 17157,
+              "boundary_ties": 0
+            },
+            "offer": {
+              "found": 1908,
+              "left": 17364,
+              "boundary_ties": 9
+            }
+          }
+        },
+        {
+          "per_half": 2,
+          "reviews": 8232,
+          "uniform_found": 1927.2,
+          "selectors": {
+            "self": {
+              "found": 3822,
+              "left": 15450,
+              "boundary_ties": 11
+            },
+            "uncertain": {
+              "found": 3776,
+              "left": 15496,
+              "boundary_ties": 0
+            },
+            "support": {
+              "found": 3986,
+              "left": 15286,
+              "boundary_ties": 0
+            },
+            "offer": {
+              "found": 3649,
+              "left": 15623,
+              "boundary_ties": 9
+            }
+          }
+        },
+        {
+          "per_half": 4,
+          "reviews": 16464,
+          "uniform_found": 3854.4,
+          "selectors": {
+            "self": {
+              "found": 7092,
+              "left": 12180,
+              "boundary_ties": 8
+            },
+            "uncertain": {
+              "found": 7072,
+              "left": 12200,
+              "boundary_ties": 0
+            },
+            "support": {
+              "found": 7231,
+              "left": 12041,
+              "boundary_ties": 0
+            },
+            "offer": {
+              "found": 6665,
+              "left": 12607,
+              "boundary_ties": 10
+            }
+          }
+        }
+      ],
+      "switches": {
+        "changed": 3702,
+        "new_only": 1718,
+        "old_only": 1554
+      },
+      "support_minus_self_by_fold": [
+        17,
+        61,
+        45,
+        28,
+        13
+      ],
+      "support_minus_self_by_half": [
+        110,
+        54
+      ],
+      "other_history": {
+        "menu_donor_pairs": 1690032,
+        "expected_found": 3452.337386505
+      },
+      "primary": {
+        "people": 2058,
+        "extra_found": 164,
+        "per_person": 0.079689018,
+        "interval95": [
+          0.037414966,
+          0.12244898
+        ],
+        "criterion_met": true,
+        "wins": 653,
+        "ties": 881,
+        "losses": 524,
+        "difference_counts": [
+          [
+            -4,
+            1
+          ],
+          [
+            -3,
+            10
+          ],
+          [
+            -2,
+            94
+          ],
+          [
+            -1,
+            419
+          ],
+          [
+            0,
+            881
+          ],
+          [
+            1,
+            516
+          ],
+          [
+            2,
+            123
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      }
+    },
+    "r": {
+      "correct": 63234,
+      "errors_before": 19086,
+      "answers": 82320,
+      "budgets": [
+        {
+          "per_half": 1,
+          "reviews": 4116,
+          "uniform_found": 954.3,
+          "selectors": {
+            "self": {
+              "found": 1944,
+              "left": 17142,
+              "boundary_ties": 0
+            },
+            "uncertain": {
+              "found": 1824,
+              "left": 17262,
+              "boundary_ties": 7
+            },
+            "support": {
+              "found": 1931,
+              "left": 17155,
+              "boundary_ties": 5
+            },
+            "offer": {
+              "found": 1708,
+              "left": 17378,
+              "boundary_ties": 3
+            }
+          }
+        },
+        {
+          "per_half": 2,
+          "reviews": 8232,
+          "uniform_found": 1908.6,
+          "selectors": {
+            "self": {
+              "found": 3763,
+              "left": 15323,
+              "boundary_ties": 0
+            },
+            "uncertain": {
+              "found": 3597,
+              "left": 15489,
+              "boundary_ties": 11
+            },
+            "support": {
+              "found": 3736,
+              "left": 15350,
+              "boundary_ties": 5
+            },
+            "offer": {
+              "found": 3247,
+              "left": 15839,
+              "boundary_ties": 8
+            }
+          }
+        },
+        {
+          "per_half": 4,
+          "reviews": 16464,
+          "uniform_found": 3817.2,
+          "selectors": {
+            "self": {
+              "found": 7014,
+              "left": 12072,
+              "boundary_ties": 0
+            },
+            "uncertain": {
+              "found": 6830,
+              "left": 12256,
+              "boundary_ties": 8
+            },
+            "support": {
+              "found": 6973,
+              "left": 12113,
+              "boundary_ties": 8
+            },
+            "offer": {
+              "found": 6085,
+              "left": 13001,
+              "boundary_ties": 8
+            }
+          }
+        }
+      ],
+      "switches": {
+        "changed": 3755,
+        "new_only": 1609,
+        "old_only": 1636
+      },
+      "support_minus_self_by_fold": [
+        35,
+        -28,
+        -15,
+        -2,
+        -17
+      ],
+      "support_minus_self_by_half": [
+        5,
+        -32
+      ]
+    }
+  },
+  "sha256": "600172623c77582c9880a5139eb1b7f0c41dfc60e9910d8479d65d80a9ee142e"
+}
