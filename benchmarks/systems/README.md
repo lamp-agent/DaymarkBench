@@ -1,5 +1,7 @@
 # Carrying a month of state across turns
 
+[Compare six recorded conversations](RESULTS.md) · [Study files](records/)
+
 [中文](README.zh-CN.md) · [Locked design](../panel/EXTENSIONS.md) · [OpenClaw](openclaw/README.md) · [Python frameworks](frameworks/README.md)
 
 Does switching the runtime change the conversation the assistant sees? Start one isolated session for each of 16 branches of the same studio booking. A turn includes the assistant's instructions, observations so far and prior actions. The bridge checks every request against that transcript, then passes it to a local Ollama server. It accepts one request per decision. A local model only sees public observations. No real accounts, plugins or external tools are connected.

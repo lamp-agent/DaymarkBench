@@ -1,5 +1,7 @@
 # 同一项月度委托，换个会话框架会怎样？
 
+[比较六套会话的结果](RESULTS.md#会话一致性) · [原始动作记录](records/)
+
 [English](README.md) · [固定实验方案](../panel/EXTENSIONS.md) · [OpenClaw](openclaw/README.zh-CN.md) · [其他框架](frameworks/README.zh-CN.md)
 
 一项排练室预订衍生出 16 条相关路径。每条路径从空白会话开始，连续执行 16 步。每一步都要带上任务说明、到目前为止的可见观察和此前实际执行的动作。程序核对消息内容和顺序，只接收当前步骤的一次请求，随后转给本机 Ollama。实验没有接入任何真人账户或外部工具。
