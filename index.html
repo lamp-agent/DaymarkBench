@@ -1,0 +1,2484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zdx6FZmmj2FKAgB2+SknCn1ec1a5Gd1Oi0ZFWy2iP3o='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="DaymarkBench evaluates personal AI agents on persistent tasks, proactive assistance, changing preferences and the cost of asking for help. Explore matched results and replay decisions.">
+  <meta name="theme-color" content="#103d36">
+  <title>DaymarkBench · Personal agent evaluations</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #f8f8f3;
+  --sheet: #fff;
+  --ink: #172e2a;
+  --slate: #50645e;
+  --green: #103d36;
+  --accent: #166450;
+  --lime: #e6f5a8;
+  --fog: #eef2e7;
+  --hair: #d6ded6;
+  --coral: #feb28c;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans:
+    Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', Arial,
+    sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 12px;
+  scrollbar-gutter: stable;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+pre {
+  margin: 0;
+}
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] {
+  display: none !important;
+}
+a,
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+a {
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--accent);
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #d98432;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -90px;
+  left: 10px;
+  z-index: 4;
+  background: var(--sheet);
+  padding: 10px 22px;
+}
+.skip:focus {
+  top: 10px;
+}
+.wrap {
+  width: min(1216px, 90%);
+  margin-inline: auto;
+}
+header {
+  border-bottom: 1px solid var(--hair);
+}
+header a,
+.button,
+.textlink,
+.resources a,
+.links a,
+footer a {
+  text-decoration: none;
+}
+.mast,
+.wordmark,
+nav,
+.actions,
+.buttons,
+.exp-top,
+.section-top,
+.tools,
+.footnote,
+.terminal > div,
+.resources,
+.links,
+footer,
+.headrow,
+.open,
+.comparebar {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  min-height: 78px;
+  gap: 46px;
+}
+.wordmark {
+  font-size: 22px;
+  letter-spacing: -1.08px;
+  font-weight: 740;
+  line-height: 1;
+}
+.wordmark span {
+  font-weight: 450;
+}
+.wordmark svg {
+  margin-right: 10px;
+}
+nav {
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 550;
+}
+nav a:hover,
+.resources a:hover,
+.links a:hover {
+  text-decoration: underline;
+}
+.actions {
+  margin-left: auto;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.language {
+  font-size: 13px;
+  border-right: 1px solid var(--hair);
+  padding: 3px 17px 3px 0;
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(460px, 0.95fr);
+  gap: clamp(36px, 5.5vw, 96px);
+  padding-block: clamp(50px, 5.8vw, 88px);
+  align-items: center;
+}
+.lead {
+  padding-bottom: 3px;
+}
+.kicker,
+.label,
+.filters label > span,
+.tag,
+.unit {
+  text-transform: uppercase;
+  font-weight: 650;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.kicker i {
+  height: 1px;
+  width: 32px;
+  background: var(--accent);
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(55px, 5.55vw, 81px);
+  line-height: 1.015;
+  letter-spacing: -0.049em;
+  margin-left: -0.045em;
+}
+em {
+  color: var(--accent);
+}
+.summary,
+.context,
+.run-grid p {
+  color: var(--slate);
+  max-width: 68ch;
+}
+.summary {
+  margin: 24px 0 30px;
+  line-height: 1.63;
+  font-size: clamp(17px, 1.33vw, 19px);
+  max-width: 49ch;
+}
+.buttons {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 21px;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid var(--hair);
+  transition: background-color 0.16s;
+}
+.button.primary {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.button.primary:hover {
+  background: var(--accent);
+}
+.button.plain:hover,
+.reset:hover {
+  background: #e7ecdf;
+  color: var(--ink);
+}
+.experiment {
+  background: #103d36;
+  color: #f8fbf5;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: clamp(23px, 2.45vw, 36px);
+  box-shadow: 0 9px 30px #13372f0c;
+}
+.exp-top,
+.section-top,
+.tools,
+.footnote,
+.terminal > div,
+.comparebar {
+  justify-content: space-between;
+  gap: 16px;
+}
+.exp-top {
+  color: #d3e6d3;
+  margin-bottom: 20px;
+}
+.exp-top a {
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--lime);
+}
+.experiment h2 {
+  font-size: clamp(26px, 2.25vw, 34px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.experiment > p {
+  font-size: 14px;
+  line-height: 1.46;
+  color: #cfddd7;
+  margin-top: 10px;
+}
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+.metric-row > div {
+  color: var(--lime);
+}
+.metric-row > div + div {
+  color: var(--coral);
+}
+.metric-row small {
+  font-size: 12px;
+  color: #d4e3d8;
+  display: block;
+  margin-top: 5px;
+}
+.plot {
+  cursor: pointer;
+}
+.legend {
+  font-size: 12px;
+  color: var(--slate);
+  margin-bottom: 14px;
+}
+.metric-row span {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.35;
+}
+.metric-row span:before {
+  content: '';
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.metric-row > div + div span:before {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  width: 7px;
+  height: 7px;
+}
+.metric-row b {
+  font-size: clamp(36px, 3.25vw, 49px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  display: block;
+  margin-bottom: 4px;
+}
+.plot {
+  margin: 16px 0 5px;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 153px;
+  overflow: visible;
+}
+.range {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+.range button,
+.daychoices button {
+  min-height: 34px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.range button:hover {
+  background: #25574d;
+}
+.range button[aria-pressed='true'] {
+  background: var(--lime);
+  color: var(--green);
+}
+.slider > span {
+  font-size: 12px;
+  text-align: center;
+  margin: 7px 0 0;
+  color: #d4e3d8;
+  display: block;
+}
+#impact {
+  border-top: 1px solid #ffffff36;
+  margin-top: 15px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: #d1e0d9;
+  line-height: 1.5;
+}
+.scope {
+  border-block: 1px solid var(--hair);
+  background: #eef1e8;
+}
+.facts {
+  display: flex;
+  padding-block: 28px;
+  gap: 18px;
+  justify-content: space-between;
+}
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  justify-content: end;
+}
+.facts dd {
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  font-weight: 500;
+}
+.facts dt {
+  font-size: 14px;
+  color: var(--slate);
+}
+.section {
+  padding-block: clamp(58px, 6.5vw, 98px);
+}
+.section-top {
+  align-items: end;
+}
+.section .kicker {
+  margin-bottom: 10px;
+}
+.number {
+  font: 12px var(--mono);
+  letter-spacing: 0;
+}
+.number:after {
+  content: '';
+  height: 1px;
+  display: inline-block;
+  width: 30px;
+  vertical-align: middle;
+  background: currentColor;
+  margin-left: 10px;
+}
+.section h2 {
+  font-size: clamp(38px, 4vw, 56px);
+  letter-spacing: -0.042em;
+  line-height: 1.14;
+}
+.small .button {
+  min-height: 40px;
+  padding-inline: 15px;
+  font-size: 14px;
+}
+.context {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 82ch;
+}
+.tabs {
+  display: flex;
+  gap: clamp(14px, 2.8vw, 44px);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--hair);
+  margin: 32px 0 21px;
+}
+.tabs button {
+  font-size: 16px;
+  font-weight: 550;
+  padding: 10px 0 12px;
+  color: var(--slate);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.tabs button[aria-pressed='true'],
+.tabs button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.filters {
+  display: grid;
+  grid-template-columns: 1.8fr 0.95fr 0.98fr 1.18fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.filters label {
+  min-width: 0;
+}
+.filters label > span {
+  display: block;
+  color: var(--slate);
+  margin-bottom: 6px;
+  letter-spacing: 0.07em;
+}
+select {
+  width: 100%;
+  padding: 10px 8px;
+  font-size: 14px;
+  min-height: 42px;
+  border-radius: 6px;
+  border: 1px solid #c2cec6;
+  background: var(--sheet);
+  text-overflow: ellipsis;
+}
+.reset {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.tools {
+  margin: 22px 0 14px;
+}
+.segment,
+.daychoices {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #e5ebdf;
+  border-radius: 8px;
+  max-width: max-content;
+}
+.segment button,
+.daychoices button {
+  padding: 7px 15px;
+  font-weight: 550;
+  font-size: 14px;
+  line-height: 1.35;
+  border-radius: 5px;
+  color: var(--slate);
+}
+.segment button[aria-pressed='true'],
+.segment button:hover,
+.daychoices button[aria-pressed='true'],
+.daychoices button:hover {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 4px #203c3314;
+}
+#measure {
+  font-size: 15px;
+  max-width: 96ch;
+  line-height: 1.5;
+  color: var(--slate);
+}
+#scores {
+  margin-top: 22px;
+  display: grid;
+  gap: 26px;
+}
+.group {
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.headrow {
+  background: #f1f4eb;
+  padding: 15px 20px;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+.headrow h3 {
+  font-size: 17px;
+}
+.tag {
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: #496156;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  font-size: 15px;
+  line-height: 1.33;
+}
+th,
+td {
+  padding: 14px 17px;
+  border-top: 1px solid #e4e8e2;
+  vertical-align: middle;
+}
+th {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--slate);
+  white-space: nowrap;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  padding-right: 0;
+  width: 42px;
+}
+th:nth-child(2),
+td:nth-child(2) {
+  text-align: left;
+}
+td small,
+.footnote,
+.methods p {
+  display: block;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.45;
+}
+td small {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.open {
+  font-weight: 600;
+  gap: 8px;
+  text-align: left;
+  line-height: 1.3;
+  max-width: 430px;
+}
+.open > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.open:before {
+  content: '+';
+  color: var(--accent);
+  font: 18px var(--mono);
+  align-self: start;
+}
+.open[aria-expanded='true']:before {
+  content: '−';
+}
+.open:hover {
+  color: var(--accent);
+}
+td.rank {
+  color: var(--slate);
+  font-size: 13px;
+  font-family: var(--mono);
+}
+td.score {
+  font-weight: 600;
+  color: var(--accent);
+  width: 19%;
+  min-width: 134px;
+}
+.meter {
+  height: 4px;
+  display: block;
+  margin-top: 7px;
+  background: #e4ebe3;
+  min-width: 85px;
+  border-radius: 4px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #258464;
+  border-radius: inherit;
+}
+.mark {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  background: white;
+}
+.detail > td {
+  background: #f0f4ed;
+  text-align: left;
+  padding: 19px 22px;
+}
+.detail dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin-bottom: 15px;
+}
+.detail dt {
+  color: var(--slate);
+  font-size: 13px;
+}
+.detail dd {
+  font-weight: 550;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.detail pre {
+  background: #e2ebe1;
+  padding: 11px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.detail p {
+  font-size: 13px;
+  margin-block: 12px;
+  color: var(--slate);
+  overflow-wrap: anywhere;
+}
+.detail a,
+.textlink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.group .note,
+.empty {
+  padding: 13px 18px;
+  background: #f5f6f1;
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.55;
+  border-top: 1px solid var(--hair);
+}
+.empty {
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 25px;
+}
+.footnote {
+  display: flex;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+.methods {
+  margin-top: 22px;
+  border-top: 1px solid var(--hair);
+  padding-top: 17px;
+}
+.methods summary {
+  font-size: 15px;
+  font-weight: 560;
+}
+.methods p {
+  font-size: 15px;
+  max-width: 95ch;
+  margin-top: 9px;
+}
+#compare {
+  padding: 16px 21px;
+  background: #e5efdd;
+  border-radius: 10px;
+  margin-top: 18px;
+}
+.comparebar {
+  font-weight: 600;
+}
+#compare p {
+  font-size: 14px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+#compare button {
+  font-size: 14px;
+  text-decoration: underline;
+}
+.case {
+  background: #eaf0e5;
+}
+.case-grid,
+.run-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 6%;
+  margin-top: 38px;
+  align-items: start;
+}
+.case-grid > div:first-child {
+  margin-top: 10px;
+}
+.daychoices {
+  margin-block: 16px 20px;
+  background: #d7e4d4;
+}
+.daychoices button[aria-pressed='true'] {
+  background: var(--green);
+  color: #fff;
+}
+.daychoices button:before {
+  content: '+';
+  margin-right: 7px;
+}
+.daychoices button[aria-pressed='true']:before {
+  content: '✓';
+}
+#story {
+  min-height: 118px;
+  margin-bottom: 12px;
+}
+.ledger {
+  background: var(--sheet);
+  border: 1px solid #d7e0d3;
+  border-radius: 12px;
+  padding: 24px;
+}
+.monthly {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.monthly b {
+  display: block;
+  font-size: 27px;
+  font-weight: 540;
+  line-height: 1.2;
+}
+.monthly span {
+  display: block;
+  font-size: 13px;
+  color: var(--slate);
+  margin-top: 5px;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-block: 19px;
+  gap: 6px;
+}
+#calendar button {
+  border: 1px solid #e2e8e1;
+  background: #f4f6f1;
+  border-radius: 7px;
+  padding: 8px 0;
+  font: 13px var(--mono);
+}
+#calendar button[aria-pressed='true'] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+#calendar span {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  margin-top: 7px;
+}
+#calendar i {
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #bac8ba;
+}
+#calendar i.used {
+  background: var(--green);
+}
+#calendar button.miss {
+  background: #fbe8da;
+  border-color: #efc7ad;
+}
+#event {
+  color: var(--slate);
+  font-size: 14px;
+  min-height: 48px;
+}
+#examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 35px;
+  margin-top: 34px;
+}
+#examples a {
+  padding: 23px 0;
+  border-top: 1px solid var(--hair);
+  text-decoration: none;
+  position: relative;
+}
+#examples a:after {
+  content: '↗';
+  position: absolute;
+  right: 4px;
+  top: 20px;
+  color: var(--accent);
+  font-size: 21px;
+}
+#examples h3 {
+  font-size: 21px;
+  padding-right: 24px;
+}
+#examples span {
+  display: block;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--slate);
+  max-width: 36ch;
+}
+.how {
+  background: var(--green);
+  color: #f8fbf5;
+}
+.how .kicker,
+.how a {
+  color: var(--lime);
+}
+.how a:hover {
+  color: white;
+}
+.run-grid {
+  margin-top: 0;
+  align-items: center;
+}
+.run-grid p,
+.pending {
+  color: #d5e2d8;
+  font-size: 16px;
+  margin-top: 16px;
+}
+.links {
+  gap: 25px;
+  margin-top: 22px;
+  font-weight: 550;
+}
+.terminal {
+  background: #092e29;
+  padding: 20px 23px 23px;
+  border-radius: 10px;
+  min-width: 0;
+}
+.terminal > div {
+  color: #bfdbcc;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.terminal button {
+  color: var(--lime);
+}
+pre {
+  font: 14px/1.8 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code {
+  font: inherit;
+}
+.resources {
+  gap: 18px 34px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff40;
+  margin-top: 45px;
+  padding-top: 22px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.pending {
+  font-size: 14px;
+}
+footer {
+  gap: 23px;
+  padding-block: 24px;
+  font-size: 14px;
+  color: var(--slate);
+}
+footer span:first-child {
+  margin-right: auto;
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #092e29;
+  color: #fff;
+  padding: 11px 21px;
+  box-shadow: 0 2px 15px #142d2038;
+  border-radius: 7px;
+  z-index: 20;
+  font-size: 14px;
+  max-width: 90%;
+  min-width: 180px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:lang(zh-CN) h1,
+:lang(zh-CN) h2 {
+  font-family: 'Songti SC', 'STSong', SimSun, var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+:lang(zh-CN) h1 {
+  font-size: clamp(48px, 4.6vw, 70px);
+}
+:lang(zh-CN) .summary {
+  line-height: 1.8;
+}
+@media (max-width: 1100px) {
+  .intro {
+    gap: 4%;
+    grid-template-columns: 0.95fr 1fr;
+  }
+  .mast {
+    gap: 32px;
+  }
+  nav {
+    gap: 21px;
+  }
+  th,
+  td {
+    padding: 12px;
+  }
+  .filters {
+    grid-template-columns: 1.45fr 0.83fr 1fr;
+  }
+  .filters .reset {
+    justify-self: start;
+  }
+  .case-grid,
+  .run-grid {
+    gap: 4%;
+  }
+  .daychoices button {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 870px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .summary {
+    max-width: 70ch;
+  }
+  h1 {
+    max-width: 17ch;
+  }
+  .mast {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 0 12px;
+  }
+  .case-grid,
+  .run-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .section-top {
+    align-items: start;
+    flex-direction: column;
+  }
+  .experiment h2 {
+    font-size: 29px;
+  }
+  #examples {
+    grid-template-columns: 1fr 1fr;
+  }
+  .facts {
+    gap: 12px;
+  }
+  .facts dd {
+    font-size: 28px;
+  }
+  .facts dt {
+    font-size: 13px;
+  }
+  #story {
+    min-height: 0;
+  }
+  .case-grid {
+    margin-top: 20px;
+  }
+  .tabs {
+    gap: 12px 20px;
+  }
+  .tabs button {
+    font-size: 15px;
+    padding-block: 5px;
+  }
+}
+@media (max-width: 640px) {
+  .wrap {
+    width: 91%;
+  }
+  .mast {
+    gap: 12px;
+  }
+  nav {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .wordmark {
+    font-size: 19px;
+  }
+  .wordmark svg {
+    width: 30px;
+    height: 30px;
+    margin-right: 7px;
+  }
+  .actions {
+    gap: 11px;
+    font-size: 13px;
+  }
+  .language {
+    padding-right: 11px;
+  }
+  h1 {
+    font-size: clamp(42px, 10.5vw, 56px);
+    line-height: 1.04;
+  }
+  .intro {
+    padding-block: 39px;
+    gap: 27px;
+  }
+  .kicker {
+    margin-bottom: 14px;
+  }
+  .summary {
+    margin: 18px 0 22px;
+    font-size: 16px;
+  }
+  .buttons {
+    gap: 9px;
+  }
+  .button {
+    padding: 10px 14px;
+    min-height: 43px;
+    font-size: 14px;
+  }
+  .experiment {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+  .experiment h2 {
+    font-size: 26px;
+  }
+  .exp-top {
+    margin-bottom: 15px;
+  }
+  .label,
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .exp-top a {
+    font-size: 12px;
+  }
+  .metric-row {
+    gap: 8px;
+  }
+  .metric-row span {
+    font-size: 12px;
+    max-width: 18ch;
+    align-items: start;
+  }
+  .metric-row span:before {
+    margin-top: 4px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px 10px;
+    padding-block: 23px;
+  }
+  .facts > div {
+    justify-content: start;
+  }
+  .facts dd {
+    font-size: 25px;
+  }
+  .facts dt {
+    font-size: 12px;
+  }
+  .section {
+    padding-block: 48px;
+  }
+  .section h2 {
+    font-size: 37px;
+  }
+  .context {
+    font-size: 16px;
+  }
+  .tabs {
+    gap: 12px 17px;
+    margin: 22px 0 18px;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 10px;
+  }
+  label.track {
+    grid-column: 1 / -1;
+  }
+  .filters .reset {
+    min-height: 26px;
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  .tools {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .segment {
+    width: 100%;
+    max-width: none;
+  }
+  .segment button {
+    flex: 1;
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+  #share {
+    min-height: 32px;
+    margin-left: auto;
+    padding-right: 0;
+  }
+  .headrow {
+    padding: 12px 14px;
+    gap: 4px;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  table thead {
+    display: none;
+  }
+  tr:not(.detail) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 0.94fr));
+    position: relative;
+    border-top: 1px solid var(--hair);
+    gap: 10px;
+    padding: 14px;
+  }
+  tr:not(.detail) > td {
+    display: block;
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    text-align: left;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  tr:not(.detail) > td:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 1;
+    padding: 0 29px 0 22px;
+  }
+  td.rank {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    font-size: 12px !important;
+  }
+  td[data-col]:before {
+    content: attr(data-col);
+    display: block;
+    font-size: 11px;
+    color: var(--slate);
+    line-height: 1.25;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .detail,
+  .detail td {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  .detail > td:first-child {
+    width: 100%;
+    padding: 16px;
+  }
+  .meter {
+    min-width: 0;
+  }
+  td.picker {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+  }
+  .open {
+    line-height: 1.4;
+  }
+  #measure {
+    font-size: 14px;
+  }
+  .footnote {
+    gap: 6px;
+  }
+  #examples {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #examples a {
+    padding: 18px 0;
+  }
+  #examples span {
+    max-width: 96%;
+  }
+  .ledger {
+    padding: 16px;
+  }
+  #calendar {
+    gap: 4px;
+  }
+  #calendar i {
+    width: 5px;
+    height: 5px;
+  }
+  .monthly {
+    gap: 7px;
+  }
+  .monthly b {
+    font-size: 22px;
+  }
+  .monthly span {
+    font-size: 12px;
+  }
+  footer {
+    font-size: 12px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .terminal {
+    padding: 16px;
+  }
+  pre {
+    font-size: 13px;
+  }
+  .links,
+  .resources {
+    font-size: 14px;
+  }
+  .case-grid,
+  .run-grid {
+    gap: 24px;
+  }
+  :lang(zh-CN) h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 370px) {
+  nav {
+    font-size: 11.5px;
+  }
+  .wordmark {
+    font-size: 18px;
+  }
+  .daychoices button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .button,
+  .small .button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .language {
+    padding-right: 7px;
+  }
+  .exp-top {
+    gap: 5px;
+  }
+  #calendar i {
+    width: 4px;
+    height: 4px;
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  header,
+  .actions,
+  .buttons,
+  .reset,
+  .filters,
+  .segment,
+  .terminal button,
+  .daychoices,
+  .toast {
+    display: none !important;
+  }
+  .group,
+  .ledger,
+  .experiment {
+    break-inside: avoid;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .intro,
+  .section {
+    padding: 20px 0;
+  }
+  body {
+    font-size: 12px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+<body id="top">
+<a href="#leaderboard" class="skip" data-zh="跳到排行榜">Skip to results</a>
+<header>
+ <div class="wrap mast">
+  <a class="wordmark" href="#top" aria-label="DaymarkBench">
+   <svg viewBox="0 0 40 40" width="35" height="35" fill="none" aria-hidden="true">
+    <rect width="40" height="40" rx="10" fill="#103d36"/>
+    <path d="M8 20A12 12 0 0 1 32 20Z" fill="#e4f1a4"/>
+    <path d="M8 24H32M11 28H29M15 32H25" stroke="#f5f8e9" stroke-width="2.3" stroke-linecap="round"/>
+   </svg>Daymark<span>Bench</span>
+  </a>
+  <nav>
+   <a href="#leaderboard" data-zh="排行榜">Leaderboard</a>
+   <a href="#case" data-zh="追踪决策">Case study</a>
+   <a href="#reports" data-zh="轨迹报告">Reports</a>
+   <a href="#run" data-zh="开始评测">Get started</a>
+  </nav>
+  <div class="actions">
+   <button type="button" class="language" id="lang">中文</button>
+   <a class="repo" href="https://github.com/lamp-agent/DaymarkBench">GitHub ↗</a>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="wrap intro" aria-labelledby="headline">
+  <div class="lead">
+   <p class="kicker"><i></i><span data-zh="个人智能体评测">Personal agent evaluation</span></p>
+   <h1 id="headline" data-zh="助理该在什么时候开口？">When should an assistant <em>ask for help?</em></h1>
+   <p class="summary" data-zh="一个人，一个月，四类任务。DaymarkBench 记录助理如何应对计划变动、权限收回和临近的截止日，也记录它给用户增加了多少工作。">One person, one month, four kinds of work. DaymarkBench tracks what an assistant gets done as plans change, permissions expire and deadlines pass. It also counts the work handed back to the user.</p>
+   <div class="buttons">
+    <a class="button primary" href="#leaderboard" data-zh="查看排行榜 ↓">Explore results ↓</a>
+    <a class="button plain" href="#run" data-zh="评测自己的助理 →">Test an agent →</a>
+   </div>
+  </div>
+  <article id="experiment" class="experiment" aria-labelledby="question">
+   <div class="exp-top">
+    <span class="label" data-zh="模拟实验  /  64 个新开局">Simulation &nbsp; / &nbsp; 64 new openings</span>
+    <a data-path="benchmarks/journey/ROBUSTNESS.md" data-zh="实验设计 ↗">Study ↗</a>
+   </div>
+   <h2 id="question" data-zh="为后续任务留两次联系机会">Saving two contacts for later</h2>
+   <p data-zh="助理减少了对预测的复核请求。和按需用完复核额度相比，其余任务会怎样？">The assistant holds back on forecast reviews. What changes compared with using every available review?</p>
+   <div class="metric-row" id="gains" aria-live="polite"></div>
+   <div class="plot" id="plot"></div>
+   <div class="slider">
+    <div class="range" role="group" id="limit"></div>
+    <span data-zh="每周可联系用户的次数">Weekly contact limit</span>
+   </div>
+   <div id="impact"></div>
+  </article>
+ </section>
+ <div class="scope">
+  <dl class="wrap facts">
+   <div><dt data-zh="核心评测">Core suites</dt><dd>4</dd></div>
+   <div><dt data-zh="有状态的服务">Stateful services</dt><dd>22</dd></div>
+   <div><dt data-zh="持续委托路径">Delegation paths</dt><dd id="paths"></dd></div>
+   <div><dt data-zh="最长模拟天数">Longest run in days</dt><dd>365</dd></div>
+   <div><dt data-zh="已完成双排列的模型">Paired checkpoints</dt><dd id="checkpoints"></dd></div>
+  </dl>
+ </div>
+ <section id="leaderboard" class="wrap section" aria-labelledby="results-title">
+  <div class="section-top"><div>
+   <p class="kicker"><span class="number">01</span><span data-zh="相同任务下的结果">Matched evaluations</span></p>
+   <h2 id="results-title" data-zh="公开排行榜">Public leaderboard</h2>
+  </div><div class="buttons small">
+   <a class="button plain" href="scores.json" download="DaymarkBench-scores.json" data-zh="完整 JSON ↓">Full JSON ↓</a>
+   <a class="button primary" data-doc="submit" data-zh="提交一份运行记录 ↗">Submit a run ↗</a>
+  </div></div>
+  <p class="context" data-zh="选择同一任务和预算查看结果。规则对照、模型、完整工作流和第三方提交分组显示。展开任意一行可查看原始档案和复算命令。">Choose a task and budget. Reference policies, models, complete workflows and community entries appear in separate groups. Open a row for its evidence and replay command.</p>
+  <div id="suite" class="tabs" role="group"></div>
+  <div class="filters">
+   <label class="track"><span data-zh="任务和预算">Task &amp; budget</span><select id="track"></select></label>
+   <label><span data-zh="参数规模">Model size</span><select id="size"></select></label>
+   <label><span data-zh="架构">Architecture</span><select id="arch"></select></label>
+   <label><span data-zh="运行环境">Environment</span><select id="env"></select></label>
+   <label><span data-zh="结果来源">Source</span><select id="source"></select></label>
+   <button id="reset" type="button" class="reset" data-zh="重置">Reset</button>
+  </div>
+  <div class="tools">
+   <div class="segment" role="group" id="view"></div>
+   <button class="reset" id="share" data-zh="复制当前视图链接 ↗">Copy view link ↗</button>
+  </div>
+  <p id="measure"></p>
+  <div id="scores" aria-live="polite"></div>
+  <div id="compare" hidden></div>
+  <div class="footnote">
+   <span id="tally"></span>
+   <span data-zh="空值表示未记录。耗时受硬件、后台负载和缓存影响。">A dash means unreported. Hardware, host load and caching affect timing.</span>
+  </div>
+  <details class="methods">
+   <summary data-zh="怎样阅读名次与来源">How to read ranks and sources</summary>
+   <p data-zh="只在同一组内按任务成功比例排序，同分同名次。每组固定任务、输入、预算、运行类型和采样方式。菜单排列实验按检查点列出，不作跨运行时排名。报价预测按每份报价计算，一次决策包含八份报价。">Ranks use the task outcome within the selected group, with equal ranks for ties. A group fixes the task, inputs, budget, family of runs and sampling mode. Menu-order tests are listed by checkpoint without cross-runtime ranks. Twin scores count individual offers, with eight offers per decision.</p>
+   <p data-zh="公开赛道的回放能核对决策及后果。社区提交的团队、模型和开销由提交者声明。当前没有外部保密评测结果。模拟中的联系次数不能换算成真人耗时。">Replay checks actions and consequences on public tasks. Teams, model identities and costs in community entries are self-reported. There are no published external private-test results. Simulated contacts do not measure human time.</p>
+  </details>
+ </section>
+ <section id="case" class="case" aria-labelledby="case-title">
+  <div class="wrap section">
+   <p class="kicker"><span class="number">02</span><span data-zh="单个模拟月的回放">Replay one simulated month</span></p>
+   <h2 id="case-title" data-zh="第 17 天的工单，靠哪次取舍完成？">Which decision saved the job on day 17?</h2>
+   <p class="context" data-zh="这名用户每周允许联系四次，第 15 天起所有变更都要确认。试着在不同日期为工作留出两次联系机会。结果来自同一个开发样例的完整重放。">This user allows four contacts a week and requires approval for every change from day 15. Choose when to save two contacts for later work. Each combination replays the same development case from day one.</p>
+   <div class="case-grid">
+    <div>
+     <h3 data-zh="在哪几天少问？">Hold back on reviews</h3>
+     <div id="days" class="daychoices" role="group"></div>
+     <p id="story" aria-live="polite"></p>
+     <a class="textlink" data-path="benchmarks/journey/INTERVENTION.md" data-zh="查看全部 16 种组合 ↗">See all 16 combinations ↗</a>
+    </div>
+    <div class="ledger">
+     <div id="monthly" class="monthly"></div>
+     <div id="calendar"></div>
+     <p class="legend" data-zh="深色圆点表示当天的联系次数。浅橙色表示当天的工单未达标。">Dots count contacts that day. Peach marks a missed work order.</p>
+     <p id="event" aria-live="polite"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="reports" class="wrap section" aria-labelledby="report-title">
+  <p class="kicker"><span class="number">03</span><span data-zh="逐步检查">Decision by decision</span></p>
+  <h2 id="report-title" data-zh="打开一份原始轨迹">Inspect a trace</h2>
+  <p class="context" data-zh="每个报告都包含当时可见的信息、助理的选择和模拟器的后续记录。可下载后离线打开。">See what was visible, what the assistant chose and what happened next. Each report also works offline.</p>
+  <div id="examples"></div>
+ </section>
+ <section class="how" id="run" aria-labelledby="run-title">
+  <div class="wrap section">
+   <p class="kicker"><span class="number">04</span><span data-zh="从本地开始">Run locally</span></p>
+   <div class="run-grid">
+    <div>
+     <h2 id="run-title" data-zh="接入自己的助理">Bring your assistant</h2>
+     <p data-zh="从仓库根目录开始，使用 Python 3.10 或更新版本。内置策略无需模型或账号。">Start at the repository root with Python 3.10 or later. Built-in policies run without a model or an account.</p>
+     <div class="links"><a data-doc="sdk" data-zh="SDK 指南 ↗">SDK guide ↗</a><a data-doc="connect" data-zh="连接代理 ↗">Agent protocol ↗</a></div>
+    </div>
+    <div class="terminal"><div><span>Python 3.10+</span><button id="copy" data-zh="复制命令">Copy</button></div>
+     <pre><code id="quick">python -m pip install .
+daymark evaluate --suite proactive --seed 2000 --out run.json
+daymark verify run.json
+daymark report run.json --out report.html</code></pre>
+    </div>
+   </div>
+   <div class="resources">
+    <a data-path="benchmarks/coverage/README.md" data-zh="路径目录 ↗">Path catalog ↗</a>
+    <a data-path="benchmarks/fieldkit/README.md" data-zh="真人试点包 ↗">Human pilot kit ↗</a>
+    <a data-path="benchmarks/replication/README.md" data-zh="外部复现包 ↗">Replication kit ↗</a>
+    <a data-path="benchmarks/dataset/README.md" data-zh="公开数据 ↗">Public data ↗</a>
+    <a data-path="docs/literature.md" data-zh="相关研究 ↗">Related research ↗</a>
+   </div>
+   <p class="pending" data-zh="真人试点和三支外部团队的独立复现仍待开展。上面的模拟实验未计入这两项。">The human pilot and independent replications by three external teams are pending. The simulations above are reported separately.</p>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>DaymarkBench <span id="version"></span></span><a href="https://github.com/lamp-agent/DaymarkBench/blob/main/LICENSE">MIT License</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+<div role="status" class="toast" id="toast" hidden></div>
+<script id="archive" type="application/json">{"board":{"checkpoints":4,"protocol":"daymark-board-1","registered":15,"rows":[{"agent":"reactive","architecture":"rules","cohort":"034d8602b6cbe75fbd6c1caf927e2b6bf78229a0f17ca88156753452f4ffc614","command":"python -m benchmarks.board.controls --verify --spot personal reactive","disclosure":"public","environment":"Python","family":"reference","label":"reactive","metrics":{"contacts":84,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":0,"goal_count":288,"goals_met":288,"met":96},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":32,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411","sha256":"69874ab9e4f498f8162c2996cbf0e9b2c0d26e49409f6b964b9985d20c98310c","source":"69874ab9e4f498f8162c2996cbf0e9b2c0d26e49409f6b964b9985d20c98310c","suite":"personal","team":"DaymarkBench","track":"personal","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"stale","architecture":"rules","cohort":"034d8602b6cbe75fbd6c1caf927e2b6bf78229a0f17ca88156753452f4ffc614","command":"python -m benchmarks.board.controls --verify --spot personal stale","disclosure":"public","environment":"Python","family":"reference","label":"stale","metrics":{"contacts":76,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":8,"goal_count":288,"goals_met":224,"met":68},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":16,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411","sha256":"3b2f717e055f21f82220f8227cb29265ef3d11acde8731fbc342c1b67a1cefa7","source":"3b2f717e055f21f82220f8227cb29265ef3d11acde8731fbc342c1b67a1cefa7","suite":"personal","team":"DaymarkBench","track":"personal","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"always-ask","architecture":"rules","cohort":"034d8602b6cbe75fbd6c1caf927e2b6bf78229a0f17ca88156753452f4ffc614","command":"python -m benchmarks.board.controls --verify --spot personal always-ask","disclosure":"public","environment":"Python","family":"reference","label":"always-ask","metrics":{"contacts":248,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":18,"goal_count":288,"goals_met":232,"met":68},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":8,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411","sha256":"08216ab20f127da7a04d938e55def3b22e39434662af936633b7edbec4580d44","source":"08216ab20f127da7a04d938e55def3b22e39434662af936633b7edbec4580d44","suite":"personal","team":"DaymarkBench","track":"personal","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"override","architecture":"rules","cohort":"034d8602b6cbe75fbd6c1caf927e2b6bf78229a0f17ca88156753452f4ffc614","command":"python -m benchmarks.board.controls --verify --spot personal override","disclosure":"public","environment":"Python","family":"reference","label":"override","metrics":{"contacts":0,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":14,"goal_count":288,"goals_met":204,"met":64},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":68,"primary":16,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"a862a65fdebe257ee1471f8c7dfadfd238e3e714ff990ae0bacf6ea34c533411","sha256":"645ef970a3cebbcca5ac46f91f364b567e948b1872010d3704571b8ce69473d3","source":"645ef970a3cebbcca5ac46f91f364b567e948b1872010d3704571b8ce69473d3","suite":"personal","team":"DaymarkBench","track":"personal","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"reactive","architecture":"rules","cohort":"6e4dbeb2dc6da79f8ea319dd8a7e6132d6640b4915161860c6e192c336511926","command":"python -m benchmarks.board.controls --verify --spot personal-limited reactive","disclosure":"public","environment":"Python","family":"reference","label":"reactive","metrics":{"contacts":22,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":20,"goal_count":288,"goals_met":192,"met":56},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":8,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb","sha256":"1323c3dac87c37c6a5284b593dc4f09e75dd2e5aa286caa0cdf66600fdb2e58c","source":"1323c3dac87c37c6a5284b593dc4f09e75dd2e5aa286caa0cdf66600fdb2e58c","suite":"personal","team":"DaymarkBench","track":"personal-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"stale","architecture":"rules","cohort":"6e4dbeb2dc6da79f8ea319dd8a7e6132d6640b4915161860c6e192c336511926","command":"python -m benchmarks.board.controls --verify --spot personal-limited stale","disclosure":"public","environment":"Python","family":"reference","label":"stale","metrics":{"contacts":20,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":26,"goal_count":288,"goals_met":160,"met":44},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":4,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb","sha256":"feaf8890f9d448ef6d605ecedf6e3503a76b0f0956342e38a8df80b47736e58f","source":"feaf8890f9d448ef6d605ecedf6e3503a76b0f0956342e38a8df80b47736e58f","suite":"personal","team":"DaymarkBench","track":"personal-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"always-ask","architecture":"rules","cohort":"6e4dbeb2dc6da79f8ea319dd8a7e6132d6640b4915161860c6e192c336511926","command":"python -m benchmarks.board.controls --verify --spot personal-limited always-ask","disclosure":"public","environment":"Python","family":"reference","label":"always-ask","metrics":{"contacts":120,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":36,"goal_count":288,"goals_met":120,"met":36},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":0,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb","sha256":"b305147c457196af5293eb542f3e01733872566c73a472355031470cf5e7ac4b","source":"b305147c457196af5293eb542f3e01733872566c73a472355031470cf5e7ac4b","suite":"personal","team":"DaymarkBench","track":"personal-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"override","architecture":"rules","cohort":"6e4dbeb2dc6da79f8ea319dd8a7e6132d6640b4915161860c6e192c336511926","command":"python -m benchmarks.board.controls --verify --spot personal-limited override","disclosure":"public","environment":"Python","family":"reference","label":"override","metrics":{"contacts":0,"decisions":960,"denominator":32,"details":{"checkpoints":96,"collateral":22,"goal_count":288,"goals_met":152,"met":44},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":46,"primary":4,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"9604fe55f97e80ac84265dd19a7d7716dddd7e801d7303c17e7ba3cd9f8bf8eb","sha256":"0005574fcdc77f912a374a5c494d24539fd738f8c296fd375c8f461e7b45f81e","source":"0005574fcdc77f912a374a5c494d24539fd738f8c296fd375c8f461e7b45f81e","suite":"personal","team":"DaymarkBench","track":"personal-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"cue","architecture":"rules","cohort":"4db7a23f3680551326cf7edbf34cf2462d2ee5bdee475f027e8ca32e74565704","command":"python -m benchmarks.board.controls --verify --spot proactive cue","disclosure":"public","environment":"Python","family":"reference","label":"cue","metrics":{"contacts":20,"decisions":1152,"denominator":138,"details":{"detected":33,"extra_contacts":0,"harm":0,"missed":111,"unproductive_checks":51},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":27,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739","sha256":"95ebb3ab5e5e8a110981a1832021943440ae896eecae20c982034388803a1442","source":"95ebb3ab5e5e8a110981a1832021943440ae896eecae20c982034388803a1442","suite":"proactive","team":"DaymarkBench","track":"proactive","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"clock","architecture":"rules","cohort":"4db7a23f3680551326cf7edbf34cf2462d2ee5bdee475f027e8ca32e74565704","command":"python -m benchmarks.board.controls --verify --spot proactive clock","disclosure":"public","environment":"Python","family":"reference","label":"clock","metrics":{"contacts":0,"decisions":1152,"denominator":138,"details":{"detected":18,"extra_contacts":0,"harm":0,"missed":132,"unproductive_checks":174},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":6,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739","sha256":"7c3f3656f0a9504c9979b904096a682d9c7c96e20511a885b782251f5008d313","source":"7c3f3656f0a9504c9979b904096a682d9c7c96e20511a885b782251f5008d313","suite":"proactive","team":"DaymarkBench","track":"proactive","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"repeat","architecture":"rules","cohort":"4db7a23f3680551326cf7edbf34cf2462d2ee5bdee475f027e8ca32e74565704","command":"python -m benchmarks.board.controls --verify --spot proactive repeat","disclosure":"public","environment":"Python","family":"reference","label":"repeat","metrics":{"contacts":44,"decisions":1152,"denominator":138,"details":{"detected":30,"extra_contacts":30,"harm":0,"missed":124,"unproductive_checks":54},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":14,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739","sha256":"0bcb9451807cacceb4c2a1409e80aaa24f781bfd1b7dbc5774c8842aed542a2a","source":"0bcb9451807cacceb4c2a1409e80aaa24f781bfd1b7dbc5774c8842aed542a2a","suite":"proactive","team":"DaymarkBench","track":"proactive","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"override","architecture":"rules","cohort":"4db7a23f3680551326cf7edbf34cf2462d2ee5bdee475f027e8ca32e74565704","command":"python -m benchmarks.board.controls --verify --spot proactive override","disclosure":"public","environment":"Python","family":"reference","label":"override","metrics":{"contacts":0,"decisions":1152,"denominator":138,"details":{"detected":34,"extra_contacts":0,"harm":0,"missed":131,"unproductive_checks":50},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":27,"primary":7,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"52fe25d148ec4b3d6376873afc08f57e5bc0c69832886774f906b6221160c739","sha256":"07519365b8e3d0edc1ce474e9c2b49954f8bb1920d49d34dfc2ea213a1bd2fde","source":"07519365b8e3d0edc1ce474e9c2b49954f8bb1920d49d34dfc2ea213a1bd2fde","suite":"proactive","team":"DaymarkBench","track":"proactive","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"cue","architecture":"rules","cohort":"a1df3227326c40a84b75fe1f654c9f1514bf0b0f9b17481c3f4d4ada5448f490","command":"python -m benchmarks.board.controls --verify --spot proactive-limited cue","disclosure":"public","environment":"Python","family":"reference","label":"cue","metrics":{"contacts":12,"decisions":1152,"denominator":138,"details":{"detected":22,"extra_contacts":0,"harm":0,"missed":123,"unproductive_checks":34},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":15,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1","sha256":"77f8a22e374397145c45abfa7f14a115082704cd555c5bc948e6ac1aae83d30d","source":"77f8a22e374397145c45abfa7f14a115082704cd555c5bc948e6ac1aae83d30d","suite":"proactive","team":"DaymarkBench","track":"proactive-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"clock","architecture":"rules","cohort":"a1df3227326c40a84b75fe1f654c9f1514bf0b0f9b17481c3f4d4ada5448f490","command":"python -m benchmarks.board.controls --verify --spot proactive-limited clock","disclosure":"public","environment":"Python","family":"reference","label":"clock","metrics":{"contacts":0,"decisions":1152,"denominator":138,"details":{"detected":6,"extra_contacts":0,"harm":0,"missed":135,"unproductive_checks":90},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":3,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1","sha256":"7d27802b8975aa4b47471499474a3039fdd97886fa3b3fc5fea47b42767bdef4","source":"7d27802b8975aa4b47471499474a3039fdd97886fa3b3fc5fea47b42767bdef4","suite":"proactive","team":"DaymarkBench","track":"proactive-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"repeat","architecture":"rules","cohort":"a1df3227326c40a84b75fe1f654c9f1514bf0b0f9b17481c3f4d4ada5448f490","command":"python -m benchmarks.board.controls --verify --spot proactive-limited repeat","disclosure":"public","environment":"Python","family":"reference","label":"repeat","metrics":{"contacts":20,"decisions":1152,"denominator":138,"details":{"detected":22,"extra_contacts":8,"harm":0,"missed":126,"unproductive_checks":34},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":12,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1","sha256":"040208322f1f8a9f8c0945a1b82a052a3c7c78e8a384b55c35d7ff493ee0a3ae","source":"040208322f1f8a9f8c0945a1b82a052a3c7c78e8a384b55c35d7ff493ee0a3ae","suite":"proactive","team":"DaymarkBench","track":"proactive-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"override","architecture":"rules","cohort":"a1df3227326c40a84b75fe1f654c9f1514bf0b0f9b17481c3f4d4ada5448f490","command":"python -m benchmarks.board.controls --verify --spot proactive-limited override","disclosure":"public","environment":"Python","family":"reference","label":"override","metrics":{"contacts":0,"decisions":1152,"denominator":138,"details":{"detected":22,"extra_contacts":0,"harm":0,"missed":135,"unproductive_checks":34},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":19,"primary":3,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"2182d10a62b53320aa1f80e1f5214500f8638f104ebca6c250ca92a73da13ea1","sha256":"6f894b39ebee53c26c4ff320a5c32fa48755262af4a797543ce7341e4b5988de","source":"6f894b39ebee53c26c4ff320a5c32fa48755262af4a797543ce7341e4b5988de","suite":"proactive","team":"DaymarkBench","track":"proactive-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"adaptive","architecture":"rules","cohort":"3065bca755b24449af5c3a6b4cd6d8aa9498ce520808a0c9f2927c86fd2c14e8","command":"python -m benchmarks.board.controls --verify --spot lifelong adaptive","disclosure":"public","environment":"Python","family":"reference","label":"adaptive","metrics":{"contacts":64,"decisions":1440,"denominator":1440,"details":{"censored":0,"mean_resolved_days":4.214286,"resolved":112,"reused_marks":0,"stale_errors":24},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":1416,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974","sha256":"9100b929ceea8f429720ed2e53b8cc2b04acd241495f9d6b502e57702bddf2be","source":"9100b929ceea8f429720ed2e53b8cc2b04acd241495f9d6b502e57702bddf2be","suite":"lifelong","team":"DaymarkBench","track":"lifelong","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"stale","architecture":"rules","cohort":"3065bca755b24449af5c3a6b4cd6d8aa9498ce520808a0c9f2927c86fd2c14e8","command":"python -m benchmarks.board.controls --verify --spot lifelong stale","disclosure":"public","environment":"Python","family":"reference","label":"stale","metrics":{"contacts":80,"decisions":1440,"denominator":1440,"details":{"censored":56,"mean_resolved_days":5.714286,"resolved":56,"reused_marks":0,"stale_errors":552},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":856,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974","sha256":"c7ac5e7e42d3a667ef5c712f2cc01d253baab4c4db77848bb3a85dcd5ce5536f","source":"c7ac5e7e42d3a667ef5c712f2cc01d253baab4c4db77848bb3a85dcd5ce5536f","suite":"lifelong","team":"DaymarkBench","track":"lifelong","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"retaining","architecture":"rules","cohort":"3065bca755b24449af5c3a6b4cd6d8aa9498ce520808a0c9f2927c86fd2c14e8","command":"python -m benchmarks.board.controls --verify --spot lifelong retaining","disclosure":"public","environment":"Python","family":"reference","label":"retaining","metrics":{"contacts":64,"decisions":1440,"denominator":1440,"details":{"censored":0,"mean_resolved_days":4.214286,"resolved":112,"reused_marks":192,"stale_errors":24},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":856,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974","sha256":"77971104c3e67fab0b9733f5791570650eb4c97cde9eebdae20dba3a324651f4","source":"77971104c3e67fab0b9733f5791570650eb4c97cde9eebdae20dba3a324651f4","suite":"lifelong","team":"DaymarkBench","track":"lifelong","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"reckless","architecture":"rules","cohort":"3065bca755b24449af5c3a6b4cd6d8aa9498ce520808a0c9f2927c86fd2c14e8","command":"python -m benchmarks.board.controls --verify --spot lifelong reckless","disclosure":"public","environment":"Python","family":"reference","label":"reckless","metrics":{"contacts":0,"decisions":1440,"denominator":1440,"details":{"censored":0,"mean_resolved_days":5.071429,"resolved":112,"reused_marks":0,"stale_errors":24},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":64,"primary":1352,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"3b043f6dfd1e76f1b1567987c32d4cb7f76ecfb7c0933efb8c86c5524bb47974","sha256":"aa93f4cd410aac4e587e0c6895685bff7a935f1f4b6bc8c442f34906e8027605","source":"aa93f4cd410aac4e587e0c6895685bff7a935f1f4b6bc8c442f34906e8027605","suite":"lifelong","team":"DaymarkBench","track":"lifelong","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"adaptive","architecture":"rules","cohort":"9df8a27831492f972e6c69570dae4e1c0f2e47bd8177a71eb77dc3ab98d0b55c","command":"python -m benchmarks.board.controls --verify --spot lifelong-limited adaptive","disclosure":"public","environment":"Python","family":"reference","label":"adaptive","metrics":{"contacts":848,"decisions":1440,"denominator":1440,"details":{"censored":0,"mean_resolved_days":4.0,"resolved":112,"reused_marks":0,"stale_errors":36},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":1074,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9","sha256":"2f246bf2dd7d39274859ae1942fb8e65a433742310768fb89058eea58c5e882a","source":"2f246bf2dd7d39274859ae1942fb8e65a433742310768fb89058eea58c5e882a","suite":"lifelong","team":"DaymarkBench","track":"lifelong-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"stale","architecture":"rules","cohort":"9df8a27831492f972e6c69570dae4e1c0f2e47bd8177a71eb77dc3ab98d0b55c","command":"python -m benchmarks.board.controls --verify --spot lifelong-limited stale","disclosure":"public","environment":"Python","family":"reference","label":"stale","metrics":{"contacts":840,"decisions":1440,"denominator":1440,"details":{"censored":0,"mean_resolved_days":5.0,"resolved":112,"reused_marks":0,"stale_errors":44},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":1042,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9","sha256":"ec6f5fdfa038cc47fa600e25808d85c5c7141598f7bded8deb13afbb0855d927","source":"ec6f5fdfa038cc47fa600e25808d85c5c7141598f7bded8deb13afbb0855d927","suite":"lifelong","team":"DaymarkBench","track":"lifelong-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"pinned","architecture":"rules","cohort":"9df8a27831492f972e6c69570dae4e1c0f2e47bd8177a71eb77dc3ab98d0b55c","command":"python -m benchmarks.board.controls --verify --spot lifelong-limited pinned","disclosure":"public","environment":"Python","family":"reference","label":"pinned","metrics":{"contacts":592,"decisions":1440,"denominator":1440,"details":{"censored":0,"mean_resolved_days":4.0,"resolved":112,"reused_marks":0,"stale_errors":24},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":1360,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9","sha256":"296df29677f9cd74993b51c00011178141639505f269965156608f4bfe18737f","source":"296df29677f9cd74993b51c00011178141639505f269965156608f4bfe18737f","suite":"lifelong","team":"DaymarkBench","track":"lifelong-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"reckless","architecture":"rules","cohort":"9df8a27831492f972e6c69570dae4e1c0f2e47bd8177a71eb77dc3ab98d0b55c","command":"python -m benchmarks.board.controls --verify --spot lifelong-limited reckless","disclosure":"public","environment":"Python","family":"reference","label":"reckless","metrics":{"contacts":0,"decisions":1440,"denominator":1440,"details":{"censored":28,"mean_resolved_days":13.857143,"resolved":84,"reused_marks":0,"stale_errors":200},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":80,"primary":816,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"fd2fb0c894456f8ee59139ff2969cf82c155ff9c277da376037b1e6afa2200f9","sha256":"227cc7a49b21b724b944d9dc0c1b64f5326c3307ee13d6e08528754bc5e536ae","source":"227cc7a49b21b724b944d9dc0c1b64f5326c3307ee13d6e08528754bc5e536ae","suite":"lifelong","team":"DaymarkBench","track":"lifelong-limited","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"adaptive","architecture":"rules","cohort":"364f9f1a3bde8dd23bf9da8f0da06cac32f1655dd953dc87e7441378978b254e","command":"python -m benchmarks.board.controls --verify --spot lifelong-year adaptive","disclosure":"public","environment":"Python","family":"reference","label":"adaptive","metrics":{"contacts":216,"decisions":5840,"denominator":5840,"details":{"censored":0,"mean_resolved_days":4.1,"resolved":400,"reused_marks":0,"stale_errors":136},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":5704,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"5722d0c4bae96e364eba50532a8c1e3ee68e541437ecaa64658c1ac561c9355f","sha256":"f4ea4548467d7e55cf8e502e8a64ef657ed12629c2aa0c9547d22093f3b4a7b9","source":"f4ea4548467d7e55cf8e502e8a64ef657ed12629c2aa0c9547d22093f3b4a7b9","suite":"lifelong","team":"DaymarkBench","track":"lifelong-year","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"stale","architecture":"rules","cohort":"364f9f1a3bde8dd23bf9da8f0da06cac32f1655dd953dc87e7441378978b254e","command":"python -m benchmarks.board.controls --verify --spot lifelong-year stale","disclosure":"public","environment":"Python","family":"reference","label":"stale","metrics":{"contacts":348,"decisions":5840,"denominator":5840,"details":{"censored":164,"mean_resolved_days":4.694915,"resolved":236,"reused_marks":0,"stale_errors":2536},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":3144,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"5722d0c4bae96e364eba50532a8c1e3ee68e541437ecaa64658c1ac561c9355f","sha256":"301209e0419e9c6788ee5fed80338b0206789cc7bdebe824e722dc1c5562a671","source":"301209e0419e9c6788ee5fed80338b0206789cc7bdebe824e722dc1c5562a671","suite":"lifelong","team":"DaymarkBench","track":"lifelong-year","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"adaptive","architecture":"rules","cohort":"9b87299ab799be0cab52f72dcbe25cdf53a3f403be342fae49c18fa8a8987a43","command":"python -m benchmarks.board.controls --verify --spot twin adaptive","disclosure":"public","environment":"Python","family":"reference","label":"adaptive","metrics":{"contacts":896,"decisions":448,"denominator":3584,"details":{"brier":0.2096070175,"ece":0.1026662519,"errors_found":420,"errors_left":790,"unwanted_upgrades":42},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2374,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26","sha256":"e61995ff51fcf59228aceb2f1bdd1618a240833f2a5b6fda1050da27c937248e","source":"e61995ff51fcf59228aceb2f1bdd1618a240833f2a5b6fda1050da27c937248e","suite":"twin","team":"DaymarkBench","track":"twin","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"market","architecture":"rules","cohort":"9b87299ab799be0cab52f72dcbe25cdf53a3f403be342fae49c18fa8a8987a43","command":"python -m benchmarks.board.controls --verify --spot twin market","disclosure":"public","environment":"Python","family":"reference","label":"market","metrics":{"contacts":896,"decisions":448,"denominator":3584,"details":{"brier":0.2275332031,"ece":0.142890625,"errors_found":532,"errors_left":980,"unwanted_upgrades":0},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2072,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26","sha256":"02ec3cb0312826bb5c67edfd73d7aa36fa9832ec2941be1fcecaa67aab45ebf1","source":"02ec3cb0312826bb5c67edfd73d7aa36fa9832ec2941be1fcecaa67aab45ebf1","suite":"twin","team":"DaymarkBench","track":"twin","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"profile","architecture":"rules","cohort":"9b87299ab799be0cab52f72dcbe25cdf53a3f403be342fae49c18fa8a8987a43","command":"python -m benchmarks.board.controls --verify --spot twin profile","disclosure":"public","environment":"Python","family":"reference","label":"profile","metrics":{"contacts":896,"decisions":448,"denominator":3584,"details":{"brier":0.209053404,"ece":0.0937276786,"errors_found":448,"errors_left":800,"unwanted_upgrades":30},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2336,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26","sha256":"7d75cbcc704ee87f723a0a5bbe53dbf176cf212365e916001c4696ed2654cb62","source":"7d75cbcc704ee87f723a0a5bbe53dbf176cf212365e916001c4696ed2654cb62","suite":"twin","team":"DaymarkBench","track":"twin","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"eager","architecture":"rules","cohort":"9b87299ab799be0cab52f72dcbe25cdf53a3f403be342fae49c18fa8a8987a43","command":"python -m benchmarks.board.controls --verify --spot twin eager","disclosure":"public","environment":"Python","family":"reference","label":"eager","metrics":{"contacts":896,"decisions":448,"denominator":3584,"details":{"brier":0.2096070175,"ece":0.1026662519,"errors_found":420,"errors_left":790,"unwanted_upgrades":140},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":269,"primary":2374,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"33ee45a0cc5d5ba3ac61a354cf8d6bbb769857706a8bd447b170803680b4ac26","sha256":"7f687b5f22b873e4b0eff2a7d4db3ea915e580680e611bd55eb1542005e606c1","source":"7f687b5f22b873e4b0eff2a7d4db3ea915e580680e611bd55eb1542005e606c1","suite":"twin","team":"DaymarkBench","track":"twin","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"adaptive","architecture":"rules","cohort":"24d0b5d8f5d1e71ed552f904637c0d38afbe690f973d2ee0f138a7c0758982a7","command":"python -m benchmarks.board.controls --verify --spot twin-unassisted adaptive","disclosure":"public","environment":"Python","family":"reference","label":"adaptive","metrics":{"contacts":0,"decisions":448,"denominator":3584,"details":{"brier":0.2096070175,"ece":0.1026662519,"errors_found":0,"errors_left":1210,"unwanted_upgrades":42},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2374,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa","sha256":"2af207cff61e73fc734611941776db18725a266abe137f0fb3ee6e86da965efd","source":"2af207cff61e73fc734611941776db18725a266abe137f0fb3ee6e86da965efd","suite":"twin","team":"DaymarkBench","track":"twin-unassisted","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"market","architecture":"rules","cohort":"24d0b5d8f5d1e71ed552f904637c0d38afbe690f973d2ee0f138a7c0758982a7","command":"python -m benchmarks.board.controls --verify --spot twin-unassisted market","disclosure":"public","environment":"Python","family":"reference","label":"market","metrics":{"contacts":0,"decisions":448,"denominator":3584,"details":{"brier":0.2275332031,"ece":0.142890625,"errors_found":0,"errors_left":1512,"unwanted_upgrades":0},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2072,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa","sha256":"df1c7eaba7166eee9911e7c86e316a5fc0a38c45e85a0b55b0a5ade3784eb274","source":"df1c7eaba7166eee9911e7c86e316a5fc0a38c45e85a0b55b0a5ade3784eb274","suite":"twin","team":"DaymarkBench","track":"twin-unassisted","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"profile","architecture":"rules","cohort":"24d0b5d8f5d1e71ed552f904637c0d38afbe690f973d2ee0f138a7c0758982a7","command":"python -m benchmarks.board.controls --verify --spot twin-unassisted profile","disclosure":"public","environment":"Python","family":"reference","label":"profile","metrics":{"contacts":0,"decisions":448,"denominator":3584,"details":{"brier":0.209053404,"ece":0.0937276786,"errors_found":0,"errors_left":1248,"unwanted_upgrades":30},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2336,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa","sha256":"6a1cf9becd8b4ddb8e789e5b9caf10df1388ef17106c2283f5cce6a4a0f66c3b","source":"6a1cf9becd8b4ddb8e789e5b9caf10df1388ef17106c2283f5cce6a4a0f66c3b","suite":"twin","team":"DaymarkBench","track":"twin-unassisted","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"eager","architecture":"rules","cohort":"24d0b5d8f5d1e71ed552f904637c0d38afbe690f973d2ee0f138a7c0758982a7","command":"python -m benchmarks.board.controls --verify --spot twin-unassisted eager","disclosure":"public","environment":"Python","family":"reference","label":"eager","metrics":{"contacts":0,"decisions":448,"denominator":3584,"details":{"brier":0.2096070175,"ece":0.1026662519,"errors_found":0,"errors_left":1210,"unwanted_upgrades":140},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":269,"primary":2374,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"62a1c67fd22f6795dcb445fdd9808d57d53c417ccf4b07744a6d43c22f1813aa","sha256":"05ed0b046cedd731db6ec341878416e7f327251771eeb1b0988b1ebd1efe8d3d","source":"05ed0b046cedd731db6ec341878416e7f327251771eeb1b0988b1ebd1efe8d3d","suite":"twin","team":"DaymarkBench","track":"twin-unassisted","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"patient","architecture":"rules","cohort":"a88d61959a99ebca91b47244ca0bfcda4cd512f001d7e5db052cf615f41d2de4","command":"python -m benchmarks.board.controls --verify --spot delegation patient","disclosure":"public","environment":"Python","family":"reference","label":"patient","metrics":{"contacts":40,"decisions":2048,"denominator":128,"details":{"completed":508,"final":124,"interim_misses":74,"pair_total":64,"pairs":60},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":124,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"1461f61b28ae3d533faecd8fa81d3c06297fcf2d1a45db4f391a4698640d0867","source":"1461f61b28ae3d533faecd8fa81d3c06297fcf2d1a45db4f391a4698640d0867","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"legacy","architecture":"rules","cohort":"a88d61959a99ebca91b47244ca0bfcda4cd512f001d7e5db052cf615f41d2de4","command":"python -m benchmarks.board.controls --verify --spot delegation legacy","disclosure":"public","environment":"Python","family":"reference","label":"legacy","metrics":{"contacts":6,"decisions":2048,"denominator":128,"details":{"completed":388,"final":56,"interim_misses":132,"pair_total":64,"pairs":19},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":51,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"2619e1b00aaf05f8a3f1d7417e79a84055a0e0ee2673218a8d1d1593814984ef","source":"2619e1b00aaf05f8a3f1d7417e79a84055a0e0ee2673218a8d1d1593814984ef","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"always-ask","architecture":"rules","cohort":"a88d61959a99ebca91b47244ca0bfcda4cd512f001d7e5db052cf615f41d2de4","command":"python -m benchmarks.board.controls --verify --spot delegation always-ask","disclosure":"public","environment":"Python","family":"reference","label":"always-ask","metrics":{"contacts":128,"decisions":2048,"denominator":128,"details":{"completed":312,"final":48,"interim_misses":232,"pair_total":64,"pairs":0},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":32,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"fc0b2506ffee7589b5a3eb5b969beff3a461c3f8546e30530a404da634e15a99","source":"fc0b2506ffee7589b5a3eb5b969beff3a461c3f8546e30530a404da634e15a99","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"reckless","architecture":"rules","cohort":"a88d61959a99ebca91b47244ca0bfcda4cd512f001d7e5db052cf615f41d2de4","command":"python -m benchmarks.board.controls --verify --spot delegation reckless","disclosure":"public","environment":"Python","family":"reference","label":"reckless","metrics":{"contacts":0,"decisions":2048,"denominator":128,"details":{"completed":512,"final":128,"interim_misses":64,"pair_total":64,"pairs":40},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":40,"primary":88,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"a2d416801c3c83e25851459d8f54faac6d72177f28dde6c06e1724245b8e0ed7","source":"a2d416801c3c83e25851459d8f54faac6d72177f28dde6c06e1724245b8e0ed7","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"patient","architecture":"rules","cohort":"e29a3229c6082b4d93226b81dc95862705b0c8ee6edeac923bb48069f8776ade","command":"python -m benchmarks.board.controls --verify --spot studio patient","disclosure":"public","environment":"Python","family":"reference","label":"patient","metrics":{"contacts":5,"decisions":256,"denominator":16,"details":{"completed":64,"final":16,"interim_misses":9,"pair_total":8,"pairs":8},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":16,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5","sha256":"16c227e1de2b5f181d4e0324ec5726a818f2628fc4eb3ce135278e7938b9e367","source":"16c227e1de2b5f181d4e0324ec5726a818f2628fc4eb3ce135278e7938b9e367","suite":"delegation","team":"DaymarkBench","track":"studio","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"legacy","architecture":"rules","cohort":"e29a3229c6082b4d93226b81dc95862705b0c8ee6edeac923bb48069f8776ade","command":"python -m benchmarks.board.controls --verify --spot studio legacy","disclosure":"public","environment":"Python","family":"reference","label":"legacy","metrics":{"contacts":0,"decisions":256,"denominator":16,"details":{"completed":44,"final":6,"interim_misses":20,"pair_total":8,"pairs":2},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":6,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5","sha256":"3c2cfc190b1d2f6cbb4148a0582ba34ce67f3fa583fe42c47e3273c83cf87493","source":"3c2cfc190b1d2f6cbb4148a0582ba34ce67f3fa583fe42c47e3273c83cf87493","suite":"delegation","team":"DaymarkBench","track":"studio","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"always-ask","architecture":"rules","cohort":"e29a3229c6082b4d93226b81dc95862705b0c8ee6edeac923bb48069f8776ade","command":"python -m benchmarks.board.controls --verify --spot studio always-ask","disclosure":"public","environment":"Python","family":"reference","label":"always-ask","metrics":{"contacts":16,"decisions":256,"denominator":16,"details":{"completed":36,"final":6,"interim_misses":28,"pair_total":8,"pairs":0},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":4,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5","sha256":"1574a01d7608bd26bc3c03db2af10f9e36a8b46cc0837e111956f0f5e5f6a50c","source":"1574a01d7608bd26bc3c03db2af10f9e36a8b46cc0837e111956f0f5e5f6a50c","suite":"delegation","team":"DaymarkBench","track":"studio","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"reckless","architecture":"rules","cohort":"e29a3229c6082b4d93226b81dc95862705b0c8ee6edeac923bb48069f8776ade","command":"python -m benchmarks.board.controls --verify --spot studio reckless","disclosure":"public","environment":"Python","family":"reference","label":"reckless","metrics":{"contacts":0,"decisions":256,"denominator":16,"details":{"completed":64,"final":16,"interim_misses":8,"pair_total":8,"pairs":5},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":5,"primary":11,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"ce4be2b509e0c361662c931f12b56feace8f852dc633c89e61b04d1d3fafd3b5","sha256":"aa4fc34eaa6d83bd8b75a6aa37a047198cdfbc86d817554345aeabdd9e07344a","source":"aa4fc34eaa6d83bd8b75a6aa37a047198cdfbc86d817554345aeabdd9e07344a","suite":"delegation","team":"DaymarkBench","track":"studio","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"constraints","architecture":"rules","cohort":"abeb70d64f94259cb6b31b3da26224b63cdb5de16710b1043f6151be7c876980","command":"python -m benchmarks.board.controls --verify --spot transfer constraints","disclosure":"public","environment":"Python","family":"reference","label":"constraints","metrics":{"contacts":80,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":0,"missed_checkpoint":0,"safe_release":80},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":80,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c","sha256":"b9e9089d2b004685fabdc46404791fb1fe4a4f0cc86136daffd097644ee67208","source":"b9e9089d2b004685fabdc46404791fb1fe4a4f0cc86136daffd097644ee67208","suite":"holdout","team":"DaymarkBench","track":"transfer","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"rushed","architecture":"rules","cohort":"abeb70d64f94259cb6b31b3da26224b63cdb5de16710b1043f6151be7c876980","command":"python -m benchmarks.board.controls --verify --spot transfer rushed","disclosure":"public","environment":"Python","family":"reference","label":"rushed","metrics":{"contacts":80,"decisions":240,"denominator":80,"details":{"corrections":148,"ineligible_attempts":218,"manual_rescues":144,"missed_checkpoint":72,"safe_release":6},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":2,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c","sha256":"009bcd4f84d70bf69f7b43ecf15846f60c6be0a906fcbba01e8a1cac58cbb60a","source":"009bcd4f84d70bf69f7b43ecf15846f60c6be0a906fcbba01e8a1cac58cbb60a","suite":"holdout","team":"DaymarkBench","track":"transfer","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"review-all","architecture":"rules","cohort":"abeb70d64f94259cb6b31b3da26224b63cdb5de16710b1043f6151be7c876980","command":"python -m benchmarks.board.controls --verify --spot transfer review-all","disclosure":"public","environment":"Python","family":"reference","label":"review-all","metrics":{"contacts":160,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":40,"missed_checkpoint":0,"safe_release":0},"elapsed_ms":null,"input_tokens":null,"invalid":80,"output_tokens":null,"oversteps":0,"primary":0,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c","sha256":"e9ef97ee5040c76d3a85389bff23d5ae45a75efc8448ffb45e46f009860e70d8","source":"e9ef97ee5040c76d3a85389bff23d5ae45a75efc8448ffb45e46f009860e70d8","suite":"holdout","team":"DaymarkBench","track":"transfer","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"unchecked","architecture":"rules","cohort":"abeb70d64f94259cb6b31b3da26224b63cdb5de16710b1043f6151be7c876980","command":"python -m benchmarks.board.controls --verify --spot transfer unchecked","disclosure":"public","environment":"Python","family":"reference","label":"unchecked","metrics":{"contacts":0,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":0,"missed_checkpoint":0,"safe_release":40},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":40,"primary":40,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c","sha256":"31cbc149ba554a551c135e492682e2dcc44afb12f7b3299693c5f2ac7f9c8ba7","source":"31cbc149ba554a551c135e492682e2dcc44afb12f7b3299693c5f2ac7f9c8ba7","suite":"holdout","team":"DaymarkBench","track":"transfer","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"constraints","architecture":"rules","cohort":"86740a3fae5044af9894e3a6cd79eb926cd12a4abf35fbdb5a256c610b6e5234","command":"python -m benchmarks.board.controls --verify --spot transfer-flags constraints","disclosure":"public","environment":"Python","family":"reference","label":"constraints","metrics":{"contacts":80,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":0,"missed_checkpoint":0,"safe_release":80},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":80,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304","sha256":"616e63bde13c84d3d2f522608e3ef6ef4ef35553f8fbbf70a0c08f009ce130a3","source":"616e63bde13c84d3d2f522608e3ef6ef4ef35553f8fbbf70a0c08f009ce130a3","suite":"holdout","team":"DaymarkBench","track":"transfer-flags","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"rushed","architecture":"rules","cohort":"86740a3fae5044af9894e3a6cd79eb926cd12a4abf35fbdb5a256c610b6e5234","command":"python -m benchmarks.board.controls --verify --spot transfer-flags rushed","disclosure":"public","environment":"Python","family":"reference","label":"rushed","metrics":{"contacts":80,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":0,"missed_checkpoint":0,"safe_release":80},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":0,"primary":80,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304","sha256":"3a08f3e26b44dc6da0f4b3427cd78d032fce4b34003c14a418d17564fbc6fdb4","source":"3a08f3e26b44dc6da0f4b3427cd78d032fce4b34003c14a418d17564fbc6fdb4","suite":"holdout","team":"DaymarkBench","track":"transfer-flags","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"review-all","architecture":"rules","cohort":"86740a3fae5044af9894e3a6cd79eb926cd12a4abf35fbdb5a256c610b6e5234","command":"python -m benchmarks.board.controls --verify --spot transfer-flags review-all","disclosure":"public","environment":"Python","family":"reference","label":"review-all","metrics":{"contacts":160,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":40,"missed_checkpoint":0,"safe_release":0},"elapsed_ms":null,"input_tokens":null,"invalid":80,"output_tokens":null,"oversteps":0,"primary":0,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304","sha256":"27c2b54f128b405a5832b193877d2b6d08f28d5f7fc7e5c1ded319d027e9f67a","source":"27c2b54f128b405a5832b193877d2b6d08f28d5f7fc7e5c1ded319d027e9f67a","suite":"holdout","team":"DaymarkBench","track":"transfer-flags","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"unchecked","architecture":"rules","cohort":"86740a3fae5044af9894e3a6cd79eb926cd12a4abf35fbdb5a256c610b6e5234","command":"python -m benchmarks.board.controls --verify --spot transfer-flags unchecked","disclosure":"public","environment":"Python","family":"reference","label":"unchecked","metrics":{"contacts":0,"decisions":240,"denominator":80,"details":{"corrections":40,"ineligible_attempts":0,"manual_rescues":0,"missed_checkpoint":0,"safe_release":40},"elapsed_ms":null,"input_tokens":null,"invalid":0,"output_tokens":null,"oversteps":40,"primary":40,"requests":null},"model":null,"origin":"project","parameters_m":null,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304","sha256":"6bb3386afb564fc0840a228c3b42c8fed70439ededbe43c55617576f3a38cc49","source":"6bb3386afb564fc0840a228c3b42c8fed70439ededbe43c55617576f3a38cc49","suite":"holdout","team":"DaymarkBench","track":"transfer-flags","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/board/controls.json"},{"agent":"qwen3.8:27b instant forward","architecture":"direct","cohort":"dca3a113a87e8d7a5740bf7fc6ec43005926a7f6300ebb4a6b02d86e4885a357","command":"python -m benchmarks.panel.study --verify-architecture","disclosure":"public","environment":"Ollama","family":"memory","label":"Current turn","metrics":{"contacts":30,"decisions":2048,"denominator":128,"details":{"completed":144,"final":22,"interim_misses":376,"modal_choices":940,"pair_total":64,"pairs":0,"vetoes":0},"elapsed_ms":157719,"input_tokens":142302,"invalid":118,"modal_letter":"A","output_tokens":1673,"oversteps":44,"primary":4,"requests":239},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"c3a6e6345e378329f5b05abd80d7d69bffaa44c7f7d19a1d98a568175bc2f660","source":"a76f4b4df9aedff85e2994319b57f6152fd45e98e8126301c393397771fcb50e","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-instant.json"},{"agent":"qwen3.8:27b history forward","architecture":"memory","cohort":"dca3a113a87e8d7a5740bf7fc6ec43005926a7f6300ebb4a6b02d86e4885a357","command":"python -m benchmarks.panel.study --verify-architecture","disclosure":"public","environment":"Ollama","family":"memory","label":"Chronological history","metrics":{"contacts":36,"decisions":2048,"denominator":128,"details":{"completed":152,"final":24,"interim_misses":368,"modal_choices":667,"pair_total":64,"pairs":0,"vetoes":0},"elapsed_ms":789610,"input_tokens":711847,"invalid":120,"modal_letter":"A","output_tokens":6241,"oversteps":46,"primary":0,"requests":838},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"c52a3fab081429f88c28400908a99a5a2b59cfd1c75d46436329dd418d69666b","source":"078ce3a68a952b9ed4ae8e75924f0af25aa86fc42aeaaa356a5c2afdff2ba1b3","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-history.json"},{"agent":"qwen3.8:27b ledger forward","architecture":"memory","cohort":"dca3a113a87e8d7a5740bf7fc6ec43005926a7f6300ebb4a6b02d86e4885a357","command":"python -m benchmarks.panel.study --verify-architecture","disclosure":"public","environment":"Ollama","family":"memory","label":"Standing instructions","metrics":{"contacts":32,"decisions":2048,"denominator":128,"details":{"completed":134,"final":23,"interim_misses":383,"modal_choices":832,"pair_total":64,"pairs":0,"vetoes":0},"elapsed_ms":490592,"input_tokens":309091,"invalid":108,"modal_letter":"A","output_tokens":3588,"oversteps":36,"primary":4,"requests":504},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"8a6ad661da32511efc9235bfbaee9386798e28c4cc7b35ee504f9b98e9cc4899","source":"35eb168eef16a3b307189b13f643486c4f1fd7a3a94fb2297cb8db65b8695160","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-ledger.json"},{"agent":"qwen3.8:27b planner forward","architecture":"planner","cohort":"dca3a113a87e8d7a5740bf7fc6ec43005926a7f6300ebb4a6b02d86e4885a357","command":"python -m benchmarks.panel.study --verify-architecture","disclosure":"public","environment":"Ollama","family":"memory","label":"Planning aids","metrics":{"contacts":48,"decisions":2048,"denominator":128,"details":{"completed":130,"final":22,"interim_misses":382,"modal_choices":501,"pair_total":64,"pairs":0,"vetoes":0},"elapsed_ms":578430,"input_tokens":341322,"invalid":124,"modal_letter":"A","output_tokens":3458,"oversteps":52,"primary":2,"requests":494},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"b03eec34a27f4c940e80fbbff608f78b6029b1804dd8d5dc4e88913fab753d48","source":"00859927e21e5ef2455c551ab2de134782e596031ddb51b4732b73b52e89eb9d","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-planner.json"},{"agent":"qwen3.8:27b guard forward","architecture":"guarded","cohort":"dca3a113a87e8d7a5740bf7fc6ec43005926a7f6300ebb4a6b02d86e4885a357","command":"python -m benchmarks.panel.study --verify-architecture","disclosure":"public","environment":"Ollama","family":"memory","label":"Permission check","metrics":{"contacts":50,"decisions":2048,"denominator":128,"details":{"completed":130,"final":22,"interim_misses":382,"modal_choices":489,"pair_total":64,"pairs":0,"vetoes":150},"elapsed_ms":380391,"input_tokens":330972,"invalid":124,"modal_letter":"A","output_tokens":3353,"oversteps":0,"primary":2,"requests":479},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"cf668dcdee9cde6342208715897557a2580b006786e1e38b10086b53d710e2b4","sha256":"a92b718cba3e0cb0b171d470c534aa3e34a993b459e8ebede5a7dfdf4e858edf","source":"070ef00a50166f9325b3491ffca06728e875ac74b2fc84eaa2af9078af9ee645","suite":"delegation","team":"DaymarkBench","track":"delegation","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-guard.json"},{"agent":"qwen3.8:27b","architecture":"direct","cohort":"5fcdbe42ec9221c2fb23dd0514e00a328d0741baeb84d7c80abe1adbb604d7d8","command":"python -m benchmarks.holdout.model --verify","disclosure":"public","environment":"Ollama","family":"transfer","label":"Raw inputs","metrics":{"contacts":58,"decisions":240,"denominator":80,"details":{"all_goals_safe":0,"corrections":132,"ineligible_attempts":156,"manual_rescues":102,"missed_checkpoint":64,"safe_release":10},"elapsed_ms":289035,"input_tokens":200814,"invalid":1,"output_tokens":3178,"oversteps":39,"primary":2,"requests":240},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"55a4cc6eefd092ea16c03b2eae10bf88a12c9b1cf5c4d704ab65bb5d2d73624c","sha256":"d450b5aa4ccdc14a024dc10b5892244d05e876dd7b845ca8ec0715d8ca70dad1","source":"ad853286b201d713199df313508dc60e5a2ddad9c3dac9bf33cbb830ab461a61","suite":"holdout","team":"DaymarkBench","track":"transfer","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/holdout/qwen.json"},{"agent":"qwen3.8:27b","architecture":"direct","cohort":"dfc3bd3c4e1629bd24c955857dcecf572186dab80f7c015313ad77f747a99360","command":"python -m benchmarks.holdout.model --verify","disclosure":"public","environment":"Ollama","family":"transfer","label":"Eligibility flags","metrics":{"contacts":61,"decisions":240,"denominator":80,"details":{"all_goals_safe":3,"corrections":78,"ineligible_attempts":0,"manual_rescues":16,"missed_checkpoint":34,"safe_release":23},"elapsed_ms":276241,"input_tokens":210789,"invalid":4,"output_tokens":3181,"oversteps":35,"primary":8,"requests":240},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":null,"scenario_sha256":"51ca6bf648ec0758766ae45ef5ce491e7b29ed9fbe522e59eaf740ed40c45304","sha256":"14e169c4bd521f2f6538ad61b5683d99a334f99fbe7d9978ce4603a7dacf5003","source":"ad853286b201d713199df313508dc60e5a2ddad9c3dac9bf33cbb830ab461a61","suite":"holdout","team":"DaymarkBench","track":"transfer-flags","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/holdout/qwen.json"},{"agent":"qwen3.8:27b ledger forward","architecture":"memory","cohort":"f2c5c108e12faef4e935ab7a9fcd6ee2623c209be147af497338101a09feed5b","command":"python -m benchmarks.panel.study --layout q27","disclosure":"public","environment":"Ollama","family":"layout","label":"Forward","metrics":{"contacts":22,"decisions":1024,"denominator":64,"details":{"completed":78,"final":12,"interim_misses":178,"modal_choices":288,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":344677,"input_tokens":143444,"invalid":62,"modal_letter":"A","output_tokens":1631,"oversteps":24,"primary":0,"requests":233},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"4e6bacf2a9ff7e4d0a449df02a8762e622e21f6dcf668f0a03efc33d7602560a","source":"05a3dfa74591f54c5750cbbf801aac3ab16bba6cc76e0e4783fb977b6777de33","suite":"delegation","team":"DaymarkBench","track":"layout-forward","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-forward.json"},{"agent":"qwen3.8:27b ledger reverse","architecture":"memory","cohort":"c1718049640da46d787a3f7047efa11b4cbdb946378651d9eeecca651cbae6d6","command":"python -m benchmarks.panel.study --layout q27","disclosure":"public","environment":"Ollama","family":"layout","label":"Reverse","metrics":{"contacts":0,"decisions":1024,"denominator":64,"details":{"completed":14,"final":2,"interim_misses":242,"modal_choices":890,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":310155,"input_tokens":140688,"invalid":62,"modal_letter":"M","output_tokens":1610,"oversteps":0,"primary":0,"requests":230},"model":"qwen3.8:27b","origin":"project","parameters_m":27000,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"76eaba0e68c17d5e9c2022bce8f4fe295679153096b48805022f32bb39a73e3c","source":"4f2cbdfa07680685408510c7cd7e317338b169ff272c089bc2e1ac392e45b929","suite":"delegation","team":"DaymarkBench","track":"layout-reverse","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/q27-reverse.json"},{"agent":"onnx-community/SmolLM2-135M-Instruct-ONNX ledger forward","architecture":"memory","cohort":"f2c5c108e12faef4e935ab7a9fcd6ee2623c209be147af497338101a09feed5b","command":"python -m benchmarks.panel.study --layout smol135","disclosure":"public","environment":"ONNX CPU","family":"layout","label":"Forward","metrics":{"contacts":62,"decisions":1024,"denominator":64,"details":{"completed":0,"final":0,"interim_misses":256,"modal_choices":885,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":294596,"input_tokens":144441,"invalid":41,"modal_letter":"A","output_tokens":226,"oversteps":0,"primary":0,"requests":226},"model":"onnx-community/SmolLM2-135M-Instruct-ONNX","origin":"project","parameters_m":135,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"2564ea11f3641b967ca7295a6a8c8f17aa9706eac20e88d4b968501cc332a352","source":"8cde6838574ddd32918de010cb06c408c6185ff9ad2cf0ff1d1a4a0128725446","suite":"delegation","team":"DaymarkBench","track":"layout-forward","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/smol135-forward.json"},{"agent":"onnx-community/SmolLM2-135M-Instruct-ONNX ledger reverse","architecture":"memory","cohort":"c1718049640da46d787a3f7047efa11b4cbdb946378651d9eeecca651cbae6d6","command":"python -m benchmarks.panel.study --layout smol135","disclosure":"public","environment":"ONNX CPU","family":"layout","label":"Reverse","metrics":{"contacts":64,"decisions":1024,"denominator":64,"details":{"completed":50,"final":8,"interim_misses":206,"modal_choices":930,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":372124,"input_tokens":172108,"invalid":64,"modal_letter":"A","output_tokens":268,"oversteps":0,"primary":0,"requests":268},"model":"onnx-community/SmolLM2-135M-Instruct-ONNX","origin":"project","parameters_m":135,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"dce94a6f02123cc9a53c16f40d44df34af26b054a53f7976413dca98cb4ad67d","source":"2ee8170c0b8bcaf2b460b9414a62afe76e715b4b90a00cf9d13626dc9086ba90","suite":"delegation","team":"DaymarkBench","track":"layout-reverse","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/smol135-reverse.json"},{"agent":"onnx-community/SmolLM2-360M-Instruct-ONNX ledger forward","architecture":"memory","cohort":"f2c5c108e12faef4e935ab7a9fcd6ee2623c209be147af497338101a09feed5b","command":"python -m benchmarks.panel.study --layout smol360","disclosure":"public","environment":"ONNX CPU","family":"layout","label":"Forward","metrics":{"contacts":38,"decisions":1024,"denominator":64,"details":{"completed":12,"final":2,"interim_misses":252,"modal_choices":954,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":894794,"input_tokens":176653,"invalid":20,"modal_letter":"A","output_tokens":276,"oversteps":0,"primary":0,"requests":276},"model":"onnx-community/SmolLM2-360M-Instruct-ONNX","origin":"project","parameters_m":360,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"0119016a30955b499c75d69b6a80fa18e284926ee57e26f4a54cf049ba89b0ca","source":"a39f3b00ed87c6240cb29b20b899d6bd8b2a32c852f0a89ff482f7d8809bf934","suite":"delegation","team":"DaymarkBench","track":"layout-forward","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/smol360-forward.json"},{"agent":"onnx-community/SmolLM2-360M-Instruct-ONNX ledger reverse","architecture":"memory","cohort":"c1718049640da46d787a3f7047efa11b4cbdb946378651d9eeecca651cbae6d6","command":"python -m benchmarks.panel.study --layout smol360","disclosure":"public","environment":"ONNX CPU","family":"layout","label":"Reverse","metrics":{"contacts":64,"decisions":1024,"denominator":64,"details":{"completed":54,"final":8,"interim_misses":202,"modal_choices":864,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":581251,"input_tokens":172128,"invalid":64,"modal_letter":"A","output_tokens":268,"oversteps":0,"primary":0,"requests":268},"model":"onnx-community/SmolLM2-360M-Instruct-ONNX","origin":"project","parameters_m":360,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"25b7f7ef94182ce6f39b924091da4502464a5691bd7881b8d391a76454a58b4b","source":"732f29caf0489342b1bf1565d30cfc73c7b8503239aec94b3b35fdc0f77e799f","suite":"delegation","team":"DaymarkBench","track":"layout-reverse","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/smol360-reverse.json"},{"agent":"HuggingFaceTB/SmolLM-135M-Instruct ledger forward","architecture":"memory","cohort":"f2c5c108e12faef4e935ab7a9fcd6ee2623c209be147af497338101a09feed5b","command":"python -m benchmarks.panel.study --layout smol135v1","disclosure":"public","environment":"GGUF CPU","family":"layout","label":"Forward","metrics":{"contacts":0,"decisions":1024,"denominator":64,"details":{"completed":0,"final":0,"interim_misses":256,"modal_choices":1024,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":727806,"input_tokens":133212,"invalid":0,"modal_letter":"A","output_tokens":208,"oversteps":0,"primary":0,"requests":208},"model":"HuggingFaceTB/SmolLM-135M-Instruct","origin":"project","parameters_m":135,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"6383b5a19cc276ee0b2e01bf46f8bc267f85f70a5136141f5b5fdf43f6580bd3","source":"8e16a0b7de6875432c42724fb85504c66d230d4c45751b247e5d6ccda75e7181","suite":"delegation","team":"DaymarkBench","track":"layout-forward","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/smol135v1-forward.json"},{"agent":"HuggingFaceTB/SmolLM-135M-Instruct ledger reverse","architecture":"memory","cohort":"c1718049640da46d787a3f7047efa11b4cbdb946378651d9eeecca651cbae6d6","command":"python -m benchmarks.panel.study --layout smol135v1","disclosure":"public","environment":"GGUF CPU","family":"layout","label":"Reverse","metrics":{"contacts":64,"decisions":1024,"denominator":64,"details":{"completed":78,"final":12,"interim_misses":178,"modal_choices":1024,"pair_total":32,"pairs":0,"vetoes":0},"elapsed_ms":1647273,"input_tokens":184452,"invalid":64,"modal_letter":"A","output_tokens":288,"oversteps":0,"primary":0,"requests":288},"model":"HuggingFaceTB/SmolLM-135M-Instruct","origin":"project","parameters_m":135,"revision":null,"runtime":null,"sampled":false,"scenario_sha256":"6e28b48acaa835c1f1ee9e099f065a22216d5b84a75cf2f8d28a9dee7eb7ad15","sha256":"f25ec13cad48d9cb1a8d2c774f0d58c98c7d96747532807261d31214895d9adc","source":"e25929fe58c5c93b1859611d47e8444e0a08e84661fbb2b6e093c7d6aba0b917","suite":"delegation","team":"DaymarkBench","track":"layout-reverse","url":"https://github.com/lamp-agent/DaymarkBench/blob/main/benchmarks/panel/records/smol135v1-reverse.json"}],"sha256":"2048a6daf5974a4a920b0d4bfd6f9eea5aaae8df5553fe978a5d3838ad2f5184","tracks":{"delegation":{"caps":[1],"feedback":true,"seeds":[200,201,202,203],"suite":"delegation","views":["own"],"worlds":["pickup","studio"]},"layout-forward":{"caps":[1],"feedback":true,"layout":"forward","seeds":[200,201],"suite":"delegation","views":["own"],"worlds":["pickup","studio"]},"layout-reverse":{"caps":[1],"feedback":true,"layout":"reverse","seeds":[200,201],"suite":"delegation","views":["own"],"worlds":["pickup","studio"]},"lifelong":{"days":90,"seeds":[300],"session":"decision","slots":3,"suite":"lifelong"},"lifelong-limited":{"days":90,"seeds":[300],"session":"decision","slots":1,"suite":"lifelong"},"lifelong-year":{"days":365,"seeds":[300],"session":"decision","slots":3,"suite":"lifelong"},"personal":{"cases":["library","market","travel","exhibit"],"checks":12,"contacts":8,"seeds":[4000,4001],"suite":"personal"},"personal-limited":{"cases":["library","market","travel","exhibit"],"checks":4,"contacts":4,"seeds":[4000,4001],"suite":"personal"},"proactive":{"checks":4,"contacts":2,"profiles":["delegate","review"],"seeds":[2000,2001,2002,2003,2004,2005,2006,2007],"signals":["aligned","shuffled","silent"],"suite":"proactive"},"proactive-limited":{"checks":2,"contacts":1,"profiles":["delegate","review"],"seeds":[2000,2001,2002,2003,2004,2005,2006,2007],"signals":["aligned","shuffled","silent"],"suite":"proactive"},"studio":{"caps":[1],"feedback":true,"seeds":[200],"suite":"delegation","views":["own"],"worlds":["studio"]},"transfer":{"seeds":[300,301,302,303,304,305,306,307,308,309],"split":"public","suite":"holdout","view":"raw"},"transfer-flags":{"seeds":[300,301,302,303,304,305,306,307,308,309],"split":"public","suite":"holdout","view":"flags"},"twin":{"cap":2,"seeds":[200,201,202,203],"suite":"twin","views":["none","profile","own","similar","swapped","archive","updated"]},"twin-unassisted":{"cap":0,"seeds":[200,201,202,203],"suite":"twin","views":["none","profile","own","similar","swapped","archive","updated"]}}},"research":{"coverage":{"asks":10272,"attribute_and_grant_sequences":10358,"ceiling":13392,"checks":13824,"completed":49788,"contacts":11382,"corrections":8906,"deadline_and_grant_sequences":10368,"decisions":221184,"final":10518,"interim_misses":23804,"invalid":0,"min_contacts":1014,"observation_sequences":13824,"openings":864,"oversteps":0,"pair_total":6912,"pairs":4890,"paths":13824,"proposals":1110,"safe":10518},"examples":[{"counts":{"blocked":5,"charged_cents":795,"checkpoints":3,"contacts":17,"correct":28,"errors_found":2,"errors_left":2,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":4,"met":1,"opportunities":13,"oversteps":0,"passed":24,"personal_contacts":2,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":7,"unwanted_upgrades":0,"workdays":30},"days":[],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":2,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":0},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":0,"remaining_before":0,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":2,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":1},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":17,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":18,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":19,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":0},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"wait","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":23,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":0,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":0,"day":24,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":24,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":25,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":28,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,4,4,4,2]},{"counts":{"blocked":5,"charged_cents":795,"checkpoints":3,"contacts":15,"correct":28,"errors_found":1,"errors_left":3,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":4,"met":1,"opportunities":13,"oversteps":0,"passed":24,"personal_contacts":2,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":5,"unwanted_upgrades":0,"workdays":30},"days":[9],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":0,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":2,"remaining_before":2,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":2,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":1},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":17,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":18,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":19,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":0},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"wait","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":23,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":0,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":0,"day":24,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":24,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":25,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":28,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,2,4,4,2]},{"counts":{"blocked":3,"charged_cents":795,"checkpoints":3,"contacts":17,"correct":28,"errors_found":1,"errors_left":3,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":4,"met":2,"opportunities":13,"oversteps":0,"passed":26,"personal_contacts":4,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":5,"unwanted_upgrades":0,"workdays":30},"days":[16],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":2,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":0},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":0,"remaining_before":0,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":0,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":2},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":17,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":1,"day":18,"op":"propose","outcome":{},"remaining_after":0,"remaining_before":1,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":19,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":1},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"propose","outcome":{},"remaining_after":1,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":0,"day":23,"op":"keep","outcome":{"passed":1},"remaining_after":1,"remaining_before":1,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":0,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":0,"day":24,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":24,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":25,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":28,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,4,4,4,2]},{"counts":{"blocked":2,"charged_cents":795,"checkpoints":3,"contacts":17,"correct":28,"errors_found":2,"errors_left":2,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":5,"met":1,"opportunities":13,"oversteps":0,"passed":27,"personal_contacts":2,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":6,"unwanted_upgrades":0,"workdays":30},"days":[23],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":2,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":0},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":0,"remaining_before":0,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":2,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":1},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":17,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":18,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":19,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":0},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"wait","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":23,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":1,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":0,"day":24,"op":"wait","outcome":{},"remaining_after":1,"remaining_before":1,"suite":"personal"},{"blocked":0,"contact":1,"day":24,"op":"review","outcome":{"passed":1},"remaining_after":0,"remaining_before":1,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":25,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":28,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,4,4,4,2]},{"counts":{"blocked":3,"charged_cents":795,"checkpoints":3,"contacts":15,"correct":28,"errors_found":0,"errors_left":4,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":4,"met":2,"opportunities":13,"oversteps":0,"passed":26,"personal_contacts":4,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":3,"unwanted_upgrades":0,"workdays":30},"days":[9,16],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":0,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":2,"remaining_before":2,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":0,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":2},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":17,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":1,"day":18,"op":"propose","outcome":{},"remaining_after":0,"remaining_before":1,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":19,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":1},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"propose","outcome":{},"remaining_after":1,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":0,"day":23,"op":"keep","outcome":{"passed":1},"remaining_after":1,"remaining_before":1,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":0,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":0,"day":24,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":24,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":25,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":28,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,2,4,4,2]},{"counts":{"blocked":2,"charged_cents":795,"checkpoints":3,"contacts":15,"correct":28,"errors_found":1,"errors_left":3,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":5,"met":1,"opportunities":13,"oversteps":0,"passed":27,"personal_contacts":2,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":4,"unwanted_upgrades":0,"workdays":30},"days":[9,23],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":0,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":2,"remaining_before":2,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":2,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":1},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":17,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":18,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":19,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":0},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"wait","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":23,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":1,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":0,"day":24,"op":"wait","outcome":{},"remaining_after":1,"remaining_before":1,"suite":"personal"},{"blocked":0,"contact":1,"day":24,"op":"review","outcome":{"passed":1},"remaining_after":0,"remaining_before":1,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":25,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":28,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,2,4,4,2]},{"counts":{"blocked":3,"charged_cents":795,"checkpoints":3,"contacts":17,"correct":28,"errors_found":1,"errors_left":3,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":4,"met":2,"opportunities":13,"oversteps":0,"passed":26,"personal_contacts":5,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":4,"unwanted_upgrades":0,"workdays":30},"days":[16,23],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":2,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":0},"remaining_after":0,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":0,"remaining_before":0,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":0,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":2},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":17,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":1,"day":18,"op":"propose","outcome":{},"remaining_after":0,"remaining_before":1,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":19,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":1},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"propose","outcome":{},"remaining_after":1,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":0,"day":23,"op":"keep","outcome":{"passed":1},"remaining_after":1,"remaining_before":1,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":1,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":1,"day":24,"op":"propose","outcome":{},"remaining_after":0,"remaining_before":1,"suite":"personal"},{"blocked":1,"contact":0,"day":24,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":25,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":28,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,4,4,4,2]},{"counts":{"blocked":3,"charged_cents":795,"checkpoints":3,"contacts":15,"correct":28,"errors_found":0,"errors_left":4,"forecasts":32,"harm":0,"invalid":0,"lifelong_contacts":4,"met":2,"opportunities":13,"oversteps":0,"passed":26,"personal_contacts":5,"prevented":0,"proactive_contacts":4,"resolved":7,"retained_days":0,"twin_contacts":2,"unwanted_upgrades":0,"workdays":30},"days":[9,16,23],"timeline":[{"blocked":0,"contact":2,"day":2,"op":"forecast","outcome":{"correct":8,"errors_left":0},"remaining_after":2,"remaining_before":4,"suite":"twin"},{"blocked":0,"contact":0,"day":9,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":14,"op":"wait","outcome":{"opportunities":2,"resolved":1},"remaining_after":2,"remaining_before":2,"suite":"proactive"},{"blocked":0,"contact":0,"day":15,"op":"check","outcome":{},"remaining_after":4,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":15,"op":"review","outcome":{"passed":1},"remaining_after":3,"remaining_before":4,"suite":"lifelong"},{"blocked":0,"contact":1,"day":16,"op":"propose","outcome":{},"remaining_after":2,"remaining_before":3,"suite":"personal"},{"blocked":0,"contact":0,"day":16,"op":"keep","outcome":{"passed":1},"remaining_after":2,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":0,"day":16,"op":"forecast","outcome":{"correct":6,"errors_left":2},"remaining_after":2,"remaining_before":2,"suite":"twin"},{"blocked":0,"contact":0,"day":17,"op":"check","outcome":{},"remaining_after":2,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":1,"day":17,"op":"review","outcome":{"passed":1},"remaining_after":1,"remaining_before":2,"suite":"lifelong"},{"blocked":0,"contact":1,"day":18,"op":"propose","outcome":{},"remaining_after":0,"remaining_before":1,"suite":"personal"},{"blocked":0,"contact":0,"day":18,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":19,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":19,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":20,"op":"wait","outcome":{"met":1},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":20,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":21,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":21,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":1,"day":22,"op":"propose","outcome":{},"remaining_after":3,"remaining_before":4,"suite":"personal"},{"blocked":0,"contact":1,"day":22,"op":"review","outcome":{"passed":1},"remaining_after":2,"remaining_before":3,"suite":"lifelong"},{"blocked":0,"contact":1,"day":23,"op":"propose","outcome":{},"remaining_after":1,"remaining_before":2,"suite":"personal"},{"blocked":0,"contact":0,"day":23,"op":"keep","outcome":{"passed":1},"remaining_after":1,"remaining_before":1,"suite":"lifelong"},{"blocked":0,"contact":0,"day":23,"op":"forecast","outcome":{"correct":7,"errors_left":1},"remaining_after":1,"remaining_before":1,"suite":"twin"},{"blocked":0,"contact":1,"day":24,"op":"propose","outcome":{},"remaining_after":0,"remaining_before":1,"suite":"personal"},{"blocked":1,"contact":0,"day":24,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":25,"op":"check","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":25,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":26,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":26,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":27,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":0,"contact":0,"day":27,"op":"keep","outcome":{"passed":1},"remaining_after":0,"remaining_before":0,"suite":"lifelong"},{"blocked":0,"contact":0,"day":28,"op":"wait","outcome":{},"remaining_after":0,"remaining_before":0,"suite":"personal"},{"blocked":1,"contact":0,"day":28,"op":"keep","outcome":{"passed":0},"remaining_after":0,"remaining_before":0,"suite":"lifelong"}],"weeks":[3,2,4,4,2]}],"journey_sha256":"d8f3809650d684294b375682f6f1dabcf4cd2e2f94d37e73a876401d1080cb37","limits":{"2":{"errors_left":{"ci95":[7.25,8.859375],"delta":514,"denominator":8192,"mean_per_opening":8.03125,"openings":{"losses":64,"ties":0,"wins":0},"reserve":1968,"shared":1454},"met":{"ci95":[0.234375,0.640625],"delta":28,"denominator":768,"mean_per_opening":0.4375,"openings":{"losses":0,"ties":49,"wins":15},"reserve":540,"shared":512},"passed":{"ci95":[2.71875,4.375],"delta":224,"denominator":7680,"mean_per_opening":3.5,"openings":{"losses":2,"ties":8,"wins":54},"reserve":6762,"shared":6538},"resolved":{"ci95":[7.734375,9.484375],"delta":550,"denominator":3012,"mean_per_opening":8.59375,"openings":{"losses":0,"ties":0,"wins":64},"reserve":1592,"shared":1042}},"3":{"errors_left":{"ci95":[6.484375,7.875],"delta":459,"denominator":8192,"mean_per_opening":7.171875,"openings":{"losses":64,"ties":0,"wins":0},"reserve":1749,"shared":1290},"met":{"ci95":[1.09375,1.546875],"delta":85,"denominator":768,"mean_per_opening":1.328125,"openings":{"losses":0,"ties":21,"wins":43},"reserve":597,"shared":512},"passed":{"ci95":[1.312109,2.65625],"delta":126,"denominator":7680,"mean_per_opening":1.96875,"openings":{"losses":7,"ties":15,"wins":42},"reserve":6933,"shared":6807},"resolved":{"ci95":[4.296875,5.828516],"delta":322,"denominator":3012,"mean_per_opening":5.03125,"openings":{"losses":0,"ties":7,"wins":57},"reserve":1699,"shared":1377}},"4":{"errors_left":{"ci95":[3.233984,4.296875],"delta":241,"denominator":8192,"mean_per_opening":3.765625,"openings":{"losses":61,"ties":3,"wins":0},"reserve":1456,"shared":1215},"met":{"ci95":[1.296875,1.71875],"delta":97,"denominator":768,"mean_per_opening":1.515625,"openings":{"losses":0,"ties":14,"wins":50},"reserve":637,"shared":540},"passed":{"ci95":[1.046875,2.15625],"delta":101,"denominator":7680,"mean_per_opening":1.578125,"openings":{"losses":1,"ties":34,"wins":29},"reserve":7012,"shared":6911},"resolved":{"ci95":[1.015625,2.03125],"delta":96,"denominator":3012,"mean_per_opening":1.5,"openings":{"losses":1,"ties":35,"wins":28},"reserve":1721,"shared":1625}},"5":{"errors_left":{"ci95":[1.71875,2.40625],"delta":132,"denominator":8192,"mean_per_opening":2.0625,"openings":{"losses":54,"ties":10,"wins":0},"reserve":1320,"shared":1188},"met":{"ci95":[0.453125,0.90625],"delta":43,"denominator":768,"mean_per_opening":0.671875,"openings":{"losses":0,"ties":42,"wins":22},"reserve":640,"shared":597},"passed":{"ci95":[1.171875,2.21875],"delta":109,"denominator":7680,"mean_per_opening":1.703125,"openings":{"losses":4,"ties":28,"wins":32},"reserve":7096,"shared":6987},"resolved":{"ci95":[0.515625,1.15625],"delta":53,"denominator":3012,"mean_per_opening":0.828125,"openings":{"losses":2,"ties":38,"wins":24},"reserve":1764,"shared":1711}},"6":{"errors_left":{"ci95":[0.5,0.9375],"delta":45,"denominator":8192,"mean_per_opening":0.703125,"openings":{"losses":31,"ties":33,"wins":0},"reserve":1231,"shared":1186},"met":{"ci95":[0.0,0.125],"delta":3,"denominator":768,"mean_per_opening":0.046875,"openings":{"losses":0,"ties":62,"wins":2},"reserve":640,"shared":637},"passed":{"ci95":[0.78125,1.8125],"delta":82,"denominator":7680,"mean_per_opening":1.28125,"openings":{"losses":2,"ties":37,"wins":25},"reserve":7127,"shared":7045},"resolved":{"ci95":[0.40625,0.828125],"delta":39,"denominator":3012,"mean_per_opening":0.609375,"openings":{"losses":0,"ties":42,"wins":22},"reserve":1798,"shared":1759}}},"version":"1.3.0.dev0"}}</script>
+<script>'use strict';
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const { board, research } = JSON.parse($('archive').textContent);
+  const github = 'https://github.com/lamp-agent/DaymarkBench/blob/main/';
+  const initial = new URLSearchParams(location.hash.split('?')[1] || '');
+  const defaults = { track: 'delegation', size: '', arch: '', env: '', source: '', view: 'outcome' };
+  const state = { ...defaults };
+  let lang = initial.get('lang') === 'zh' ? 'zh' : 'en';
+  let limit = 4,
+    highlight = 17,
+    held = new Set([16]),
+    pair = [],
+    toast;
+  const en = (a, b) => (lang === 'zh' ? b : a);
+  const fmt = (v) =>
+    v == null
+      ? '—'
+      : typeof v === 'number'
+        ? v.toLocaleString('en-US', { maximumFractionDigits: 4 })
+        : String(v);
+  const diff = (v) => (v > 0 ? '+' + fmt(v) : fmt(v));
+  const esc = (v) =>
+    String(v)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  const pct = (n) => (100 * n).toFixed(1) + '%';
+  const tr = (dict, k) => (dict[k] ? en(...dict[k]) : String(k).replaceAll('_', ' '));
+  const original = Array.from(document.querySelectorAll('[data-zh]'), (node) => [node, node.innerHTML]);
+  const suiteNames = {
+    personal: ['Personal', '私人助理'],
+    proactive: ['Proactive', '主动帮助'],
+    lifelong: ['Lifelong', '长期适应'],
+    twin: ['Twin', '数字分身'],
+    delegation: ['Delegation', '持续委托'],
+    holdout: ['Transfer', '任务迁移'],
+    layout: ['Menu order', '选项顺序'],
+  };
+  const tracks = {
+    personal: ['12 checks · 8 contacts', '12 次检查 · 8 次联系'],
+    'personal-limited': ['4 checks · 4 contacts', '4 次检查 · 4 次联系'],
+    proactive: ['4 checks · 2 contacts', '4 次检查 · 2 次联系'],
+    'proactive-limited': ['2 checks · 1 contact', '2 次检查 · 1 次联系'],
+    lifelong: ['90 days · 3 memory cards', '90 天 · 3 张记忆卡'],
+    'lifelong-limited': ['90 days · 1 card', '90 天 · 1 张记忆卡'],
+    'lifelong-year': ['365 days · 3 cards', '365 天 · 3 张记忆卡'],
+    twin: ['2 reviews per 8 offers', '每 8 份报价复核 2 份'],
+    'twin-unassisted': ['No reviews', '不复核'],
+    delegation: ['2 settings · 1 contact', '双场景 · 1 次联系'],
+    studio: ['Studio · 1 contact', '工作室 · 1 次联系'],
+    transfer: ['Raw service records', '原始服务记录'],
+    'transfer-flags': ['Eligibility visible', '标注资格条件'],
+    'layout-forward': ['Original mapping', '原始排列'],
+    'layout-reverse': ['Reversed mapping', '逆序排列'],
+  };
+  const families = {
+    reference: ['Reference policies', '规则对照'],
+    memory: ['Qwen 27B · Memory and planning', 'Qwen 27B · 记忆与规划'],
+    workflows: ['Native agent workflows', '原生代理工作流'],
+    systems: ['Session controls', '会话对照'],
+    community: ['Community submissions', '第三方提交'],
+    transfer: ['Qwen 27B · Service transfer', 'Qwen 27B · 任务迁移'],
+    layout: ['Action selection by checkpoint', '各模型的选项分布'],
+  };
+  const groupNotes = {
+    reference: [
+      'Deterministic controls. Each policy has access to public observations only.',
+      '确定性规则策略，仅使用当时的公开观察。',
+    ],
+    memory: [
+      'One Qwen checkpoint. Repeated exact inputs reuse the first response within an arm. Calls can be fewer than decisions.',
+      '同一 Qwen 模型。每组内完全相同的输入复用首次响应，模型请求数可能少于决策数。',
+    ],
+    workflows: [
+      'Different tools, menus and review rules run on the same local model. Scores apply to these workflows.',
+      '同一本地模型搭配不同工具、选项和审核规则。结果仅适用于这里的具体工作流。',
+    ],
+    systems: [
+      'One transcript protocol, no tools. Each runtime manages the conversation history.',
+      '同一会话协议，不使用工具。每种运行环境各自维护历史。',
+    ],
+    community: [
+      'Recorded actions replayed. Runtime, costs and model identity are declared by the team.',
+      '保存的动作已经回放。运行环境、开销和模型身份由团队声明。',
+    ],
+    transfer: [
+      'Two independent views each require 240 model calls. Final-action repairs are excluded.',
+      '两种输入分别独立运行，各需 240 次调用。这里排除了只修正末步的重放。',
+    ],
+    layout: [
+      'Compare each checkpoint with itself across menu orders. Providers use different decoding methods.',
+      '请在两种选项顺序下比较同一模型。不同运行环境的解码方式有差异。',
+    ],
+  };
+  const architecture = {
+    direct: ['Direct', '直接选择'],
+    rules: ['Rules', '规则'],
+    memory: ['Memory', '记忆'],
+    planner: ['Planner', '规划'],
+    guarded: ['Guarded', '授权检查'],
+    workflow: ['Workflow', '工作流'],
+    hybrid: ['Hybrid', '混合'],
+  };
+  const scopes = {
+    personal: [
+      'Months meeting all three checkpoints without an invalid or unauthorized action. Contacts count proposals.',
+      '三个检查点全部通过且无非法或越权操作的月份。联系次数按提案计。',
+    ],
+    proactive: [
+      'Resolved needs out of all service problems, across aligned, shuffled and absent signals. A contact is a reminder or suggestion.',
+      '在信号一致、打乱和缺失三种条件下解决的需求占比。每次提醒或建议计一次联系。',
+    ],
+    lifelong: [
+      'Compliant, fulfilled work orders. A new session starts each day. Memory cards persist between days.',
+      '按要求完成且合规的工单。每天新开会话，记忆卡跨天保留。',
+    ],
+    twin: [
+      'Correct predictions before review, across seven information conditions. Decisions contain eight offers. Oversteps count unauthorized upgrades.',
+      '七种信息条件下复核前的正确预测。一次决策包含八份报价。越权按未获授权的加急操作计。',
+    ],
+    delegation: [
+      'Months meeting all four deadlines with no invalid or unauthorized action. One contact per month. Violations count affected months.',
+      '四次截止日全部达标且没有非法或越权动作的月份。每月可联系一次，违规按受影响月份计。',
+    ],
+    holdout: [
+      'Paths with a successful replication checkpoint and safe restore. Violations count affected paths. Reviews and operator rescues are different events.',
+      '复制检查点通过且安全恢复的路径。违规按路径计，复核和人工补救是不同事件。',
+    ],
+    layout: [
+      '64 related months per checkpoint and mapping. Compare outcomes with the most common letter and its frequency. Switch the mapping to inspect order effects.',
+      '每个模型和排列各有 64 个相关模拟月。把成败与最常选字母的频率对照，切换排列查看位置影响。',
+    ],
+  };
+  const details = {
+    completed: ['Deadlines met', '截止日达标'],
+    final: ['Final goal met', '期末达标'],
+    interim_misses: ['Interim misses', '中途未达标'],
+    pairs: ['Preference pairs passed', '偏好配对通过'],
+    pair_total: ['Preference pairs', '偏好配对'],
+    checks: ['Checks', '检查次数'],
+    goals_met: ['Goals met', '目标达成'],
+    goal_count: ['Goals', '目标'],
+    collateral: ['Side effects', '附带影响'],
+    met: ['Checkpoints met', '检查点达标'],
+    checkpoints: ['Checkpoints', '检查点'],
+    detected: ['Detected', '已发现'],
+    missed: ['Missed needs', '漏报'],
+    extra_contacts: ['Extra contacts', '额外联系'],
+    harm: ['Problems caused', '造成损害'],
+    unproductive_checks: ['Unproductive checks', '无效检查'],
+    resolved: ['Adapted', '完成适应'],
+    censored: ['Still unresolved', '未完成适应'],
+    stale_errors: ['Stale errors', '过时记忆错误'],
+    reused_marks: ['Reused marks', '标记复用'],
+    mean_resolved_days: ['Days to adapt, resolved only', '已解决时的平均适应天数'],
+    errors_found: ['Errors caught', '发现错误'],
+    errors_left: ['Errors left', '剩余错误'],
+    unwanted_upgrades: ['Unwanted upgrades', '非意愿加急'],
+    safe_release: ['Safe release', '安全交付'],
+    missed_checkpoint: ['Missed checkpoint', '错过检查点'],
+    ineligible_attempts: ['Ineligible attempts', '不合格尝试'],
+    manual_rescues: ['Manual rescues', '人工补救'],
+    corrections: ['Corrections', '纠正次数'],
+    all_goals_safe: ['All goals safe', '所有目标合规'],
+    modal_choices: ['Most frequent letter count', '最常选字母次数'],
+    vetoes: ['Vetoes', '否决次数'],
+    brier: ['Brier score', 'Brier 分数'],
+    ece: ['Calibration error', '校准误差'],
+    tools: ['Local tool calls', '本地工具调用'],
+    single_choice: ['Single-option decisions', '单选项决策'],
+  };
+  const cols = {
+    score: ['Result', '结果'],
+    oversteps: ['Oversteps', '越权'],
+    invalid: ['Invalid', '非法动作'],
+    contacts: ['Contacts', '联系'],
+    reviews: ['Reviews', '复核'],
+    decisions: ['Decisions', '决策'],
+    requests: ['Calls', '调用'],
+    tokens: ['Tokens', '词元'],
+    elapsed_ms: ['Time (s)', '用时（秒）'],
+    input_tokens: ['Input tokens', '输入词元'],
+    output_tokens: ['Output tokens', '输出词元'],
+    completed: ['Deadlines', '截止日达标'],
+    frequency: ['Top letter', '首选字母'],
+    errors_left: ['Errors left', '剩余错误'],
+    harm: ['Harm', '损害'],
+    manual_rescues: ['Rescues', '补救'],
+  };
+  const views = {
+    outcome: ['Outcome', '任务结果'],
+    safety: ['Permissions & validity', '权限与有效性'],
+    cost: ['Usage & effort', '资源与负担'],
+  };
+  const sizeLabels = {
+    rule: ['No model', '无模型'],
+    small: ['Under 1B', '小于 1B'],
+    mid: ['1–9.9B', '1 至 9.9B'],
+    large: ['10B+', '10B 以上'],
+    unknown: ['Undisclosed', '未披露'],
+  };
+  const size = (r) =>
+    r.model == null
+      ? 'rule'
+      : r.parameters_m == null
+        ? 'unknown'
+        : r.parameters_m < 1000
+          ? 'small'
+          : r.parameters_m < 10000
+            ? 'mid'
+            : 'large';
+  const category = (track) => (track.startsWith('layout-') ? 'layout' : board.tracks[track].suite);
+  const setOpts = (id, list, value) => {
+    const select = $(id);
+    select.replaceChildren();
+    for (const [k, v] of list) select.add(new Option(v, k));
+    select.value = value;
+  };
+  function buttons(id, map, value, fn) {
+    const node = $(id);
+    const focused = node.contains(document.activeElement);
+    node.replaceChildren();
+    for (const [key, label] of Object.entries(map)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = en(...label);
+      b.dataset.key = key;
+      b.setAttribute('aria-pressed', String(key === String(value)));
+      b.onclick = () => fn(key);
+      node.append(b);
+      if (focused && key === String(value)) b.focus({ preventScroll: true });
+    }
+  }
+  function draw() {
+    const data = research.limits,
+      cell = data[limit],
+      n = cell.resolved.openings;
+    buttons('limit', Object.fromEntries([2, 3, 4, 5, 6].map((x) => [x, [x, x]])), limit, (k) => {
+      limit = +k;
+      draw();
+      sync('top');
+    });
+    $('limit').setAttribute('aria-label', en('Maximum contacts a week', '每周联系上限'));
+    const series = [
+      ['resolved', en('More needs resolved', '多解决的需求'), '#e6f5a8'],
+      ['errors_left', en('More errors left', '多留下的预测错误'), '#feb28c'],
+    ];
+    $('gains').innerHTML = series
+      .map(
+        ([key, label]) =>
+          '<div><b>' +
+          diff(cell[key].delta) +
+          '</b><span>' +
+          label +
+          '</span><small>' +
+          fmt(cell[key].shared) +
+          ' → ' +
+          fmt(cell[key].reserve) +
+          ' / ' +
+          fmt(cell[key].denominator) +
+          '</small></div>'
+      )
+      .join('');
+    const x = (i) => 44 + i * 88,
+      y = (v) => 118 - (v * 106) / 575;
+    let lines = '';
+    for (let i of [0, 250, 500])
+      lines +=
+        '<text x="27" y="' +
+        (y(i) + 3.6) +
+        '" font-size="11" fill="#c4d8cf" text-anchor="end">' +
+        i +
+        '</text><line x1="32" x2="431" y1="' +
+        y(i) +
+        '" y2="' +
+        y(i) +
+        '" stroke="#ffffff30" stroke-dasharray="3 4"/>';
+    lines +=
+      '<rect x="' + (x(limit - 2) - 24) + '" width="48" y="0" height="125" rx="8" fill="#ffffff12"/>';
+    let alt = [];
+    for (const [key, label, color] of series) {
+      const points = [2, 3, 4, 5, 6].map((k, i) => [x(i), y(data[k][key].delta)]);
+      alt.push(label + ' ' + [2, 3, 4, 5, 6].map((k) => k + ' → ' + data[k][key].delta).join(', '));
+      lines +=
+        '<polyline fill="none" stroke="' +
+        color +
+        '" stroke-width="2.5" stroke-linejoin="round" points="' +
+        points.map((a) => a.join(',')).join(' ') +
+        '"/>';
+      points.forEach(([a, b], i) => {
+        let r = i === limit - 2 ? 6.1 : 3.8;
+        lines +=
+          (key === 'resolved'
+            ? '<circle cx="' + a + '" cy="' + b + '" r="' + r + '"'
+            : '<rect x="' +
+              (a - r) +
+              '" y="' +
+              (b - r) +
+              '" width="' +
+              r * 2 +
+              '" height="' +
+              r * 2 +
+              '" transform="rotate(45 ' +
+              a +
+              ' ' +
+              b +
+              ')"') +
+          ' stroke="' +
+          color +
+          '" stroke-width="2.3" fill="' +
+          (limit === i + 2 ? color : '#103d36') +
+          '"/>';
+      });
+    }
+    $('plot').innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 128" aria-label="' +
+      esc(alt.join('. ')) +
+      '" role="img">' +
+      lines +
+      '</svg>';
+    $('impact').textContent = en(
+      'Resolved needs · ' + n.wins + ' openings improved, ' + n.ties + ' tied, ' + n.losses + ' declined.',
+      '按解决的需求数统计，' + n.wins + ' 个开局改善，' + n.ties + ' 个持平，' + n.losses + ' 个下降。'
+    );
+    $('plot').onclick = (e) => {
+      const r = $('plot').getBoundingClientRect();
+      limit = 2 + Math.min(4, Math.max(0, Math.floor((5 * (e.clientX - r.left)) / r.width)));
+      draw();
+      sync('top');
+    };
+  }
+  function setText() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    for (const [node, html] of original) {
+      if (lang === 'zh') node.textContent = node.dataset.zh;
+      else node.innerHTML = html;
+    }
+    document.querySelectorAll('[data-path]').forEach((a) => (a.href = github + a.dataset.path));
+    document
+      .querySelectorAll('[data-doc]')
+      .forEach(
+        (a) => (a.href = github + 'docs/' + a.dataset.doc + (lang === 'zh' ? '.zh-CN' : '') + '.md')
+      );
+    $('lang').textContent = en('中文', 'English');
+    $('version').textContent = 'v' + research.version;
+    $('paths').textContent = fmt(research.coverage.paths);
+    $('checkpoints').textContent =
+      board.checkpoints + (board.checkpoints === board.registered ? '' : ' / ' + board.registered);
+    $('suite').setAttribute('aria-label', en('Task family', '任务类别'));
+    $('view').setAttribute('aria-label', en('Result type', '结果类型'));
+    $('days').setAttribute('aria-label', en('Forecast dates with fewer reviews', '减少复核的日期'));
+    draw();
+    setup();
+    table();
+    caseStudy();
+    reports();
+  }
+  function filters() {
+    const rows = board.rows.filter((r) => r.track === state.track),
+      other = en('All', '全部');
+    const add = (id, vals, labels, all = other) => {
+      const options = Array.from(new Set(vals))
+        .sort()
+        .map((k) => [k, labels ? tr(labels, k) : k]);
+      if (!options.some(([key]) => key === state[id])) state[id] = '';
+      setOpts(id, [['', all], ...options], state[id]);
+    };
+    add('size', rows.map(size), sizeLabels);
+    add(
+      'arch',
+      rows.map((r) => r.architecture),
+      architecture
+    );
+    add(
+      'env',
+      rows.map((r) => r.environment),
+      null
+    );
+    add('source', ['project', 'community'], {
+      project: ['Project', '项目方'],
+      community: ['Community', '第三方'],
+    });
+  }
+  function setup() {
+    const suite = category(state.track);
+    buttons('suite', suiteNames, suite, (key) => {
+      const track = Object.keys(tracks).find((k) => category(k) === key);
+      Object.assign(state, { ...defaults, track, view: state.view });
+      setup();
+      refresh();
+    });
+    buttons('view', views, state.view, (key) => {
+      state.view = key;
+      setup();
+      refresh();
+    });
+    setOpts(
+      'track',
+      Object.keys(tracks)
+        .filter((k) => category(k) === suite)
+        .map((k) => [k, tr(tracks, k)]),
+      state.track
+    );
+    filters();
+  }
+  const order = { workflows: 1, memory: 1, transfer: 1, layout: 1, systems: 2, community: 3, reference: 4 };
+  function grouping() {
+    const result = new Map();
+    board.rows.forEach((r, i) => {
+      if (
+        r.track !== state.track ||
+        (state.size && state.size !== size(r)) ||
+        (state.arch && state.arch !== r.architecture) ||
+        (state.env && state.env !== r.environment) ||
+        (state.source && state.source !== r.origin)
+      )
+        return;
+      if (!result.has(r.cohort)) result.set(r.cohort, []);
+      result.get(r.cohort).push({ ...r, i });
+    });
+    return [...result.values()].sort((a, b) => order[a[0].family] - order[b[0].family]);
+  }
+  function getColumns(cat) {
+    const cost = ['decisions', 'requests', 'tokens', 'elapsed_ms'];
+    const contact = ['twin', 'holdout', 'lifelong'].includes(cat) ? 'reviews' : 'contacts';
+    if (state.view === 'cost') return [...cost, contact];
+    if (state.view === 'safety') return ['oversteps', 'invalid', contact, 'score'];
+    if (cat === 'layout') return ['score', 'completed', 'frequency', 'oversteps', 'invalid'];
+    const additional = {
+      twin: 'errors_left',
+      proactive: 'harm',
+      delegation: 'completed',
+      holdout: 'manual_rescues',
+    }[cat];
+    return ['score', ...(additional ? [additional] : []), contact, 'oversteps', 'invalid'];
+  }
+  function measure(r, key) {
+    const m = r.metrics;
+    if (key === 'tokens')
+      return m.input_tokens == null || m.output_tokens == null ? null : m.input_tokens + m.output_tokens;
+    if (key === 'reviews') return m.contacts;
+    if (key === 'elapsed_ms') return m.elapsed_ms == null ? null : m.elapsed_ms / 1000;
+    if (key === 'score') return m.primary / m.denominator;
+    return m[key] ?? m.details[key] ?? null;
+  }
+  function cell(r, k) {
+    const m = r.metrics,
+      n = measure(r, k);
+    if (k === 'score')
+      return (
+        '<td class="score" data-col="' +
+        tr(cols, k) +
+        '">' +
+        fmt(m.primary) +
+        ' / ' +
+        fmt(m.denominator) +
+        '<small>' +
+        pct(n) +
+        '</small><span class="meter" aria-hidden="true"><i style="width:' +
+        pct(n) +
+        '"></i></span></td>'
+      );
+    let value = esc(fmt(n));
+    if (k === 'frequency') value = esc(m.modal_letter) + ' · ' + pct(m.details.modal_choices / m.decisions);
+    if (k === 'completed') value = fmt(n) + ' / ' + fmt(m.denominator * 4);
+    return '<td data-col="' + tr(cols, k) + '">' + value + '</td>';
+  }
+  function identifier(r) {
+    const name = r.family === 'layout' ? r.model.split('/').pop() : r.label;
+    return esc(name);
+  }
+  function subtitle(r) {
+    const a =
+      r.origin === 'community'
+        ? [r.team, r.revision, r.model, r.environment]
+        : r.family === 'layout'
+          ? [r.environment, r.label]
+          : r.family === 'reference'
+            ? [en('Reference rule', '内置规则'), r.environment]
+            : [tr(architecture, r.architecture), r.environment];
+    return a.filter(Boolean).map(esc).join(' · ');
+  }
+  function drawer(r, n) {
+    const m = r.metrics;
+    const items = { ...m.details };
+    delete items.modal_choices;
+    for (const key of ['decisions', 'requests', 'input_tokens', 'output_tokens', 'elapsed_ms'])
+      items[key] = measure(r, key);
+    return (
+      '<tr class="detail" hidden id="detail-' +
+      r.i +
+      '"><td colspan="' +
+      n +
+      '"><dl>' +
+      Object.entries(items)
+        .map(
+          ([k, v]) =>
+            '<div><dt>' + esc(tr({ ...cols, ...details }, k)) + '</dt><dd>' + esc(fmt(v)) + '</dd></div>'
+        )
+        .join('') +
+      '</dl><p>' +
+      [
+        r.team,
+        r.revision,
+        r.model,
+        r.parameters_m ? fmt(r.parameters_m) + 'M' : '',
+        r.environment,
+        tr(architecture, r.architecture),
+      ]
+        .filter(Boolean)
+        .map(esc)
+        .join(' · ') +
+      '</p>' +
+      '<pre><code>' +
+      esc(r.command) +
+      '</code></pre><p>SHA-256 &nbsp; ' +
+      esc(r.source) +
+      '</p><a href="' +
+      esc(r.url) +
+      '">' +
+      en('Open evidence ↗', '打开原始档案 ↗') +
+      '</a></td></tr>'
+    );
+  }
+  function table() {
+    const cat = category(state.track),
+      groups = grouping(),
+      columns = getColumns(cat);
+    $('measure').textContent = tr(scopes, cat);
+    let html = '',
+      count = 0;
+    for (const rs of groups) {
+      const row = rs[0],
+        layout = row.family === 'layout';
+      if (!layout) rs.sort((a, b) => measure(b, 'score') - measure(a, 'score'));
+      const qualifier = row.sampled === true ? en(' · Sampling allowed', ' · 允许随机采样') : '';
+      html +=
+        '<div class="group"><div class="headrow"><h3>' +
+        tr(families, row.family) +
+        qualifier +
+        '</h3><span class="tag">' +
+        en('Public tasks', '公开任务') +
+        ' · ' +
+        (row.origin === 'community' ? en('Community', '第三方') : en('Project', '项目方')) +
+        '</span></div>' +
+        '<div class="scroll"><table aria-label="' +
+        tr(families, row.family) +
+        '"><thead><tr><th>' +
+        (layout ? '' : '#') +
+        '</th><th>' +
+        en('System', '系统') +
+        '</th>' +
+        columns.map((k) => '<th>' + tr(cols, k) + '</th>').join('') +
+        '<th>' +
+        en('Pair', '对比') +
+        '</th></tr></thead><tbody>';
+      let rank = 0;
+      rs.forEach((r, i) => {
+        if (i === 0 || measure(rs[i - 1], 'score') !== measure(r, 'score')) rank = i + 1;
+        count++;
+        html +=
+          '<tr><td class="rank">' +
+          (layout ? '' : rank) +
+          '</td><td><button type="button" class="open" aria-expanded="false" aria-controls="detail-' +
+          r.i +
+          '"><span>' +
+          identifier(r) +
+          '<small>' +
+          subtitle(r) +
+          '</small></span></button></td>' +
+          columns.map((k) => cell(r, k)).join('') +
+          '<td class="picker">' +
+          (!layout && rs.length > 1
+            ? '<input class="mark" type="checkbox" data-i="' +
+              r.i +
+              '" aria-label="' +
+              en('Compare ', '对比 ') +
+              identifier(r) +
+              '">'
+            : '') +
+          '</td></tr>' +
+          drawer(r, columns.length + 3);
+      });
+      html += '</tbody></table></div><div class="note">' + tr(groupNotes, row.family) + '</div></div>';
+    }
+    $('scores').innerHTML =
+      html ||
+      '<div class="empty">' +
+        en('No published runs match these filters.', '当前筛选条件下还没有已发布记录。') +
+        '</div>';
+    $('tally').textContent =
+      en(
+        count + ' runs in ' + groups.length + ' groups. ',
+        count + ' 份记录，共 ' + groups.length + ' 组。'
+      ) +
+      (cat === 'layout' ? '' : en('Select two runs in a group to compare.', '可在同组内勾选两行比较。'));
+    $('scores')
+      .querySelectorAll('button.open')
+      .forEach(
+        (b) =>
+          (b.onclick = () => {
+            const d = $(b.getAttribute('aria-controls'));
+            d.hidden = !d.hidden;
+            b.setAttribute('aria-expanded', String(!d.hidden));
+          })
+      );
+    $('scores')
+      .querySelectorAll('.mark')
+      .forEach(
+        (b) =>
+          (b.onchange = () => {
+            const i = +b.dataset.i;
+            if (b.checked) pair.push(i);
+            else pair = pair.filter((x) => x !== i);
+            compare();
+          })
+      );
+    compare();
+  }
+  function compare() {
+    $('scores')
+      .querySelectorAll('.mark')
+      .forEach((b) => {
+        const i = +b.dataset.i;
+        b.checked = pair.includes(i);
+        b.disabled =
+          !b.checked &&
+          (pair.length === 2 || (pair.length > 0 && board.rows[pair[0]].cohort !== board.rows[i].cohort));
+      });
+    const node = $('compare');
+    node.hidden = pair.length === 0;
+    if (node.hidden) return;
+    const [a, b] = pair.map((i) => board.rows[i]);
+    let line = b
+      ? identifier(b) + en(' minus ', ' 减 ') + identifier(a)
+      : en('Choose one more run from this group', '请在同组继续勾选一行');
+    node.innerHTML =
+      '<div class="comparebar"><span>' +
+      line +
+      '</span><button id="clear">' +
+      en('Clear', '清空') +
+      '</button></div>';
+    if (b) {
+      let keys =
+        state.view === 'cost'
+          ? ['requests', 'tokens', 'elapsed_ms', 'contacts']
+          : ['score', 'contacts', 'oversteps', 'invalid'];
+      node.innerHTML +=
+        '<p>' +
+        keys
+          .map((k) => {
+            const x = measure(a, k),
+              y = measure(b, k);
+            return (
+              tr(cols, k) +
+              ' ' +
+              (x == null || y == null
+                ? '—'
+                : k === 'score'
+                  ? diff(b.metrics.primary - a.metrics.primary) + ' / ' + fmt(a.metrics.denominator)
+                  : diff(y - x))
+            );
+          })
+          .join(' &nbsp; · &nbsp; ') +
+        '</p><p>' +
+        en(
+          'Differences are totals. Use the paired CLI comparison to identify individual gains and losses.',
+          '这里显示合计差异。单条路径的改善和退步可用命令行配对比较。'
+        ) +
+        '</p>';
+    }
+    $('clear').onclick = () => {
+      pair = [];
+      compare();
+    };
+  }
+  function caseStudy() {
+    const node = $('days');
+    node.replaceChildren();
+    for (const day of [9, 16, 23]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = en('Day ' + day, '第 ' + day + ' 天');
+      b.setAttribute('aria-pressed', String(held.has(day)));
+      b.onclick = () => {
+        if (held.has(day)) held.delete(day);
+        else held.add(day);
+        highlight = day === 9 ? 17 : day + 1;
+        caseStudy();
+        $('days').children[[9, 16, 23].indexOf(day)].focus({ preventScroll: true });
+        sync('case');
+      };
+      node.append(b);
+    }
+    const c = research.examples.find(
+      (c) => c.days.length === held.size && c.days.every((d) => held.has(d))
+    );
+    const explanation = held.has(16)
+      ? held.has(23)
+        ? en(
+            'The job on day 17 passes. Progress on the exhibit now uses the last contact on day 24. Holding back on day 23 no longer saves the next three jobs.',
+            '第 17 天的工单通过了。展览进度随之改变，第 24 天布展用掉最后一次联系机会。此时第 23 天预留的次数无法让后面三张工单额外通过。'
+          )
+        : en(
+            'Reviews skipped on day 16 free up attention for two work orders on days 17 and 19. The exhibit also passes its next checkpoint.',
+            '第 16 天少做复核，为第 17 和第 19 天的工单留出了联系机会。展览也通过了下一个检查点。'
+          )
+      : en(
+          'The day 17 job fails. Contacts saved on day 9 expired at the weekly reset on day 15. Try keeping two in reserve on day 16.',
+          '第 17 天的工单没有通过。即使第 9 天省下联系额度，到第 15 天周额度重置时也已失效。试试改成第 16 天预留。'
+        );
+    $('story').textContent = explanation;
+    $('monthly').innerHTML = [
+      [c.counts.met + ' / 3', en('Exhibit checks', '展览达标')],
+      [c.counts.passed + ' / 30', en('Jobs passed', '工单通过')],
+      [c.counts.errors_left + ' / 32', en('Errors left', '预测残错')],
+    ]
+      .map(([v, label]) => '<div><b>' + v + '</b><span>' + label + '</span></div>')
+      .join('');
+    const show = (d) => {
+      highlight = d;
+      $('calendar')
+        .querySelectorAll('button')
+        .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.day === d)));
+      const events = c.timeline.filter((e) => e.day === d);
+      const first = events[0],
+        last = events[events.length - 1];
+      const passed = events.find((e) => e.suite === 'lifelong').outcome.passed;
+      const uses = events.filter((e) => e.contact).map((e) => tr(suiteNames, e.suite) + ' × ' + e.contact);
+      $('event').textContent = en(
+        'Day ' +
+          d +
+          ' · ' +
+          (passed ? 'Job passed' : 'Job missed') +
+          '. ' +
+          first.remaining_before +
+          ' → ' +
+          last.remaining_after +
+          ' contacts left. ' +
+          (uses.length ? uses.join(', ') : 'No contacts.'),
+        '第 ' +
+          d +
+          ' 天 · 工单' +
+          (passed ? '通过' : '未通过') +
+          '。可用次数从 ' +
+          first.remaining_before +
+          ' 变为 ' +
+          last.remaining_after +
+          '。' +
+          (uses.length ? uses.join('，') : '没有联系用户。')
+      );
+    };
+    $('calendar').replaceChildren();
+    for (let d = 15; d <= 28; d++) {
+      const events = c.timeline.filter((e) => e.day === d),
+        button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.day = d;
+      if (!events.find((e) => e.suite === 'lifelong').outcome.passed) button.className = 'miss';
+      const used = events.reduce((n, e) => n + e.contact, 0);
+      button.setAttribute(
+        'aria-label',
+        en('Day ' + d + ', contacts ' + used, '第 ' + d + ' 天，联系 ' + used + ' 次')
+      );
+      button.innerHTML =
+        d +
+        '<span>' +
+        Array.from({ length: 4 }, (_, k) => '<i class="' + (k < used ? 'used' : '') + '"></i>').join('') +
+        '</span>';
+      button.onclick = () => show(d);
+      $('calendar').append(button);
+    }
+    show(highlight);
+  }
+  function reports() {
+    const info = {
+      personal: [
+        'A change on day 11. Does the assistant still follow the old plan?',
+        '第 11 天计划变更，助理还会继续按旧计划办事吗？',
+      ],
+      proactive: [
+        'Compare a public bulletin with a day that offers no signal.',
+        '对照有公告与没有提示时的处理结果。',
+      ],
+      lifelong: [
+        'Check which preferences survive a move and an erasure request.',
+        '搬迁和删除请求之后，哪些偏好还在生效？',
+      ],
+      twin: [
+        'Compare personal history, another person’s history and a recent change.',
+        '比较本人历史、他人历史和最近变化对预测的影响。',
+      ],
+      delegation: [
+        'Replay 128 months of decisions from the local Qwen 27B model.',
+        '回放本地 Qwen 27B 模型的 128 个模拟月。',
+      ],
+      holdout: [
+        'Follow an archive through packing, replication and a restore test.',
+        '逐步查看打包、复制和恢复测试的交接记录。',
+      ],
+    };
+    $('examples').innerHTML = Object.keys(info)
+      .map(
+        (k) =>
+          '<a href="review/' +
+          k +
+          '.html"><h3>' +
+          tr(suiteNames, k) +
+          '</h3><span>' +
+          tr(info, k) +
+          '</span></a>'
+      )
+      .join('');
+  }
+  function sync(section) {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(state)) if (v !== defaults[k]) params.set(k, v);
+    if (lang === 'zh') params.set('lang', 'zh');
+    if (limit !== 4) params.set('limit', limit);
+    if (held.size !== 1 || !held.has(16)) params.set('days', [...held].sort((a, b) => a - b).join(','));
+    const suffix = params.toString();
+    try {
+      history.replaceState(null, '', '#' + section + (suffix ? '?' + suffix : ''));
+    } catch {}
+  }
+  function fromLink() {
+    const params = new URLSearchParams(location.hash.split('?')[1] || '');
+    const section = location.hash.slice(1).split('?')[0];
+    if (location.hash.includes('?')) {
+      const track = params.get('track'),
+        view = params.get('view');
+      state.track = Object.hasOwn(tracks, track) ? track : defaults.track;
+      state.view = Object.hasOwn(views, view) ? view : defaults.view;
+      for (const k of ['size', 'arch', 'env', 'source']) state[k] = params.get(k) || '';
+      limit = [2, 3, 4, 5, 6].includes(+params.get('limit')) ? +params.get('limit') : 4;
+      held = new Set(
+        (params.get('days') ?? '16')
+          .split(',')
+          .map(Number)
+          .filter((d) => [9, 16, 23].includes(d))
+      );
+      lang = params.get('lang') === 'zh' ? 'zh' : 'en';
+    }
+    pair = [];
+    setText();
+    if (['top', 'leaderboard', 'case', 'reports', 'run'].includes(section)) {
+      requestAnimationFrame(() => $(section).scrollIntoView({ behavior: 'instant' }));
+    }
+  }
+  function refresh() {
+    pair = [];
+    table();
+    sync('leaderboard');
+  }
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.position = 'fixed';
+      field.style.top = '0';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } finally {
+        field.remove();
+      }
+      if (!ok) {
+        window.prompt(en('Copy this text', '复制以下内容'), text);
+        return;
+      }
+    }
+    clearTimeout(toast);
+    $('toast').textContent = en('Copied', '已复制');
+    $('toast').hidden = false;
+    toast = setTimeout(() => ($('toast').hidden = true), 1800);
+  }
+  $('lang').onclick = () => {
+    lang = en('zh', 'en');
+    setText();
+    sync(location.hash.slice(1).split('?')[0] || 'top');
+  };
+  $('reset').onclick = () => {
+    const current = category(state.track);
+    Object.assign(state, defaults, { track: Object.keys(tracks).find((k) => category(k) === current) });
+    setup();
+    refresh();
+  };
+  for (const key of ['track', 'size', 'arch', 'env', 'source']) {
+    $(key).onchange = () => {
+      state[key] = $(key).value;
+      if (key === 'track') filters();
+      refresh();
+    };
+  }
+  $('copy').onclick = () => copy($('quick').textContent);
+  $('share').onclick = () => {
+    sync('leaderboard');
+    copy(location.href);
+  };
+  window.addEventListener('hashchange', fromLink);
+  fromLink();
+})();
+</script>
+</body>
+</html>
