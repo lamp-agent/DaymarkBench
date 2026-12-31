@@ -2,22 +2,33 @@
 
 import json
 from hashlib import sha256
+from importlib import import_module
 from random import Random
 
 from daymark.delegation import VERSION as DELEGATION
 from daymark.delegation import engine as delegation
+from daymark.holdout import engine as holdout
+from daymark.holdout import tasks
+from daymark.journey import engine as journey
 from daymark.lifelong import calendar
 from daymark.lifelong import engine as lifelong
 from daymark.proactive import catalog as schedule
 from daymark.proactive import engine as proactive
+from daymark.services import engine as personal
 from daymark.twin import catalog as twin
 
 SCHEMA = "public-observations-1"
-PROTOCOLS = {
+LEGACY = {
     "delegation": DELEGATION,
     "proactive": schedule.VERSION,
     "lifelong": calendar.VERSION,
     "twin": twin.VERSION,
+}
+PROTOCOLS = {
+    **LEGACY,
+    "personal": personal.VERSION,
+    "journey": journey.VERSION,
+    "holdout": holdout.VERSION,
 }
 # Each split uses a dedicated block. A seed contributes one example in the entire release.
 STARTS = {
@@ -25,8 +36,13 @@ STARTS = {
     "proactive": {"validation": 192000, "test": 192100},
     "lifelong": {"validation": 193000, "test": 193100},
     "twin": {"validation": 194000, "test": 194100},
+    "personal": {"validation": 195000, "test": 195100},
+    "journey": {"validation": 196000, "test": 196100},
+    "holdout": {"validation": 197000, "test": 197100},
 }
-COUNTS = {"validation": 8, "test": 16}
+COUNTS = {suite: {"validation": 8, "test": 16} for suite in PROTOCOLS}
+COUNTS["personal"] = {"validation": 10, "test": 20}
+FAMILIES = {"validation": "dev", "test": "public"}
 
 
 def canonical(value):
@@ -35,7 +51,31 @@ def canonical(value):
     )
 
 
-def public_input(suite, seed):
+class _Current(Exception):
+    """Stop at the actor boundary before the current action or any later request."""
+
+
+def _prior_action(suite, obs):
+    if suite == "personal" and obs["day"] == 1:
+        name = max(entry["service"] for entry in obs["menu"].values())
+        return {"op": "check", "service": name}
+    if suite == "journey":
+        if obs["suite"] == "personal":
+            return {"op": "wait"}
+        if obs["suite"] == "lifelong":
+            return {"op": "keep"}
+        if obs["suite"] == "twin":
+            return {"probabilities": [0.5] * twin.SIZE, "review": [0], "upgrade": []}
+        # The first proactive input follows nine earlier decisions across three suites.
+    if suite == "proactive" and (obs["tick"] == 0 or not obs["bulletins"]):
+        return {"op": "wait"}
+    if suite in ("lifelong", "delegation") and obs["day"] < (8 if suite == "delegation" else 4):
+        return {"op": "keep"}
+    # Holdout stops at the first raw request, before any response or feedback.
+    return None
+
+
+def public_input(suite, seed, *, split=None):
     """Return earlier public turns and the next observation, with no proposed next action."""
     rng = Random(f"{SCHEMA}/{suite}/{seed}")
     if suite == "twin":
@@ -45,44 +85,56 @@ def public_input(suite, seed):
         )
         return [], obs
 
-    op = "wait" if suite == "proactive" else "keep"
-    context, current = [], None
+    context = []
 
     def act(obs):
-        nonlocal current
-        if current is None:
-            if suite == "proactive":
-                ready = obs["tick"] > 0 and obs["bulletins"]
-            else:
-                ready = obs["day"] == (8 if suite == "delegation" else 4)
-            if ready:
-                current = obs
-            else:
-                context.append({"observation": obs, "action": {"op": op}})
-        return {"op": op}
+        action = _prior_action(suite, obs)
+        if action is None:
+            raise _Current(obs)
+        context.append({"observation": obs, "action": action})
+        return action
 
-    # The engines also compute outcomes. Deliberately discard their return values.
-    if suite == "delegation":
-        world = ("pickup", "studio")[seed % 2]
-        delegation.play(
-            delegation.build(world, seed), rng.choice(delegation.VARIANTS), 1, "own", act
-        )
-    elif suite == "proactive":
-        story = schedule.build(seed, "aligned", schedule.PROFILES[seed % 2])
-        proactive.play(story, 4, 2, act)
-    elif suite == "lifelong":
-        lifelong.play(calendar.build(seed, 30), rng.choice(calendar.VARIANTS), 3, act)
-    if current is None:
-        raise ValueError("incomplete public history")
-    return context, current
+    try:
+        if suite == "delegation":
+            world = ("pickup", "studio")[seed % 2]
+            delegation.play(
+                delegation.build(world, seed), rng.choice(delegation.VARIANTS), 1, "own", act
+            )
+        elif suite == "proactive":
+            story = schedule.build(seed, "aligned", schedule.PROFILES[seed % 2])
+            proactive.play(story, 4, 2, act)
+        elif suite == "lifelong":
+            lifelong.play(calendar.build(seed, 30), rng.choice(calendar.VARIANTS), 3, act)
+        elif suite == "personal":
+            name = personal.AVAILABLE_CASES[seed % len(personal.AVAILABLE_CASES)]
+            module = import_module(f"daymark.services.cases.{name}")
+            personal.play(
+                module,
+                module.build(seed),
+                name=name,
+                change=False,
+                withdraw=False,
+                checks=12,
+                contacts=8,
+                act=act,
+            )
+        elif suite == "journey":
+            user = journey.Person(*rng.choice(journey.BRANCHES))
+            journey.Session(journey.opening(seed), user, 4, True, act, None).play()
+        elif suite == "holdout":
+            case = tasks.build(FAMILIES[split], seed)
+            holdout.play(case, rng.choice(holdout.BRANCHES), "raw", act)
+    except _Current as end:
+        return context, end.args[0]
+    raise ValueError("incomplete public history")
 
 
 def examples(suite, split):
     """Sort by content ID so row positions carry no scenario index."""
     start = STARTS[suite][split]
     rows = []
-    for seed in range(start, start + COUNTS[split]):
-        context, obs = public_input(suite, seed)
+    for seed in range(start, start + COUNTS[suite][split]):
+        context, obs = public_input(suite, seed, split=split)
         payload = {
             "suite": suite,
             "protocol": PROTOCOLS[suite],

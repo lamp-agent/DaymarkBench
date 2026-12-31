@@ -4,18 +4,19 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
-from .samples import COUNTS, PROTOCOLS, SCHEMA, canonical, examples
+from .samples import COUNTS, LEGACY, PROTOCOLS, SCHEMA, canonical, examples
 
-VERSION = "1.9.0"
+VERSION = "2.0.0rc1"
 # Pin the reviewed inputs, including every nested field and string in each public turn.
-DATA_SHA256 = "740b8045ddbad68599f286b4af355db4147e362ff47cc56a69c3bc8056483984"
+LEGACY_DATA_SHA256 = "740b8045ddbad68599f286b4af355db4147e362ff47cc56a69c3bc8056483984"
+DATA_SHA256 = "737b269bee3459ed84bdd394a351a6363d7cb1076332d634d4b9c20db748e473"
 
 
 def _data():
     files = {}
     seen = set()
     for suite in PROTOCOLS:
-        for split in COUNTS:
+        for split in COUNTS[suite]:
             lines = []
             for row in examples(suite, split):
                 if row["example_id"] in seen:
@@ -36,8 +37,14 @@ def _fingerprint(data):
 
 def _release():
     files = _data()
+    legacy = {name: content for name, content in files.items() if name.split("/")[1] in LEGACY}
+    if _fingerprint(legacy) != LEGACY_DATA_SHA256:
+        raise ValueError("public inputs changed in the 1.9.0 subset")
     if _fingerprint(files) != DATA_SHA256:
         raise ValueError("public inputs changed since the reviewed release")
+    totals = {
+        split: sum(counts[split] for counts in COUNTS.values()) for split in ("validation", "test")
+    }
     source = Path(__file__).resolve().parent
     for name, path in {
         "README.md": source / "card.md",
@@ -50,9 +57,16 @@ def _release():
         "schema": SCHEMA,
         "license": "MIT",
         "protocols": dict(PROTOCOLS),
-        "rows_per_suite": dict(COUNTS),
-        "total_rows": len(PROTOCOLS) * sum(COUNTS.values()),
+        "rows_per_suite": {suite: dict(counts) for suite, counts in COUNTS.items()},
+        "rows_per_split": totals,
+        "total_rows": sum(totals.values()),
         "data_sha256": DATA_SHA256,
+        "legacy": {
+            "version": "1.9.0",
+            "suites": list(LEGACY),
+            "total_rows": sum(content.count(b"\n") for content in legacy.values()),
+            "data_sha256": LEGACY_DATA_SHA256,
+        },
         "sha256": _hashes(files),
     }
     files["manifest.json"] = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode("utf-8")

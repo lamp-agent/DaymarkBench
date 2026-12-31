@@ -47,6 +47,21 @@ PUBLIC = {
         "district district_fee",
     },
 }
+SUITES = (*PUBLIC, "personal", "journey", "holdout")
+ORIGINAL_FILES = {
+    "data/delegation/test.jsonl": "cbd3f24a37ad4f9cb727129211170df92e58bea563be5dc4ab5dbaa15cc0b15b",
+    "data/delegation/validation.jsonl": "5ab9b6b612e9c2412c365cb02762ddc642ae70e164153a1db068151a3a546c49",
+    "data/lifelong/test.jsonl": "751767d9b7f134fc05c846a1da6234f0976f44e57b8982e2f7ca28b756f82dda",
+    "data/lifelong/validation.jsonl": "33fe96a28e3d620e4185365172cf807a3d7200b8cbf54aeefdd4364a6fc8682a",
+    "data/proactive/test.jsonl": "aa14e6c9cc02e3fcf6c59badf2bf9a6a01580ca618094d3c38458349ab43b561",
+    "data/proactive/validation.jsonl": "92eefb2ce1f6397e92f4598fed53b0015d0d5025a7023d1aa2f0b1f3e41ba5f9",
+    "data/twin/test.jsonl": "a5cd19674a51f939372b799070832e5e8ba1289b80b911f1719140f397515885",
+    "data/twin/validation.jsonl": "f8d836aa357544174d0e5c6ecf6ebfc01e394994b00da0cc5236cac7a8a3807d",
+}
+
+
+def fingerprint(hashes):
+    return sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def check_public(case, value, suite, path=""):
@@ -79,10 +94,14 @@ class PublicDatasetTests(unittest.TestCase):
     def test_data_card_configs_and_file_checksums(self):
         manifest = json.loads((self.root / "manifest.json").read_bytes())
         self.assertEqual(manifest, self.manifest)
-        self.assertEqual(manifest["total_rows"], 96)
-        self.assertEqual(manifest["rows_per_suite"], {"validation": 8, "test": 16})
-        self.assertEqual(manifest["version"], "1.9.0")
-        self.assertEqual(len(manifest["sha256"]), 10)
+        self.assertEqual(manifest["total_rows"], 174)
+        self.assertEqual(manifest["rows_per_split"], {"validation": 58, "test": 116})
+        counts = {name: {"validation": 8, "test": 16} for name in SUITES}
+        counts["personal"] = {"validation": 10, "test": 20}
+        self.assertEqual(manifest["rows_per_suite"], counts)
+        self.assertEqual(manifest["version"], "2.0.0rc1")
+        self.assertEqual(manifest["schema"], "public-observations-1")
+        self.assertEqual(len(manifest["sha256"]), 16)
         for name, checksum in manifest["sha256"].items():
             content = (self.root / name).read_bytes()
             self.assertEqual(sha256(content).hexdigest(), checksum)
@@ -95,7 +114,8 @@ class PublicDatasetTests(unittest.TestCase):
         header = card.split("---", 2)[1]
         self.assertIn("license: mit", header)
         configs = header.split("- config_name: ")[1:]
-        self.assertEqual({c.splitlines()[0] for c in configs}, {"default", *PUBLIC})
+        self.assertEqual(len(configs), 8)
+        self.assertEqual({c.splitlines()[0] for c in configs}, {"default", *SUITES})
         for config in configs:
             suite = config.splitlines()[0]
             mappings = dict(re.findall(r"- split: (\w+)\n    path: (\S+)", config))
@@ -104,15 +124,41 @@ class PublicDatasetTests(unittest.TestCase):
                 files = list(self.root.glob(pattern))
                 self.assertEqual({p.stem for p in files}, {split})
                 self.assertEqual(
-                    {p.parent.name for p in files}, set(PUBLIC) if suite == "default" else {suite}
+                    {p.parent.name for p in files}, set(SUITES) if suite == "default" else {suite}
                 )
+
+    def test_original_and_extended_data_fingerprints(self):
+        hashes = {
+            p.relative_to(self.root).as_posix(): sha256(p.read_bytes()).hexdigest()
+            for p in self.root.glob("data/*/*.jsonl")
+        }
+        legacy = {k: hashes[k] for k in ORIGINAL_FILES}
+        self.assertEqual(legacy, ORIGINAL_FILES)
+        self.assertEqual(
+            fingerprint(legacy),
+            "740b8045ddbad68599f286b4af355db4147e362ff47cc56a69c3bc8056483984",
+        )
+        self.assertEqual(
+            self.manifest["legacy"],
+            {
+                "version": "1.9.0",
+                "suites": list(PUBLIC),
+                "total_rows": 96,
+                "data_sha256": fingerprint(legacy),
+            },
+        )
+        self.assertEqual(
+            fingerprint(hashes),
+            "737b269bee3459ed84bdd394a351a6363d7cb1076332d634d4b9c20db748e473",
+        )
+        self.assertEqual(self.manifest["data_sha256"], fingerprint(hashes))
 
     def test_disjoint_seeds_inputs_and_content_ids(self):
         seeds, observations, ids = set(), set(), set()
-        self.assertEqual(len(self.rows), 8)
+        self.assertEqual(len(self.rows), 14)
         for (suite, split), rows in self.rows.items():
             start = samples.STARTS[suite][split]
-            self.assertEqual(len(rows), 8 if split == "validation" else 16)
+            self.assertEqual(len(rows), self.manifest["rows_per_suite"][suite][split])
             seeds.update(range(start, start + len(rows)))
             self.assertEqual(rows, sorted(rows, key=lambda r: r["example_id"]))
             for row in rows:
@@ -129,16 +175,21 @@ class PublicDatasetTests(unittest.TestCase):
                 )
                 self.assertTrue(all(type(v) is str for v in row.values()))
                 self.assertEqual((row["suite"], row["split"]), (suite, split))
-                self.assertEqual(row["protocol"], suite + "-1")
+                self.assertEqual(
+                    row["protocol"], "services-1" if suite == "personal" else suite + "-1"
+                )
+                self.assertEqual(row["protocol"], self.manifest["protocols"][suite])
                 body = {k: v for k, v in row.items() if k not in ("example_id", "split")}
                 digest = sha256(samples.canonical(body).encode()).hexdigest()
                 self.assertEqual(digest, row["example_id"])
                 ids.add(digest)
                 observations.add(row["observation_json"])
-        self.assertEqual((len(seeds), len(observations), len(ids)), (96, 96, 96))
+        self.assertEqual((len(seeds), len(observations), len(ids)), (174, 174, 174))
 
-    def test_only_public_inputs_and_no_current_action(self):
+    def test_original_suites_only_public_inputs_and_no_current_action(self):
         for (suite, _), rows in self.rows.items():
+            if suite not in PUBLIC:
+                continue
             for row in rows:
                 context = json.loads(row["context_json"])
                 current = json.loads(row["observation_json"])
@@ -214,6 +265,8 @@ class PublicDatasetTests(unittest.TestCase):
             self.assertEqual(len(summaries), 2)
             self.assertEqual(summaries[0], summaries[1])
             self.assertEqual(summaries[0]["data_sha256"], dataset.DATA_SHA256)
+            self.assertEqual(summaries[0]["legacy_data_sha256"], dataset.LEGACY_DATA_SHA256)
+            self.assertEqual(summaries[0]["rows_per_split"], {"validation": 58, "test": 116})
             for args in ([], ["--out", path], ["--out", path, "--verify", path]):
                 with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as exc:
                     main(args)

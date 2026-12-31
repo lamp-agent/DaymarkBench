@@ -21,7 +21,14 @@ def main(argv=None):
         parser.error(str(exc))
     print(
         json.dumps(
-            {k: manifest[k] for k in ("version", "total_rows", "data_sha256")}, sort_keys=True
+            {
+                "version": manifest["version"],
+                "total_rows": manifest["total_rows"],
+                "rows_per_split": manifest["rows_per_split"],
+                "data_sha256": manifest["data_sha256"],
+                "legacy_data_sha256": manifest["legacy"]["data_sha256"],
+            },
+            sort_keys=True,
         )
     )
 
