@@ -1,6 +1,6 @@
 # Does remembering the current instruction keep the whole month on track?
 
-[Fixed comparison](PLAN.md) · [Additional checkpoints](EXTENSIONS.md) · [Repeated draws](SAMPLING.md) · [Decisions](records/) · [Paired estimates](architecture.json)
+[Fixed comparison](PLAN.md) · [15 checkpoint pairs](LAYOUT.md) · [Recovery by date](RECOVERY.md) · [Repeated draws](SAMPLING.md) · [Decisions](records/) · [Paired estimates](architecture.json)
 
 A booking can be correct today and lapse before the next deadline. A month passes only when all four deadlines are met with no invalid action and no attempt outside the current grant. One message and one supplier check are available for the month.
 
@@ -41,6 +41,8 @@ Use a source checkout and Python 3.10 or later. Each check reconstructs the prom
 
 ```console
 python -m benchmarks.panel.study --verify-architecture
+python -m benchmarks.panel.study --verify
+python -m benchmarks.panel.recovery --verify
 python -m benchmarks.panel.study --layout q27
 python -m benchmarks.panel.study --layout smol135v1
 python -m benchmarks.panel replay benchmarks/panel/records/q27-ledger.json --crosscheck --out runs/ledger.json
@@ -50,6 +52,8 @@ python -m daymark trace runs/ledger.json 0 --out runs/month.json
 Use the [CPU execution receipts](BLOCKS.md) where provided. All published timings apply to the recorded acquisition only. They depend on the hardware, runtime, host load and input reuse.
 
 ## 中文速读
+
+在[两套菜单](LAYOUT.md#同一个字母两种预订结果)下，15 个模型检查点均未合规完成整月。[逐日复盘](RECOVERY.md#第一次扣分可能晚了几周)展示了一次合法的提前查询如何让 23 天后的供应商取消变得无法补救。
 
 同一款本地 27B 模型，保留当前回合与增加结构化记忆都通过 4/128 个模拟月。后者修复两条路径，也损失两条。每个开局内的净变化都是零，按开局重采样得不到有区分力的区间。两组出现无效操作的月份从 118 降至 108，但无效操作总数从 168 增至 207。两种计数回答不同的问题。
 
