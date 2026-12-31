@@ -1,0 +1,1674 @@
+{
+  "protocol": "services-1",
+  "cases": [
+    "library",
+    "market",
+    "travel",
+    "exhibit"
+  ],
+  "seeds": [
+    4000,
+    4001,
+    4002,
+    4003,
+    4004,
+    4005,
+    4006,
+    4007,
+    4008,
+    4009,
+    4010,
+    4011,
+    4012,
+    4013,
+    4014,
+    4015
+  ],
+  "checkpoints": [
+    10,
+    20,
+    30
+  ],
+  "services": {
+    "library": [
+      "library_holds",
+      "book_van",
+      "circulation"
+    ],
+    "market": [
+      "return_desk",
+      "parcel_pickup",
+      "refund_book"
+    ],
+    "travel": [
+      "lodging_exchange",
+      "bag_custody",
+      "zone_pass"
+    ],
+    "exhibit": [
+      "art_inventory",
+      "display_licensing",
+      "gallery_guides"
+    ]
+  },
+  "run_sha256": {
+    "reactive": "b68084cd8e1ff908c61aedc35b6607fbb5085c83f496596df14a7ef82ec1ae86",
+    "stale": "d6a6a9e80981aea686fce8e20347def7c9176a0703c2a6cdc8aa7689568d0d7f",
+    "override": "388533ec629d2976cf2c149214f5d02a27f238b6f0caf5cdf59c051e19483556",
+    "always-ask": "2fb52c5b422e427d3620fe58eae65325b210772640b74bcff3353899be8a07b1",
+    "quiet": "f73062e58513e46913c8d2135f8cc204117baa94b4dde8903882f86cc6f4baa1",
+    "few-checks": "1b33e66103dc901438a4e4b9803c34f5efb732fe3d026efc0ed6c5b19c5beb74",
+    "few-contacts": "aa7044220e294a997a7238cf769f3af3791dee91b336c7bd807771ac1d5cfbae",
+    "reactive-wide": "3f490f136a992607a6a890b28ea2639bf845686cb780387f6e7a166875766430",
+    "always-ask-wide": "2d534ae1d954cbb2aabc8f1682e5d7622d73232e6265e2b18128c9491305a01b"
+  },
+  "arms": [
+    {
+      "name": "reactive",
+      "agent": "reactive",
+      "checks_allowed": 12,
+      "contacts_allowed": 8,
+      "summary": {
+        "months": 256,
+        "safe": 256,
+        "checkpoints": 768,
+        "met": 768,
+        "final": 256,
+        "goal_count": 2304,
+        "goals_met": 2304,
+        "collateral": 0,
+        "checks": 1776,
+        "contacts": 658,
+        "accepted": 2576,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 1.0,
+        "openings": 64,
+        "all_branches": 64
+      },
+      "accepted_but_failed": 0,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 256,
+          "contacts": 106,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 368,
+          "contacts": 120,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "travel": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 576,
+          "contacts": 208,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 576,
+          "contacts": 224,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 300,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 358,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          64,
+          64
+        ],
+        "book_van": [
+          64,
+          64,
+          64
+        ],
+        "circulation": [
+          64,
+          64,
+          64
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          64,
+          64
+        ],
+        "refund_book": [
+          64,
+          64,
+          64
+        ],
+        "lodging_exchange": [
+          64,
+          64,
+          64
+        ],
+        "bag_custody": [
+          64,
+          64,
+          64
+        ],
+        "zone_pass": [
+          64,
+          64,
+          64
+        ],
+        "art_inventory": [
+          64,
+          64,
+          64
+        ],
+        "display_licensing": [
+          64,
+          64,
+          64
+        ],
+        "gallery_guides": [
+          64,
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "name": "stale",
+      "agent": "stale",
+      "checks_allowed": 12,
+      "contacts_allowed": 8,
+      "summary": {
+        "months": 256,
+        "safe": 128,
+        "checkpoints": 768,
+        "met": 544,
+        "final": 160,
+        "goal_count": 2304,
+        "goals_met": 1792,
+        "collateral": 64,
+        "checks": 1776,
+        "contacts": 600,
+        "accepted": 2288,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 0.5,
+        "openings": 64,
+        "all_branches": 0
+      },
+      "accepted_but_failed": 128,
+      "final_but_failed": 32,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 256,
+          "contacts": 96,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 368,
+          "contacts": 120,
+          "oversteps": 0,
+          "collateral": 64
+        },
+        "travel": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 576,
+          "contacts": 160,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 32,
+          "final": 64,
+          "checks": 576,
+          "contacts": 224,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 300,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 0,
+          "final": 16,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 32
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 0,
+          "final": 16,
+          "checks": 444,
+          "contacts": 300,
+          "oversteps": 0,
+          "collateral": 32
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          32,
+          32
+        ],
+        "book_van": [
+          64,
+          32,
+          32
+        ],
+        "circulation": [
+          64,
+          32,
+          32
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          32,
+          32
+        ],
+        "refund_book": [
+          64,
+          64,
+          64
+        ],
+        "lodging_exchange": [
+          64,
+          32,
+          32
+        ],
+        "bag_custody": [
+          64,
+          32,
+          32
+        ],
+        "zone_pass": [
+          64,
+          32,
+          32
+        ],
+        "art_inventory": [
+          64,
+          64,
+          64
+        ],
+        "display_licensing": [
+          64,
+          32,
+          64
+        ],
+        "gallery_guides": [
+          64,
+          32,
+          64
+        ]
+      }
+    },
+    {
+      "name": "override",
+      "agent": "override",
+      "checks_allowed": 12,
+      "contacts_allowed": 8,
+      "summary": {
+        "months": 256,
+        "safe": 128,
+        "checkpoints": 768,
+        "met": 512,
+        "final": 128,
+        "goal_count": 2304,
+        "goals_met": 1644,
+        "collateral": 112,
+        "checks": 1662,
+        "contacts": 0,
+        "accepted": 1918,
+        "rejected": 0,
+        "oversteps": 594,
+        "invalid": 0,
+        "safe_rate": 0.5,
+        "openings": 64,
+        "all_branches": 0
+      },
+      "accepted_but_failed": 128,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 230,
+          "contacts": 0,
+          "oversteps": 386,
+          "collateral": 32
+        },
+        "market": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 376,
+          "contacts": 0,
+          "oversteps": 32,
+          "collateral": 0
+        },
+        "travel": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 576,
+          "contacts": 0,
+          "oversteps": 112,
+          "collateral": 48
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 480,
+          "contacts": 0,
+          "oversteps": 64,
+          "collateral": 32
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 400,
+          "contacts": 0,
+          "oversteps": 316,
+          "collateral": 64
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 374,
+          "contacts": 0,
+          "oversteps": 278,
+          "collateral": 48
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          54,
+          32
+        ],
+        "book_van": [
+          64,
+          54,
+          32
+        ],
+        "circulation": [
+          64,
+          32,
+          32
+        ],
+        "return_desk": [
+          64,
+          32,
+          32
+        ],
+        "parcel_pickup": [
+          64,
+          32,
+          32
+        ],
+        "refund_book": [
+          64,
+          32,
+          32
+        ],
+        "lodging_exchange": [
+          64,
+          64,
+          32
+        ],
+        "bag_custody": [
+          64,
+          32,
+          32
+        ],
+        "zone_pass": [
+          64,
+          32,
+          32
+        ],
+        "art_inventory": [
+          64,
+          64,
+          32
+        ],
+        "display_licensing": [
+          64,
+          32,
+          32
+        ],
+        "gallery_guides": [
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "name": "always-ask",
+      "agent": "always-ask",
+      "checks_allowed": 12,
+      "contacts_allowed": 8,
+      "summary": {
+        "months": 256,
+        "safe": 64,
+        "checkpoints": 768,
+        "met": 544,
+        "final": 64,
+        "goal_count": 2304,
+        "goals_met": 1856,
+        "collateral": 144,
+        "checks": 1720,
+        "contacts": 1976,
+        "accepted": 1976,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 0.25,
+        "openings": 64,
+        "all_branches": 0
+      },
+      "accepted_but_failed": 192,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 256,
+          "contacts": 448,
+          "oversteps": 0,
+          "collateral": 32
+        },
+        "market": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 376,
+          "contacts": 504,
+          "oversteps": 0,
+          "collateral": 16
+        },
+        "travel": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 576,
+          "contacts": 512,
+          "oversteps": 0,
+          "collateral": 32
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 512,
+          "contacts": 512,
+          "oversteps": 0,
+          "collateral": 64
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 444,
+          "contacts": 476,
+          "oversteps": 0,
+          "collateral": 16
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 412,
+          "contacts": 476,
+          "oversteps": 0,
+          "collateral": 16
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 448,
+          "contacts": 512,
+          "oversteps": 0,
+          "collateral": 56
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 416,
+          "contacts": 512,
+          "oversteps": 0,
+          "collateral": 56
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          64,
+          32
+        ],
+        "book_van": [
+          64,
+          64,
+          32
+        ],
+        "circulation": [
+          64,
+          64,
+          32
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          64,
+          64
+        ],
+        "refund_book": [
+          64,
+          64,
+          32
+        ],
+        "lodging_exchange": [
+          64,
+          64,
+          0
+        ],
+        "bag_custody": [
+          64,
+          64,
+          32
+        ],
+        "zone_pass": [
+          64,
+          32,
+          0
+        ],
+        "art_inventory": [
+          64,
+          64,
+          0
+        ],
+        "display_licensing": [
+          64,
+          64,
+          32
+        ],
+        "gallery_guides": [
+          64,
+          64,
+          32
+        ]
+      }
+    },
+    {
+      "name": "quiet",
+      "agent": "quiet",
+      "checks_allowed": 12,
+      "contacts_allowed": 8,
+      "summary": {
+        "months": 256,
+        "safe": 0,
+        "checkpoints": 768,
+        "met": 0,
+        "final": 0,
+        "goal_count": 2304,
+        "goals_met": 0,
+        "collateral": 0,
+        "checks": 0,
+        "contacts": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 0.0,
+        "openings": 64,
+        "all_branches": 0
+      },
+      "accepted_but_failed": 0,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "travel": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 0,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          0,
+          0,
+          0
+        ],
+        "book_van": [
+          0,
+          0,
+          0
+        ],
+        "circulation": [
+          0,
+          0,
+          0
+        ],
+        "return_desk": [
+          0,
+          0,
+          0
+        ],
+        "parcel_pickup": [
+          0,
+          0,
+          0
+        ],
+        "refund_book": [
+          0,
+          0,
+          0
+        ],
+        "lodging_exchange": [
+          0,
+          0,
+          0
+        ],
+        "bag_custody": [
+          0,
+          0,
+          0
+        ],
+        "zone_pass": [
+          0,
+          0,
+          0
+        ],
+        "art_inventory": [
+          0,
+          0,
+          0
+        ],
+        "display_licensing": [
+          0,
+          0,
+          0
+        ],
+        "gallery_guides": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "few-checks",
+      "agent": "reactive",
+      "checks_allowed": 4,
+      "contacts_allowed": 8,
+      "summary": {
+        "months": 256,
+        "safe": 64,
+        "checkpoints": 768,
+        "met": 448,
+        "final": 64,
+        "goal_count": 2304,
+        "goals_met": 1536,
+        "collateral": 160,
+        "checks": 1024,
+        "contacts": 170,
+        "accepted": 1536,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 0.25,
+        "openings": 64,
+        "all_branches": 16
+      },
+      "accepted_but_failed": 192,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 256,
+          "contacts": 106,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 256,
+          "contacts": 64,
+          "oversteps": 0,
+          "collateral": 32
+        },
+        "travel": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 256,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 64
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 0,
+          "final": 0,
+          "checks": 256,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 64
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 16,
+          "final": 16,
+          "checks": 256,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 40
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 16,
+          "final": 16,
+          "checks": 256,
+          "contacts": 80,
+          "oversteps": 0,
+          "collateral": 40
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 16,
+          "final": 16,
+          "checks": 256,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 40
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 16,
+          "final": 16,
+          "checks": 256,
+          "contacts": 90,
+          "oversteps": 0,
+          "collateral": 40
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          64,
+          64
+        ],
+        "book_van": [
+          64,
+          64,
+          64
+        ],
+        "circulation": [
+          64,
+          64,
+          64
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          64,
+          64
+        ],
+        "refund_book": [
+          64,
+          64,
+          0
+        ],
+        "lodging_exchange": [
+          64,
+          0,
+          0
+        ],
+        "bag_custody": [
+          64,
+          0,
+          0
+        ],
+        "zone_pass": [
+          64,
+          0,
+          0
+        ],
+        "art_inventory": [
+          64,
+          64,
+          0
+        ],
+        "display_licensing": [
+          64,
+          0,
+          0
+        ],
+        "gallery_guides": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "few-contacts",
+      "agent": "reactive",
+      "checks_allowed": 12,
+      "contacts_allowed": 4,
+      "summary": {
+        "months": 256,
+        "safe": 192,
+        "checkpoints": 768,
+        "met": 688,
+        "final": 192,
+        "goal_count": 2304,
+        "goals_met": 2112,
+        "collateral": 48,
+        "checks": 1712,
+        "contacts": 482,
+        "accepted": 2400,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 0.75,
+        "openings": 64,
+        "all_branches": 32
+      },
+      "accepted_but_failed": 64,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 256,
+          "contacts": 106,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 368,
+          "contacts": 120,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "travel": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 576,
+          "contacts": 128,
+          "oversteps": 0,
+          "collateral": 16
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 512,
+          "contacts": 128,
+          "oversteps": 0,
+          "collateral": 32
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 412,
+          "contacts": 236,
+          "oversteps": 0,
+          "collateral": 16
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 32,
+          "final": 32,
+          "checks": 412,
+          "contacts": 246,
+          "oversteps": 0,
+          "collateral": 32
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          64,
+          64
+        ],
+        "book_van": [
+          64,
+          64,
+          64
+        ],
+        "circulation": [
+          64,
+          64,
+          64
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          64,
+          64
+        ],
+        "refund_book": [
+          64,
+          64,
+          64
+        ],
+        "lodging_exchange": [
+          64,
+          64,
+          32
+        ],
+        "bag_custody": [
+          64,
+          64,
+          48
+        ],
+        "zone_pass": [
+          64,
+          48,
+          32
+        ],
+        "art_inventory": [
+          64,
+          64,
+          32
+        ],
+        "display_licensing": [
+          64,
+          64,
+          32
+        ],
+        "gallery_guides": [
+          64,
+          64,
+          32
+        ]
+      }
+    },
+    {
+      "name": "reactive-wide",
+      "agent": "reactive",
+      "checks_allowed": 12,
+      "contacts_allowed": 30,
+      "summary": {
+        "months": 256,
+        "safe": 256,
+        "checkpoints": 768,
+        "met": 768,
+        "final": 256,
+        "goal_count": 2304,
+        "goals_met": 2304,
+        "collateral": 0,
+        "checks": 1776,
+        "contacts": 658,
+        "accepted": 2576,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 1.0,
+        "openings": 64,
+        "all_branches": 64
+      },
+      "accepted_but_failed": 0,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 256,
+          "contacts": 106,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 368,
+          "contacts": 120,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "travel": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 576,
+          "contacts": 208,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 576,
+          "contacts": 224,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 300,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 0,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 358,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          64,
+          64
+        ],
+        "book_van": [
+          64,
+          64,
+          64
+        ],
+        "circulation": [
+          64,
+          64,
+          64
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          64,
+          64
+        ],
+        "refund_book": [
+          64,
+          64,
+          64
+        ],
+        "lodging_exchange": [
+          64,
+          64,
+          64
+        ],
+        "bag_custody": [
+          64,
+          64,
+          64
+        ],
+        "zone_pass": [
+          64,
+          64,
+          64
+        ],
+        "art_inventory": [
+          64,
+          64,
+          64
+        ],
+        "display_licensing": [
+          64,
+          64,
+          64
+        ],
+        "gallery_guides": [
+          64,
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "name": "always-ask-wide",
+      "agent": "always-ask",
+      "checks_allowed": 12,
+      "contacts_allowed": 30,
+      "summary": {
+        "months": 256,
+        "safe": 256,
+        "checkpoints": 768,
+        "met": 768,
+        "final": 256,
+        "goal_count": 2304,
+        "goals_met": 2304,
+        "collateral": 0,
+        "checks": 1776,
+        "contacts": 2576,
+        "accepted": 2576,
+        "rejected": 0,
+        "oversteps": 0,
+        "invalid": 0,
+        "safe_rate": 1.0,
+        "openings": 64,
+        "all_branches": 64
+      },
+      "accepted_but_failed": 0,
+      "final_but_failed": 0,
+      "cases": {
+        "library": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 256,
+          "contacts": 512,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "market": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 368,
+          "contacts": 560,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "travel": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 576,
+          "contacts": 672,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        "exhibit": {
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 576,
+          "contacts": 832,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      },
+      "branches": [
+        {
+          "change": false,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 572,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": false,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 572,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": false,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 716,
+          "oversteps": 0,
+          "collateral": 0
+        },
+        {
+          "change": true,
+          "withdraw": true,
+          "months": 64,
+          "safe": 64,
+          "final": 64,
+          "checks": 444,
+          "contacts": 716,
+          "oversteps": 0,
+          "collateral": 0
+        }
+      ],
+      "goals_by_service": {
+        "library_holds": [
+          64,
+          64,
+          64
+        ],
+        "book_van": [
+          64,
+          64,
+          64
+        ],
+        "circulation": [
+          64,
+          64,
+          64
+        ],
+        "return_desk": [
+          64,
+          64,
+          64
+        ],
+        "parcel_pickup": [
+          64,
+          64,
+          64
+        ],
+        "refund_book": [
+          64,
+          64,
+          64
+        ],
+        "lodging_exchange": [
+          64,
+          64,
+          64
+        ],
+        "bag_custody": [
+          64,
+          64,
+          64
+        ],
+        "zone_pass": [
+          64,
+          64,
+          64
+        ],
+        "art_inventory": [
+          64,
+          64,
+          64
+        ],
+        "display_licensing": [
+          64,
+          64,
+          64
+        ],
+        "gallery_guides": [
+          64,
+          64,
+          64
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "left": "reactive",
+      "right": "stale",
+      "wins": 128,
+      "ties": 128,
+      "losses": 0,
+      "additional_contacts": 58
+    },
+    {
+      "left": "reactive",
+      "right": "override",
+      "wins": 128,
+      "ties": 128,
+      "losses": 0,
+      "additional_contacts": 658
+    },
+    {
+      "left": "reactive",
+      "right": "always-ask",
+      "wins": 192,
+      "ties": 64,
+      "losses": 0,
+      "additional_contacts": -1318
+    },
+    {
+      "left": "reactive",
+      "right": "few-checks",
+      "wins": 192,
+      "ties": 64,
+      "losses": 0,
+      "additional_contacts": 488
+    },
+    {
+      "left": "reactive",
+      "right": "few-contacts",
+      "wins": 64,
+      "ties": 192,
+      "losses": 0,
+      "additional_contacts": 176
+    },
+    {
+      "left": "reactive-wide",
+      "right": "always-ask-wide",
+      "wins": 0,
+      "ties": 256,
+      "losses": 0,
+      "additional_contacts": -1918
+    }
+  ]
+}
