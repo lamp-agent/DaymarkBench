@@ -4,6 +4,8 @@
 
 A touring exhibition needs a locker, a shared desk or a print run each day. The assistant can store one memory card. Parcel orders require a mark issued by the user. The other services have preferences of their own. How much does reserving that card for parcels help, and where does it hurt?
 
+Three follow-ups ask what changes when [weekly choices drift gradually](TRADEOFFS.md), [permission returns](RENEWAL.md) or [other orders intervene before the next change](DELAY.md). Each has a separate denominator. The forecast study makes no bookings.
+
 ## Inspect one trade-off
 
 Use Python 3.10 or later in the source checkout. Built-in policies and reports work offline. Choose fresh output paths.
