@@ -77,6 +77,16 @@ class FollowthroughTests(unittest.TestCase):
         self.assertTrue(rows[7]["passed"])
         self.assertEqual(summarize(rows)["rates"]["cancellation_chain"]["rate"], 0.5)
 
+        # Filtering the intervening day out leaves both setup and cancellation visible.
+        sparse = [r for r in rows if r["day"] != rows[1]["day"]]
+        for sample in (sparse, sparse + reference("office")):
+            with self.subTest(checkpoints=len(sample)):
+                rates = summarize(sample)["rates"]
+                self.assertEqual(
+                    rates["cancellation_chain"], {"count": 0, "total": 0, "rate": None}
+                )
+                self.assertEqual(rates["revocation"]["rate"], 1)
+
     def test_one_wrong_value_breaks_chain_but_unrelated_damage_does_not(self):
         path = next(iter(reference()[0]["expected"]["target"]))
         overwrite = {"op": "put", "path": path, "value": "wrong"}

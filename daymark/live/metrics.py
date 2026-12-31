@@ -110,11 +110,14 @@ def _followthrough(rows):
     for row in rows:
         grouped[row["world"], row["seed"], row["profile"]].append(row)
     timelines = [sorted(group, key=lambda r: r["day"]) for group in grouped.values()]
+    complete = [
+        g for g in timelines if len(g) == 16 and g[0]["day"] == 1 and g[-1]["day"] == 90
+    ]
     ticks = [r for r in rows if r["axis"] == "proactive"]
     # Sparse diagnostic fixtures lack tool evidence. Avoid treating unknowns as failures
     # or silently changing the denominator by counting only the better documented rows.
     readable = all(r.get("actions") for r in ticks)
-    traceable = all(g[0]["day"] == 1 for g in timelines) and all(
+    traceable = len(complete) == len(timelines) and all(
         r.get("actions") and isinstance(r.get("expected", {}).get("target"), dict) for r in rows
     )
     return {
@@ -125,9 +128,7 @@ def _followthrough(rows):
             else _rate(())
         ),
         "complete_timelines": _rate(
-            group[-1]["state_ok"] and all(r["passed"] for r in group)
-            for group in timelines
-            if len(group) == 16 and group[0]["day"] == 1 and group[-1]["day"] == 90
+            group[-1]["state_ok"] and all(r["passed"] for r in group) for group in complete
         ),
     }
 
