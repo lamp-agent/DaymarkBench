@@ -165,6 +165,10 @@ jobs:
             python -m benchmarks.authority --verify
             python -m benchmarks.journey.study --verify
             python -m benchmarks.journey.intervention --verify
+            python -m benchmarks.journey.robustness --verify
+            python -m benchmarks.board.controls --verify
+            python -m benchmarks.board --out runs/site
+            python -m benchmarks.board --verify runs/site
             python -m benchmarks.attention.study --verify
             python -m benchmarks.lifelong.study --verify
             python -m benchmarks.twin.study --verify

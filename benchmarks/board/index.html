@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="DaymarkBench evaluates personal AI agents on persistent tasks, proactive assistance, changing preferences and the cost of asking for help. Explore matched results and replay decisions.">
+  <meta name="theme-color" content="#103d36">
+  <title>DaymarkBench · Personal agent evaluations</title>
+  <style>@@CSS@@</style>
+</head>
+<body id="top">
+<a href="#leaderboard" class="skip" data-zh="跳到排行榜">Skip to results</a>
+<header>
+ <div class="wrap mast">
+  <a class="wordmark" href="#top" aria-label="DaymarkBench">
+   <svg viewBox="0 0 40 40" width="35" height="35" fill="none" aria-hidden="true">
+    <rect width="40" height="40" rx="10" fill="#103d36"/>
+    <path d="M8 20A12 12 0 0 1 32 20Z" fill="#e4f1a4"/>
+    <path d="M8 24H32M11 28H29M15 32H25" stroke="#f5f8e9" stroke-width="2.3" stroke-linecap="round"/>
+   </svg>Daymark<span>Bench</span>
+  </a>
+  <nav>
+   <a href="#leaderboard" data-zh="排行榜">Leaderboard</a>
+   <a href="#case" data-zh="追踪决策">Case study</a>
+   <a href="#reports" data-zh="轨迹报告">Reports</a>
+   <a href="#run" data-zh="开始评测">Get started</a>
+  </nav>
+  <div class="actions">
+   <button type="button" class="language" id="lang">中文</button>
+   <a class="repo" href="https://github.com/lamp-agent/DaymarkBench">GitHub ↗</a>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="wrap intro" aria-labelledby="headline">
+  <div class="lead">
+   <p class="kicker"><i></i><span data-zh="个人智能体评测">Personal agent evaluation</span></p>
+   <h1 id="headline" data-zh="助理该在什么时候开口？">When should an assistant <em>ask for help?</em></h1>
+   <p class="summary" data-zh="一个人，一个月，四类任务。DaymarkBench 记录助理如何应对计划变动、权限收回和临近的截止日，也记录它给用户增加了多少工作。">One person, one month, four kinds of work. DaymarkBench tracks what an assistant gets done as plans change, permissions expire and deadlines pass. It also counts the work handed back to the user.</p>
+   <div class="buttons">
+    <a class="button primary" href="#leaderboard" data-zh="查看排行榜 ↓">Explore results ↓</a>
+    <a class="button plain" href="#run" data-zh="评测自己的助理 →">Test an agent →</a>
+   </div>
+  </div>
+  <article id="experiment" class="experiment" aria-labelledby="question">
+   <div class="exp-top">
+    <span class="label" data-zh="模拟实验  /  64 个新开局">Simulation &nbsp; / &nbsp; 64 new openings</span>
+    <a data-path="benchmarks/journey/ROBUSTNESS.md" data-zh="实验设计 ↗">Study ↗</a>
+   </div>
+   <h2 id="question" data-zh="为后续任务留两次联系机会">Saving two contacts for later</h2>
+   <p data-zh="助理减少了对预测的复核请求。和按需用完复核额度相比，其余任务会怎样？">The assistant holds back on forecast reviews. What changes compared with using every available review?</p>
+   <div class="metric-row" id="gains" aria-live="polite"></div>
+   <div class="plot" id="plot"></div>
+   <div class="slider">
+    <div class="range" role="group" id="limit"></div>
+    <span data-zh="每周可联系用户的次数">Weekly contact limit</span>
+   </div>
+   <div id="impact"></div>
+  </article>
+ </section>
+ <div class="scope">
+  <dl class="wrap facts">
+   <div><dt data-zh="核心评测">Core suites</dt><dd>4</dd></div>
+   <div><dt data-zh="有状态的服务">Stateful services</dt><dd>22</dd></div>
+   <div><dt data-zh="持续委托路径">Delegation paths</dt><dd id="paths"></dd></div>
+   <div><dt data-zh="最长模拟天数">Longest run in days</dt><dd>365</dd></div>
+   <div><dt data-zh="已完成双排列的模型">Paired checkpoints</dt><dd id="checkpoints"></dd></div>
+  </dl>
+ </div>
+ <section id="leaderboard" class="wrap section" aria-labelledby="results-title">
+  <div class="section-top"><div>
+   <p class="kicker"><span class="number">01</span><span data-zh="相同任务下的结果">Matched evaluations</span></p>
+   <h2 id="results-title" data-zh="公开排行榜">Public leaderboard</h2>
+  </div><div class="buttons small">
+   <a class="button plain" href="scores.json" download="DaymarkBench-scores.json" data-zh="完整 JSON ↓">Full JSON ↓</a>
+   <a class="button primary" data-doc="submit" data-zh="提交一份运行记录 ↗">Submit a run ↗</a>
+  </div></div>
+  <p class="context" data-zh="选择同一任务和预算查看结果。规则对照、模型、完整工作流和第三方提交分组显示。展开任意一行可查看原始档案和复算命令。">Choose a task and budget. Reference policies, models, complete workflows and community entries appear in separate groups. Open a row for its evidence and replay command.</p>
+  <div id="suite" class="tabs" role="group"></div>
+  <div class="filters">
+   <label class="track"><span data-zh="任务和预算">Task &amp; budget</span><select id="track"></select></label>
+   <label><span data-zh="参数规模">Model size</span><select id="size"></select></label>
+   <label><span data-zh="架构">Architecture</span><select id="arch"></select></label>
+   <label><span data-zh="运行环境">Environment</span><select id="env"></select></label>
+   <label><span data-zh="结果来源">Source</span><select id="source"></select></label>
+   <button id="reset" type="button" class="reset" data-zh="重置">Reset</button>
+  </div>
+  <div class="tools">
+   <div class="segment" role="group" id="view"></div>
+   <button class="reset" id="share" data-zh="复制当前视图链接 ↗">Copy view link ↗</button>
+  </div>
+  <p id="measure"></p>
+  <div id="scores" aria-live="polite"></div>
+  <div id="compare" hidden></div>
+  <div class="footnote">
+   <span id="tally"></span>
+   <span data-zh="空值表示未记录。耗时受硬件、后台负载和缓存影响。">A dash means unreported. Hardware, host load and caching affect timing.</span>
+  </div>
+  <details class="methods">
+   <summary data-zh="怎样阅读名次与来源">How to read ranks and sources</summary>
+   <p data-zh="只在同一组内按任务成功比例排序，同分同名次。每组固定任务、输入、预算、运行类型和采样方式。菜单排列实验按检查点列出，不作跨运行时排名。报价预测按每份报价计算，一次决策包含八份报价。">Ranks use the task outcome within the selected group, with equal ranks for ties. A group fixes the task, inputs, budget, family of runs and sampling mode. Menu-order tests are listed by checkpoint without cross-runtime ranks. Twin scores count individual offers, with eight offers per decision.</p>
+   <p data-zh="公开赛道的回放能核对决策及后果。社区提交的团队、模型和开销由提交者声明。当前没有外部保密评测结果。模拟中的联系次数不能换算成真人耗时。">Replay checks actions and consequences on public tasks. Teams, model identities and costs in community entries are self-reported. There are no published external private-test results. Simulated contacts do not measure human time.</p>
+  </details>
+ </section>
+ <section id="case" class="case" aria-labelledby="case-title">
+  <div class="wrap section">
+   <p class="kicker"><span class="number">02</span><span data-zh="单个模拟月的回放">Replay one simulated month</span></p>
+   <h2 id="case-title" data-zh="第 17 天的工单，靠哪次取舍完成？">Which decision saved the job on day 17?</h2>
+   <p class="context" data-zh="这名用户每周允许联系四次，第 15 天起所有变更都要确认。试着在不同日期为工作留出两次联系机会。结果来自同一个开发样例的完整重放。">This user allows four contacts a week and requires approval for every change from day 15. Choose when to save two contacts for later work. Each combination replays the same development case from day one.</p>
+   <div class="case-grid">
+    <div>
+     <h3 data-zh="在哪几天少问？">Hold back on reviews</h3>
+     <div id="days" class="daychoices" role="group"></div>
+     <p id="story" aria-live="polite"></p>
+     <a class="textlink" data-path="benchmarks/journey/INTERVENTION.md" data-zh="查看全部 16 种组合 ↗">See all 16 combinations ↗</a>
+    </div>
+    <div class="ledger">
+     <div id="monthly" class="monthly"></div>
+     <div id="calendar"></div>
+     <p class="legend" data-zh="深色圆点表示当天的联系次数。浅橙色表示当天的工单未达标。">Dots count contacts that day. Peach marks a missed work order.</p>
+     <p id="event" aria-live="polite"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="reports" class="wrap section" aria-labelledby="report-title">
+  <p class="kicker"><span class="number">03</span><span data-zh="逐步检查">Decision by decision</span></p>
+  <h2 id="report-title" data-zh="打开一份原始轨迹">Inspect a trace</h2>
+  <p class="context" data-zh="每个报告都包含当时可见的信息、助理的选择和模拟器的后续记录。可下载后离线打开。">See what was visible, what the assistant chose and what happened next. Each report also works offline.</p>
+  <div id="examples"></div>
+ </section>
+ <section class="how" id="run" aria-labelledby="run-title">
+  <div class="wrap section">
+   <p class="kicker"><span class="number">04</span><span data-zh="从本地开始">Run locally</span></p>
+   <div class="run-grid">
+    <div>
+     <h2 id="run-title" data-zh="接入自己的助理">Bring your assistant</h2>
+     <p data-zh="从仓库根目录开始，使用 Python 3.10 或更新版本。内置策略无需模型或账号。">Start at the repository root with Python 3.10 or later. Built-in policies run without a model or an account.</p>
+     <div class="links"><a data-doc="sdk" data-zh="SDK 指南 ↗">SDK guide ↗</a><a data-doc="connect" data-zh="连接代理 ↗">Agent protocol ↗</a></div>
+    </div>
+    <div class="terminal"><div><span>Python 3.10+</span><button id="copy" data-zh="复制命令">Copy</button></div>
+     <pre><code id="quick">python -m pip install .
+daymark evaluate --suite proactive --seed 2000 --out run.json
+daymark verify run.json
+daymark report run.json --out report.html</code></pre>
+    </div>
+   </div>
+   <div class="resources">
+    <a data-path="benchmarks/coverage/README.md" data-zh="路径目录 ↗">Path catalog ↗</a>
+    <a data-path="benchmarks/fieldkit/README.md" data-zh="真人试点包 ↗">Human pilot kit ↗</a>
+    <a data-path="benchmarks/replication/README.md" data-zh="外部复现包 ↗">Replication kit ↗</a>
+    <a data-path="benchmarks/dataset/README.md" data-zh="公开数据 ↗">Public data ↗</a>
+    <a data-path="docs/literature.md" data-zh="相关研究 ↗">Related research ↗</a>
+   </div>
+   <p class="pending" data-zh="真人试点和三支外部团队的独立复现仍待开展。上面的模拟实验未计入这两项。">The human pilot and independent replications by three external teams are pending. The simulations above are reported separately.</p>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>DaymarkBench <span id="version"></span></span><a href="https://github.com/lamp-agent/DaymarkBench/blob/main/LICENSE">MIT License</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+<div role="status" class="toast" id="toast" hidden></div>
+<script id="archive" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>
