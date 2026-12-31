@@ -141,6 +141,18 @@ The [paired check](../daymark/paired.py) verifies both inputs and requires the s
 
 For CI, put the baseline first and pass `--gate`. Exit 0 means this comparison passed, 1 means a regression check failed, and 2 indicates a command or validation error such as mismatched conditions. Without `--gate` a valid comparison returns 0 even if `gate.ok` is false. Inspect cost and workload separately. A passing gate does not guarantee identical resource use.
 
+## Check an SDK upgrade
+
+The 2.0 candidate retains the 13 public tracks from 1.9. It adds `personal-ten` and `journey`. Install the wheel you want to check in a fresh Python environment. From the candidate source directory run this command once per environment with a new output directory.
+
+```console
+python -I tests/installed_tracks.py --out runs/installed
+```
+
+For a direct upgrade test, first run the command with 1.9 installed. In the candidate environment use `--out runs/candidate --previous runs/installed`. This runs the same local observer, verifies the submitted files with no agent on the verifier’s import path, opens each final trace and checks the matched comparison. The observer makes zero model calls. A successful pass only covers these fixed designs and actions.
+
+Trace indices count paths. Lifelong with daily restarts has many more sessions than paths. A 365-day path still takes one trace index.
+
 ## Replay and sampling
 
 `daymark-evaluation-2` wraps a suite's native recording in `run` alongside its design, summary, measurements and fingerprints. Verification reconstructs the task from recorded actions. It also recomputes claims about installed built-in controls. It never loads a recorded custom agent. All seven native protocols can be read directly. Journey retains its native session measurements. To reproduce a `daymark-comparison-2` file, compare its two original evaluations again.

@@ -2,6 +2,15 @@
 
 Start with one concrete case where the right decision changes for a different user or on a different day. We welcome corrections to ambiguous items before expansion.
 
+## Choose a contribution
+
+* **Run your own assistant.** Choose one of the [public tracks](docs/submit.md). Submit only the verified entry. Keep the evaluated revision and report any special access to the task. The evaluator reads recordings without running contributors’ code.
+* **Write a new task.** Follow the [scenario guide](benchmarks/scenarios/README.md). For a change to a shared service, check [dependent deadlines](benchmarks/dependencies/README.md) and the [calendar](benchmarks/journey/README.md) as well. Keep private tests and their assignment keys out of public pull requests.
+* **Report a scoring problem.** Include the SDK version, suite, seed, branch, day and the expected state change. A short fictional example with a specific missed deadline or unauthorized action helps us reproduce it. Use separate paths for alternative choices.
+* **Replicate a finding.** Start with the [replication package](benchmarks/replication/README.md). The [participant study](benchmarks/fieldkit/README.md) has a separate process. Never upload participant records, private task material or team identity documents in a public issue.
+
+The older Live and Replay evaluations have separate task formats.
+
 ## Live v1 scenarios
 
 1. Use a local random generator seeded from the scenario ID. Follow the interface in [office.py](daymark/live/worlds/office.py) and register the world in [catalog.py](daymark/live/catalog.py). Keep the user history as the only experimental difference. Check both profiles for accidental changes to constraints, record IDs, authority, or arrival times.
