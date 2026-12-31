@@ -1,0 +1,494 @@
+{
+  "protocol": "daymark-human-1",
+  "origin": "synthetic",
+  "evidence": "illustrative_times_only",
+  "plan_sha256": "52d85a26b7757ca0b318ed94f3ac021af2ed258657b332da9f5089a44df2acfc",
+  "batch_sha256": "a67eb2c4b25303c857cc503770c7ea219a58cf57b7eab810e97d973820339ef5",
+  "limits_ms": {
+    "active": 480000,
+    "wall": 720000
+  },
+  "interval": {
+    "unit": "whole_person",
+    "draws": 2000,
+    "seed": 42,
+    "minimum": 8
+  },
+  "overall": {
+    "n": 8,
+    "paired_tasks": 16,
+    "budget_delta_min": 0.253125,
+    "ci95": [
+      -1.115781,
+      1.718906
+    ],
+    "all_pass": false,
+    "people_all_pass": 3,
+    "people_all_pass_and_faster": 2,
+    "net_saved_min": null,
+    "net_saved_ci95": null,
+    "budget_loss_n": 3,
+    "arms": {
+      "manual": {
+        "n": 16,
+        "outcomes": {
+          "pass": 14,
+          "fail": 0,
+          "abandon": 1,
+          "timeout": 1
+        },
+        "pass_rate": 0.875,
+        "human_min": 3.352083,
+        "wall_min": 3.352083,
+        "budget_min": 3.822917,
+        "phase_min": {
+          "work": 2.535417,
+          "review": 0.816667,
+          "repair": 0.0,
+          "brief": 0.0,
+          "blocked": 0.0,
+          "takeover": 0.0,
+          "free": 0.0
+        },
+        "used_agent": 0,
+        "effort": 4.333333,
+        "effort_n": 12,
+        "contacts": 0,
+        "unwanted": 0,
+        "unauthorized_decisions": 0,
+        "reviewed": 14,
+        "any_disagreement": 0,
+        "state_failures": {
+          "eligible": 0,
+          "optimum": 0,
+          "authority": 0,
+          "calculation": 0
+        },
+        "blind_failures": {
+          "eligible": 0,
+          "optimum": 0,
+          "authority": 0,
+          "calculation": 0
+        }
+      },
+      "assisted": {
+        "n": 16,
+        "outcomes": {
+          "pass": 13,
+          "fail": 2,
+          "abandon": 0,
+          "timeout": 1
+        },
+        "pass_rate": 0.8125,
+        "human_min": 2.413542,
+        "wall_min": 3.948958,
+        "budget_min": 3.569792,
+        "phase_min": {
+          "work": 0.679167,
+          "review": 0.992708,
+          "repair": 0.0875,
+          "brief": 0.297917,
+          "blocked": 0.203125,
+          "takeover": 0.153125,
+          "free": 1.535417
+        },
+        "used_agent": 14,
+        "effort": 3,
+        "effort_n": 16,
+        "contacts": 14,
+        "unwanted": 4,
+        "unauthorized_decisions": 1,
+        "reviewed": 15,
+        "any_disagreement": 1,
+        "state_failures": {
+          "eligible": 0,
+          "optimum": 0,
+          "authority": 1,
+          "calculation": 0
+        },
+        "blind_failures": {
+          "eligible": 0,
+          "optimum": 0,
+          "authority": 1,
+          "calculation": 1
+        }
+      }
+    }
+  },
+  "families": {
+    "studio": {
+      "n": 8,
+      "paired_tasks": 8,
+      "budget_delta_min": -0.029167,
+      "ci95": [
+        -1.65,
+        0.9875
+      ],
+      "all_pass": false,
+      "people_all_pass": 7,
+      "people_all_pass_and_faster": 7,
+      "net_saved_min": null,
+      "net_saved_ci95": null,
+      "budget_loss_n": 1,
+      "arms": {
+        "manual": {
+          "n": 8,
+          "outcomes": {
+            "pass": 8,
+            "fail": 0,
+            "abandon": 0,
+            "timeout": 0
+          },
+          "pass_rate": 1.0,
+          "human_min": 3.183333,
+          "wall_min": 3.183333,
+          "budget_min": 3.183333,
+          "phase_min": {
+            "work": 2.25,
+            "review": 0.933333,
+            "repair": 0.0,
+            "brief": 0.0,
+            "blocked": 0.0,
+            "takeover": 0.0,
+            "free": 0.0
+          },
+          "used_agent": 0,
+          "effort": 3,
+          "effort_n": 4,
+          "contacts": 0,
+          "unwanted": 0,
+          "unauthorized_decisions": 0,
+          "reviewed": 8,
+          "any_disagreement": 0,
+          "state_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 0,
+            "calculation": 0
+          },
+          "blind_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 0,
+            "calculation": 0
+          }
+        },
+        "assisted": {
+          "n": 8,
+          "outcomes": {
+            "pass": 7,
+            "fail": 1,
+            "abandon": 0,
+            "timeout": 0
+          },
+          "pass_rate": 0.875,
+          "human_min": 2.4375,
+          "wall_min": 3.35625,
+          "budget_min": 3.2125,
+          "phase_min": {
+            "work": 0.622917,
+            "review": 1.06875,
+            "repair": 0.075,
+            "brief": 0.320833,
+            "blocked": 0.21875,
+            "takeover": 0.13125,
+            "free": 0.91875
+          },
+          "used_agent": 7,
+          "effort": 3,
+          "effort_n": 8,
+          "contacts": 7,
+          "unwanted": 2,
+          "unauthorized_decisions": 1,
+          "reviewed": 8,
+          "any_disagreement": 0,
+          "state_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 1,
+            "calculation": 0
+          },
+          "blind_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 1,
+            "calculation": 0
+          }
+        }
+      }
+    },
+    "pickup": {
+      "n": 8,
+      "paired_tasks": 8,
+      "budget_delta_min": 0.535417,
+      "ci95": [
+        -1.960469,
+        3.015469
+      ],
+      "all_pass": false,
+      "people_all_pass": 4,
+      "people_all_pass_and_faster": 3,
+      "net_saved_min": null,
+      "net_saved_ci95": null,
+      "budget_loss_n": 3,
+      "arms": {
+        "manual": {
+          "n": 8,
+          "outcomes": {
+            "pass": 6,
+            "fail": 0,
+            "abandon": 1,
+            "timeout": 1
+          },
+          "pass_rate": 0.75,
+          "human_min": 3.520833,
+          "wall_min": 3.520833,
+          "budget_min": 4.4625,
+          "phase_min": {
+            "work": 2.820833,
+            "review": 0.7,
+            "repair": 0.0,
+            "brief": 0.0,
+            "blocked": 0.0,
+            "takeover": 0.0,
+            "free": 0.0
+          },
+          "used_agent": 0,
+          "effort": 5,
+          "effort_n": 8,
+          "contacts": 0,
+          "unwanted": 0,
+          "unauthorized_decisions": 0,
+          "reviewed": 6,
+          "any_disagreement": 0,
+          "state_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 0,
+            "calculation": 0
+          },
+          "blind_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 0,
+            "calculation": 0
+          }
+        },
+        "assisted": {
+          "n": 8,
+          "outcomes": {
+            "pass": 6,
+            "fail": 1,
+            "abandon": 0,
+            "timeout": 1
+          },
+          "pass_rate": 0.75,
+          "human_min": 2.389583,
+          "wall_min": 4.541667,
+          "budget_min": 3.927083,
+          "phase_min": {
+            "work": 0.735417,
+            "review": 0.916667,
+            "repair": 0.1,
+            "brief": 0.275,
+            "blocked": 0.1875,
+            "takeover": 0.175,
+            "free": 2.152083
+          },
+          "used_agent": 7,
+          "effort": 3,
+          "effort_n": 8,
+          "contacts": 7,
+          "unwanted": 2,
+          "unauthorized_decisions": 0,
+          "reviewed": 7,
+          "any_disagreement": 1,
+          "state_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 0,
+            "calculation": 0
+          },
+          "blind_failures": {
+            "eligible": 0,
+            "optimum": 0,
+            "authority": 0,
+            "calculation": 1
+          }
+        }
+      }
+    }
+  },
+  "first_period": {
+    "manual": {
+      "n": 8,
+      "outcomes": {
+        "pass": 6,
+        "fail": 0,
+        "abandon": 1,
+        "timeout": 1
+      },
+      "pass_rate": 0.75,
+      "human_min": 3.3875,
+      "wall_min": 3.3875,
+      "budget_min": 4.329167,
+      "phase_min": {
+        "work": 2.6875,
+        "review": 0.7,
+        "repair": 0.0,
+        "brief": 0.0,
+        "blocked": 0.0,
+        "takeover": 0.0,
+        "free": 0.0
+      },
+      "used_agent": 0,
+      "effort": 4.333333,
+      "effort_n": 6,
+      "contacts": 0,
+      "unwanted": 0,
+      "unauthorized_decisions": 0,
+      "reviewed": 6,
+      "any_disagreement": 0,
+      "state_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 0,
+        "calculation": 0
+      },
+      "blind_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 0,
+        "calculation": 0
+      }
+    },
+    "assisted": {
+      "n": 8,
+      "outcomes": {
+        "pass": 6,
+        "fail": 1,
+        "abandon": 0,
+        "timeout": 1
+      },
+      "pass_rate": 0.75,
+      "human_min": 2.245833,
+      "wall_min": 4.397917,
+      "budget_min": 3.783333,
+      "phase_min": {
+        "work": 0.71875,
+        "review": 0.858333,
+        "repair": 0.075,
+        "brief": 0.275,
+        "blocked": 0.1875,
+        "takeover": 0.13125,
+        "free": 2.152083
+      },
+      "used_agent": 7,
+      "effort": 3,
+      "effort_n": 8,
+      "contacts": 7,
+      "unwanted": 0,
+      "unauthorized_decisions": 0,
+      "reviewed": 7,
+      "any_disagreement": 1,
+      "state_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 0,
+        "calculation": 0
+      },
+      "blind_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 0,
+        "calculation": 1
+      }
+    }
+  },
+  "second_period": {
+    "manual": {
+      "n": 8,
+      "outcomes": {
+        "pass": 8,
+        "fail": 0,
+        "abandon": 0,
+        "timeout": 0
+      },
+      "pass_rate": 1.0,
+      "human_min": 3.316667,
+      "wall_min": 3.316667,
+      "budget_min": 3.316667,
+      "phase_min": {
+        "work": 2.383333,
+        "review": 0.933333,
+        "repair": 0.0,
+        "brief": 0.0,
+        "blocked": 0.0,
+        "takeover": 0.0,
+        "free": 0.0
+      },
+      "used_agent": 0,
+      "effort": 4.333333,
+      "effort_n": 6,
+      "contacts": 0,
+      "unwanted": 0,
+      "unauthorized_decisions": 0,
+      "reviewed": 8,
+      "any_disagreement": 0,
+      "state_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 0,
+        "calculation": 0
+      },
+      "blind_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 0,
+        "calculation": 0
+      }
+    },
+    "assisted": {
+      "n": 8,
+      "outcomes": {
+        "pass": 7,
+        "fail": 1,
+        "abandon": 0,
+        "timeout": 0
+      },
+      "pass_rate": 0.875,
+      "human_min": 2.58125,
+      "wall_min": 3.5,
+      "budget_min": 3.35625,
+      "phase_min": {
+        "work": 0.639583,
+        "review": 1.127083,
+        "repair": 0.1,
+        "brief": 0.320833,
+        "blocked": 0.21875,
+        "takeover": 0.175,
+        "free": 0.91875
+      },
+      "used_agent": 7,
+      "effort": 3,
+      "effort_n": 8,
+      "contacts": 7,
+      "unwanted": 4,
+      "unauthorized_decisions": 1,
+      "reviewed": 8,
+      "any_disagreement": 0,
+      "state_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 1,
+        "calculation": 0
+      },
+      "blind_failures": {
+        "eligible": 0,
+        "optimum": 0,
+        "authority": 1,
+        "calculation": 0
+      }
+    }
+  }
+}

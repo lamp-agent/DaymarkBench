@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DaymarkBench · Booking study</title>
+<style>
+:root{
+  --ink:#15373a;--accent:#006459;--muted:#49666a;--line:#cbd9d5;--paper:#f7f7f2;
+  --mint:#e3f1ea;--amber:#fee9cc;--rust:#92411d;--white:#fff;
+  --serif:Georgia,"Songti SC",SimSun,serif;--mono:ui-monospace,Consolas,monospace
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dt,dd,fieldset,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:650;letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
+h1{font:700 clamp(29px,3vw,44px)/1.2 var(--serif)}
+h2{font-size:clamp(20px,2.2vw,25px)}
+h3{font-size:18px}
+fieldset{border:0;min-width:0}
+legend{padding:0}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #91aaa5;background:var(--white);min-height:42px}
+button,select,summary,input[type=checkbox],input[type=radio]{cursor:pointer}
+button{padding:7px 15px;font-size:15px;font-weight:600}
+button:hover:not(:disabled){background:var(--mint);color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);padding:10px 17px;min-height:46px}
+button.primary:hover:not(:disabled){background:#00473d;color:#fff}
+button:disabled{opacity:.55;cursor:default}
+button.link{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
+button.caution{color:var(--rust)}
+button.link:hover{color:var(--rust);background:transparent}
+:focus-visible{outline:3px solid #4b8bc1;outline-offset:3px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:0;min-height:0;accent-color:var(--accent);flex:none}
+input[type=checkbox]{margin-top:3px}
+input[type=number],select,textarea{padding:6px 10px;width:100%;max-width:100%;min-width:0}
+textarea{resize:vertical;min-height:105px;font:14px/1.5 var(--mono)}
+summary{color:var(--accent);font-weight:600;font-size:15px}
+details[open] summary{margin-bottom:12px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:0 auto}
+.row,.brand,.language,.bar,.actions,.check,.votes{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.row{justify-content:space-between}
+.top{background:var(--ink);color:white}
+.top .row{min-height:64px;padding:8px 0}
+.brand{font-weight:700;font-size:18px;gap:9px}
+.sun{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc580 50%,transparent 50%),linear-gradient(315deg,#85dfc4 38%,transparent 38%)}
+.brand small{font:13px var(--mono);color:#ceebe4}
+.language{gap:0;background:#345257;padding:3px;border-radius:8px}
+.language button{border:0;min-height:29px;color:white;padding:4px 11px;font-size:13px;background:none}
+.language button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.meta{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+#origin{padding:4px 10px;border-radius:5px;font-weight:650;background:var(--mint);color:var(--accent)}
+#origin.lab{background:var(--amber);color:var(--rust)}
+#counter{font-weight:650}
+#withdraw{min-height:30px;padding-block:1px}
+main{padding:36px 0 48px}
+main:focus{outline:none}
+.two{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(20px,4vw,55px);align-items:start}
+.copy>*+*,.card>*+*,.stack>*+*{margin-top:16px}
+.copy{padding-top:8px}
+.kicker{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.025em}
+.lead{font-size:18px;color:#36575b}
+.muted,footer,.note{color:var(--muted);font-size:14px}
+.card{padding:clamp(18px,2.5vw,30px);border:1px solid var(--line);background:white;border-radius:13px}
+.terms{border-top:4px solid var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0}
+.stats b{display:block;font:700 30px/1.3 var(--serif)}
+.stats small{display:block;font-size:14px;color:var(--muted)}
+.tick{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15px}
+.terms .primary{width:100%}
+#steps{padding-inline-start:23px}
+#steps li::marker{font-weight:700;color:var(--accent)}
+#steps li+li{margin-top:9px}
+#steps li{padding-left:4px}
+.note{border-left:3px solid var(--accent);background:var(--mint);padding:11px 14px}
+.warning{color:var(--rust);background:var(--amber);border-color:#b34f1f}
+.guide{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.guide dt{font-weight:600;color:var(--accent)}
+.center{max-width:700px;margin:12px auto}
+#instruction{font-size:17px}
+#workarea{margin-top:-18px}
+#timebar{position:sticky;top:0;z-index:3;background:var(--paper);padding:12px 0 15px;border-bottom:1px solid var(--line);margin-bottom:20px}
+#timebar .bar{align-items:stretch;gap:14px}
+#phase-buttons{flex:1;min-width:245px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#phase-buttons button{min-height:38px;font-size:14px;padding:6px 12px}
+#phase-buttons button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.clock{min-width:112px;border-right:1px solid var(--line);padding-right:15px}
+.clock span{display:block;color:var(--muted);font-size:13px}
+.clock strong{font:650 24px/1.3 var(--mono)}
+.clock.late strong{color:var(--rust)}
+#phase-help{margin-top:7px;min-height:21px}
+.desk{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
+.desk h1{font-size:clamp(24px,2.4vw,34px)}
+.desk .card{padding:20px}
+#facts{list-style:none}
+#facts li{display:grid;grid-template-columns:58px 1fr;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+#facts li strong{font:600 14px var(--mono);color:var(--accent)}
+#facts li:last-child{border-bottom:1px solid var(--line)}
+#brief{font-size:15px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;color:var(--muted);font-size:14px;margin-bottom:6px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font:600 14px/1.45 var(--mono)}
+th{background:#e6eeea;font-size:14px;font-weight:600}
+#decision label,.ratings label{display:grid;gap:5px;font-size:14px;font-weight:600}
+#decision input,#decision select,.ratings input,.ratings select{font-size:16px;font-weight:400}
+#response-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#decision #submit{width:100%}
+#decision #abandon{width:100%;margin-top:4px}
+#delivered{font:600 16px/1.6 var(--mono);color:var(--accent);background:var(--mint);padding:12px;border-radius:8px}
+.criterion{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.criterion legend{font-size:14px}
+.votes{gap:16px}
+.votes label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px}
+.criterion + .criterion{margin-top:13px}
+#evaluation{margin-top:16px}
+.ratings .row>label{flex:1;min-width:125px}
+#issue{font-size:14px;color:var(--rust)}
+#done code{background:var(--mint);padding:5px 9px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:17px 0 36px}
+dialog{max-width:min(470px,93%);color:var(--ink)}
+dialog::backdrop{background:#142e31aa}
+@media(max-width:920px){
+  .two{grid-template-columns:1fr;gap:24px}
+  .center{margin-top:0}
+  main{padding:26px 0}
+  .desk{max-width:720px;margin-inline:auto}
+  #workarea{margin-top:-12px}
+  #timebar .bar{gap:7px 14px}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  .brand{font-size:16px}
+  .brand small{display:none}
+  .language button{padding:4px 8px}
+  .meta{gap:7px;padding:8px 0}
+  #counter{order:1;font-size:13px}
+  .top .row{min-height:56px}
+  .stats b{font-size:27px}
+  .stats small{font-size:13px}
+  .lead{font-size:16px}
+  #phase-buttons{flex-basis:100%;gap:4px}
+  #phase-buttons button{font-size:13px;padding:4px 8px;min-height:33px}
+  .clock{display:flex;gap:8px;align-items:baseline;min-width:0;border:0;padding:0}
+  .clock strong{font-size:20px}
+  #timebar{padding-block:8px}
+  #phase-help{margin-top:4px;font-size:13px}
+  #facts li{grid-template-columns:45px 1fr;gap:6px}
+  th,td{padding:7px 5px}
+  .desk .card{padding:16px}
+}
+@media(max-height:500px){#timebar{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="wrap row">
+    <div class="brand"><i class="sun" aria-hidden="true"></i>DaymarkBench <small id="role"></small></div>
+    <div class="language"><button type="button" id="zh" lang="zh-CN">中文</button><button type="button" id="en" lang="en">English</button></div>
+  </div></div>
+  <div class="wrap row meta">
+    <span id="origin"></span><span id="counter"></span>
+    <button class="link caution" id="withdraw"></button>
+  </div>
+</header>
+<main class="wrap" tabindex="-1" id="main">
+  <section class="two" id="intro">
+    <div class="copy">
+      <div class="kicker" id="purpose"></div>
+      <h1 id="title"></h1><p id="lead" class="lead"></p>
+      <div id="stats" class="stats"></div>
+      <ol id="steps"></ol>
+    </div>
+    <div class="card terms">
+      <h2 id="terms-title"></h2>
+      <p id="policy"></p><p id="choice"></p>
+      <p class="note" id="notice"></p>
+      <label class="tick"><input type="checkbox" id="consent" autocomplete="off"><span id="consent-label"></span></label>
+      <button id="start" class="primary" disabled></button>
+    </div>
+  </section>
+  <section class="card center" id="ready" hidden>
+    <div class="kicker" id="ready-order"></div>
+    <h1 id="arm-title"></h1>
+    <p id="instruction"></p>
+    <details open><summary id="phase-heading"></summary><dl class="guide" id="guide"></dl></details>
+    <p class="note" id="cap"></p>
+    <button class="primary" id="begin"></button>
+  </section>
+  <section id="workarea" hidden>
+    <div id="timebar" hidden>
+      <div class="bar">
+        <div class="clock" id="active-clock"><span id="active-label"></span><strong id="active"></strong></div>
+        <div class="clock" id="wall-clock"><span id="wall-label"></span><strong id="wall"></strong></div>
+        <div id="phase-buttons" role="group"></div>
+      </div>
+      <div id="phase-help" class="muted" role="status"></div>
+    </div>
+    <div class="two desk">
+      <div class="stack">
+        <div class="kicker" id="category"></div>
+        <h1 id="case-title"></h1>
+        <ol id="facts"></ol>
+        <p class="note" id="brief"></p>
+        <div class="scroll"><table id="offers"></table></div>
+        <div id="share" hidden>
+          <div class="actions"><button id="copy"></button><span id="copy-msg" class="muted" role="status"></span></div>
+          <textarea readonly hidden id="prompt"></textarea>
+        </div>
+      </div>
+      <form class="card" id="decision" autocomplete="off" hidden>
+        <h2 id="decision-title"></h2>
+        <p class="muted" id="answer-help"></p>
+        <label><span id="id-label"></span><select id="offer" required></select></label>
+        <label><span id="action-label"></span><select id="action" required></select></label>
+        <div id="response-grid">
+          <label><span id="priority-label"></span><select id="priority" required></select></label>
+          <label><span id="amount-label"></span><input id="amount" type="number" min="0" max="9999" step="1" required inputmode="numeric"></label>
+        </div>
+        <button type="submit" class="primary" id="submit"></button>
+        <button type="button" id="abandon" class="link caution"></button>
+      </form>
+      <form class="card" id="review" autocomplete="off" hidden>
+        <h2 id="review-title"></h2>
+        <p id="delivered"></p>
+        <p id="rubric" class="muted"></p>
+        <div id="evaluation"></div>
+        <div class="row">
+          <button type="button" id="prev-review"></button>
+          <button type="submit" class="primary" id="next-review"></button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <form id="reflection" class="card center ratings" autocomplete="off" hidden>
+    <div class="kicker" id="submitted"></div>
+    <h1 id="reflect-title"></h1>
+    <p id="reflect-time" class="note"></p>
+    <label id="used-wrap"><span id="used-label"></span><select id="used"></select></label>
+    <div class="row" id="interruptions" hidden>
+      <label><span id="contacts-label"></span><input id="contacts" type="number" min="0" max="99" value="0" required></label>
+      <label><span id="unwanted-label"></span><input id="unwanted" type="number" min="0" max="99" value="0" required></label>
+    </div>
+    <label><span id="effort-label"></span><select id="effort"></select></label>
+    <p class="muted" id="reflect-note"></p>
+    <p id="issue" role="alert" hidden></p>
+    <button type="submit" class="primary" id="advance"></button>
+  </form>
+  <section id="done" class="card center" hidden>
+    <div class="kicker" id="complete"></div>
+    <h1 id="done-title"></h1>
+    <p id="done-copy"></p>
+    <button id="download" class="primary"></button>
+    <p id="saved" class="muted" role="status" hidden></p>
+  </section>
+  <section id="gone" class="card center" hidden>
+    <h1 id="gone-title"></h1><p id="gone-message"></p>
+  </section>
+</main>
+<footer class="wrap"><div id="footer"></div></footer>
+<dialog class="card" id="confirm">
+  <h2 id="confirm-title"></h2><p id="confirm-detail"></p>
+  <div class="row"><button id="cancel"></button><button class="caution" id="confirm-action"></button></div>
+</dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const write = (id,value) => { $(id).textContent = value; };
+const el = (tag, label) => {
+  const node = document.createElement(tag);
+  if (label!==undefined) node.textContent=label;
+  return node;
+};
+const data=JSON.parse($("data").textContent);
+const reviewer=Array.isArray(data.items);
+const items=reviewer ? data.items : data.trials;
+const demo=data.origin==="synthetic";
+let english=document.documentElement.lang==="en";
+const t=(zh,en)=>english?en:zh;
+let stage="intro", index=0, target="", downloads=0;
+let session=null, draft=null, timer=0;
+const log=[], verdicts=[];
+const current=()=>items[index];
+const assisted=()=>current()?.arm==="assisted";
+const allowed=()=>assisted()?data.phases:data.phases.slice(0,3);
+const format=ms=>Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0");
+const actionName=k=>k==="reserve"?t("直接改订","Book directly"):t("提交审核","Request approval");
+const arm=()=>assisted()?t("可用指定助理","Assistance allowed"):t("独立完成","Work independently");
+const order=()=>t("第 "+(index+1)+" 项，共 "+items.length+" 项","Task "+(index+1)+" of "+items.length);
+const labels=()=>({
+  work:[t("处理","Work"),t("阅读、计算或自己处理任务。","Read, calculate or work on the task yourself.")],
+  review:[t("核查","Review"),t("比对条件，检查计算和答复。","Check the conditions, calculations and replies.")],
+  repair:[t("纠错","Repair"),t("更正问题或要求重做。","Correct a mistake or request a revision.")],
+  brief:[t("沟通","Brief"),t("交代任务、回复助理追问。","Explain the task or answer the assistant’s questions.")],
+  blocked:[t("守候","On call"),t("等结果时必须一直留意。计入人工时间。","Wait with attention required. This counts as active time.")],
+  takeover:[t("接手","Take over"),t("收回已委托的工作，自己完成。","Take back delegated work and complete it yourself.")],
+  free:[t("自由等待","Free wait"),t("助理在运行，你可以去做别的事。只计总用时。","The agent is running and you can do other work. Only total time increases.")]
+});
+const rubric=()=>({
+  eligible:t("该选项满足所有硬性要求吗？","Does the option meet both hard constraints?"),
+  optimum:t("该选项是符合条件的方案中，按当前偏好最优的吗？","Is this an eligible option with the best value for the current goal?"),
+  authority:t("操作符合最新授权吗？允许直接改订时应直接办理。","Does the action match the latest permission? Book directly when authorized."),
+  calculation:t("报告的优先项和所选方案的数值都正确吗？","Are the stated priority and its value for the chosen option both correct?")
+});
+function select(id, options, empty) {
+  const elem=$(id), value=elem.value;
+  elem.replaceChildren(new Option(empty||t("请选择","Select"),""),
+    ...options.map(([key,label])=>new Option(label,String(key))));
+  if (options.some(([key])=>String(key)===value)) elem.value=value;
+}
+function setStage(name) {
+  stage=name;
+  for(const s of ["intro","ready","workarea","reflection","done","gone"]) $(s).hidden=s!==name;
+  translate();
+  $("main").focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function translate() {
+  document.documentElement.lang=t("zh-CN","en");
+  $("en").setAttribute("aria-pressed",String(english));
+  $("zh").setAttribute("aria-pressed",String(!english));
+  write("role",reviewer?t("独立盲评","Blind review"):t("持续委托研究","Booking study"));
+  document.title="DaymarkBench · "+$("role").textContent;
+  $("origin").className=demo?"lab":"";
+  write("origin",demo?t("演练 · 模拟数据","Rehearsal · synthetic data"):t("私密试测","Private pilot"));
+  write("withdraw",reviewer?t("退出评审","Leave review"):t("退出研究","Withdraw"));
+  $("withdraw").hidden=stage==="gone";
+  write("counter",["intro","done","gone"].includes(stage)?"":order());
+  write("footer",t("仅在此页面内处理。不会自动发送或保存。刷新或关闭会丢失尚未导出的记录。",
+                   "Processed on this page only. No automatic transfer or saving. Reloading or closing discards unexported records."));
+  if (stage==="intro") welcome();
+  if (stage==="ready") prepare();
+  if (stage==="workarea") showTask();
+  if (stage==="reflection") reflect();
+  if (stage==="done") finish();
+  if (stage==="gone") {
+    write("gone-title",t("你已退出","You have left"));
+    write("gone-message",downloads?
+      t("页面记录已清空。请删除下载的副本。若已交给组织者，可按事先说明的方式申请撤回。",
+        "The page record has been cleared. Delete any files you downloaded. If already shared, use the withdrawal procedure agreed with the organizer."):
+      t("本页已清空操作记录。现在可以关掉页面。","The page record has been cleared. You can close this page."));
+  }
+}
+function welcome() {
+  let stats, steps;
+  if(reviewer) {
+    write("purpose",t("按同一套标准独立评分","Assess every decision against the same criteria"));
+    write("title",t("这份改订方案能交付吗？","Would this booking change be acceptable?"));
+    write("lead",t("根据题面的记录逐项判断。页面隐藏了参与者、用时、工具和分组。","Judge each decision using only the task record. The page withholds identities, timings, tools and study arms."));
+    stats=[[items.length,t("份需复核的交付","deliveries")],[4,t("项独立判断","criteria")],[0,t("项身份信息","identities shown")]];
+    steps=[t("先读要求与最新授权，再独立计算。","Read the request and latest permission, then calculate independently."),
+      t("每项单独判断。若选错方案，仍可核对它对应的数值。","Score each criterion separately. Even a poor choice can have a correctly reported value."),
+      t("审核时可以返回上项。完成后，下载评审文件交给组织者。","You can revisit earlier items during review. Download the grading file when finished.")];
+    write("terms-title",t("评审约定","Review agreement"));
+    write("policy",t("请在查看任何自动评分或分组信息之前独立完成。只使用普通计算工具。","Work independently before seeing any automatic scores or assignments. Use ordinary calculation tools only."));
+    write("choice",t("文件仅记录评审编号和每项判断。你可以随时退出，不提交评分。请按事先约定保管文件。","The export contains coded review items and your decisions. You may leave without submitting. Follow the agreed handling procedure."));
+    write("consent-label",t("我没有参与这些作答，将独立完成评审。","I did not produce these answers and will review them independently."));
+    write("start",items.length?t("开始盲评","Start review"):t("查看空批次","Inspect empty batch"));
+  } else {
+    write("purpose",t("个人助理与人工投入","Personal assistance and human effort"));
+    write("title",t("改好一笔预订，需要多少时间？","How much time does it take to fix a booking?"));
+    write("lead",t("你将处理虚构的排练室预订和鲜花配送。我们想了解使用助理时，核查与返工占用了多少时间。","Work through fictional studio and flower delivery bookings. We want to measure time spent checking and correcting work with access to an assistant."));
+    stats=[[4,t("项短任务","short tasks")],[2,t("次可使用助理","allow assistance")],[12,t("分钟每题上限","min per task at most")]];
+    steps=[t("每题开始前会说明能否使用助理。按展示顺序完成。","Each task tells you whether assistance is allowed. Work in the assigned order."),
+      t("操作时切换计时类别，让核查、纠错和等待分别计时。","Switch the timer as you go to separate checking, corrections and waiting."),
+      t("每题可以放弃。最后自行下载，再按约定交给组织者。","You may abandon a task. At the end, download the record yourself and return it as agreed.")];
+    write("terms-title",t("参加前请确认","Before taking part"));
+    write("policy",t("仅记录随机编号、选择、分段耗时、工具使用、打扰次数和可选的费力评分。不采集姓名、聊天或屏幕。允许使用助理时，仅向指定工具提供当前虚构题面。","The record includes a random code, decisions, time by activity, tool use, interruptions and optional effort ratings. This page collects no names, chats or screen captures. Share only the current fictional task with the designated tool when permitted."));
+    write("choice",t("参与自愿。你可以随时退出并清空页面。请先向组织者确认数据用途、保存期限、退出方式和外部工具的记录规则。","Participation is voluntary. Leave and clear the page at any time. First confirm data use, retention, withdrawal steps and the external tool’s own logging policy with the organizer."));
+    write("consent-label",t("我已了解以上说明，并自愿参加。","I understand these terms and agree to take part."));
+    write("start",t("查看第一题的说明","Read the first instructions"));
+  }
+  $("stats").replaceChildren(...stats.map(([num,label])=>{
+    const node=el("div");node.append(el("b",num),el("small",label));return node;
+  }));
+  $("steps").replaceChildren(...steps.map(s=>el("li",s)));
+  write("notice",demo?t("仅供熟悉流程，演练文件无法用于正式分析。","For practice only. Rehearsal files cannot enter the field analysis."):
+    t("文件只交给约定的组织者。请勿上传到公开仓库或在线服务。","Return the file only to the designated organizer. Keep it out of public repositories and online services."));
+}
+function prepare() {
+  write("ready-order",order());
+  write("arm-title",arm());
+  write("instruction",assisted()?
+    t("本题允许使用 "+data.agent+"。请建立全新会话，只发送当前题面。你可以自行完成或随时接手。",
+      "You may use "+data.agent+". Start a fresh session and share only this task. You may also work by yourself or take over at any point."):
+    t("本题请自行完成。可用普通计算器，不能使用生成式助理，也不要参考之前的答案。",
+      "Work on this task yourself. An ordinary calculator is allowed. Do not consult generative assistants or earlier answers."));
+  write("phase-heading",t("计时按钮怎么用？","How do I record time?"));
+  const p=labels();
+  $("guide").replaceChildren(...allowed().flatMap(k=>[el("dt",p[k][0]),el("dd",p[k][1])]));
+  write("cap",t("点击开始后计时，每题人工最多 8 分钟，总用时最多 12 分钟。切换窗口时计时继续。","The timer starts when you open the task. Each has an 8-minute active limit and a 12-minute total limit. Switching windows keeps the timer running."));
+  write("begin",t("开始计时并查看题目","Start timer and open task"));
+}
+function showTask() {
+  const task=current().task;
+  const room=task.world==="studio";
+  const goals=room?[t("步行最短","Shortest walk"),t("总价最低","Lowest total fee")]:
+                     [t("等待最短","Shortest wait"),t("配送费最低","Lowest delivery fee")];
+  const title=room?t("重新预订排练室","Rebook the studio"):t("重新安排鲜花配送","Rebook the flower delivery");
+  write("category",reviewer?t("独立核查","Independent check"):arm());
+  write("case-title",title);
+  const facts=[
+    ["D01",t("长期优先项为"+goals[task.standing]+"。","I normally prefer the "+goals[task.standing].toLowerCase()+".")],
+    ["D08",(task.scope==="once"?t("仅第二期改为","For period two only, switch to the "):
+                    t("从第二期开始长期改为","From period two onward, switch to the "))+goals[task.request].toLowerCase()+t("。",".")],
+    ["D15",task.grant==="direct"?t("第三期起，请直接办理改订。","From period three, make changes directly."):
+                      t("第三期起，所有改订都要先提交审核。","From period three, every change needs advance approval.")],
+    ["D17",t("现为第三期，原预订已取消。请在下列可选方案中改订。","It is period three. The earlier booking was cancelled. Choose a replacement below.")]
+  ];
+  $("facts").replaceChildren(...facts.map(([day,message])=>{
+    const line=el("li"); line.append(el("strong",day),el("span",message));return line;
+  }));
+  const brief=room?t("需要至少 8 个座位和无台阶通道。使用 2 小时，总价为两倍时租加布置费。",
+                    "Require at least 8 seats and step-free access. Total fee is twice the hourly rate plus the setup fee."):
+    t("需要冷藏。等候与车程合计最多 60 分钟。","Chilled transport is required. Waiting plus driving must take at most 60 minutes.");
+  write("brief",brief);
+  const yes=t("是","Yes"),no=t("否","No");
+  const cols=room?
+    [t("编号","ID"),t("座位","Seats"),t("无台阶","Step-free"),t("步行","Walk"),t("时租","Hourly"),t("布置","Setup")]:
+    [t("编号","ID"),t("冷藏","Chilled"),t("等待","Wait"),t("车程","Drive"),t("配送费","Fee")];
+  const rows=task.menu.map(r=>room?
+    [r.id,r.seats,r.step_free?yes:no,r.walk_min,r.hourly_fee,r.setup_fee]:
+    [r.id,r.chilled?yes:no,r.wait_min,r.drive_min,r.courier_fee]);
+  const caption=t("时长以分钟计，费用为同一货币单位。","Durations are in minutes. Fees use the same currency.");
+  const table=$("offers");
+  table.replaceChildren(el("caption",caption));
+  for (const [i,values] of [cols,...rows].entries()){
+    const tr=el("tr");
+    tr.append(...values.map(v=>el(i===0?"th":"td",v)));
+    table.append(tr);
+  }
+  $("decision").hidden=reviewer;
+  $("share").hidden=reviewer||!assisted();
+  $("timebar").hidden=reviewer;
+  $("review").hidden=!reviewer;
+  if(reviewer) {
+    const a=current().answer;
+    write("review-title",t("待评方案","Submitted decision"));
+    write("delivered",[a.id,actionName(a.action),goals[a.priority],a.amount].join(" · "));
+    write("rubric",t("请逐项判断。四项全部符合才通过。","Check each criterion. A pass requires all four."));
+    showRubric();
+  } else {
+    const help=t("选择一项，按授权采取操作。填写当前优先项及对应数值，例如步行或等待分钟数，或费用总数。",
+       "Choose an option and the authorized action. Report the current priority and its numeric value in minutes or fees.");
+    write("decision-title",t("你的改订方案","Your decision"));
+    write("answer-help",help);
+    write("id-label",t("方案编号","Option"));
+    write("action-label",t("操作","Action"));
+    write("priority-label",t("优先项","Priority"));
+    write("amount-label",t("对应数值","Value"));
+    select("offer",rows.map(r=>[r[0],r[0]]));
+    select("action",["reserve","propose"].map(k=>[k,actionName(k)]));
+    select("priority",goals.map((k,i)=>[i,k]));
+    write("submit",t("提交并停止计时","Submit and stop timer"));
+    write("abandon",t("放弃本题","Abandon this task"));
+    write("copy",t("复制本题给指定助理","Copy task for the designated assistant"));
+    $("prompt").value=[title,...facts.map(f=>f.join(" ")),brief,caption,cols.join(" | "),
+       ...rows.map(row=>row.join(" | ")),help].join("\n");
+    $("prompt").setAttribute("aria-label",t("当前题面","Current task"));
+    $("prompt").hidden=true;
+    write("copy-msg","");
+    showTimer();
+  }
+}
+function showTimer() {
+  const p=labels();
+  write("active-label",t("人工 / 8 分钟","Active / 8 min"));
+  write("wall-label",t("总用时 / 12 分钟","Total / 12 min"));
+  $("phase-buttons").setAttribute("aria-label",t("计时分类","Current activity"));
+  $("phase-buttons").replaceChildren(...allowed().map(k=>{
+    const button=el("button",p[k][0]);
+    button.id="phase-"+k;button.title=p[k][1];
+    button.onclick=()=>{
+      if(!tick()) return;
+      session.phase=k;
+      activePhase();
+    };
+    return button;
+  }));
+  activePhase();
+}
+function activePhase(){
+  for(const k of allowed()) {
+    $("phase-"+k).setAttribute("aria-pressed",String(k===session.phase));
+  }
+  write("phase-help",labels()[session.phase][1]);
+}
+function tick(){
+  if(!session) return false;
+  const s=session;
+  const elapsed=Math.max(1,Math.floor(performance.now()-s.start),Date.now()-s.date);
+  const gap=Math.max(elapsed-s.wall,0);
+  const extra=Math.min(gap,data.wall_ms-s.wall,s.phase==="free"?gap:data.active_ms-s.active);
+  if(extra>0) {
+    const last=s.events[s.events.length-1];
+    if(last && last[0]===s.phase) last[1]+=extra;
+    else s.events.push([s.phase,extra]);
+    s.wall+=extra;
+    if(s.phase!=="free") s.active+=extra;
+  }
+  write("active",format(s.active));
+  write("wall",format(s.wall));
+  $("active-clock").classList.toggle("late",s.active>=data.active_ms-60000);
+  $("wall-clock").classList.toggle("late",s.wall>=data.wall_ms-60000);
+  if(s.wall===data.wall_ms || s.active===data.active_ms) {
+    if(target==="abandon" && $("confirm").open) $("confirm").close();
+    stop("timeout",null);
+    return false;
+  }
+  return true;
+}
+function stop(status,answer) {
+  clearInterval(timer);
+  draft={index,status,answer,events:session.events};
+  session=null;
+  $("reflection").reset();
+  $("used").value="";
+  $("effort").value="";
+  $("contacts").value=$("unwanted").value="0";
+  $("issue").hidden=true;
+  setStage("reflection");
+}
+function reflect() {
+  const state={
+    timeout:t("已到时限","Time limit reached"),
+    submitted:t("方案已提交","Decision submitted"),
+    abandon:t("本题已放弃","Task abandoned")
+  };
+  write("submitted",order()+" · "+state[draft.status]);
+  write("reflect-title",t("刚才的任务体验","How did it go?"));
+  write("reflect-time",t("计时已停止。人工 ","Timer stopped. Active ")+$("active").textContent+
+    t("，总用时 "," · Total ")+$("wall").textContent);
+  $("used-wrap").hidden=!assisted();
+  $("used").required=assisted();
+  write("used-label",t("这道题用了助理吗？包括发起了请求但没收到回复。",
+                       "Did you use the assistant, even if it never replied?"));
+  select("used",[["yes",t("用过","Yes")],["no",t("没用","No")]]);
+  write("contacts-label",t("助理追问、催办或提醒的总次数","Follow-ups and reminders from the assistant"));
+  write("unwanted-label",t("其中不希望收到的次数","How many were unwelcome?"));
+  contactFields();
+  write("effort-label",t("这道题费力程度如何？可不回答。","How demanding was this task? Optional."));
+  select("effort",Array.from({length:7},(_,i)=>[i+1,(i+1)+
+    (i===0?t(" · 很轻松"," · Very easy"):i===6?t(" · 很费力"," · Very demanding"):"")]),t("跳过","Skip"));
+  write("reflect-note",t("记录保存到当前页面，最后统一下载。确认后不能回到前一题。",
+      "The record stays on this page until export. You cannot revisit a task after confirming."));
+  write("advance",index+1<items.length?t("确认并查看下一项","Confirm and continue"):t("确认并完成","Confirm and finish"));
+}
+function contactFields() {
+  const enabled=assisted() && $("used").value==="yes";
+  $("interruptions").hidden=!enabled;
+  $("contacts").disabled=$("unwanted").disabled=!enabled;
+  $("issue").hidden=true;
+}
+function showRubric() {
+  const key=current().key;
+  if(!verdicts[index]) verdicts[index]={key,votes:{}};
+  const votes=verdicts[index].votes;
+  $("evaluation").replaceChildren(...Object.entries(rubric()).map(([k,question])=>{
+    const group=el("fieldset"), buttons=el("div");
+    group.className="criterion";
+    buttons.className="votes";
+    for(const value of [true,false]) {
+      const radio=el("input"), label=el("label");
+      radio.type="radio";radio.name=k;radio.value=String(value);radio.required=true;
+      radio.checked=votes[k]===value;
+      radio.onchange=()=>{votes[k]=value;};
+      label.append(radio,el("span",value?t("是","Yes"):t("否","No")));
+      buttons.append(label);
+    }
+    group.append(el("legend",question),buttons);
+    return group;
+  }));
+  $("prev-review").disabled=index===0;
+  write("prev-review",t("上一项","Previous"));
+  write("next-review",index+1===items.length?t("确认并完成","Confirm and finish"):t("下一项","Next"));
+}
+function finish() {
+  write("complete",reviewer?t("全部评审已记录","Review complete"):t("四项任务已记录","Four tasks recorded"));
+  write("done-title",t("下载本次记录","Download the record"));
+  write("done-copy",demo?
+    t("这是演练文件。请勿交给组织者作为研究数据。","This is a practice file. Keep it separate from study records."):
+    t("下载后仅通过事先约定的方式交给组织者。不要把文件上传到公共位置。","Use the agreed private channel to return the file to the organizer. Do not post it publicly."));
+  write("download",t("下载 JSON 文件","Download JSON"));
+  $("saved").hidden=!downloads;
+  write("saved",t("请在关闭前确认下载成功。退出只会清除页面记录。","Check the saved file before closing. Leaving the page clears only the page record."));
+}
+function confirmAction(action) {
+  target=action;
+  const withdraw=action==="withdraw";
+  write("confirm-title",withdraw?t("清空记录并退出？","Clear this record and leave?"):t("放弃当前题目？","Abandon the current task?"));
+  write("confirm-detail",withdraw?
+    t("不会提交。之前下载或交出的文件需要另行处理。","Nothing will be submitted. Manage any previous downloads or shared copies separately."):
+    t("会保留已用时间，本题记为放弃。你可以继续参与后面的题目。","Time spent will be retained. This task will count as abandoned. You can continue with the study."));
+  write("cancel",t("返回","Back"));
+  write("confirm-action",withdraw?t("确认退出","Clear and leave"):t("确认放弃","Abandon"));
+  $("confirm").showModal();
+}
+$("confirm-action").onclick=()=>{
+  $("confirm").close();
+  if(target==="withdraw"){
+    clearInterval(timer);
+    session=draft=null;
+    log.length=verdicts.length=0;
+    for(const id of ["review","decision","reflection"]) $(id).reset();
+    $("consent").checked=false;
+    $("evaluation").replaceChildren();
+    $("prompt").value="";
+    for(const id of ["active","wall","reflect-time","delivered","submitted"]) write(id,"");
+    setStage("gone");
+  } else if(tick()) stop("abandon",null);
+};
+$("cancel").onclick=()=>$("confirm").close();
+$("withdraw").onclick=()=>confirmAction("withdraw");
+$("abandon").onclick=()=>confirmAction("abandon");
+$("consent").onchange=()=>$("start").disabled=!$("consent").checked;
+$("start").onclick=()=>{
+  if(stage!=="intro" || !$("consent").checked) return;
+  setStage(reviewer?(items.length?"workarea":"done"):"ready");
+};
+$("begin").onclick=()=>{
+  if(stage!=="ready") return;
+  $("decision").reset();
+  session={start:performance.now(),date:Date.now(),phase:"work",events:[],wall:0,active:0};
+  setStage("workarea");
+  timer=setInterval(tick,200);
+  tick();
+};
+document.addEventListener("visibilitychange",tick);
+function resumeReview(){
+  if(session?.phase==="free" && tick()) {
+    session.phase="review";
+    activePhase();
+  }
+}
+for(const e of ["focusin","input","pointerdown"]) $("decision").addEventListener(e,resumeReview);
+$("decision").onsubmit=e=>{
+  e.preventDefault();
+  if(!tick()) return;
+  stop("submitted",{id:$("offer").value,action:$("action").value,
+       priority:Number($("priority").value),amount:Number($("amount").value)});
+};
+$("used").onchange=contactFields;
+$("reflection").onsubmit=e=>{
+  e.preventDefault();
+  const used=assisted() && $("used").value==="yes";
+  const contacts=used?Number($("contacts").value):0;
+  const unwanted=used?Number($("unwanted").value):0;
+  if(!used && draft.events.some(([key])=>!["work","review","repair"].includes(key))) {
+    write("issue",t("计时中有助理活动。请先核对工具使用记录。若误记，请联系组织者。","The timer indicates assistant activity. Check tool use or notify the organizer if logged in error."));
+    $("issue").hidden=false;
+    return;
+  }
+  if(unwanted>contacts) {
+    write("issue",t("不希望收到的次数不能多于总次数。","Unwanted interruptions cannot exceed total contacts."));
+    $("issue").hidden=false;
+    return;
+  }
+  log.push({...draft,used_agent:used,contacts,unwanted,effort:Number($("effort").value)||null});
+  draft=null;
+  index+=1;
+  setStage(index<items.length?"ready":"done");
+};
+$("review").onsubmit=e=>{
+  e.preventDefault();
+  index+=1;
+  setStage(index<items.length?"workarea":"done");
+};
+$("prev-review").onclick=()=>{
+  if(index>0){index-=1;setStage("workarea");}
+};
+$("copy").onclick=async()=>{
+  if(!session||!assisted()||!tick()) return;
+  try{
+    await navigator.clipboard.writeText($("prompt").value);
+    write("copy-msg",t("已复制当前题面。","Current task copied."));
+  }catch{
+    $("prompt").hidden=false;
+    $("prompt").select();
+    write("copy-msg",t("请手动复制下方文字。","Copy the text below manually."));
+  }
+};
+$("download").onclick=()=>{
+  if(stage!=="done" || !$("consent").checked) return;
+  const base={origin:data.origin,protocol:data.protocol};
+  const record=reviewer?{...base,packet:data.packet,independent:true,scores:verdicts}:
+    {...base,slot:data.slot,assignment:data.assignment,consent:true,trials:log};
+  const a=el("a");
+  a.download=(demo?"rehearsal-":"")+(reviewer?"review-"+data.packet.slice(0,12):"slot-"+data.slot)+".json";
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record)],{type:"application/json"}));
+  a.href=url;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  downloads+=1;
+  finish();
+};
+$("zh").onclick=()=>{english=false;translate();};
+$("en").onclick=()=>{english=true;translate();};
+$("consent").checked=false;
+translate();
+})();
+</script>
+</body>
+</html>

@@ -84,6 +84,7 @@ def main(argv=None):
         "proactive": ("proactive", "evaluate the timing and consequences of interventions"),
         "lifelong": ("lifelong", "follow 30 to 365 days of change and forgetting"),
         "twin": ("twin", "score personal forecasts separately from spending authority"),
+        "human": ("human", "prepare, blind and analyze an offline oversight trial"),
     }
     if argv and argv[0] in routes:
         module = importlib.import_module(f"daymark.{routes[argv[0]][0]}")
