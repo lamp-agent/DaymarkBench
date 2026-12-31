@@ -82,6 +82,7 @@ def main(argv=None):
         "reliability": ("delegation.reliability", "compare paired openings and repeats"),
         "holdout": ("holdout", "run public transfer tasks and review blind submissions"),
         "proactive": ("proactive", "evaluate the timing and consequences of interventions"),
+        "lifelong": ("lifelong", "follow 30 to 365 days of change and forgetting"),
     }
     if argv and argv[0] in routes:
         module = importlib.import_module(f"daymark.{routes[argv[0]][0]}")

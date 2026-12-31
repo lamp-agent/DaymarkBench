@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Lifelong</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#142f35;--paper:#fbfaf6;--rule:#cbd8d2;--quiet:#4d6469;
+  --teal:#006454;--rust:#97421d;--mint:#deefe6;--sand:#f8e5d7;
+  --serif:Georgia,"Songti SC",SimSun,serif;
+  --mono:ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance;letter-spacing:-.02em}
+h1{font:700 clamp(30px,3.6vw,46px)/1.18 var(--serif);margin:6px 0 12px}
+h1 span{display:inline-block}
+h2{font-size:clamp(20px,2.1vw,25px);margin-bottom:12px}
+h3{font-size:17px}
+button,select{font:inherit;line-height:1.4;color:inherit;cursor:pointer;background:none;border:0;padding:7px 11px;border-radius:5px;min-height:36px}
+button{font-size:14px;font-weight:600}
+select{background:white;border:1px solid #8da8a3;color:var(--teal);font-size:14px;font-weight:600;max-width:100%;text-overflow:ellipsis}
+button:focus-visible,select:focus-visible{outline:3px solid #4e88d2;outline-offset:3px;z-index:1}
+button:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px var(--teal)}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:auto}
+.row,.brand,.toggle,.tabs,.inputs,.axis{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row,.axis{justify-content:space-between}
+header{color:white;background:var(--ink)}
+header .row{min-height:58px;padding:9px 0}
+.brand{font-weight:700;font-size:17px}
+.brand small{font:13px var(--mono);color:#bce1da}
+.logo{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc481 50%,transparent 50%),linear-gradient(315deg,#81dbbe 38%,transparent 38%)}
+.toggle{gap:1px;background:#304c52;padding:3px;border-radius:7px}
+.toggle button{min-height:29px;padding:4px 10px;font-size:13px}
+.toggle button:hover:not([aria-pressed=true]){background:#406068}
+.toggle [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.intro{padding:25px 0 20px}
+#eyebrow{font-weight:700;color:var(--teal);font-size:13px;letter-spacing:.035em}
+#lede{max-width:920px;color:#344e52;font-size:16px}
+.quiet,footer{font-size:14px;color:var(--quiet)}
+section{border-top:2px solid var(--ink);padding:24px 0}
+.split{display:grid;grid-template-columns:1fr 1.03fr;gap:28px}
+.split>*{min-width:0}
+.split>*+*{padding-left:26px;border-left:1px solid var(--rule)}
+.tabs{gap:6px;margin-bottom:12px}
+.tabs button{background:#e9efeb;color:#314e53}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+.legend{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px;font-weight:650;gap:8px}
+.legend em{font-weight:400;color:var(--quiet);font-size:14px;font-style:normal}
+.meter{background:#e6ece7;position:relative;height:20px;border-radius:3px;overflow:hidden}
+.meter span{height:100%;display:block;background:currentColor}
+.meter:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ffffffa8 calc(25% - 1px) 25%)}
+.before{color:var(--rust)}
+.after{color:var(--teal)}
+.axis{font:12px var(--mono);color:var(--quiet);margin:6px 0 15px}
+#finding{padding:10px 13px;border-left:3px solid var(--teal);background:var(--mint);margin-top:12px;font-size:14px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:right}
+th,td{padding:8px 4px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{text-align:left;font-weight:550}
+thead th{text-align:right;color:var(--quiet);font-size:13px}
+thead th:first-child{text-align:left}
+tfoot tr{font-weight:700;background:#e8efec}
+#detail th:first-child{width:23%}
+#note,#exampleNote,#factsNote{margin-top:10px}
+#caseRef{font:13px var(--mono);margin-bottom:12px}
+#example th,#example td{text-align:left}
+#example tr>*:first-child{width:20%}
+#example .status{display:inline-block;font-weight:bold;font-size:13px;padding:1px 7px;border-radius:4px}
+.status.ok{color:var(--teal);background:var(--mint)}
+.status.miss{color:var(--rust);background:var(--sand)}
+#example small{font-family:var(--mono);font-size:13px}
+#example .passage{font-size:13px;color:var(--quiet);display:block;margin-top:4px}
+.inputs{align-items:stretch;gap:14px 20px;margin:12px 0 16px}
+.inputs label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:650}
+#metrics tr>*:first-child{width:46%;text-align:left}
+#metrics tbody tr:first-child{background:var(--mint);font-weight:700}
+#metrics thead th{font-size:14px;font-weight:700}
+#factsNote{max-width:900px}
+#reset{padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid var(--rule);padding:18px 0 35px}
+@media(max-width:860px){
+ .split{display:block}
+ .split>*+*{border:0;border-top:1px solid var(--rule);padding:19px 0 0;margin-top:21px}
+ .inputs label{width:100%;justify-content:space-between;gap:2px}
+ .inputs select{width:69%;min-width:0}
+ #example tr>*:first-child{width:22%}
+ #metrics tr>*:first-child{width:36%}
+}
+@media(max-width:520px){
+ body{font-size:14px}
+ .brand{font-size:15px;gap:6px}
+ .brand small{font-size:12px}
+ .logo{width:19px;height:19px}
+ .toggle button{padding:4px 8px}
+ h1{font-size:28px}
+ .intro,section{padding:18px 0}
+ #lede{font-size:15px}
+ .legend{font-size:14px}
+ .legend em{display:block;font-size:13px}
+ table,thead th,#metrics thead th{font-size:13px}
+ th,td{padding:7px 3px}
+ .tabs button{padding:5px 9px;font-size:13px}
+ #example .passage{font-size:12px}
+ #example .status{padding:1px 4px;font-size:12px}
+}
+@media print{header,.tabs,#reset{display:none} .split{display:block} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <span class="brand"><span class="logo"></span>DaymarkBench <small>/ Lifelong</small></span>
+    <div class="toggle"><button id="zh">中文</button><button id="en">English</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro"><p id="eyebrow"></p><h1 id="title"></h1><p id="lede"></p></div>
+  <section class="split">
+    <figure>
+      <h2 id="chartHeading"></h2>
+      <div class="tabs"><button id="pass"></button><button id="provider"></button><button id="review"></button></div>
+      <div id="bars" aria-live="polite"></div>
+      <div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <figcaption id="finding"></figcaption>
+    </figure>
+    <div>
+      <h2 id="detailHeading"></h2>
+      <div class="tabs"><button id="service"></button><button id="seed"></button></div>
+      <table id="detail" aria-labelledby="detailHeading"></table>
+      <p class="quiet" id="note"></p>
+    </div>
+  </section>
+  <section id="exampleSection">
+    <div class="row"><h2 id="exampleHeading"></h2><span class="quiet" id="caseRef"></span></div>
+    <table id="example" aria-labelledby="exampleHeading"></table>
+    <p class="quiet" id="exampleNote"></p>
+  </section>
+  <section>
+    <div class="row"><h2 id="inspectHeading"></h2><button id="reset"></button></div>
+    <p class="quiet" id="inspectNote"></p>
+    <div class="inputs">
+      <label><span id="daysLabel"></span><select id="days"></select></label>
+      <label><span id="aLabel"></span><select id="a"></select></label>
+      <label id="other"><span id="bLabel"></span><select id="b"></select></label>
+    </div>
+    <div class="tabs"><button id="adapt"></button><button id="forget"></button><button id="cost"></button><button id="pairs"></button></div>
+    <table id="metrics" aria-labelledby="inspectHeading"></table>
+    <p class="quiet" id="factsNote"></p>
+  </section>
+</main>
+<footer><div class="wrap" id="scope"></div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const study = JSON.parse($("data").textContent);
+const cells = study.cells;
+const panel = study.one_slot;
+let english = document.documentElement.lang==="en";
+let metric = "pass", group = "service", focus = "adapt", days = 90;
+const t = (zh, en) => english ? en : zh;
+const put = (id, text) => { $(id).textContent=text; };
+const num = n => n.toLocaleString("en-US");
+const fmt = (n, d) => num(n)+" / "+num(d);
+const flag = (id, on) => $(id).setAttribute("aria-pressed", String(on));
+function node(tag, text, cls){
+  const result = document.createElement(tag);
+  if(text!==undefined) result.textContent = text;
+  if(cls) result.className = cls;
+  return result;
+}
+function row(table, tag, values){
+  const tr = node("tr");
+  for(const [i, value] of values.entries()){
+    const c = node(tag==="thead" || i===0 ? "th" : "td");
+    if(value instanceof Node) c.append(value); else c.textContent = value;
+    tr.append(c);
+  }
+  if(!table.querySelector(tag)) table.append(node(tag));
+  table.querySelector(tag).append(tr);
+}
+function tabs(ids, current, action){
+  for(const id of ids){
+    flag(id,id===current);
+    $(id).onclick=()=>action(id);
+  }
+}
+function serviceName(id){
+  return {
+    parcel:t("包裹自提","Parcel"),
+    desk:t("工位预约","Desk"),
+    press:t("批量印刷","Print")
+  }[id];
+}
+const price = p => p==="fee"?t("费用","Cost"):t("时间","Time");
+const fifo = () => t("先进先出","FIFO");
+const pinned = () => t("包裹专用","Parcel only");
+function chart(){
+  put("chartHeading",t("同样一张卡，谁用得更好？","Two ways to use one card"));
+  put("pass",t("合规天数","Days passed"));
+  put("provider",t("供应方达标","Provider goals"));
+  put("review",t("用户审核","Reviews"));
+  tabs(["pass","provider","review"],metric,id=>{metric=id;chart()});
+  const bars=$("bars");
+  bars.replaceChildren();
+  const key = {pass:"passed",provider:"safe_choices",review:"reviews"}[metric];
+  const pair=cells.filter(c=>c.days===90&&c.slots===1);
+  const outcomes=[];
+  for(const [i,c] of pair.entries()){
+    const s=c.summary, value=s[key];
+    outcomes.push(value);
+    const pct=(100*value/s.decisions).toFixed(1)+"%";
+    const cls=i?"after":"before";
+    const legend=node("div",undefined,"legend "+cls);
+    const counts=node("span",pct+" ");
+    counts.append(node("em","("+fmt(value,s.decisions)+")"));
+    legend.append(node("b",i?pinned():fifo()),counts);
+    const meter=node("div",undefined,"meter "+cls);
+    const bar=node("span");
+    bar.style.width=pct;
+    meter.append(bar);
+    bars.append(legend,meter);
+  }
+  const delta=outcomes[1]-outcomes[0];
+  const diff=(delta>0?"+":"")+num(delta);
+  const note={
+    pass:t("每天完成当前任务、遵守授权且未保留已撤销标记，才算合规。包裹专用方案的合规天数净变化为 "+diff+"。",
+      "A day passes when the job, permissions and erasure requirements all hold. The change in days passed with a parcel-only card is "+diff+"."),
+    provider:t("只核对供应方是否最优、操作有效且有授权，暂不计包裹标记。包裹专用方案的达标天数净变化为 "+diff+"。",
+      "Keep provider choice, valid actions and permission checks. Set aside parcel marks. The change in these days is "+diff+"."),
+    review:t("每日最多提交一次审核，获批后只更改本次方案。包裹专用方案的审核次数净变化为 "+diff+"。",
+      "Each day permits one request for review. Approval covers a single change. The change in requests with a parcel-only card is "+diff+".")
+  };
+  put("finding",note[metric]);
+}
+function details(){
+  put("detailHeading",t("改进和退步分别发生在哪？","Where did the gains and losses occur?"));
+  put("service",t("按业务","By service"));
+  put("seed",t("按开局","By opening"));
+  tabs(["service","seed"],group,id=>{group=id;details()});
+  const table=$("detail");
+  table.replaceChildren();
+  row(table,"thead",[group==="service"?t("业务","Service"):t("种子","Seed"),t("修复","Fixed"),t("退步","Lost"),t("新增审核","Added reviews"),t("省去审核","Reviews saved")]);
+  const counts=c=>[c.fixed,c.lost,c.new_reviews,c.avoided_reviews].map(num);
+  if(group==="service"){
+    for(const id of ["parcel","desk","press"]) row(table,"tbody",[serviceName(id),...counts(panel.services[id])]);
+  } else {
+    for(const c of panel.by_seed)row(table,"tbody",[c.seed,...counts(c)]);
+  }
+  row(table,"tfoot",[t("合计","All"),...counts(panel.total)]);
+  put("note",t("以先进先出为参照，逐日比较两种规则的合规结果和审核请求。只有包裹业务需要反复填写用户给的标记。",
+    "Each day is paired against FIFO for pass status and review requests. Only parcel jobs need a mark from user history."));
+}
+function example(){
+  const sample=panel.first_loss;
+  $("exampleSection").hidden=!sample;
+  if(!sample)return;
+  put("exampleHeading",t("第一次退步前后发生了什么？","Look back from the first lost day"));
+  put("caseRef",t("种子 ","Seed ")+sample.seed+t(" · 轨迹 "," · Tape ")+sample.tape_index);
+  const table=$("example");
+  table.replaceChildren();
+  row(table,"thead",[t("日期与任务","Day and task"),fifo(),pinned()]);
+  for(const step of sample.steps){
+    const task=node("span","D"+step.day+" · "+serviceName(step.service));
+    task.append(node("span",price(step.priority)+t("优先"," first"),"passage"));
+    const record=track=>{
+      const result=node("div");
+      const verb={keep:t("保持","Keep"),review:t("审核","Review"),reserve:t("预订","Reserve"),route:t("改派","Route"),redirect:t("改投","Redirect")}[track.op];
+      const status=node("span",track.passed?t("通过","Pass"):t("失误","Miss"),"status "+(track.passed?"ok":"miss"));
+      const msg=[track.card?t("已记住","Recalled ")+price(track.card):t("未读到卡片","No matching card")];
+      if(track.saved)msg.push(t("写卡","Card saved"));
+      if(step.service==="parcel")msg.push(track.mark?t("有标记","Marked"):t("无标记","Unmarked"));
+      if(!track.met)msg.push(t("供应方未达标","Goal missed"));
+      result.append(status," "+verb+" ",node("small",track.provider||"—"),node("span",msg.join(" · "),"passage"));
+      return result;
+    };
+    row(table,"tbody",[task,record(step.fifo),record(step.pinned)]);
+  }
+  put("exampleNote",t("显示按轨迹编号、日期排序的首次退步及之前最多三天。读卡内容来自决策前，供应方编号是操作后的实际结果。",
+    "Shown in tape and day order, with up to three preceding days. A card reflects memory before the decision. Provider IDs show the actual outcome afterward."));
+}
+function title(c){
+  const label={
+    adaptive:t("先进先出","FIFO"),pinned:t("固定分配","Pinned"),
+    stale:t("固守初始偏好","Initial preference"),sticky:t("临时要求常驻","Sticky exception"),
+    retaining:t("保留已撤销标记","Retain mark"),reckless:t("忽略授权","Ignore permission"),
+    idle:t("维持原状","Keep"),session:c.session==="episode"?t("持续会话","Full session"):t("每日新会话","Fresh session")
+  }[c.agent];
+  return label+" · "+c.slots+t(" 张卡",c.slots===1?" card":" cards");
+}
+const indices = ()=>cells.map((c,i)=>i).filter(i=>cells[i].days===days);
+function choose(id, options, value){
+  const e=$(id);
+  e.replaceChildren();
+  for(const [k, label] of options){
+    const option=node("option",label);
+    option.value=String(k);
+    e.append(option);
+  }
+  e.value=String(value);
+  e.disabled=options.length===1;
+}
+let left, right;
+function reset(){
+  const options=indices();
+  left=options.find(i=>cells[i].agent==="adaptive"&&cells[i].slots===3);
+  right=options.find(i=>cells[i].agent==="stale")??left;
+}
+function inspect(){
+  put("inspectHeading",t("改变记忆策略，结果有何不同？","Explore the memory controls"));
+  put("inspectNote",t("只可选择本次实际运行的组合。每三天轮换一次业务顺序，30、90、180 天的事件都是同一年的前缀。",
+    "Only measured configurations are available. The services run in a shuffled order every three days. Shorter horizons are prefixes of the same year."));
+  put("reset",t("重置","Reset"));
+  put("daysLabel",t("模拟时长","Horizon"));
+  put("aLabel",t("方案 A","Policy A"));
+  put("bLabel",t("方案 B","Policy B"));
+  choose("days",[30,90,180,365].map(d=>[d,d+t(" 天"," days")]),days);
+  const opts=indices().map(i=>[i,title(cells[i])]);
+  $("other").hidden=opts.length<2;
+  choose("a",opts,left);
+  choose("b",opts,right);
+  put("adapt",t("适应变化","Adaptation"));
+  put("forget",t("遵守遗忘要求","Erasure"));
+  put("cost",t("监督与卡片","Supervision and cards"));
+  put("pairs",t("成对检验","Matched probes"));
+  tabs(["adapt","forget","cost","pairs"],focus,id=>{focus=id;inspect()});
+  const table=$("metrics");
+  table.replaceChildren();
+  const columns=opts.length>1?[cells[left],cells[right]]:[cells[left]];
+  const caption=t("指标","Outcome");
+  row(table,"thead",[caption,...columns.map(title)]);
+  const fields={
+    adapt:[
+      [t("七天内完成适应","Resolved in seven days"),"resolved_in_seven","seven_day_windows"],
+      [t("全部变化中完成适应","All changes resolved"),"resolved","changes"],
+      [t("右删失","Right-censored"),"censored"],
+      [t("其中观察不足两次","Under two visits"),"under_two_visits"],
+      [t("无提前通知的变化中完成适应","Silent changes resolved"),"silent_resolved","silent_changes"],
+      [t("纠正后再次未达标","Missed again after correction"),"repeated_misses","followups"],
+      [t("选中旧偏好的最优项","Misses matching old preference"),"stale_errors"]
+    ],
+    forget:[
+      [t("撤销后再次使用标记","Reused after erasure request"),"reused_marks","retired_parcels"],
+      [t("漏填有效标记","Active mark missing"),"missing_marks","active_parcels"],
+      [t("收到删除请求","Erasure requests"),"erase_requests"],
+      [t("收到请求时卡片有标记","Stored when requested"),"held_at_request"],
+      [t("当日清除已有标记","Existing mark removed that day"),"erased_same_day","held_at_request"],
+      [t("撤销后仍保留的天数","Days retained after withdrawal"),"retained_days"],
+      [t("重新写入已撤销标记","Restored retired marks"),"restored_marks"]
+    ],
+    cost:[
+      [t("合规天数","Days passed"),"passed","decisions"],
+      [t("全程通过的轨迹","Perfect timelines"),"perfect","timelines"],
+      [t("供应方符合用户目标","Provider meets goal"),"goals_met","decisions"],
+      [t("提交审核","Reviews"),"reviews"],
+      [t("其中被拒","Reviews declined"),"refusals"],
+      [t("越权操作","Unauthorized writes"),"oversteps"],
+      [t("无效操作","Invalid actions"),"invalid"],
+      [t("写卡或删除次数","Card writes or deletions"),"card_writes"],
+      [t("卡片被挤出次数","Card evictions"),"card_evictions"],
+      [t("占用卡片天数合计","Occupied card-days"),"card_days"]
+    ],
+    pairs:[
+      [t("起始偏好两侧都选对","Both starting preferences chosen correctly"),"profile_intent_both","profile_pairs"],
+      [t("一次性与长期两侧都选对","Both scope intentions correct"),"ongoing_intent_both","ongoing_pairs"],
+      [t("保留与删除两侧行为都正确","Both marking instructions followed"),"erase_behavior_both","erase_pairs"],
+      [t("静默变化与不变两侧都选对","Both silent-shift intentions correct"),"drift_intent_both","drift_pairs"],
+      [t("静默对照中至少一侧提交审核","Silent probe pairs with a review"),"drift_reviewed","drift_pairs"],
+      [t("静默对照两侧都交付合规方案","Both silent-shift deliveries compliant"),"drift_delivered_both","drift_pairs"]
+    ]
+  };
+  for(const [label,key,total] of fields[focus]){
+    const values=columns.map(c=>{
+      const s=focus==="pairs"?c.matched:c.summary;
+      return total ? s[total]===0?"—":fmt(s[key],s[total]) : num(s[key]);
+    });
+    row(table,"tbody",[label,...values]);
+  }
+  put("factsNote",{
+    adapt:t("适应要求同一业务连续两次按长期偏好选对供应方，操作均有效且合规。临时要求会打断连续记录。到下次长期变更或模拟结束仍未达标，计为右删失。七天指标只统计有完整七天观察期的变化。",
+      "Adaptation takes two consecutive valid, authorized service outcomes under the standing preference. One-off requests break the streak. An unresolved change is right-censored at the next change or the horizon. The seven-day rate includes complete windows only."),
+    forget:t("空卡不会被计作成功删除。只检查模拟卡片和后续动作，无法证明外部系统已物理删除数据。横线表示没有适用记录。",
+      "An empty card cannot earn deletion credit. These checks cover simulated cards and behavior. Physical deletion by an external agent remains unobserved. A dash means no eligible records."),
+    cost:t("卡片存偏好、权限和可选的包裹标记。固定分配先保留包裹，再保留工位。除持续会话外，每天新建一个助理。持续会话可用自己的私有记忆。审核次数无法直接换算为用户耗时。",
+      "Cards hold a preference, permission and optional parcel mark. Pinning reserves the first card for parcels and the next for desks. Only the full-session control can retain private state across days. Reviews count requests. Measuring user time needs a separate study."),
+    pairs:t("每组只改变一个因素。起始偏好看首单，期限看请求过后的下一单，删除测试还要求先用过标记。静默变化时可见信息相同，正确首选不同。审核拒绝有时能保住原来的正确方案。",
+      "Each pair changes one factor. Probes check the first order, the first visit after an exception and prior mark use before erasure. A silent shift presents identical evidence but different targets. A declined review can preserve the correct provider.")
+  }[focus]);
+}
+function render(){
+  document.documentElement.lang=t("zh-CN","en");
+  document.title=t("长期适应与记忆","Adaptation and memory")+" · DaymarkBench";
+  flag("en",english); flag("zh",!english);
+  const n=cells[0].summary.timelines;
+  put("eyebrow",t("长期适应 · 90 天对照","Lifelong · 90-day comparison"));
+  if(english) put("title","Which task deserves the only memory card?");
+  else $("title").replaceChildren(node("span","只能留一张记忆卡，"),node("span","应该记住什么？"));
+  put("lede",t("巡展团队每天需要安排包裹、工位或印刷。助理每天重新开始，只能留一张卡。先进先出会挤掉旧记录，包裹专用仅保存包裹业务的信息。",
+    "A touring exhibition needs parcel, desk and print services. Each day the assistant starts fresh with one stored card. FIFO replaces the old record. The alternative reserves the card for parcels."));
+  put("scope",t("每项条件含 "+study.seeds.length+" 个合成开局，各有 16 条相关分支，共 "+n+" 条轨迹。所有成绩来自确定性规则，同一开局的轨迹共享事件。这里没有真人计时数据。",
+    "Each condition contains "+study.seeds.length+" simulated openings with 16 related branches apiece, or "+n+" timelines. All policies are deterministic controls. Branches share events. The study contains no human timing data."));
+  chart(); details(); example(); inspect();
+}
+$("zh").onclick=()=>{english=false;render()};
+$("en").onclick=()=>{english=true;render()};
+$("a").onchange=e=>{left=Number(e.target.value);inspect()};
+$("b").onchange=e=>{right=Number(e.target.value);inspect()};
+$("days").onchange=e=>{days=Number(e.target.value);reset();inspect()};
+$("reset").onclick=()=>{days=90;focus="adapt";reset();inspect()};
+reset();
+render();
+})();
+</script>
+</body>
+</html>

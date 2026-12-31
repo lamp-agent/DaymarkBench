@@ -73,6 +73,8 @@ jobs:
         working-directory: ${{ runner.temp }}
       - run: daymark proactive --help
         working-directory: ${{ runner.temp }}
+      - run: daymark lifelong --help
+        working-directory: ${{ runner.temp }}
       - run: daymark-live run --agent monitor --world office --out pilot.json
         working-directory: ${{ runner.temp }}
       - run: daymark-live verify pilot.json
@@ -101,6 +103,7 @@ jobs:
           python -m benchmarks.digest.budget --verify
           python -m benchmarks.digest.sensitivity --verify
             python -m benchmarks.coverage --verify
+            python -m benchmarks.lifelong.study --verify
   release:
     name: Publish DaymarkBench 1.2.0
     needs: validate
