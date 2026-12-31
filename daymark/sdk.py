@@ -26,6 +26,7 @@ _OPTIONS = {
     "twin": ("views", "cap"),
     "delegation": ("worlds", "views", "caps", "feedback"),
     "holdout": ("view", "split"),
+    "journey": ("contacts", "guard"),
 }
 _TASKS = {
     "personal": ("services", "services-1", "reactive", "safe", "months"),
@@ -34,6 +35,7 @@ _TASKS = {
     "twin": ("twin", "twin-1", "adaptive", "correct", "n"),
     "delegation": ("delegation.runner", "delegation-1", "patient", "safe", "n"),
     "holdout": ("holdout", "holdout-1", "constraints", "checkpoint_and_release", "paths"),
+    "journey": ("journey", "journey-1", "shared", "resolved", "opportunities"),
 }
 
 
@@ -102,6 +104,8 @@ def _dimensions(name, run):
     tapes = run["records" if name == "holdout" else "tapes"]
     n = len(tapes)
     ensure(n > 0, "empty run")
+    if name == "journey":
+        return n, len(tapes[0]["events"])
     width = 1 if name == "twin" else len(tapes[0]["actions"])
     if name == "lifelong" and run["design"]["session"] == "decision":
         return n * width, 1
@@ -148,7 +152,15 @@ def _package(spec, run, metadata, measurements):
     design = _design(spec.name, run)
     summary = _outline(spec.name, run)
     sampled = _sampling(spec.name, run)
-    identity = digest([spec.protocol, run.get("digest", run.get("design_sha256")), design, sampled])
+    scenario = run.get("digest", run.get("design_sha256"))
+    if spec.name == "journey":
+        # The native calendar carries its own measurements and session boundaries.
+        ensure(
+            digest([metadata, measurements]) == digest([run["adapter"], run["measurements"]]),
+            "journey adapter or measurements differ",
+        )
+        scenario = run["scenario_sha256"]
+    identity = digest([spec.protocol, scenario, design, sampled])
     body = {
         "protocol": PROTOCOL,
         "suite": spec.name,
@@ -188,6 +200,10 @@ def evaluate(
         ensure(not sampled, "holdout records prefix disagreements on every run")
     else:
         config["sampled"] = sampled
+    if suite == "journey":
+        # The native runner owns the connection. A second wrapper would charge every turn twice.
+        run = spec.engine.run(agent, seeds=list(seeds), create=create, label=label, **config)
+        return _package(spec, run, run["adapter"], run["measurements"])
     connection = (
         connect.attach(create, suite, label=label)
         if create is not None
@@ -235,14 +251,18 @@ def _check(data):
         checked = spec.engine.verify(run)
         rebuilt = _package(spec, run, data["adapter"], data["measurements"])
         ensure(digest(data) == digest(rebuilt), "evaluation differs from the verified recording")
-        if data["adapter"]["kind"] == "builtin":
+        # Native Journey verification already re-executes the recorded built-in.
+        if data["adapter"]["kind"] == "builtin" and spec.name != "journey":
             _control(spec, run)
     else:
         name = next((k for k, v in _TASKS.items() if v[1] == data.get("protocol")), None)
         ensure(name is not None, "unrecognized evaluation protocol")
         spec = suite(name)
         checked = spec.engine.verify(data)
-        rebuilt = _package(spec, data, {"protocol": connect.PROTOCOL, "kind": "recording"}, [])
+        if name == "journey":
+            rebuilt = _package(spec, checked, checked["adapter"], checked["measurements"])
+        else:
+            rebuilt = _package(spec, data, {"protocol": connect.PROTOCOL, "kind": "recording"}, [])
     return rebuilt, checked
 
 
@@ -263,6 +283,8 @@ def trace(report: dict | str | Path, index: int = 0) -> dict:
     """Return one replayed path with its public inputs and evaluator-only state."""
     result, checked = _verified(report)
     name = result["suite"]
+    if name == "journey":
+        return suite(name).engine._trace(checked, index)
     if name == "delegation":
         episodes = checked["episodes"]
         ensure(type(index) is int and 0 <= index < len(episodes), "tape index out of range")

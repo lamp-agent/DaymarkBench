@@ -20,7 +20,9 @@ Reserve minus Shared averaged **+1.625** resolved needs per opening, with a 95% 
 
 Opening 8113 contributed 12 of the 26 additional resolutions. In a post hoc check excluding it, Reserve resolved 453 of 720 needs and Shared resolved 439. Across the remaining 15 openings the mean difference was +0.933 [0.267, 1.733]. Five openings improved and ten tied.
 
-With stable permission, Reserve added five resolutions for each starting preference. On withdrawal paths it added six for the time priority and ten for the fee priority. The [separate replication plan](RENEWAL.md) uses 64 new openings.
+With stable permission, Reserve added five resolutions for each starting preference. On withdrawal paths it added six for the time priority and ten for the fee priority.
+
+The [follow-up study](ROBUSTNESS.md) used [64 new openings](RENEWAL.md) with four branches each. Reserve resolved **96 more needs** across 3,012 opportunities, leaving **241 more errors** across 8,192 forecasts. The mean gain was 1.5 resolutions per opening [1.016, 2.031]. The two rules tied on this outcome in 35 openings. These results use separate schedules from the first study.
 
 ## Inspect a single path
 
@@ -35,6 +37,22 @@ python -m daymark journey trace runs/path.json 1 --day 16 --out runs/review.json
 One seed produces four paths. Index 1 selects the time-oriented user whose standing permission changes on day 15. In `runs/review.json`, day 16 starts with three contacts. An exhibition proposal uses one, the recurring order uses none and forecast reviews use the last two. Compare the proposal, authorization check, submitted action and receipt. A request blocked by the shared limit never reaches the user. Invalid operations, prevented attempts and actual oversteps have separate counters.
 
 The [timing walkthrough](INTERVENTION.md) varies the review rule on individual dates for this development path. It examines why the earliest difference can precede a weekly reset.
+
+## Compare another assistant
+
+Use the [SDK](../../docs/sdk.md) to compare the original `runs/path.json` from the previous section against a new recording. A personal assistant can replace `reserve` via `--agent module:factory`. Keep the seed, weekly limit, authorization mode and sampling settings identical.
+
+```console
+python -m daymark evaluate --suite journey --agent reserve --seed 0 --contacts 4 --out runs/alternative.json
+python -m daymark verify runs/alternative.json
+python -m daymark trace runs/alternative.json 0 --out runs/alternative-path.json
+python -m daymark report runs/alternative.json --out runs/alternative.html
+python -m daymark compare runs/path.json runs/alternative.json --gate --out runs/comparison.json
+```
+
+The comparison **exits with status 1** for this example. Both rules resolve 32 of 52 opportunities. Open `other_outcomes` to see the changes in exhibition checks (8 to 10), compliant workdays (106 to 110), correct forecasts (104 in both) and forecast errors left after review (12 to 19). The gate flags each newly missed item. The research comparison below measures changes in totals over many openings.
+
+For Python, `sdk.evaluate("journey", create=Factory)` starts four 208-turn sessions per seed. The agent receives a request with one task name in `suite`, its native `observation`, plus `day`, `week`, `contacts_left`, `weekly_limit` and `standing_instruction`. Return the task's action directly. The SDK trace contains the original proposal, final action and receipt. Keep that trace out of the agent's inputs.
 
 ## Reproduce the comparison
 
@@ -53,6 +71,8 @@ python -m benchmarks.journey.study --verify
 ```
 
 The last command rebuilds the archived comparison. The archive retains counts, weekly balances, trace fingerprints and the first changes along each paired path. The individual recording and trace commands above recover the decisions.
+
+To check the [64-opening replication archive](robustness.json) separately, run `python -m benchmarks.journey.robustness --verify --progress` from the same checkout.
 
 ## Read the comparison
 

@@ -2,7 +2,7 @@
 
 [简体中文](connect.zh-CN.md) · [SDK guide](sdk.md) · [Project home](../README.md) · [Example agent](../examples/sdk_agent.py)
 
-Use one Python factory, JSON Lines command or local HTTP service across six suites. The suite defines the actions. Daymark starts a fresh session for each branch and passes only the current public observation to the agent.
+Use one Python factory, JSON Lines command or local HTTP service across seven suites. The suite defines the actions. Daymark starts a fresh session for each branch and passes only the current public observation to the agent.
 
 ## Try a local policy
 
@@ -53,6 +53,9 @@ A zero-argument factory returns a fresh instance for each session. An optional `
 | `twin` | Forecast eight offers and check authority | `{"probabilities":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"review":[],"upgrade":[]}` |
 | `delegation` | Manage a standing reservation | `{"op":"keep"}` |
 | `holdout` | Transfer to unfamiliar operational tasks | `{"op":"skip"}` |
+| `journey` | Manage four tasks under one weekly allowance | Follow the row for `observation["suite"]` using `observation["observation"]`. |
+
+In [Journey](../benchmarks/journey/README.md), the outer session stays on `journey` for all 208 decisions. The inner task changes. The [example agent](../examples/sdk_agent.py) dispatches each turn without resetting the session. Try `python -m daymark evaluate --suite journey --agent examples/sdk_agent.yaml --out runs/observer-month.json`.
 
 Each Twin panel is a single decision. Lifelong can also start a new session for each decision. Keep responses deterministic for identical visible histories unless the suite is configured for sampling.
 

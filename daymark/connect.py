@@ -24,7 +24,7 @@ from .live.bridge import _ENV, _bad_constant, _unique
 from .live.catalog import ensure
 
 PROTOCOL = "daymark-connect-1"
-SUITES = ("personal", "proactive", "lifelong", "twin", "delegation", "holdout")
+SUITES = ("personal", "proactive", "lifelong", "twin", "delegation", "holdout", "journey")
 USAGE = ("requests", "input_tokens", "output_tokens", "elapsed_ms")
 _MAX_CONFIG = 65536
 _MAX_REPLY = 65536
@@ -108,7 +108,7 @@ class _Measured:
 
 
 def _validate(suite, label):
-    ensure(suite in (*SUITES, "journey"), "unknown SDK suite")
+    ensure(suite in SUITES, "unknown SDK suite")
     ensure(
         label is None
         or (

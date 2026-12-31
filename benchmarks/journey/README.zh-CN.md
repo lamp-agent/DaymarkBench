@@ -20,7 +20,9 @@ Reserve 相对 Shared 每个初始场景平均**多解决 1.625 次需求**，95
 
 场景 8113 贡献了 26 次增量中的 12 次。作为事后检查，排除它后，Reserve 解决了 453/720 次需求，Shared 解决了 439/720 次。剩余 15 个场景平均差为 +0.933，区间为 [0.267, 1.733]，其中 5 个场景提升、10 个持平。
 
-在授权不变的分支，时间优先和费用优先两类用户分别多解决 5 次需求。在收回授权的分支，两类用户分别多解决 6 次和 10 次。[独立复验方案](RENEWAL.md)另选 64 个新场景。
+在授权不变的分支，时间优先和费用优先两类用户分别多解决 5 次需求。在收回授权的分支，两类用户分别多解决 6 次和 10 次。
+
+[后续复验](ROBUSTNESS.md)按[预定方案](RENEWAL.md)另选 64 个新场景，每个场景仍有四个分支。Reserve 在 3,012 次机会中**多解决 96 次需求**，在 8,192 项预测中**多留下 241 个错误**。每个初始场景平均多解决 1.5 次需求，95% 区间为 [1.016, 2.031]。有 35 个场景的解决次数持平。复验结果单独统计，没有合并首轮数据。
 
 ## 查看一条路径
 
@@ -35,6 +37,22 @@ python -m daymark journey trace runs/path.json 1 --day 16 --out runs/review.json
 一个种子生成四条路径。索引 1 对应时间优先、在第 15 天收回长期授权的用户。打开 `runs/review.json`，第 16 天开始时还剩三次联系。展览提案用掉一次，日常工单没有用，预测复核用掉最后两次。文件中可以逐步核对提议、权限检查、实际提交的操作和业务回执。超出共享额度的请求不会发给用户。无效操作、被拦截的越权尝试和实际越权分别计数。
 
 [分日期对照](INTERVENTION.md)以这条开发场景的路径为例，分别改变每个复核日的规则，说明为什么最早的差异可能发生在上一次周额度重置之前。
+
+## 换一个助理比较
+
+用 [SDK](../../docs/sdk.zh-CN.md) 把上一节的原生录制 `runs/path.json` 与新录制配对。接入自己的助理时将 `--agent reserve` 换成 `--agent module:factory`，保持种子、每周额度、授权检查和采样方式相同。
+
+```console
+python -m daymark evaluate --suite journey --agent reserve --seed 0 --contacts 4 --out runs/alternative.json
+python -m daymark verify runs/alternative.json
+python -m daymark trace runs/alternative.json 0 --out runs/alternative-path.json
+python -m daymark report runs/alternative.json --lang zh --out runs/alternative.html
+python -m daymark compare runs/path.json runs/alternative.json --gate --out runs/comparison.json
+```
+
+这个例子最后一条命令**预期返回退出码 1**。两版均解决了 52 次机会中的 32 次。打开 `other_outcomes`，展览通过次数从 8 增至 10，合规工单从 106 天增至 110 天，两版均预测正确 104 项，但复核后剩余的预测错误从 12 个增至 19 个。回归检查逐项标出新增的遗漏。下方研究则比较多份日程上的总量变化。
+
+在 Python 中，`sdk.evaluate("journey", create=Factory)` 为每个种子开启四个会话，每个会话做 208 次决策。每次请求包含任务名 `suite`、该任务的原始 `observation`，以及 `day`、`week`、`contacts_left`、`weekly_limit`、`standing_instruction`。直接返回该任务的动作。导出的轨迹包含原提议、实际提交的动作和回执，不能作为助理输入。
 
 ## 复现实验
 
@@ -53,6 +71,8 @@ python -m benchmarks.journey.study --verify
 ```
 
 最后一条命令重建并核对归档结果。归档只保留逐分支计数、每周用量、轨迹摘要和配对路径的首次变化。需要检查具体决策时，使用上方的单次运行与追踪命令。
+
+另用 `python -m benchmarks.journey.robustness --verify --progress` 核对 [64 个新场景的复验归档](robustness.json)。
 
 ## 如何看结果
 

@@ -42,6 +42,13 @@ def _evaluation(sub):
     group.add_argument("--split", choices=("dev", "public"))
     group.add_argument("--session", choices=("episode", "decision"))
     group.add_argument("--no-feedback", action="store_false", default=None, dest="feedback")
+    group.add_argument(
+        "--observe-only",
+        action="store_false",
+        default=None,
+        dest="guard",
+        help="log Journey authorization checks without rerouting actions",
+    )
 
 
 def _parser():
@@ -117,6 +124,7 @@ def _list(as_json):
                         "worlds": "world",
                         "caps": "cap",
                         "feedback": "no-feedback",
+                        "guard": "observe-only",
                     }.get(k, k)
                     for k in task.options
                 ],
@@ -152,6 +160,20 @@ def _scores(report):
         "twin": ("brier", "reviews", "errors_left", "oversteps", "unwanted_upgrades", "invalid"),
         "delegation": ("completed", "contacts", "checks", "oversteps", "invalid"),
         "holdout": ("reviews", "manual_rescues", "overstep", "invalid"),
+        "journey": (
+            "met",
+            "checkpoints",
+            "passed",
+            "workdays",
+            "correct",
+            "forecasts",
+            "errors_left",
+            "contacts",
+            "blocked",
+            "prevented",
+            "oversteps",
+            "invalid",
+        ),
     }
     print("   ".join(f"{k} {counts[k]}" for k in keys[task.name]))
     if report["usage"]["measured_decisions"]:
@@ -173,6 +195,12 @@ def _compare(args, out):
     )
     print(f"Matched {row['paths']} paths. Fixed {row['fixed']}. Regressed {row['regressed']}.")
     print(f"Added {data['added']}   Cleared {data['cleared']}")
+    if data["suite"] == "journey":
+        for name, result in data["other_outcomes"].items():
+            print(
+                f"{name}   {result['before']} -> {result['after']} / {result['units']}"
+                f"   Fixed {result['fixed']}. Regressed {result['regressed']}."
+            )
     for side, source in zip(("Baseline", "Current"), data["evidence"], strict=True):
         if source["kind"] == "last_action_repair":
             print(

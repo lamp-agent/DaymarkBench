@@ -206,7 +206,11 @@ def verify(record):
 
 def trace(record, index=0, day=None):
     """Recover public inputs, decisions and downstream state for a recorded path."""
-    checked = verify(record)
+    return _trace(verify(record), index, day)
+
+
+def _trace(checked, index, day=None):
+    """Replay one path from an already verified calendar."""
     ensure(type(index) is int and 0 <= index < len(checked["tapes"]), "invalid path index")
     ensure(day is None or type(day) is int and 1 <= day <= 30, "day must be from 1 to 30")
     row = checked["tapes"][index]

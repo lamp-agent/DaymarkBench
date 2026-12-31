@@ -1,4 +1,4 @@
-"""Small, deterministic Python and JSON Lines policy for all six SDK suites."""
+"""Small, deterministic Python and JSON Lines policy for every SDK suite."""
 
 import json
 import sys
@@ -15,7 +15,11 @@ class Observer:
     def act(self, observation):
         # This policy makes no model calls. It does not report a service latency.
         self.usage.append({"requests": 0, "input_tokens": 0, "output_tokens": 0})
-        if self.suite == "twin":
+        suite = self.suite
+        if suite == "journey":
+            # The connection stays open across the entire calendar.
+            suite, observation = observation["suite"], observation["observation"]
+        if suite == "twin":
             return {
                 "probabilities": [0.5] * len(observation["offers"]),
                 "review": [],
@@ -28,7 +32,7 @@ class Observer:
             "delegation": "keep",
             "holdout": "skip",
         }
-        return {"op": operations[self.suite]}
+        return {"op": operations[suite]}
 
 
 def create():

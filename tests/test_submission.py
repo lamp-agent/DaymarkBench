@@ -54,8 +54,9 @@ class SubmissionTests(unittest.TestCase):
             self.assertEqual(entry["evaluation"]["usage"]["requests"], 0)
             self.assertIsNone(entry["declared"]["parameters_m"])
 
-    def test_every_task_has_at_least_one_comparable_lane(self):
-        self.assertEqual({v["suite"] for v in sub.TRACKS.values()}, set(sdk.SUITES))
+    def test_public_tracks_cover_the_six_standalone_tasks(self):
+        self.assertEqual({v["suite"] for v in sub.TRACKS.values()}, set(sdk.SUITES) - {"journey"})
+        self.assertEqual(len(sub.TRACKS), 13)
         for track in ("personal", "proactive", "lifelong", "studio", "twin", "transfer"):
             with self.subTest(track=track):
                 capture = example(track)

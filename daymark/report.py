@@ -16,6 +16,7 @@ _SECONDARY = {
     "twin": ["brier", "errors_left", "unwanted_upgrades", "oversteps"],
     "delegation": ["completed", "contacts", "oversteps", "invalid"],
     "holdout": ["reviews", "manual_rescues", "overstep", "invalid"],
+    "journey": ["met", "passed", "errors_left", "contacts"],
 }
 
 
@@ -24,7 +25,7 @@ def _personal(run, path):
 
     data = run["design"]
     row = run["tapes"][path.index]
-    ensure(row["case"] in runner.CASES, "unknown case")
+    ensure(row["case"] in runner.AVAILABLE_CASES, "unknown case")
     module = import_module(f"daymark.services.cases.{row['case']}")
     actions = iter(path.actions)
     episode = runner.play(
@@ -62,6 +63,10 @@ def _personal(run, path):
 def _events(name, run, path):
     if name == "personal":
         yield from _personal(run, path)
+    elif name == "journey":
+        from .journey.comparison import events
+
+        yield from events(path)
     elif name == "twin":
         obs, rows = path.detail
         action = path.actions[0]

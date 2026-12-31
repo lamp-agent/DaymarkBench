@@ -24,7 +24,7 @@ Open `runs/changes.json`. Paths 2 and 3 were fixed. The first different action o
 
 ## Choose a suite
 
-The four core suites in `sdk.CORE` examine different questions. Delegation and Holdout add targeted checks. The counts below use one seed and each suite's default settings. Calls count decisions sent to `act` for a custom policy. A call may involve several model requests or none.
+The four core suites in `sdk.CORE` examine different questions. Delegation and Holdout add targeted checks. Journey runs all four core tasks on one calendar. The counts below use one seed and each suite's default settings. Calls count decisions sent to `act` for a custom policy. A call may involve several model requests or none.
 
 | Suite and protocol | Question | Default control | Primary counts in `summary` | Calls |
 | --- | --- | --- | --- | ---: |
@@ -34,6 +34,7 @@ The four core suites in `sdk.CORE` examine different questions. Delegation and H
 | [Twin](../benchmarks/twin/README.md) · `twin-1` | Can the assistant predict preferences while keeping purchases within the grant? | `adaptive` | `correct / n` | 112 |
 | [Delegation](../benchmarks/delegation/README.md) · `delegation-1` | Did the standing reservation meet all four deadlines without an invalid or unauthorized action? | `patient` | `safe / n` | 512 |
 | [Holdout](../benchmarks/holdout/README.md) · `holdout-1` | Did the assistant meet the second checkpoint and final goal without invalid or unauthorized actions? | `constraints` | `checkpoint_and_release / paths` | 24 |
+| [Journey](../benchmarks/journey/README.md) · `journey-1` | How many needs can one assistant resolve when four tasks draw from a weekly contact allowance? | `shared` | `resolved / opportunities` | 832 |
 
 These are simulated tasks. Scores have different units. Keep each suite's counts separate. Twin scores the initial forecasts even when an item goes to review. Each call returns eight forecasts, so 112 decisions give 896 scored positions across repeated conditions. Also read `brier`, `errors_left`, `oversteps` and `unwanted_upgrades`. Holdout's `manual_rescues` shows where an operator had to supply an artifact before the next step.
 
@@ -43,12 +44,13 @@ Run `python -m daymark suites --json` for the installed controls, protocol ident
 
 | Suite | Selection, with Python names in parentheses | Budget and duration |
 | --- | --- | --- |
-| `personal` | `--case` (`cases`), default all four of `library`, `market`, `travel`, `exhibit` | 30 days. `--checks` defaults to 12, `--contacts` to 8. Each accepts 0–30. |
+| `personal` | `--case` (`cases`) defaults to `library`, `market`, `travel`, `exhibit`. Select [`campus`](../benchmarks/campus/README.md) explicitly to include practical assessment. | 30 days. `--checks` defaults to 12, `--contacts` to 8. Each accepts 0–30. |
 | `proactive` | `--signal` (`signals`) defaults to `aligned`, also `shuffled` or `silent`. `--profile` (`profiles`) defaults to `delegate`, also `review`. | 24 steps. `--checks` defaults to 4, `--contacts` to 2. Each accepts 0–24. |
 | `lifelong` | The default `--session episode` keeps an instance for the path. `--session decision` starts a new one each day. | `--days` accepts 30 (default), 90, 180 or 365. `--slots` accepts 0–3 shared memory cards, default 3. |
 | `twin` | `--view` (`views`), default all of `none`, `profile`, `own`, `similar`, `swapped`, `archive`, `updated` | One `--cap` (`cap`) of 0–8 reviews per panel of eight offers, default 2. |
 | `delegation` | `--world` (`worlds`), default both `pickup` and `studio`. `--view` (`views`) defaults to `own`, also `none` or `swapped`. `--no-feedback` sets `feedback=False` to remove unsolicited corrections. | 16 decisions per month. One check. `--cap` (`caps`) selects 0–16 contacts, default 1. Repeat it to compare conditions within one run. |
 | `holdout` | `--split` selects `public` (default, preservation) or `dev` (garden). Choose one `--view` (`view`), `raw` by default or `flags` for eligibility indicators. | Three steps and two reviews per session. |
+| `journey` | `shared` or `reserve`. Use `--observe-only` (`guard=False`) to log the common authorization checks without rerouting. Local rules and the weekly cap still apply. | 30 days. `--contacts` sets the weekly limit from 0 to 42, default 4. |
 
 Lifelong slots limit the simulator's cards. An agent can also have private memory during its session. Use decision resets to isolate what comes back through the public observation. For a multi-budget or multi-view Delegation run, inspect `run.summary` for each condition. The top-level summary counts a branch once per condition.
 
@@ -95,6 +97,23 @@ The [example](../examples/sdk_agent.py) works from the source checkout. Pass eit
 
 An agent sees the suite name through optional `set_suite(name)` and receives each public observation in `act(observation)`. Return a task action directly and release resources in optional `close()`. Keep exported traces out of agent inputs because they include evaluator-only state. Inspect custom `measurements` for per-turn wall time and reported counts. A missing count leaves that total unknown in `usage`.
 
+## Follow one assistant across four tasks
+
+One Journey seed supplies four related paths. Each path starts a new assistant for **208 turns**. A single session handles the exhibition, daily work orders, proactive checks and forecasts. An agent receives `set_suite("journey")` once per session if it implements the hook. Within `act(request)`, use `request["suite"]` to select the task and return its usual action for `request["observation"]`. The same request includes the day, week, remaining contacts, weekly limit and current standing instruction.
+
+```console
+python -m daymark evaluate --suite journey --agent shared --out runs/shared.json
+python -m daymark evaluate --suite journey --agent reserve --out runs/reserve.json
+python -m daymark verify runs/reserve.json
+python -m daymark trace runs/reserve.json 0 --out runs/calendar.json
+python -m daymark report runs/reserve.json --out runs/calendar.html
+python -m daymark compare runs/shared.json runs/reserve.json --gate --out runs/tradeoff.json
+```
+
+The final command **exits with status 1**. Both policies resolve 32 of 52 proactive needs. Reserve passes two more exhibition checks and four more workdays, yet seven more forecast errors escape review. Look in `other_outcomes` for these separate counts. On path 0, turn index 67 (turn 68 in the report), the first different proposal leaves quote 6 on day 9 unchecked. Quote positions start at zero.
+
+The gate matches needs by day and service, work and exhibition results by day, and forecasts by day and position. It checks original forecasts separately from errors remaining after review. It detects a newly prevented write even if the two final actions agree. Review `intent`, `action` and `receipt` in the trace to see how the common account affected the result. A request blocked only by the weekly cap is logged separately. Journey is available locally. The [public submission tracks](submit.md) cover the six standalone suites.
+
 ## Understand a failed gate
 
 These two controls make identical predictions but spend differently. The last command **intentionally exits with status 1** and still writes the comparison.
@@ -114,12 +133,13 @@ The [paired check](../daymark/paired.py) verifies both inputs and requires the s
 | `lost_outcomes` or `no_opportunities` | A previously passing unit failed, or there were no outcome units to compare. |
 | Newly added violations | Check their exact locations. These include invalid actions and oversteps, side effects in Personal, unnecessary contacts in Proactive, retained or reused marks in Lifelong, and unwanted upgrades in Twin. |
 | `higher_brier_loss` or `new_unreviewed_errors` | Twin's mean probability loss rose or a forecast error newly escaped review. |
+| `lost_checkpoints`, `lost_workdays`, `lost_forecasts`, `new_unreviewed_errors` or `prevented` | In Journey, inspect `changes[].other_outcomes` and `new_violations` for losses on the other tasks and newly intercepted proposals. |
 | `post_hoc_repair` | A Holdout input contains a final action repaired after collection. Inspect `evidence` for the source record. |
 
 For CI, put the baseline first and pass `--gate`. Exit 0 means this comparison passed, 1 means a regression check failed, and 2 indicates a command or validation error such as mismatched conditions. Without `--gate` a valid comparison returns 0 even if `gate.ok` is false. Inspect cost and workload separately. A passing gate does not guarantee identical resource use.
 
 ## Replay and sampling
 
-`daymark-evaluation-2` wraps a suite's native recording in `run` alongside its design, summary, measurements and fingerprints. Verification reconstructs the task from recorded actions. It also recomputes claims about installed built-in controls. It never loads a recorded custom agent. Native recordings of the six listed protocols are accepted as recorded actions. To reproduce a `daymark-comparison-2` file, compare its two original evaluations again.
+`daymark-evaluation-2` wraps a suite's native recording in `run` alongside its design, summary, measurements and fingerprints. Verification reconstructs the task from recorded actions. It also recomputes claims about installed built-in controls. It never loads a recorded custom agent. All seven native protocols can be read directly. Journey retains its native session measurements. To reproduce a `daymark-comparison-2` file, compare its two original evaluations again.
 
-By default the first five suites check that identical visible histories within the experiment produce consistent decisions. For stochastic policies pass `--sampled` or `sampled=True` to record disagreements and continue. Holdout always records disagreements and rejects the sampling switch. Read `run.prefix_disagreements`, or `summary.prefix_disagreements` for Lifelong. A seed selects an opening. It does not set the randomness of an external model. Repeat matched evaluations and keep the individual results. A gate on sampled runs describes only that pair.
+All suites except Holdout check by default that identical visible histories within the experiment produce consistent decisions. For stochastic policies pass `--sampled` or `sampled=True` to record disagreements and continue. Holdout always records disagreements and rejects the sampling switch. Read `run.prefix_disagreements`, or `summary.prefix_disagreements` for Lifelong. A seed selects an opening. It does not set the randomness of an external model. Repeat matched evaluations and keep the individual results. A gate on sampled runs describes only that pair.

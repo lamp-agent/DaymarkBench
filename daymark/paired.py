@@ -202,6 +202,12 @@ def _holdout(run):
         )
 
 
+def _journey(run):
+    from .journey.comparison import paths
+
+    yield from paths(run)
+
+
 _STREAM = {
     "personal": _personal,
     "proactive": _proactive,
@@ -209,6 +215,7 @@ _STREAM = {
     "twin": _twin,
     "delegation": _delegation,
     "holdout": _holdout,
+    "journey": _journey,
 }
 
 
@@ -253,6 +260,10 @@ def contrast(left, right, a, b):
         totals["after"] += sum(y.units.values())
         change = _diff(x, y)
         if change:
+            if task.name == "journey":
+                from .journey.comparison import changes as other_changes
+
+                change["other_outcomes"] = other_changes(x, y)
             if task.name == "twin":
                 # Preserve the review outcome separately from raw forecast accuracy.
                 old = {r["position"] for r in x.detail[1] if r["error"] and not r["reviewed"]}
@@ -288,6 +299,11 @@ def contrast(left, right, a, b):
     origins = [provenance(r) for r in (left, right)]
     if any(x["kind"] == "last_action_repair" for x in origins):
         reasons.append("post_hoc_repair")
+    extra = {}
+    if task.name == "journey":
+        from .journey.comparison import summarize
+
+        extra["other_outcomes"] = summarize(left["summary"], right["summary"], changes, reasons)
     changes.sort(key=lambda x: (not x["new_violations"], not x["regressed"], x["index"]))
     data = {
         "protocol": "daymark-comparison-2",
@@ -305,5 +321,6 @@ def contrast(left, right, a, b):
         "cleared": dict(cleared),
         "gate": {"ok": not reasons, "reasons": reasons},
         "changes": changes,
+        **extra,
     }
     return {**data, "sha256": digest(data)}

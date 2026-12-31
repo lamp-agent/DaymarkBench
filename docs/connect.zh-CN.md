@@ -2,7 +2,7 @@
 
 [English](connect.md) · [SDK 指南](sdk.zh-CN.md) · [项目首页](../README.zh-CN.md) · [示例助理](../examples/sdk_agent.py)
 
-六个套件共用同一套连接方式，支持 Python 工厂、JSON Lines 命令和本机 HTTP 服务。各套件分别定义动作。每个分支都从一次新会话开始，助理只能看到当前公开的观察内容。
+七个套件共用同一套连接方式，支持 Python 工厂、JSON Lines 命令和本机 HTTP 服务。各套件分别定义动作。每个分支都从一次新会话开始，助理只能看到当前公开的观察内容。
 
 ## 先用本地示例跑一次
 
@@ -53,6 +53,9 @@ print(checked["usage"])
 | `twin` | 预测八笔报价的接受概率，核对执行授权 | `{"probabilities":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"review":[],"upgrade":[]}` |
 | `delegation` | 管理持续有效的预订 | `{"op":"keep"}` |
 | `holdout` | 在陌生任务中迁移已有能力 | `{"op":"skip"}` |
+| `journey` | 四类任务共享每周联系额度 | 按 `observation["suite"]` 选择上表对应的动作，任务输入为 `observation["observation"]`。 |
+
+[Journey](../benchmarks/journey/README.zh-CN.md) 的一次会话跨越 208 次决策。外层套件名始终是 `journey`，内层任务随日程切换。[示例助理](../examples/sdk_agent.py)在同一会话内处理不同任务。可用 `python -m daymark evaluate --suite journey --agent examples/sdk_agent.yaml --out runs/observer-month.json` 试跑。
 
 Twin 每组八笔报价算一次决策。Lifelong 也可以逐次决策重开会话。如果套件没有开启随机采样模式，可见历史完全相同时，请保持回复一致。
 
