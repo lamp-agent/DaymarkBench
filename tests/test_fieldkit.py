@@ -5,6 +5,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import posixpath
 import re
 import shutil
@@ -114,6 +115,7 @@ class TestFieldKit(unittest.TestCase):
         run = subprocess.run(
             [sys.executable, "-I", "-S", "-B", "pilot.py", *args],
             cwd=self.kit,
+            umask=0o022 if os.name == "posix" else -1,
             capture_output=True,
             timeout=60,
             check=False,
@@ -260,6 +262,13 @@ class TestFieldKit(unittest.TestCase):
         self.assertIsNone(summary["overall"]["net_saved_min"])
 
     def test_handoffs_explain_scope_drafts_and_corrected_work(self):
+        for path in ("host/guide.html", "handouts/participant.html", "handouts/reviewer.html"):
+            document = self.files[path].decode()
+            self.assertIn("不自动同步", document)
+            self.assertIn("sync off", document)
+        guide = self.files["host/guide.html"].decode()
+        self.assertIn("不修改 Windows 访问权限", guide)
+        self.assertIn("leaves Windows permissions unchanged", guide)
         review = self.files["practice/reviewer.html"].decode()
         self.assertIn(REVIEW_DRAFT, review)
         for item in ("restore-draft", "draft-file", "save-draft", "review-batch"):
@@ -474,6 +483,11 @@ class TestFieldKit(unittest.TestCase):
         self.assertFalse(summary.exists())
         save(votes, final)
         self.cmd("analyze", *args, "--out", summary)
+        if os.name == "posix":
+            pages = run / "pages"
+            outputs = (run, run / "results", run / "roster.json", review, summary)
+            for path in (*outputs, pages, *pages.iterdir()):
+                self.assertEqual(path.stat().st_mode & 0o077, 0, path.name)
         report = read(summary)
         self.assertEqual(report["origin"], LAB)
         self.assertTrue(report["overall"]["all_pass"])

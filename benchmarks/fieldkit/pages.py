@@ -148,8 +148,8 @@ def participant():
                 "Ask about the assigned tool, compensation, fatigue, uses of data, who has access, retention and how to withdraw. Ask questions before choosing whether to agree.",
             ),
             note(
-                "只打开分配给你的单个文件。页面若标有合成演练，只供练习。请勿上传网页、姓名、账号、其他题目或真实订单。",
-                "Open only your own worksheet. A synthetic label means practice only. Keep the file, names, account details, other tasks and real orders out of assistant conversations.",
+                "只打开自己的题本。标有合成演练的题本只供练习。下载时请选用不自动同步的个人目录。请勿上传网页、姓名、账号、其他题目或真实订单。",
+                "Open only your worksheet. Synthetic sheets are for practice. Use a private download folder with sync off. Keep files, names, account details, other tasks and real orders out of assistant conversations.",
                 warn=True,
             ),
             p(
@@ -162,7 +162,7 @@ def participant():
             "For each task",
             steps(
                 (
-                    "题目出现就开始计时。每题最多投入 8 分钟，总共最多 12 分钟。切换窗口会继续计时，两题之间可以休息。",
+                    "题目出现就开始计时。每题人工限时 8 分钟，含自由等待在内每题最多 12 分钟。切换窗口会继续计时，两题之间可以休息。",
                     "The clock starts when the task appears. Each task allows up to 8 active minutes and 12 elapsed minutes. Switching windows keeps the clock running. Rest between tasks.",
                 ),
                 (
@@ -231,8 +231,8 @@ def reviewer():
                 warn=True,
             ),
             p(
-                "在认可交接、保留和撤回方式后再确认独立评审。不要转发文件、查找来源或把题面交给助理。",
-                "Confirm independence after agreeing on transfer, retention and withdrawal. Keep the file private. Avoid looking up its source or consulting an assistant.",
+                "认可交接、保留和撤回方式后再确认独立评审。下载时请选用不自动同步的个人目录。不要转发文件、查找来源或把题面交给助理。",
+                "Agree on transfer, retention and withdrawal before confirming independence. Use a private download folder with sync off. Do not share files, look up sources or consult an assistant.",
             ),
         ),
         card(

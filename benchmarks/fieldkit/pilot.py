@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import sys
 from hashlib import sha256
@@ -581,4 +582,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Limit new files and directories in this standalone process only.
+    if os.name == "posix":
+        previous_mask = os.umask(0o077)
+        os.umask(previous_mask | 0o077)
     main()

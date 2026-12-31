@@ -12,6 +12,10 @@ The coordinator receives **DaymarkBench-Human-Pilot.zip** and **DaymarkBench-Hum
 2. Open the participant exercise, blind review exercise or report directly in a browser. The participant file contains no answer key. Reviewers practice on different menus. The fixed report describes programmed examples and never changes with browser activity.
 3. From the directory containing `pilot.py`, run `python pilot.py check` with Python 3.10 or later. It verifies the file inventory and replays the synthetic report. The coordinator needs no checkout, installed package, account, model or network for this rehearsal.
 
+Check browser downloads during rehearsal. Even an offline page can save files to a folder that syncs later. Use a private folder with sync off for each person. On shared devices, switch accounts between people and check that no one can see earlier downloads or history.
+
+The browser and operating system control access to downloads. `pilot.py` leaves Windows permissions unchanged. On Linux and macOS it requests owner-only access for files and folders it creates. Verify actual access on the device.
+
 | Material | Who receives it |
 | --- | --- |
 | `START.html`, `host/`, `plans/`, `source/`, `pilot.py`, `MANIFEST.json` | Coordinator only |

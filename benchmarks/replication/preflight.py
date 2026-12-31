@@ -29,10 +29,15 @@ BOUND = {"manifest_sha256", "evidence_sha256", "differences_sha256"}
 FORM = BLANK | BOUND | {"state", "level"}
 EVIDENCE = {"level", "status", "manifest_sha256", "environment", "external_validation", "findings"}
 EXIT = {"checks_match": 0, "differences_reproduced": 1, "incomplete": 2, "mismatch": 3, "demo": 0}
+CORE = {"REPORT.md", "evidence.json", "differences.json"}
 
 
 class Problem(ValueError):
     """Only fixed issue codes may leave the private working directory."""
+
+    def __init__(self, code, *additional):
+        super().__init__(code)
+        self.issues = list(dict.fromkeys((code, *additional)))
 
 
 def _require(ok, code):
@@ -107,9 +112,11 @@ def _submitted(form, release):
     _require(isinstance(archive, str) and archive.lower() == release.archive, "ARCHIVE")
 
 
-def _record(files, release, level, *, submitted):
+def _form(files, release, level, *, submitted):
     label = "RETURN" if submitted else "RECOUNT"
     form_name = "receipt.json" if submitted else "receipt.template.json"
+    if form_name not in files:
+        return
     form = _parse(files[form_name], label + "_FORM")
     _require(type(form) is dict and set(form) == FORM, label + "_FORM")
     if submitted:
@@ -119,9 +126,39 @@ def _record(files, release, level, *, submitted):
     _require(form["level"] == level, "LEVEL")
     _require(form["manifest_sha256"] == release.manifest, "MANIFEST")
     for name in ("evidence", "differences"):
-        _require(form[name + "_sha256"] == sha(files[name + ".json"]), label + "_DIGEST")
+        fingerprint = form[name + "_sha256"]
+        _require(_hex(fingerprint), label + "_DIGEST")
+        if name + ".json" in files:
+            _require(fingerprint == sha(files[name + ".json"]), label + "_DIGEST")
+
+
+def _record(files, release, level, *, submitted):
+    """Validate every available binding, even if another input has not arrived."""
+    label = "RETURN" if submitted else "RECOUNT"
+    _form(files, release, level, submitted=submitted)
+    if "REPORT.md" in files:
+        try:
+            _require(files["REPORT.md"].decode("utf-8").strip(), label + "_REPORT")
+        except UnicodeDecodeError as exc:
+            raise Problem(label + "_REPORT") from exc
+    changes = None
+    if "differences.json" in files:
+        changes = _parse(files["differences.json"], label + "_DIFFERENCES")
+        _require(
+            type(changes) is list
+            and all(
+                type(row) is dict
+                and set(row) == {"path", "expected", "observed"}
+                and isinstance(row["path"], str)
+                and row["path"].startswith("$")
+                and encoded(row["expected"]) != encoded(row["observed"])
+                for row in changes
+            ),
+            label + "_DIFFERENCES",
+        )
+    if "evidence.json" not in files:
+        return None, changes
     evidence = _parse(files["evidence.json"], label + "_EVIDENCE")
-    changes = _parse(files["differences.json"], label + "_DIFFERENCES")
     _require(type(evidence) is dict and set(evidence) == EVIDENCE, label + "_EVIDENCE")
     _require(evidence["level"] == level, "LEVEL")
     _require(evidence["manifest_sha256"] == release.manifest, "MANIFEST")
@@ -136,31 +173,19 @@ def _record(files, release, level, *, submitted):
         and all(type(env[k]) is bool for k in ("isolated", "no_site")),
         label + "_EVIDENCE",
     )
-    _require(
-        type(changes) is list
-        and all(
-            type(row) is dict
-            and set(row) == {"path", "expected", "observed"}
-            and isinstance(row["path"], str)
-            and row["path"].startswith("$")
-            and encoded(row["expected"]) != encoded(row["observed"])
-            for row in changes
-        ),
-        label + "_DIFFERENCES",
-    )
     status, findings = evidence["status"], evidence["findings"]
     _require(
         status in ("matched", "differences", "incomplete")
-        and (status == "matched") == (not changes),
+        and (changes is None or (status == "matched") == (not changes)),
         label + "_STATUS",
     )
     _require(
         type(findings) is dict
         and findings.keys() <= LEVELS[level]
+        and (status != "matched" or findings.keys() == LEVELS[level])
         and all(type(v) is dict for v in findings.values()),
         "LEVEL",
     )
-    _require(files["REPORT.md"].decode("utf-8").strip(), label + "_REPORT")
     return evidence, changes
 
 
@@ -232,44 +257,86 @@ def _check_findings(release, level, findings, changes):
 
 def compare(release, level, returned, recomputed):
     """Compare typed JSON and exact discrepancy values. Leave environment claims for review."""
-    received, left = _record(returned, release, level, submitted=True)
-    local, right = _record(recomputed, release, level, submitted=False)
-    result = {
-        "returned_differences": len(left),
-        "recomputed_differences": len(right),
-        "environment_differs": encoded(received["environment"]) != encoded(local["environment"]),
-        "issues": [],
-    }
-    for code, a, b in (
-        ("FINDINGS", received["findings"], local["findings"]),
-        ("DIFFERENCES", left, right),
-        ("STATUS", received["status"], local["status"]),
+    records, incomplete, conflicts = [], [], []
+    for files, side, form in (
+        (returned, "RETURN_INCOMPLETE", "receipt.json"),
+        (recomputed, "RECOUNT_INCOMPLETE", "receipt.template.json"),
     ):
-        if encoded(a) != encoded(b):
-            result["issues"].append(code)
-    if returned["REPORT.md"] != recomputed["REPORT.md"]:
-        result["issues"].append("REPORT")
-    if result["issues"]:
-        return {**result, "status": "mismatch"}
-    findings = received["findings"]
-    if received["status"] == "incomplete" or set(findings) != LEVELS[level]:
-        _require(received["status"] != "matched", "LEVEL")
-        return {**result, "status": "incomplete", "issues": ["INCOMPLETE"]}
-    _check_findings(release, level, findings, left)
-    return {**result, "status": "differences_reproduced" if left else "checks_match"}
+        if not CORE | {form} <= files.keys():
+            incomplete.append(side)
+        try:
+            evidence, changes = _record(files, release, level, submitted=form == "receipt.json")
+        except Problem as error:
+            conflicts.extend(error.issues)
+            continue
+        finished = bool(
+            evidence
+            and evidence["status"] != "incomplete"
+            and evidence["findings"].keys() == LEVELS[level]
+        )
+        if not finished and side not in incomplete:
+            incomplete.append(side)
+        records.append((evidence, changes, finished))
+    if conflicts:
+        raise Problem(*conflicts, *incomplete)
+    (received, left, first), (local, right, second) = records
+    result = {
+        "returned_differences": len(left) if left is not None else None,
+        "recomputed_differences": len(right) if right is not None else None,
+        "environment_differs": None,
+    }
+    if received and local:
+        result["environment_differs"] = encoded(received["environment"]) != encoded(
+            local["environment"]
+        )
+        a, b = received["findings"], local["findings"]
+        if any(encoded(a[k]) != encoded(b[k]) for k in a.keys() & b.keys()):
+            conflicts.append("FINDINGS")
+    # A failed run necessarily has a different failure report and difference list.
+    # Compare final outputs only when both runs reached the requested level.
+    if first and second:
+        if left is not None and right is not None and encoded(left) != encoded(right):
+            conflicts.append("DIFFERENCES")
+        if received["status"] != local["status"]:
+            conflicts.append("STATUS")
+        if (
+            "REPORT.md" in returned
+            and "REPORT.md" in recomputed
+            and returned["REPORT.md"] != recomputed["REPORT.md"]
+        ):
+            conflicts.append("REPORT")
+    if conflicts:
+        return {**result, "status": "mismatch", "issues": conflicts + incomplete}
+    for evidence, changes, finished in records:
+        if finished and changes is not None:
+            try:
+                _check_findings(release, level, evidence["findings"], changes)
+            except Problem as exc:
+                raise Problem(*exc.issues, *incomplete) from exc
+            break  # Any other completed result has already compared equal.
+    if incomplete:
+        return {**result, "status": "incomplete", "issues": incomplete}
+    return {**result, "status": "differences_reproduced" if left else "checks_match", "issues": []}
 
 
 def _read_pair(returned, recomputed):
-    names = ("REPORT.md", "evidence.json", "differences.json")
-    _require(
-        not returned.samefile(recomputed)
-        and all(not (returned / n).samefile(recomputed / n) for n in names),
-        "SAME_INPUT",
-    )
-    return (
-        {name: (returned / name).read_bytes() for name in (*names, "receipt.json")},
-        {name: (recomputed / name).read_bytes() for name in (*names, "receipt.template.json")},
-    )
+    def read(folder, form):
+        files = {}
+        for name in CORE | {form}:
+            try:
+                files[name] = (folder / name).read_bytes()
+            except OSError:
+                # Remaining files can still establish an edition or digest conflict.
+                continue
+        return files
+
+    left = read(returned, "receipt.json")
+    right = read(recomputed, "receipt.template.json")
+    if returned.exists() and recomputed.exists():
+        _require(not returned.samefile(recomputed), "SAME_INPUT")
+    for name in left.keys() & right.keys():
+        _require(not (returned / name).samefile(recomputed / name), "SAME_INPUT")
+    return left, right
 
 
 def demo(release):
@@ -349,9 +416,10 @@ def _report(record):
     for outcome in record.get("examples", [record]):
         lines.append(f"- `{outcome['status']}`")
         if "returned_differences" in outcome:
+            received, local = outcome["returned_differences"], outcome["recomputed_differences"]
             lines.append(
-                f"  Returned / 回传 {outcome['returned_differences']} · "
-                f"Recomputed / 复算 {outcome['recomputed_differences']}"
+                f"  Returned / 回传 {received if received is not None else '—'} · "
+                f"Recomputed / 复算 {local if local is not None else '—'}"
             )
             if outcome["environment_differs"]:
                 lines.append("  Review environment differences. 请单独核对环境差异。")
@@ -401,7 +469,7 @@ def main(argv):
         else:
             record.update(compare(release, args.level, *_read_pair(args.returned, args.recomputed)))
     except Problem as issue:
-        record.update(status="mismatch", issues=[str(issue)])
+        record.update(status="mismatch", issues=issue.issues)
     except (OSError, ValueError, TypeError, LookupError, RuntimeError, BadZipFile, EOFError):
         record.update(status="incomplete", issues=["CHECK_INPUTS"])
     try:

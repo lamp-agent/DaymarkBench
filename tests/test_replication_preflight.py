@@ -177,6 +177,57 @@ class ReceiptChecks(TestCase):
         self.assertEqual(result["status"], "mismatch")
         self.assertEqual(result["issues"], ["FINDINGS"])
 
+    def test_unfinished_attempts_are_not_conflicting_final_results(self):
+        for level in ("L1", "L2", "L3"):
+            for submitter_stopped in (True, False):
+                left = packet(self.edition, level, submitted=True, incomplete=submitter_stopped)
+                right = packet(
+                    self.edition, level, submitted=False, incomplete=not submitter_stopped
+                )
+                right["REPORT.md"] = b"other attempt"
+                result = check.compare(self.edition, level, left, right)
+                self.assertEqual(result["status"], "incomplete")
+                issue = "RETURN_INCOMPLETE" if submitter_stopped else "RECOUNT_INCOMPLETE"
+                self.assertEqual(result["issues"], [issue])
+
+    def test_partial_return_keeps_known_edition_and_digest_conflicts(self):
+        left = dict(self.left)
+        del left["REPORT.md"]
+        right = dict(self.right)
+        del right["differences.json"]
+        result = check.compare(self.edition, "L1", left, right)
+        self.assertEqual(result["status"], "incomplete")
+        self.assertIsNone(result["recomputed_differences"])
+        self.assertEqual(result["issues"], ["RETURN_INCOMPLETE", "RECOUNT_INCOMPLETE"])
+        for field, code in (
+            ("manifest_sha256", "MANIFEST"),
+            ("archive_sha256", "ARCHIVE"),
+            ("evidence_sha256", "RETURN_DIGEST"),
+            ("differences_sha256", "RETURN_DIGEST"),
+        ):
+            form = json.loads(left["receipt.json"])
+            form[field] = "0" * 64
+            with self.assertRaisesRegex(check.Problem, code) as failed:
+                check.compare(self.edition, "L1", {**left, "receipt.json": encoded(form)}, right)
+            self.assertEqual(
+                failed.exception.issues, [code, "RETURN_INCOMPLETE", "RECOUNT_INCOMPLETE"]
+            )
+
+    def test_shared_offline_finding_still_matters_when_blind_recount_stops(self):
+        left = packet(self.edition, "L3", submitted=True)
+        right = packet(self.edition, "L3", submitted=False, incomplete=True)
+        form = json.loads(right["receipt.template.json"])
+        evidence = json.loads(right["evidence.json"])
+        for value, expected in [(2, "incomplete"), (3, "mismatch")]:
+            evidence["findings"] = {"offline": {"primary": {"outcome": {"sample": value}}}}
+            right["evidence.json"] = encoded(evidence)
+            form["evidence_sha256"] = sha(right["evidence.json"])
+            right["receipt.template.json"] = encoded(form)
+            result = check.compare(self.edition, "L3", left, right)
+            self.assertEqual(result["status"], expected)
+            self.assertIn("RECOUNT_INCOMPLETE", result["issues"])
+            self.assertEqual("FINDINGS" in result["issues"], value == 3)
+
     def test_inference_differences_are_rebuilt_in_recorded_order(self):
         reported = []
         for submitted in (True, False):
@@ -281,3 +332,12 @@ class PortablePreflight(TestCase):
                 self.assertEqual((returned / "differences.json").read_bytes(), original)
             same = run("same", 3, *args, "--returned", returned, "--recomputed", returned)
             self.assertEqual(same["issues"], ["SAME_INPUT"])
+            complete = root / "private-marker-0-True"
+            interrupted = root / "private-marker-2-False"
+            pair = ["--returned", complete, "--recomputed", interrupted]
+            partial = run("recount-interrupted", 2, *args, *pair)
+            self.assertEqual(partial["issues"], ["RECOUNT_INCOMPLETE"])
+            (interrupted / "REPORT.md").unlink()
+            (complete / "evidence.json").write_bytes(b"changed private-marker")
+            conflict = run("partial-and-wrong", 3, *args, *pair)
+            self.assertEqual(conflict["issues"], ["RETURN_DIGEST", "RECOUNT_INCOMPLETE"])

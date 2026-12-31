@@ -63,6 +63,10 @@ The checker validates the submitted state, field types, level, original archive,
 | 2 | `incomplete` or usage error / 执行不完整或命令有误 | Check missing files, interrupted runs, level and options. Preserve the attempt. 检查缺件、中断、层级和参数，保留本次记录。 |
 | 3 | `mismatch` | Resolve the indicated issue with the original files. Do not edit digests or remove differences. 回到原件排查所列问题，不改摘要、不删差异。 |
 
+If one side stops early, `RETURN_INCOMPLETE` identifies the team's attempt and `RECOUNT_INCOMPLETE` identifies the reviewer's. Check that side's original report. A missing input or an interrupted run alone yields exit 2. A confirmed conflict in the available edition, hashes or shared findings takes priority and yields exit 3 even when some files are missing. Keep both records and use a new folder for any repeat.
+
+一侧未完成时，`RETURN_INCOMPLETE` 表示团队回传不完整，`RECOUNT_INCOMPLETE` 表示接收方复算不完整。请先核对对应一侧的原始报告。仅有缺件或中断时退出码为 2。如果可核对的版次、摘要或双方已有结果存在明确冲突，优先按冲突处理，退出码为 3。保留双方原件，重试使用新目录。
+
 `ARCHIVE` and `MANIFEST` refer to the edition. `RETURN_*` and `RECOUNT_*` distinguish the two folders. `SAME_INPUT` means an input was reused directly. `FINDINGS`, `DIFFERENCES` and `REPORT` identify the comparison to inspect privately. A successful `--demo` exits 0 with `mode=demo`. Every real return remains **pending human review**. Neither a matching record nor a checked declaration establishes independence, actual model execution or permission to publish.
 
 `ARCHIVE`、`MANIFEST` 指向版次核验。`RETURN_*` 与 `RECOUNT_*` 分别指向回传目录与复算目录。`SAME_INPUT` 表示直接复用了同一输入。`FINDINGS`、`DIFFERENCES` 和 `REPORT` 指明应私下复查哪项比对。演练成功时退出码为 0，标记 `mode=demo`。所有实际回传均**待人工评审**。材料相符或声明格式正确，均无法证明团队独立、模型实际运行过或获得公开授权。

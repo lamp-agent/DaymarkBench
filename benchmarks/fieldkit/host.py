@@ -36,6 +36,14 @@ def guide():
                 "按发布方提供的校验值核对 ZIP。命令检查清单并复算合成摘要。出现异常请换一份完整解压件。数据放在相邻的私有目录，远离代码仓库和共享盘。",
                 "Compare the ZIP with the publisher’s checksum. This command checks the inventory and replays the synthetic report. If it fails, extract a clean copy. Keep data in a sibling private folder outside source repositories and shared drives.",
             ),
+            p(
+                "先用合成演练检查每个角色的下载位置。离线页面也会把文件保存到浏览器指定的目录，设备联网后可能自动同步。为每人选择不自动同步、仅本人可访问的目录。共用电脑时，换人前切换独立账户，确认看不到前一人的下载和历史。交接前核对本次导出的文件，勿发送整个目录。",
+                "Use the rehearsal to check each role’s download location. A browser can save files from an offline page to a folder that syncs when the device reconnects. Choose a private folder with sync off for each person. On shared devices, switch to a separate account and check that earlier downloads and history are hidden. Transfer only the current export, never the whole folder.",
+            ),
+            p(
+                "下载文件的权限由浏览器和系统环境决定。<code>pilot.py</code> 不修改 Windows 访问权限。在 Linux 和 macOS 上，命令为新建的文件和目录请求仅限所有者访问的权限，现有权限不变。请核实实际访问范围。",
+                "The browser and operating system control access to downloads. <code>pilot.py</code> leaves Windows permissions unchanged. On Linux and macOS it requests owner-only access for files and folders it creates. Verify actual access on the device.",
+            ),
             note(
                 "网页均可离线打开。包内没有助理，也不会招募、发送、上传或调用模型。使用助理的正式环节需由现场另行提供已批准的工具并说明其数据处理。",
                 "Pages work offline. The kit includes no assistant and never recruits, sends, uploads or calls a model. The site supplies any approved assistant for the field study and explains its data practices.",
