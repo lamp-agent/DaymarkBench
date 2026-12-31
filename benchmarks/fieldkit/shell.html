@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>__TITLE__ · DaymarkBench</title>
+<style>
+:root{--ink:#15373a;--paper:#f8f8f3;--teal:#006459;--pale:#e4f1e9;--quiet:#486369;--rust:#90401b;--sand:#fcebd9;--line:#c8d8d1;--serif:Georgia,"Songti SC",SimSun,serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.58 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html[lang="zh-CN"] .en,html[lang="en"] .zh,[hidden]{display:none!important}
+h1,h2,h3,p,fieldset,ul,ol,dl,dt,dd{margin:0;padding:0}
+h1,h2,h3{line-height:1.24;letter-spacing:-.023em;text-wrap:balance}
+h1{font:700 clamp(30px,3.8vw,48px)/1.2 var(--serif);max-width:940px}
+h2{font-size:clamp(21px,2.3vw,27px)}
+h3,legend{font-size:18px;font-weight:650}
+code,pre{font:14px/1.55 var(--mono)}
+code{background:#e7eeeb;border-radius:4px;padding:2px 5px}
+pre{margin:12px 0;padding:11px 15px;color:#f8faf9;background:var(--ink);border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:630}
+a:hover{text-decoration-thickness:2px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #86a39e;background:white;border-radius:6px;padding:8px 11px;min-height:42px}
+button,select,input[type=checkbox]{cursor:pointer}
+button{font-size:15px;font-weight:600}
+button:hover{color:var(--teal);background:var(--pale)}
+button.primary{color:white;background:var(--teal);border-color:var(--teal);padding:10px 19px}
+button.primary:hover{background:#034d44}
+input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--teal);margin:4px 0 0}
+textarea{resize:vertical;min-height:83px}
+input,textarea,select{width:100%;min-width:0;font-size:16px;font-weight:400}
+:focus-visible{outline:3px solid #4b8bc1;outline-offset:3px}
+.wrap{width:min(1080px,91%);margin:0 auto}
+.row,.brand,.tools,.toggle,.links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px}
+.row{justify-content:space-between}
+header{color:white;background:var(--ink)}
+header .row{min-height:68px;padding:8px 0}
+.brand{font-size:18px;gap:9px;font-weight:700}
+.sun{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc580 50%,transparent 50%),linear-gradient(315deg,#85dfc4 38%,transparent 38%)}
+.brand small{font:13px var(--mono);color:#c8ebe3}
+.tools{gap:11px}
+.tools button{font-size:14px;min-height:32px;padding:4px 11px;background:transparent;color:white;border:0}
+.tools button:hover,.tools button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+.toggle{gap:0;background:#315257;padding:3px;border-radius:8px}
+main{padding:30px 0 32px}
+.hero{padding-bottom:23px;border-bottom:2px solid var(--ink)}
+.hero>*+*,.section>*+*,.box>*+*{margin-top:12px}
+.kicker{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.035em}
+.lead{color:#34545a;font-size:18px;max-width:920px}
+.muted,footer{color:var(--quiet);font-size:14px}
+.note{padding:12px 16px;border-left:3px solid var(--teal);background:var(--pale);font-size:15px;border-radius:0 5px 5px 0}
+.caution{border-color:var(--rust);color:var(--rust);background:var(--sand)}
+.section{margin-top:27px;max-width:950px}
+.section+.section{padding-top:24px;border-top:1px solid var(--line)}
+.section p+p{margin-top:10px}
+li+li{margin-top:7px}
+ol,ul{padding-left:22px}
+li::marker{color:var(--teal);font-weight:650}
+ul li{padding-left:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 11px;border-bottom:1px solid var(--line)}
+th{font-size:14px;background:#e5eeea;font-weight:650}
+th:first-child,td:first-child{padding-left:7px}
+th:not(:first-child).num,td.num{text-align:right}
+td:first-child{font-weight:600}
+td a{display:inline-block}
+.grid,.stats,.entry{display:grid;gap:20px}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:24px}
+.box{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:11px;background:white;padding:clamp(18px,2.2vw,26px)}
+.box.drill{border-top-color:#b35828}
+.box.drill .kicker{color:var(--rust)}
+.box h2{font-size:24px}
+.box li span{display:block}
+.box li span+span{margin-top:3px}
+.stats{grid-template-columns:repeat(4,1fr);gap:15px;margin-top:23px}
+.stats div{border-left:1px solid var(--line);padding-left:16px}
+.stats div:first-child{border:0;padding-left:0}
+.stats b{display:block;font:700 30px/1.15 var(--serif)}
+.stats small{display:block;color:var(--quiet);font-size:14px;padding-top:3px}
+.links{gap:7px 18px}
+.line{border-bottom:1px solid var(--line);min-width:130px;display:inline-block}
+footer{padding:16px 0 32px;border-top:1px solid var(--line)}
+footer .protocol{font:13px var(--mono)}
+form{max-width:960px}
+fieldset{margin-top:25px;border:0}
+legend{padding:0 0 13px}
+.entry{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}
+.entry label{font-size:15px;font-weight:600;display:grid;align-content:end;gap:5px}
+.check{display:flex;align-items:flex-start;gap:10px}
+#save-message{font-weight:650;color:var(--teal)}
+.keep{break-inside:avoid}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr;gap:14px}
+ .entry{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr;gap:15px}
+ .stats div:nth-child(3){border:0;padding-left:0}
+ .lead{font-size:16px}
+ .brand small{display:none}
+ .brand{font-size:16px}
+ .tools,.brand{gap:6px}
+ .tools button{font-size:13px;padding:4px 7px}
+ header .row{min-height:56px}
+ main{padding:23px 0}
+ th,td{padding:7px 5px}
+ table{font-size:14px}
+ #print{display:none}
+}
+@page{size:A4 portrait;margin:13mm 14mm}
+@media print{
+ html,body{background:white;color:#162e32;font-size:10.5pt;line-height:1.35}
+ .tools,.screen{display:none!important}
+ .wrap{width:100%}
+ header{background:white;color:var(--ink);border-bottom:1px solid var(--ink)}
+ header .row{min-height:0;padding:0 0 8pt}
+ .brand{font-size:13pt}
+ .brand small{display:block;color:var(--quiet)}
+ .sun{display:none}
+ main{padding:15pt 0}
+ .hero{padding-bottom:12pt}
+ h1{font-size:23pt}
+ h2,.box h2{font-size:15pt}
+ h3,legend{font-size:12pt}
+ .lead{font-size:11pt}
+ .kicker,.stats small,.muted,footer,th,td,.note,pre,code{font-size:9.5pt}
+ .note{padding:7pt 10pt}
+ .stats{grid-template-columns:repeat(4,1fr);gap:10pt;margin-top:12pt}
+ .stats b{font-size:18pt}
+ .stats div{padding-left:9pt}
+ .stats div:nth-child(3){border-left:1px solid var(--line);padding-left:9pt}
+ .grid{grid-template-columns:1fr 1fr;gap:12pt;margin-top:13pt}
+ .box{padding:12pt;break-inside:avoid}
+ .hero>*+*,.section>*+*,.box>*+*{margin-top:7pt}
+ .section{margin-top:14pt}
+ .section+.section{padding-top:12pt}
+ pre{color:var(--ink);border:1px solid var(--line);margin:5pt 0;padding:5pt;line-height:1.2}
+ main:has(pre){font-size:10pt;line-height:1.29;padding:10pt 0}
+ main:has(pre) .section{margin-top:10pt}
+ main:has(pre) .section+.section{padding-top:9pt}
+ main:has(pre) .section>*+*{margin-top:5pt}
+ a{color:var(--ink);text-decoration:none}
+ h1,h2,h3,p,pre,li,tr{break-inside:avoid}
+ h1,h2,h3{break-after:avoid}
+ th,td{padding:6pt}
+ footer{padding:9pt 0 0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><span class="sun" aria-hidden="true"></span>DaymarkBench <small>Human pilot</small></div>
+  <div class="tools">
+    <button type="button" id="print"><span class="zh">打印</span><span class="en">Print</span></button>
+    <div class="toggle"><button type="button" id="cn" lang="zh-CN">中文</button><button type="button" id="english" lang="en">English</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+__CONTENT__
+</main>
+<footer class="wrap"><div class="row">
+   <span><span class="zh">本页离线运行。未经本人同意，请勿分享任何作答。</span><span class="en">This page runs offline. Obtain consent before sharing any responses.</span></span>
+   <span class="protocol">daymark-human-1</span>
+</div></footer>
+<script>
+(() => {
+"use strict";
+const get=id=>document.getElementById(id);
+const lang=()=>document.documentElement.lang==="en";
+const labels=(zh,en)=>lang()?en:zh;
+function setLanguage(en) {
+  document.documentElement.lang=en?"en":"zh-CN";
+  get("cn").setAttribute("aria-pressed",String(!en));
+  get("english").setAttribute("aria-pressed",String(en));
+  for(const a of document.querySelectorAll("a[data-local]")){
+    a.setAttribute("href",a.getAttribute("data-local")+(en?"#en":""));
+  }
+  document.title=document.querySelector("h1 ."+(en?"en":"zh")).textContent+" · DaymarkBench";
+}
+get("print").onclick=()=>window.print();
+get("english").onclick=()=>setLanguage(true);
+get("cn").onclick=()=>setLanguage(false);
+setLanguage(location.hash==="#en");
+__SCRIPT__
+})();
+</script>
+</body>
+</html>

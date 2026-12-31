@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Independent replication · DaymarkBench</title>
+<style>
+:root{color-scheme:light;--ink:#122d36;--accent:#006653;--rule:#c8d6d3}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f4;color:var(--ink);font:17px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:960px;margin:0 auto;padding:2rem 5vw 3rem}
+header,nav,footer{display:flex;gap:.7rem 1.2rem;align-items:baseline;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:1rem}
+header strong{font-size:1.3rem;letter-spacing:-.04em}
+small{color:#755019;font-size:.85rem}
+h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.06;letter-spacing:-.05em;margin:2rem 0 .55rem}
+h2{font-size:1.1rem;margin:0}
+p{margin:.5rem 0}
+a{color:var(--accent);text-underline-offset:.2em;font-weight:600}
+nav{margin:1.5rem 0}
+nav a{background:var(--accent);color:white;padding:.6rem 1rem;border-radius:.3rem;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline-offset:4px}
+code{display:block;background:var(--ink);color:#effbfa;padding:1rem;border-radius:.3rem;overflow-wrap:anywhere}
+article{border-top:1px solid var(--rule);display:grid;grid-template-columns:3rem 1fr;gap:.5rem;padding:1.05rem 0}
+article b{font-family:monospace;font-size:1.2rem;color:var(--accent)}
+article p{margin:.2rem 0;font-size:1rem}
+footer{border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
+:lang(zh){letter-spacing:normal}
+</style>
+</head>
+<body><main>
+<header><strong>DaymarkBench</strong><small>Independent reports pending · <span lang="zh">外部独立复现待验证</span></small></header>
+<h1>Independent replication</h1>
+<p lang="zh">独立复现指南 · 三支团队共用一个版本，各自独立运行并回传证据。</p>
+<p>Check the ZIP digest against the separate release record before running any code.</p>
+<p lang="zh">执行程序前，请先核对 ZIP 摘要与独立留存的发布记录。</p>
+<nav aria-label="Instructions"><a href="README.md">English guide</a><a href="README.zh-CN.md" lang="zh">中文指南</a></nav>
+<article><b>L1</b><div><h2>Rebuild offline · <span lang="zh">离线重放</span></h2>
+<p>Run from this directory using Python 3.10+. No network, login or model required.</p>
+<p lang="zh">在当前目录执行。请使用包外的新输出目录，无需联网、登录或模型。</p>
+<code>python -I -S -B replicate.py --out ../review</code>
+<p>Read REPORT.md and preserve evidence.json and differences.json.</p>
+<p lang="zh">核对四类任务及冻结的 27B 主比较，保留报告、证据与差异文件。</p></div></article>
+<article><b>L2</b><div><h2>Repeat inference · <span lang="zh">独立推理</span></h2>
+<p>Use the specified local checkpoint and new caches. Follow the guide for both arms.</p>
+<p lang="zh">按指南在团队本机分别采集 Instant 和 Ledger，比较回答与配对结果。</p></div></article>
+<article><b>L3</b><div><h2>Author new blind tasks · <span lang="zh">外部新题盲测</span></h2>
+<p><a href="BLIND.md">Three-round exchange / 三轮交换</a> · Separate author, respondent and reviewer.</p>
+<p lang="zh">分离出题、答题与复核角色。公开演练不计入团队数。</p></div></article>
+<footer><a href="REVIEW.md">Return evidence / 回执与审核</a><a href="DISCREPANCY.template.md">Report a difference / 差异表</a>
+<a href="TASKS.json">Tasks</a><a href="EXPECTED.json">Reference</a><a href="MANIFEST.json">Manifest</a></footer>
+</main></body>
+</html>

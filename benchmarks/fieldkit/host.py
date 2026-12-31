@@ -1,0 +1,347 @@
+"""Coordinator-only operational material for the offline pilot."""
+
+from .pages import HERE, bi, card, link, note, p, page, steps
+from .pilot import DECISIONS, EXAMPLE_SEED, KIT, PRACTICE_SEED
+
+
+def back():
+    return (
+        '<section class="screen section">'
+        + link("../START.html", "返回起始页", "Back to start")
+        + "</section>"
+    )
+
+
+def commands(*lines):
+    return "<pre>" + "\n".join("python pilot.py " + line for line in lines) + "</pre>"
+
+
+def guide():
+    return page(
+        ("主持人　/　现场流程", "COORDINATOR　/　OPERATIONS"),
+        ("从分配到复核", "From allocation to verification"),
+        (
+            "解压到私有工作区。在含 pilot.py 的目录打开终端，使用 Python 3.10 或以上版本。参与者和评审者只需浏览器。",
+            "Extract into a private workspace. Open a terminal in the folder containing pilot.py. Use Python 3.10 or later. Participants and reviewers need only a browser.",
+        ),
+        card(
+            "01　验收整包",
+            "01　Check the kit",
+            commands("check"),
+            p(
+                "按发布方提供的校验值核对 ZIP。命令检查清单并复算合成摘要。出现异常请换一份完整解压件。数据放在相邻的私有目录，远离代码仓库和共享盘。",
+                "Compare the ZIP with the publisher’s checksum. This command checks the inventory and replays the synthetic report. If it fails, extract a clean copy. Keep data in a sibling private folder outside source repositories and shared drives.",
+            ),
+            note(
+                "网页均可离线打开。包内没有助理，也不会招募、发送、上传或调用模型。使用助理的正式环节需由现场另行提供已批准的工具并说明其数据处理。",
+                "Pages work offline. The kit includes no assistant and never recruits, sends, uploads or calls a model. The site supplies any approved assistant for the field study and explains its data practices.",
+            ),
+        ),
+        card(
+            "02　可选的完整演练",
+            "02　Optional end-to-end rehearsal",
+            p(
+                "单人可用第一步复算。若想演练交接，先生成并核对四份练习题本。无需助理。英文演练请在以下三条命令中都加上 <code>--lang en</code>。",
+                "Step 01 works solo. To rehearse handoffs, generate and check four practice sheets. No assistant is required. For English, add <code>--lang en</code> to the next three commands.",
+            ),
+            commands(
+                "prepare --practice --out ../drill",
+                "inspect ../drill --practice",
+            ),
+            p(
+                "打开 <code>../drill/pages</code> 中的题本，完成练习。把四份演练 JSON 放入 <code>../drill/results</code>，再生成盲评页。",
+                "Complete the sheets in <code>../drill/pages</code>. Put all four practice JSON files in <code>../drill/results</code> before blinding.",
+            ),
+            commands("blind ../drill --practice --out ../drill-review.html"),
+            p(
+                "请未参与作答的人完成新生成的评审页。下载后另存为 <code>../drill-votes.json</code>。",
+                "Ask someone who did not answer the practice tasks to complete the new review. Save their export as <code>../drill-votes.json</code>.",
+            ),
+            commands(
+                "analyze ../drill --practice --review ../drill-votes.json --out ../drill-summary.json",
+                "verify ../drill --practice --review ../drill-votes.json --summary ../drill-summary.json",
+            ),
+            note(
+                "起始页的盲评案例使用另一套模拟作答。它们无法核算你的练习。演练与正式文件不能混用。",
+                "The start-page review uses a separate set of simulated responses. It cannot score your exercise. Keep rehearsal and field data separate.",
+                warn=True,
+            ),
+        ),
+        card(
+            "03　封存方案并分配",
+            "03　Freeze and allocate",
+            '<div class="links">'
+            + link("recruitment.html", "审查招募与撤回安排", "Review recruitment and withdrawal")
+            + link("plan.html", "填写方案", "Complete the plan")
+            + link("longitudinal.html", "可选跟进", "Optional follow-up")
+            + "</div>",
+            p(
+                "按场所要求完成审查，先封存方案再入组。将下载的原件存为 <code>../private/plan.json</code>，保留时间戳与责任人记录。每种工具配置单独开组。以下均为正式命令。",
+                "Complete the site’s review process. Freeze the plan before enrollment. Save the original download as <code>../private/plan.json</code> with a dated custody record. Use separate cohorts for each tool configuration. The commands below are for field use.",
+            ),
+            commands(
+                "prepare --plan ../private/plan.json --out ../private/pilot",
+                "inspect ../private/pilot --plan ../private/plan.json",
+            ),
+            p(
+                "分发前运行 <code>inspect</code>，按原方案和名单逐份核对题本。对照分配时留存的名单摘要。有出入时暂停分发。",
+                "Before handoff, run <code>inspect</code> to check every page against the original plan and roster. Compare the digest with the one saved at allocation. Stop if they differ.",
+            ),
+            p(
+                "单独保存控制台的名单摘要与 <code>roster.json</code>。每四人平衡题本、任务顺序与助理条件。两轮各一题独立、一题允许使用助理。第二轮在同类任务上交换条件和题本。",
+                "Retain the printed roster digest and <code>roster.json</code> privately. Each block of four balances forms, order and conditions. Each period has one manual task and one permitting an assistant. In period two, switch condition and form within each task family.",
+            ),
+        ),
+        card(
+            "04　按角色交接",
+            "04　Separate role handoffs",
+            steps(
+                (
+                    "参与者同意后，依入组顺序分发 <code>../private/pilot/pages</code> 中的一份个人 HTML 和参与须知。口头说明工具代号。身份对应表与评审隔离。",
+                    "After consent, issue one personal HTML from <code>../private/pilot/pages</code> in enrollment order plus the participant handout. Explain the tool code. Keep the identity key away from the reviewer.",
+                ),
+                (
+                    "统一练习和休息，监督计时切换。每次使用指定助理时开新会话，只提供当前虚构题面。不要保存真实聊天或屏幕。单记偏差、掉线与意外。",
+                    "Standardize training and breaks. Observe timer switches. Start each permitted assistant task in a new session and share only the current fictional prompt. Keep no real chats or screens. Log deviations and interruptions separately.",
+                ),
+                (
+                    "只把本人自愿交出的最后一份 JSON 放入 <code>../private/pilot/results</code>。缺失、重复、错组、漏题或撤回会阻止整组出分，不要补写、补人或把退出改记为放弃。",
+                    "Place one voluntarily returned final JSON per person in <code>../private/pilot/results</code>. Missing, duplicate, foreign, incomplete or withdrawn records block the cohort. Never fill gaps, replace people or code withdrawal as abandonment.",
+                ),
+            ),
+            '<div class="links">'
+            + link("../handouts/participant.html", "参与须知", "Participant handout")
+            + link("../handouts/reviewer.html", "评审须知", "Reviewer handout")
+            + "</div>",
+        ),
+        card(
+            "05　先盲评",
+            "05　Review before scoring",
+            commands("blind ../private/pilot --out ../private/review.html"),
+            p(
+                "只有已提交决策接受逐项评审。仅把新生成的评审页、评审须知和交接说明交给一名独立评审者。不得提前透露分组、时间、身份或自动评分。评审下载后另存为 <code>../private/votes.json</code>。",
+                "Only submitted decisions receive item review. Give one independent reviewer the newly generated review page, their handout and transfer instructions. Withhold allocations, times, identity and automated grades. Save their export as <code>../private/votes.json</code>.",
+            ),
+            note(
+                "同意、评审独立性、工具使用与计时分类由主持人核实。文件摘要只用于核对版本。作答变更后须重新生成盲评页，重新评审。",
+                "The coordinator confirms consent, reviewer independence, tool use and timing labels. Digests check versions only. If responses change, create a new review and collect fresh judgments.",
+            ),
+        ),
+        card(
+            "06　核算并复核",
+            "06　Score and verify",
+            commands(
+                "analyze ../private/pilot --review ../private/votes.json --out ../private/summary.json",
+                "verify ../private/pilot --plan ../private/plan.json --review ../private/votes.json --summary ../private/summary.json",
+            ),
+            p(
+                "分析按原分配，保留未使用获准工具的记录。查看每个条件的通过率、越权、评审分歧和返工，分任务及轮次检查练习与疲劳。输出路径必须新建。复核需原始方案、名单、作答和评审。",
+                "Analyze as assigned, including non-use. Inspect pass rates, authority violations, disagreements and rework by arm. Look for learning and fatigue by task and period. Use fresh output paths. Verification requires the original plan, roster, responses and review.",
+            ),
+            p(
+                "净省时只在报告范围内全部通过时计算。预定质量和风险门槛、样本设计及区间支持结论后再解释效果。披露前复查授权、小群体识别风险与撤回请求。",
+                "Net savings require all deliveries in scope to pass. Interpret effects only in light of predeclared quality and risk thresholds, sample design and uncertainty. Check disclosure permission, small-group identification risk and withdrawal requests before sharing.",
+            ),
+            link("../practice/report.html", "阅读合成示例", "Read the synthetic example"),
+        ),
+        back(),
+    )
+
+
+def recruitment():
+    return page(
+        ("主持人　/　分发前填写", "COORDINATOR　/　COMPLETE BEFORE USE"),
+        ("招募与知情同意", "Recruitment and informed consent"),
+        (
+            "先确定责任人、入组条件、补偿和安全交接方式。按场所要求完成审查。以下文字供现场团队填写和审核。",
+            "Identify the responsible contact, eligibility, compensation and private transfer method. Complete applicable site review. Adapt and check the draft below.",
+        ),
+        card(
+            "邀请草稿",
+            "Draft invitation",
+            p(
+                "我们邀请符合 <span class='line'></span> 条件的人体验四道虚构预订题。两题独立作答，另两题可使用指定助理。我们想了解核查和返工需要多少人工时间。不会下单。",
+                "We invite people who meet <span class='line'></span> to try four fictional bookings. Two are manual and two allow an assigned assistant. We measure human time including checks and rework. No orders are placed.",
+            ),
+            p(
+                "每题最多 12 分钟。含说明、练习和休息共约 <span class='line'></span> 分钟。时间和场地 <span class='line'></span>。补偿与退出安排 <span class='line'></span>。",
+                "Each task can take up to 12 minutes. Allow about <span class='line'></span> minutes including briefing, practice and breaks. Time and place <span class='line'></span>. Compensation and exit terms <span class='line'></span>.",
+            ),
+            p(
+                "可能感到疲劳或时间压力。参加由你决定，可以随时停止。拒绝或退出不影响日常待遇。提问和撤回请联系 <span class='line'></span>。",
+                "You may feel fatigue or time pressure. Participation is voluntary. Stop at any time. Declining or stopping will not affect your usual services or standing. Questions and withdrawal contact <span class='line'></span>.",
+            ),
+        ),
+        card(
+            "入组前当面确认",
+            "Confirm before enrollment",
+            steps(
+                (
+                    "说明招募渠道、入组顺序、无障碍安排、退出时的补偿与停止条件。避免上下级压力，给提问和拒绝留出私密空间。",
+                    "Explain recruitment, enrollment order, accommodations, compensation after exit and stopping rules. Avoid supervisory pressure and give people privacy to ask or decline.",
+                ),
+                (
+                    "说明随机代号、分组、选择、人工时长、助理使用与评审方式。说明指定工具、账号、日志、联网和供应方保留规则。只允许提交虚构题面。",
+                    "Explain coded allocation, decisions, active time, tool use and review. Disclose the tool, accounts, logs, network and provider retention. Permit only fictional task prompts.",
+                ),
+                (
+                    "说明谁可访问数据，保留至 <span class='line'></span>，备份清除日期 <span class='line'></span>。另存身份映射和同意记录。约定汇总披露范围，个人材料不公开。",
+                    "State who has access, retention until <span class='line'></span> and backup deletion by <span class='line'></span>. Separate the identity key and consent. Agree on aggregate disclosure and keep individual materials private.",
+                ),
+            ),
+        ),
+        card(
+            "撤回请求",
+            "Withdrawal requests",
+            note(
+                "事先明确受理渠道、撤回截止日和汇总后能做到的范围。收到请求后暂停使用对应数据，核对代号，处理已交出文件、评审、备份及衍生汇总，记录处理结果。页面退出只清空本页。",
+                "Specify a channel, deadline and any limits after aggregation. On request, suspend use, check the code, address delivered files, reviews, backups and derived summaries, and log the outcome. The page clears only its own state.",
+                warn=True,
+            ),
+        ),
+        back(),
+    )
+
+
+def followup():
+    return page(
+        ("主持人　/　独立可选方案", "COORDINATOR　/　OPTIONAL SEPARATE STUDY"),
+        ("三次回访如何发现延迟返工", "Looking for delayed rework over time"),
+        (
+            "四道预订题只能测当场的投入。要追踪遗漏、返工和偏好变化，需要另行同意并预先确定回访方案。",
+            "The four bookings measure immediate effort. Delayed omissions, rework and preference changes require separate consent and a prospective follow-up plan.",
+        ),
+        card(
+            "先确定比较方式",
+            "Choose the comparison first",
+            p(
+                "预先确定回访窗口、独立的虚构延续任务、分配与对照、提示频率上限、工具记忆设置和盲评方法。评估记忆残留时考虑按人平行分组。避免跨条件共享会话。",
+                "Prespecify visit windows, fresh fictional continuations, allocation and comparison groups, reminder limits, memory settings and blinding. Consider parallel groups for persistent memory. Keep conversations separate across conditions.",
+            ),
+            note(
+                "以下时间仅为可修改的拟议设计。包内不会联络参与者、安排回访、保存长期记忆或自动汇总回访。",
+                "These visits are a proposed design. The kit never contacts participants, schedules visits, keeps long-term memory or aggregates follow-up.",
+            ),
+        ),
+        card(
+            "三个可选时间点",
+            "Three possible checkpoints",
+            steps(
+                (
+                    "次日。给出合成变更通知，询问是否要重开决定。记录复核、纠错、接手时间和是否仍有未解决事项。",
+                    "Day 1. Supply a fictional change and ask whether to reopen a decision. Record review, correction and takeover time plus any unresolved issue.",
+                ),
+                (
+                    "第 7 天。改变一项持续偏好或一次性例外，分别记录错用旧偏好、无必要的追问和意外提醒。",
+                    "Day 7. Change a standing preference or a one-off exception. Count stale preferences, unnecessary questions and unwelcome interruptions separately.",
+                ),
+                (
+                    "第 28 天。再次变更授权，检查未经许可的行动。请独立评审核查最终状态，另问参与者是否愿意继续使用。",
+                    "Day 28. Change permission again and check for unauthorized actions. Obtain independent final-state review and ask about willingness to continue.",
+                ),
+            ),
+        ),
+        card(
+            "每轮都留有退出通道",
+            "Keep an exit route at each visit",
+            p(
+                "每次回访前确认继续意愿。单独记录代号、轮次、条件、复核与返工分钟数、错误类型、盲评结果及失访原因类别。失访不可填零，单列各轮分母、累计投入和缺失敏感性。",
+                "Renew agreement before each visit. Record code, wave, condition, review and rework minutes, error type, blind outcome and attrition category separately. Never fill missing observations with zero. Report denominators by wave, cumulative burden and missingness sensitivity.",
+            ),
+            p(
+                "联系方式另存，到期清除。事先设定停止提醒与退出规则。跟进记录独立保存和分析，不放入当前试测的 <code>results</code>。",
+                "Keep contacts separate and erase them on schedule. Define reminder and withdrawal limits in advance. Keep follow-up data and analysis outside this pilot’s <code>results</code>.",
+            ),
+        ),
+        back(),
+    )
+
+
+def plan():
+    inputs = [
+        ("研究代号", "Study code", '<input id="study" required maxlength="48">'),
+        ("工具代号", "Tool code", '<input id="agent" required maxlength="48">'),
+        (
+            "四人区组数",
+            "Blocks of four",
+            '<input id="blocks" type="number" min="1" max="100" required>',
+        ),
+        (
+            "分配种子",
+            "Allocation seed",
+            '<input id="seed" type="number" min="0" max="2147483647" required>',
+        ),
+        (
+            "题本起始语言",
+            "Initial worksheet language",
+            '<select id="language" required><option value="">—</option><option value="zh">中文</option><option value="en">English</option></select>',
+        ),
+    ]
+    row = "".join(f"<label>{bi(zh, en)}{field}</label>" for zh, en, field in inputs)
+    choices = "".join(
+        f'<label>{bi(zh, en)}<textarea rows="3" data-key="{key}" maxlength="2500" required></textarea></label>'
+        for key, zh, en in DECISIONS
+    )
+    js = (
+        (HERE / "plan-form.js")
+        .read_text(encoding="utf-8")
+        .replace("__KIT__", KIT)
+        .replace("__PRACTICE__", str(PRACTICE_SEED))
+        .replace("__EXAMPLE__", str(EXAMPLE_SEED))
+    )
+    return page(
+        ("主持人　/　仅限私有保存", "COORDINATOR　/　PRIVATE FILE"),
+        ("封存现场试测方案", "Freeze the field plan"),
+        (
+            "分配前填写每一项。不要填姓名、账号、真实联系方式或任何参与者信息。网页不会发送或自动保存，刷新会丢失内容。",
+            "Decide each item before allocation. Omit names, accounts, real contact details and participant data. The form sends nothing and does not autosave. Refreshing loses your work.",
+        ),
+        card(
+            "预先确定计分办法",
+            "Prespecified analysis",
+            p(
+                "按原分配分析每人的两组配对题。逐题核查资格、最优性、授权和计算。程序与盲评全过时按人工分钟计分，其他按 8 分钟。独立条件减去辅助条件的计分差，先按每人的两组题取平均，再按所有人取平均。",
+                "Two pairs per person, analyzed as assigned. Check eligibility, optimality, authority and calculation. Charge active minutes if all program and blind checks pass, otherwise eight minutes. Average manual minus assisted charges within each person, then across people equally.",
+            ),
+            p(
+                "实际净省时只在报告范围内全部通过时计算。至少 8 人才展示整人重抽的探索性区间。缺失或撤回时整组停算。提前查阅 <code>plans/PLAN.zh-CN.md</code>。",
+                "Net savings require all deliveries in scope to pass. Exploratory whole-person intervals start at eight people. Missing or withdrawn records stop the cohort. Read <code>plans/PLAN.md</code> first.",
+            ),
+        ),
+        '<form id="plan" autocomplete="off"><fieldset><legend>'
+        + bi("分配设置", "Allocation")
+        + "</legend>"
+        + '<div class="entry">'
+        + row
+        + "</div></fieldset>"
+        + p(
+            "代号以英文字母或数字开头，最多 48 位，可包含点、下划线、短横线。1 至 100 个区组。种子为 0 至 2147483647，排除演练值 72 与 27091。",
+            "Use up to 48 letters, digits, dots, underscores or hyphens. Start with a letter or digit. Use 1–100 blocks and a seed from 0 to 2147483647, excluding rehearsal values 72 and 27091.",
+        )
+        + "<fieldset><legend>"
+        + bi("现场决策", "Site decisions")
+        + '</legend><div class="entry">'
+        + choices
+        + "</div></fieldset>"
+        + '<section class="section keep">'
+        + note(
+            "下方确认只记录主持人的决定。请另行保存适用的场所审批与参与者同意记录。将下载的 plan.json 原件移至包外，按约定留存并清理多余副本。",
+            "This confirmation records the coordinator’s decision only. Keep applicable site review and participant consent separately. Move the original plan.json outside the kit. Follow retention terms and remove extra copies.",
+            warn=True,
+        )
+        + '<label class="check"><input type="checkbox" id="confirm" required>'
+        + bi(
+            "以上决定已通过现场核对，我会在入组前锁定此方案。",
+            "These decisions have been checked locally. I will freeze this plan before enrollment.",
+        )
+        + "</label>"
+        + '<div class="row"><button type="submit" class="primary" id="save">'
+        + bi("下载私有方案", "Download private plan")
+        + "</button>"
+        + '<button type="button" id="clear">'
+        + bi("清空表单", "Clear form")
+        + "</button></div>"
+        + '<p id="save-message" role="status"></p></section></form>',
+        back(),
+        script=js,
+    )

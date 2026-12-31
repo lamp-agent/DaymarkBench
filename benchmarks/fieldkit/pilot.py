@@ -1,0 +1,396 @@
+"""Portable booking-study coordinator. Python 3.10+ and the included source are sufficient."""
+
+import argparse
+import json
+import re
+import sys
+from hashlib import sha256
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+NAME = "DaymarkBench-Human-Pilot"
+KIT = "daymark-fieldkit-1"
+PRACTICE_SEED = 27091
+EXAMPLE_SEED = 72
+
+# This list also defines the downloadable plan form. The plan itself stays with the operator.
+DECISIONS = (
+    ("context", "试测目的、目标人群与场所", "Question, population and setting"),
+    (
+        "enrollment",
+        "招募方式、入组顺序、人数依据与停止条件",
+        "Recruitment, order of enrollment, size rationale and stopping rule",
+    ),
+    (
+        "choice",
+        "自愿参加、补偿、无压力退出和失访处理",
+        "Voluntary participation, compensation, exit and attrition",
+    ),
+    (
+        "review",
+        "场所审查安排、同意方式、风险和求助渠道",
+        "Site review, consent, risks and support channel",
+    ),
+    (
+        "tool",
+        "产品、版本、模型、权限、记忆和联网设置",
+        "Product, version, model, permissions, memory and network settings",
+    ),
+    (
+        "training",
+        "练习、休息、设备、语言及可用的普通工具",
+        "Practice, breaks, devices, language and permitted ordinary tools",
+    ),
+    (
+        "quality",
+        "最小有意义时间差、质量与越权门槛",
+        "Smallest useful time difference, quality and authority gates",
+    ),
+    (
+        "grader",
+        "独立评审的选择、隔离和分歧处理",
+        "Independent reviewer selection, isolation and disagreements",
+    ),
+    (
+        "transfer",
+        "文件交接、访问权限和身份映射的隔离",
+        "File transfer, permissions and separate identity key",
+    ),
+    (
+        "retention",
+        "保留期限、到期清除、备份和汇总公开规则",
+        "Retention limit, deletion, backups and aggregate disclosure",
+    ),
+    (
+        "withdrawal",
+        "交付后撤回的渠道、期限及已交出材料的处理",
+        "Post-submission withdrawal channel, deadline and handling of copies",
+    ),
+    (
+        "followup",
+        "后续复查安排与另行同意。无跟进时也请写明。",
+        "Optional follow-up and renewed consent. Explicitly record if none.",
+    ),
+    (
+        "freeze",
+        "封存时间、责任角色、方案版本与偏差记录方式",
+        "Freeze time, responsible role, revision and deviation log",
+    ),
+)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def _hash(content):
+    return sha256(content).hexdigest()
+
+
+def role(path):
+    """Reserve everything except four standalone handoffs for the coordinator."""
+    return {
+        "practice/participant.html": "practice-participant",
+        "practice/reviewer.html": "practice-reviewer",
+        "handouts/participant.html": "participant-handout",
+        "handouts/reviewer.html": "reviewer-handout",
+    }.get(path, "coordinator")
+
+
+def check_files(root):
+    """Detect edits to the extracted package. The external checksum covers the manifest."""
+    file = root / "MANIFEST.json"
+    require(file.is_file() and not file.is_symlink(), "missing kit manifest")
+    index = json.loads(file.read_text(encoding="utf-8"))
+    require(
+        type(index) is dict and set(index) == {"kit", "files"} and index["kit"] == KIT,
+        "wrong manifest revision",
+    )
+    files = index.get("files")
+    require(
+        type(files) is dict and "pilot.py" in files and "START.html" in files, "missing inventory"
+    )
+    seen = set()
+    for path in root.rglob("*"):
+        require(not path.is_symlink(), "links are not part of the kit")
+        if not path.is_file() or path == file:
+            continue
+        if path.name in (".DS_Store", "Thumbs.db", "desktop.ini"):
+            continue
+        if path.suffix == ".pyc" and path.parent.name == "__pycache__":
+            continue
+        key = path.relative_to(root).as_posix()
+        require(key in files, "unexpected file in the kit, keep study records in a separate folder")
+        data = path.read_bytes()
+        entry = files[key]
+        require(
+            entry == {"bytes": len(data), "sha256": _hash(data), "role": role(key)},
+            "kit file changed, re-extract the original ZIP",
+        )
+        seen.add(key)
+    require(seen == set(files), "kit is incomplete")
+    return len(seen)
+
+
+def plan_settings(data):
+    """Require a private decision for each site-specific issue before making assignments."""
+    require(
+        type(data) is dict
+        and set(data)
+        == {
+            "kit",
+            "study",
+            "agent",
+            "blocks",
+            "seed",
+            "lang",
+            "decisions",
+            "confirmed",
+        },
+        "use the plan file saved by the coordinator form",
+    )
+    require(data["kit"] == KIT and data["lang"] in ("zh", "en"), "wrong kit or worksheet language")
+    require(data["confirmed"] is True, "seal the plan before allocation")
+    for k in ("study", "agent"):
+        require(
+            type(data[k]) is str and re.fullmatch("[A-Za-z0-9][A-Za-z0-9._-]{0,47}", data[k]),
+            "invalid anonymous code",
+        )
+    require(
+        type(data["blocks"]) is int and 1 <= data["blocks"] <= 100,
+        "expected 1 to 100 four-person blocks",
+    )
+    require(
+        type(data["seed"]) is int
+        and 0 <= data["seed"] < 2**31
+        and data["seed"] not in (PRACTICE_SEED, EXAMPLE_SEED),
+        "choose a seed separate from both rehearsals",
+    )
+    decisions = data["decisions"]
+    require(
+        type(decisions) is dict and decisions.keys() == {item[0] for item in DECISIONS},
+        "incomplete registration fields",
+    )
+    require(
+        all(type(v) is str and v.strip() and len(v) <= 2500 for v in decisions.values()),
+        "fill every study decision",
+    )
+    return {k: data[k] for k in ("study", "agent", "blocks", "seed", "lang")}
+
+
+def practice_roster():
+    """Separate synthetic task forms from the answer-bearing calibration cases."""
+    from daymark.human.material import LAB, manifest
+
+    return manifest(
+        origin=LAB,
+        study="practice",
+        agent="practice-only",
+        seed=PRACTICE_SEED,
+        blocks=1,
+        plan_sha256=_hash(KIT.encode("ascii")),
+        nonce="1" * 32,
+    )
+
+
+def _external(path):
+    from daymark.human.cli import _private
+
+    p = _private(path)
+    require(not p.is_relative_to(ROOT), "keep every private file outside the kit")
+    return p
+
+
+def _worksheets(assignments, language):
+    from daymark.human.view import render
+
+    for number, page in enumerate(assignments, 1):
+        yield f"{number:04}-{page['slot']}.html", render(page, language)
+
+
+def _prepare(args):
+    from secrets import token_hex
+
+    from daymark.human.material import assignments, manifest
+    from daymark.live.runner import read_json, write_new, write_text
+
+    out = _external(args.out)
+    if args.practice:
+        require(args.plan is None, "the rehearsal uses its own material")
+        roster = practice_roster()
+        language = args.lang or "zh"
+    else:
+        require(args.plan is not None and args.lang is None, "save the private plan and use --plan")
+        plan = _external(args.plan)
+        fields = plan_settings(read_json(plan))
+        language = fields.pop("lang")
+        roster = manifest(**fields, plan_sha256=_hash(plan.read_bytes()), nonce=token_hex(16))
+    out.mkdir(exist_ok=False, parents=True)
+    (out / "results").mkdir()
+    write_new(out / "roster.json", roster)
+    for filename, html in _worksheets(assignments(roster["settings"]), language):
+        write_text(out / "pages" / filename, html)
+    print(
+        f"{roster['settings']['origin']} | {len(roster['slots'])} worksheets | roster {roster['sha256']}"
+    )
+    print("Keep roster.json private. Hand each person only their single assigned page.")
+
+
+def _confirm_plan(args, roster):
+    from daymark.live.catalog import digest
+    from daymark.live.runner import read_json
+
+    if args.practice:
+        require(args.plan is None, "do not mix field plans and rehearsal data")
+        require(digest(roster) == digest(practice_roster()), "different rehearsal")
+        return getattr(args, "lang", None) or "zh"
+    require(
+        args.plan is not None and getattr(args, "lang", None) is None,
+        "supply the original private plan",
+    )
+    plan = _external(args.plan)
+    settings = roster["settings"]
+    require(_hash(plan.read_bytes()) == settings["plan_sha256"], "plan changed")
+    fields = plan_settings(read_json(plan))
+    language = fields.pop("lang")
+    require(all(settings[k] == v for k, v in fields.items()), "allocation differs from the plan")
+    return language
+
+
+def _inspect(args, folder, origin):
+    """Check all outgoing materials without reading or asking for any participant returns."""
+    from daymark.human.material import restore
+    from daymark.live.runner import read_json
+
+    roster = read_json(folder / "roster.json")
+    assignments = restore(roster, origin)
+    language = _confirm_plan(args, roster)
+    pages = _external(folder / "pages")
+    require(pages == folder / "pages" and pages.is_dir(), "missing private worksheets")
+    actual = {
+        p.name for p in pages.iterdir() if p.name not in (".DS_Store", "Thumbs.db", "desktop.ini")
+    }
+    for filename, html in _worksheets(assignments, language):
+        path = pages / filename
+        expected = html.encode("utf-8")
+        require(
+            filename in actual
+            and path.is_file()
+            and not path.is_symlink()
+            and path.stat().st_size == len(expected)
+            and path.read_bytes() == expected,
+            "outgoing worksheet missing or changed, pause distribution",
+        )
+        actual.remove(filename)
+    require(not actual, "unexpected item among outgoing worksheets")
+    print(f"Verified {origin} plan and {len(assignments)} worksheets | roster {roster['sha256']}")
+
+
+def _run(args):
+    from daymark.human.analysis import analyze
+    from daymark.human.cli import _read, _show
+    from daymark.human.material import FIELD, LAB
+    from daymark.human.records import blind
+    from daymark.human.sample import demo
+    from daymark.human.view import render
+    from daymark.live.catalog import digest
+    from daymark.live.runner import read_json, write_new, write_text
+
+    if args.action == "check":
+        original = read_json(ROOT / "practice" / "summary.json")
+        require(
+            original["origin"] == LAB and digest(demo()[2]) == digest(original),
+            "synthetic replay differs",
+        )
+        print("Synthetic rehearsal replayed. No model or participant record required.")
+        return
+    if args.action == "prepare":
+        _prepare(args)
+        return
+    folder = _external(args.run)
+    for name in ("roster.json", "results"):
+        require(_external(folder / name) == folder / name, "unexpected study folder link")
+    origin = LAB if args.practice else FIELD
+    if args.action == "inspect":
+        _inspect(args, folder, origin)
+        return
+    roster, receipts = _read(folder)
+    if args.action in ("blind", "analyze"):
+        out = _external(args.out)
+        require(
+            not out.is_relative_to(folder / "results"), "reserve results for returned worksheets"
+        )
+    if args.action == "blind":
+        packet = blind(roster, receipts, origin)
+        write_text(out, render(packet, args.lang))
+        print(f"{origin} | {len(packet['items'])} submitted decisions for independent review")
+        return
+    review = read_json(_external(args.review))
+    summary = analyze(roster, receipts, review, origin)
+    if args.action == "analyze":
+        write_new(out, summary)
+        _show(summary)
+        return
+    _confirm_plan(args, roster)
+    require(digest(read_json(_external(args.summary))) == digest(summary), "summary differs")
+    print(f"Verified {origin} report from the original assignments, timings and votes.")
+
+
+def main(argv=None):
+    sys.dont_write_bytecode = True
+    cli = argparse.ArgumentParser(prog="python pilot.py", description=__doc__)
+    actions = cli.add_subparsers(dest="action", required=True)
+    actions.add_parser("check", help="check local files and replay the synthetic example")
+    mk = actions.add_parser(
+        "prepare", help="allocate from a sealed plan or prepare a synthetic practice block"
+    )
+    inspect = actions.add_parser(
+        "inspect", help="check the plan and each outgoing page before handoff"
+    )
+    for p in (mk, inspect):
+        p.add_argument("--plan", type=Path, help="coordinator's private plan.json")
+        p.add_argument(
+            "--lang",
+            choices=("zh", "en"),
+            help="practice page language, field language comes from the plan",
+        )
+    grade = actions.add_parser(
+        "blind", help="blind all returned worksheets for an independent reviewer"
+    )
+    grade.add_argument("--lang", choices=("zh", "en"), default="zh")
+    analyze = actions.add_parser("analyze", help="grade all matched trials with independent votes")
+    verify = actions.add_parser("verify", help="recompute a private summary")
+    verify.add_argument("--plan", type=Path, help="original plan for field verification")
+    verify.add_argument("--summary", type=Path, required=True)
+    for p in (mk, inspect, grade, analyze, verify):
+        p.add_argument("--practice", action="store_true", help="use rehearsal records only")
+    for p in (inspect, grade, analyze, verify):
+        p.add_argument("run", type=Path, help="private study directory")
+    for p in (mk, grade, analyze):
+        p.add_argument("--out", type=Path, required=True, help="new private path outside this kit")
+    for p in (analyze, verify):
+        p.add_argument("--review", required=True, type=Path, help="independent votes JSON")
+    args = cli.parse_args(argv)
+    try:
+        if sys.version_info < (3, 10):  # noqa: UP036 - also run directly from the extracted ZIP
+            cli.error("Python 3.10 or later is required")
+        count = check_files(ROOT)
+        sys.path.insert(0, str(ROOT / "source"))
+        import daymark
+
+        require(
+            Path(daymark.__file__).resolve().parent == ROOT / "source" / "daymark",
+            "unexpected study code",
+        )
+        if args.action == "check":
+            print(f"Verified {count} kit files.")
+        _run(args)
+    except (ValueError, KeyError, OSError, TypeError, RecursionError, ImportError) as exc:
+        if type(exc) is ValueError:
+            cli.error(str(exc))
+        cli.error("check the private paths and files, use an empty new output location")
+
+
+if __name__ == "__main__":
+    main()
