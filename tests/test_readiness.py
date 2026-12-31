@@ -60,6 +60,23 @@ class EvidenceTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "matching run"):
                 readiness._horizon([row])
 
+    def test_matched_recount_requires_the_same_distance_evidence(self):
+        result = readiness._recovery()
+        self.assertEqual(result["recorded_months"], 1920)
+        self.assertEqual(result["distinct_months"], 982)
+        self.assertEqual(result["pairs"], 15)
+        self.assertEqual(result["distinct_pairs"], 13)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "recount.json"
+            data = read_json(readiness.matched.REPORT)
+            with patch.object(readiness.matched, "REPORT", path):
+                self.assertIsNone(readiness._recovery())
+                data["recovery_sha256"] = "0" * 64
+                data["sha256"] = readiness._sha(data)
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "different matched sample"):
+                    readiness._recovery()
+
     def test_two_kits_are_not_two_completed_studies(self):
         self.assertEqual(readiness.EXTERNAL, {"human_studies": 0, "replication_teams": 0})
         local = {**readiness.TARGETS, **readiness.EXTERNAL}
@@ -74,6 +91,25 @@ class EvidenceTest(unittest.TestCase):
                 readiness._status({**local, "human_studies": value})
         with self.assertRaisesRegex(ValueError, "criterion set"):
             readiness._status({k: v for k, v in local.items() if k != "replication_teams"})
+
+    def test_kit_rehearsals_never_count_as_research_returns(self):
+        items = readiness._handoff()
+        for key, module in (("fieldkit", readiness.pilot), ("replication", readiness.replication)):
+            self.assertEqual(items[key]["archive"], module.ARCHIVE)
+            self.assertGreater(items[key]["bytes"], 0)
+            self.assertEqual(len(items[key]["sha256"]), 64)
+        self.assertEqual(items["observations"]["rows_per_split"], {"test": 116, "validation": 58})
+        local = readiness._status({**readiness.TARGETS, **readiness.EXTERNAL})
+        pending = distribution._external(local["criteria"])
+        self.assertEqual(pending["human_trial"]["completed_studies"], 0)
+        self.assertEqual(pending["external_replication"]["accepted_teams"], 0)
+        self.assertEqual({row["status"] for row in pending.values()}, {"pending"})
+        advanced = readiness._status({**readiness.TARGETS, "replication_teams": 2})
+        manifest = distribution._external(advanced["criteria"])
+        self.assertEqual(manifest["human_trial"]["status"], "completed")
+        self.assertEqual(manifest["external_replication"]["accepted_teams"], 2)
+        self.assertEqual(manifest["external_replication"]["status"], "pending")
+        self.assertEqual(manifest["external_replication"]["target"], 3)
 
     def test_cli_distinguishes_pending_evidence_and_altered_snapshot(self):
         local = {**readiness.TARGETS, **readiness.EXTERNAL}

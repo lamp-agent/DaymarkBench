@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from daymark import __version__, sdk, submission
 from daymark.journey.engine import SUITES as SHARED_SUITES
@@ -12,12 +13,17 @@ from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json, write_new
 from daymark.services.runner import AVAILABLE_CASES
 
+from . import dataset
+from .board.comparisons import menu
 from .board.research import service_cases
 from .coverage import study as coverage
-from .panel import identity, recording
+from .fieldkit import builder as pilot
+from .panel import identity, matched, recording, recovery
 from .panel import study as panel
 from .publication import receipts
+from .replication import __main__ as replication
 from .workflow_order import archive as order
+from .workflow_order import tables as order_tables
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "benchmarks"
@@ -121,6 +127,24 @@ def _workflows():
     return {k: v["record_sha256"] for k, v in systems.items()}
 
 
+def _recovery():
+    if not all(p.is_file() for p in (panel.RESULTS, recovery.REPORT, matched.REPORT)):
+        return None
+    distances = _signed(recovery.REPORT)
+    recount = _signed(matched.REPORT)
+    models = menu(read_json(panel.RESULTS), distances, recount)["checkpoints"]
+    return {
+        "recovery_sha256": distances["sha256"],
+        "matched_sha256": recount["sha256"],
+        "recorded_months": sum(
+            len(arm["rows"]) for model in distances["models"].values() for arm in model.values()
+        ),
+        "pairs": len(models),
+        "distinct_pairs": recount["distinct_order_pairs"],
+        "distinct_months": distances["unique_assignment_and_action_sequences"],
+    }
+
+
 def _order(workflows):
     path = FOLDER / "workflow_order/results.json"
     if not path.is_file():
@@ -141,7 +165,33 @@ def _order(workflows):
             table["acquisitions"][name] == receipt["sha256"] == _sha(receipt),
             "different workflow acquisition",
         )
-    return {"acquisitions": len(expected), "sha256": table["sha256"]}
+    rows = order_tables.export(table, order_tables.TABLES, verify=True)
+    return {"acquisitions": len(expected), "sha256": table["sha256"], "csv_rows": rows}
+
+
+def _handoff():
+    """Rebuild both kits, replay the enclosed examples in isolation and check public inputs."""
+    result = {}
+    with TemporaryDirectory() as tmp:
+        for name, module in (("fieldkit", pilot), ("replication", replication)):
+            folder = Path(tmp) / name
+            module.build(folder)
+            module.verify(folder)
+            data = (folder / module.ARCHIVE).read_bytes()
+            result[name] = {
+                "guide": f"benchmarks/{name}/README.md",
+                "archive": module.ARCHIVE,
+                "bytes": len(data),
+                "sha256": sha256(data).hexdigest(),
+            }
+        public = Path(tmp) / "observations"
+        dataset.export(public)
+        manifest = dataset.verify(public)
+        result["observations"] = {
+            k: manifest[k]
+            for k in ("version", "data_sha256", "total_rows", "rows_per_suite", "rows_per_split")
+        }
+    return result
 
 
 def _horizon(rows):
@@ -163,6 +213,8 @@ def _paper():
     pdf = ROOT / "paper/DaymarkBench.pdf"
     if not pdf.is_file():
         return None
+    from paper import tables
+
     manuscript = (pdf.parent / "manuscript.md").read_text(encoding="utf-8")
     data = pdf.read_bytes()
     ensure(
@@ -178,6 +230,7 @@ def _paper():
         "file": "paper/DaymarkBench.pdf",
         "pdf_sha256": sha256(data).hexdigest(),
         "text_sha256": sha256(manuscript.encode()).hexdigest(),
+        "tables": tables.inventory(tables.check()),
     }
 
 
@@ -245,6 +298,7 @@ def inventory():
         },
         "checkpoint_pairs": pairs,
         "model_panel_sha256": _panel_table(pairs),
+        "recovery": _recovery(),
         "workflow_records": workflows,
         "workflow_order": runs,
         "paper": research,
@@ -254,10 +308,11 @@ def inventory():
             "eligible_tracks": sorted(tracks),
             "controls_sha256": public["sha256"],
         },
-        "human_kit": "benchmarks/fieldkit/README.md",
-        "replication_kit": "benchmarks/replication/README.md",
+        "handoff": _handoff(),
     }
-    missing = [k for k in ("model_panel_sha256", "workflow_order") if evidence[k] is None]
+    missing = [
+        k for k in ("model_panel_sha256", "recovery", "workflow_order") if evidence[k] is None
+    ]
     body = {
         "format": "daymark-readiness-1",
         "version": __version__,

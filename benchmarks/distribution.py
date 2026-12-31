@@ -22,6 +22,7 @@ INDEX = "DaymarkBench-Materials.json"
 PUBLIC = "DaymarkBench-Public-Observations.zip"
 RESULTS = "DaymarkBench-Results.zip"
 PAPER = "DaymarkBench.pdf"
+TABLES = "DaymarkBench-Tables.zip"
 READINESS = "DaymarkBench-Readiness.json"
 
 
@@ -71,6 +72,23 @@ def _inventory(folder: Path) -> dict:
     return files
 
 
+def _external(criteria):
+    study, teams = (criteria[k] for k in ("human_studies", "replication_teams"))
+
+    def status(row, key):
+        met = row["observed"] >= row["minimum"]
+        return {
+            "status": "completed" if met else "pending",
+            key: row["observed"],
+            "target": row["minimum"],
+        }
+
+    return {
+        "human_trial": status(study, "completed_studies"),
+        "external_replication": status(teams, "accepted_teams"),
+    }
+
+
 def _render(base: Path, *, complete: bool) -> Path:
     target = base / "assets"
     target.mkdir()
@@ -91,6 +109,47 @@ def _render(base: Path, *, complete: bool) -> Path:
     board = site(folder, verify=True, complete=complete)
     _archive(folder, target / RESULTS)
     report = _evidence(target) if complete else None
+    if report:
+        from paper import tables
+
+        from .workflow_order import tables as order_tables
+
+        handoff = report["evidence"]["handoff"]
+        for key in ("fieldkit", "replication"):
+            item = handoff[key]
+            ensure(
+                item["sha256"] == sha256((target / item["archive"]).read_bytes()).hexdigest(),
+                "study kit differs from the evidence inventory",
+            )
+        ensure(
+            all(public[k] == v for k, v in handoff["observations"].items()),
+            "public observations differ from the evidence inventory",
+        )
+
+        folder = base / "tables"
+        tables.export(folder, tables.check())
+        ensure(
+            json.loads((folder / "sources.json").read_bytes())
+            == report["evidence"]["paper"]["tables"],
+            "table sources differ from the paper",
+        )
+        comparison = json.loads((order_tables.HERE / "results.json").read_bytes())
+        counts = order_tables.export(comparison, folder / "workflow_order")
+        ensure(
+            counts == report["evidence"]["workflow_order"]["csv_rows"],
+            "workflow table counts differ",
+        )
+        _archive(folder, target / TABLES)
+
+    if report:
+        criteria = report["criteria"]
+    else:
+        from . import readiness
+
+        criteria = {
+            k: {"observed": n, "minimum": readiness.TARGETS[k]}
+            for k, n in readiness.EXTERNAL.items()
+        }
 
     index = {
         "format": "daymark-materials-1",
@@ -107,8 +166,7 @@ def _render(base: Path, *, complete: bool) -> Path:
             "registered": board["registered"],
             "board_sha256": board["sha256"],
         },
-        "human_trial": {"status": "pending", "participants": 0},
-        "external_replication": {"status": "pending", "accepted_teams": 0, "target": 3},
+        **_external(criteria),
         "files": _inventory(target),
     }
     if report:
