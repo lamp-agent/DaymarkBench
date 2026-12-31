@@ -8,11 +8,43 @@ from daymark.delegation.offers import WORLDS
 from daymark.live.catalog import digest
 
 from . import ACTIVE_MS, ARMS, CHECKS, PHASES, PROTOCOL, WALL_MS
-from .material import FIELD, ORIGINAL_TEMPLATE
+from .material import FIELD, ORIGINAL_TEMPLATE, PRIOR_TEMPLATES
 from .records import score
 
 DRAWS = 2000
 SEED = 42
+MIN_PEOPLE = 8
+
+
+def interpretation(result):
+    """Describe the overall contrast without deciding a site's registered risk limits."""
+    row = result["overall"]
+    ci = row["net_saved_ci95"]
+    field = result["origin"] == FIELD
+    if not field:
+        status = "rehearsal"
+    elif not row["all_pass"]:
+        status = "incomplete_quality"
+    elif row["n"] < MIN_PEOPLE or ci is None:
+        status = "insufficient_people"
+    elif ci[0] <= 0:
+        status = "interval_not_positive"
+    else:
+        status = "review_site_criteria"
+    return {
+        "status": status,
+        "scope": "overall_assignment_contrast_given_fixed_tasks",
+        "minimum_people_for_interval": MIN_PEOPLE,
+        "positive_lower_bound": status == "review_site_criteria",
+        "site_criteria": "pending" if field else "not_applicable",
+        "requires_site_review": [
+            "minimum_meaningful_difference",
+            "registered_quality_and_risk_limits",
+            "protocol_deviations",
+        ]
+        if field
+        else [],
+    }
 
 
 def _arm(rows):
@@ -45,7 +77,7 @@ def _arm(rows):
 
 def _interval(deltas):
     """Two-sided percentile interval of mean milliseconds per person, then convert to minutes."""
-    if len(deltas) < 8:
+    if len(deltas) < MIN_PEOPLE:
         return None
     rng = Random(SEED)
     n = len(deltas)
@@ -105,7 +137,7 @@ def analyze(roster, receipts, review, origin):
         "plan_sha256": roster["settings"]["plan_sha256"],
         "batch_sha256": digest([roster["sha256"], review]),
         "limits_ms": {"active": ACTIVE_MS, "wall": WALL_MS},
-        "interval": {"unit": "whole_person", "draws": DRAWS, "seed": SEED, "minimum": 8},
+        "interval": {"unit": "whole_person", "draws": DRAWS, "seed": SEED, "minimum": MIN_PEOPLE},
         "overall": _panel(rows, origin, WORLDS),
         "families": {f: _panel(rows, origin, [f]) for f in WORLDS},
         "first_period": {
@@ -139,4 +171,7 @@ def analyze(roster, receipts, review, origin):
                 r["status"] == "timeout" and r["recorded_status"] != "timeout" for r in adjusted
             ),
         }
+    if roster["template_sha256"] not in PRIOR_TEMPLATES:
+        summary["roster_sha256"] = roster["sha256"]
+        summary["interpretation"] = interpretation(summary)
     return summary

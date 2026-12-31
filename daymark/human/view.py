@@ -4,7 +4,7 @@ import base64
 import hashlib
 import json
 
-from .material import ORIGINAL_TEMPLATE, TEMPLATE
+from .material import ORIGINAL_TEMPLATE, PRIOR_TEMPLATES, TEMPLATE
 
 
 def _payload(data):
@@ -17,8 +17,8 @@ def _signature(html):
     return base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode("ascii")
 
 
-def original_page_matches(content, data, lang):
-    """Undo exactly the three substitutions to verify a saved first-edition page."""
+def original_page_matches(content, data, lang, template=ORIGINAL_TEMPLATE):
+    """Undo exactly the three substitutions to verify a saved archived worksheet."""
     html = content.decode("utf-8")
     if lang not in ("zh", "en") or html.count("<script>") != 1:
         return False
@@ -31,7 +31,9 @@ def original_page_matches(content, data, lang):
         if html.count(value) != 1:
             return False
         html = html.replace(value, placeholder)
-    return hashlib.sha256(html.encode("utf-8")).hexdigest() == ORIGINAL_TEMPLATE
+    return (
+        template in PRIOR_TEMPLATES and hashlib.sha256(html.encode("utf-8")).hexdigest() == template
+    )
 
 
 def render(data, lang="zh"):

@@ -19,6 +19,7 @@ The coordinator receives **DaymarkBench-Human-Pilot.zip** and **DaymarkBench-Hum
 | `practice/report.html`, `practice/summary.json` | Coordinator’s interpretation example |
 | `handouts/participant.html` | Participant, alongside their single assigned worksheet and site information |
 | `handouts/reviewer.html` | Independent reviewer, alongside the newly blinded packet and site information |
+| `participant-site.html`, `reviewer-site.html` | Exported separately by the coordinator, one contact sheet per role |
 
 ## Rehearse the handoff
 
@@ -35,16 +36,23 @@ python pilot.py prepare --practice --out ../drill
 python pilot.py inspect ../drill --practice
 ```
 
+After the complete rehearsal, optionally try `python pilot.py withdraw ../drill --practice`. This stops the rehearsal folder. Start any later exercise in a fresh folder.
+
 ## Before a field pilot
 
 Complete local review, recruitment and consent arrangements. Decide who handles withdrawals, how long copies and backups remain, and what can be reported. Freeze the design before enrollment using `host/plan.html`. It downloads a private `plan.json` with 13 site decisions. Save that file outside the kit. Each block allocates four places. Set sample size and stopping rules in advance.
 
 ```console
 python pilot.py prepare --plan ../private/plan.json --out ../private/pilot
-python pilot.py inspect ../private/pilot --plan ../private/plan.json
 ```
 
-Before distributing anything, compare the roster digest with the one saved during allocation. The read-only `inspect` command checks the original plan and every outgoing worksheet without opening participant returns.
+Save the 64 characters printed after `--roster-sha256` by `prepare` in a dated record outside the folder. Replace `HASH` in each command below with that value. Do not use the ZIP checksum or compute a checksum of the roster file. Pause distribution and scoring if this record is lost.
+
+```console
+python pilot.py inspect ../private/pilot --plan ../private/plan.json --roster-sha256 HASH
+```
+
+The read-only `inspect` command checks the original plan and every outgoing worksheet without opening participant returns. Use `host/contact.html` to export separate participant and reviewer contact sheets. Select the role first. Switching roles clears the form. Include approved contact channels and dates. Omit names, personal codes, tasks and allocations. Check the sheets outside the kit and distribute each with its own handout. Follow the site consent procedure. Explain that the coordinator can link codes to people using a separately kept key. Ask each person to retain their code.
 
 Each seed reuses four menus and their answers across both task families and all blocks. Use different training material. Separate earlier groups from later ones, keep decisions private and withhold worksheets from others. Agree in advance how to pause, log and handle prior exposure.
 
@@ -52,9 +60,29 @@ The site supplies and discloses any approved assistant. This kit never contacts 
 
 Any sent request counts as assistant use. Participants who sent none but selected an assistant timer may choose No and confirm the mistaken segments. The original events, decision and status stay intact. Confirmed segments count as work. Only mistaken free wait increases active time. Reaching eight active minutes counts as a timeout and skips review. Submitted oversteps still count. Withdrawal remains available throughout.
 
-New reports include `timing_corrections` with segment counts, milliseconds moved to work by category and additional timeouts. Read `task_scope` before interpreting intervals. They measure variation among people given four fixed menus. More people add no independent tasks. Resampling does not repeat the block allocation. Earlier worksheets, returns and reviews remain verifiable and previous reports retain their original fields.
+During free wait, using the copy button resumes active briefing. Interacting with task details or decision controls resumes review. The page cannot detect when someone starts reading a reply in another window. Switch to Review before reading.
+
+## Review and verify
+
+Collect all returns as described in the guide. After generating the review page, wait for the independent reviewer's final file. Save it as `votes.json` before running the last two commands. Each step checks the original plan and retained roster digest. Review pages use the study language by default. To change the review language, add `--lang en` or `--lang zh` to the blind command.
+
+```console
+python pilot.py blind ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --out ../private/review.html
+python pilot.py analyze ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --out ../private/summary.json
+python pilot.py verify ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --summary ../private/summary.json
+```
+
+Check `roster_sha256` in new reports against the retained digest. See `timing_corrections` for segment counts, milliseconds moved to work by category and additional timeouts. Read `task_scope` before interpreting intervals. They measure variation among people given four fixed menus. More people add no independent tasks. Resampling does not repeat the block allocation. Worksheets and reports from both earlier editions can be rechecked with the original plan. Historical `inspect` and `verify` runs flag the absence of a separately retained roster digest. Earlier reports keep their original fields.
+
+Read `interpretation.status`. Rehearsal, incomplete quality, fewer than eight people or a nonpositive interval lower bound cannot support a savings claim. Even `review_site_criteria` requires checking the registered meaningful difference, quality and risk limits, and study deviations.
 
 `host/longitudinal.html` outlines separate, optional visits on days 1, 7 and 28. They require a separate plan and consent. The four-task pilot measures effort during the session.
+
+## When someone withdraws
+
+Leaving a page clears it without notifying the coordinator. After handoff use the channel on the contact sheet to request withdrawal. The coordinator should immediately suspend use and distribution, privately check the code and cohort, and stop any running commands for the folder. **Only on withdrawal**, run `python pilot.py withdraw ../private/pilot`. No plan or personal details are needed. Confirm the empty `WITHDRAWN` file is present. If the command fails, keep the folder out of use and check permissions.
+
+The marker blocks further inspection, blinding, scoring and verification of this local batch in this edition. It is safe to repeat the command. Keep the marker and consent values intact. Never continue from earlier software or backups. No files are deleted and no one is notified. Downloads, transferred copies, external tools and backups remain outside the command's control. Notify all holders. Follow the agreed procedure for returns, review pages, drafts, votes, derived reports and backups, then record the outcome and any limits.
 
 ## Build from source
 

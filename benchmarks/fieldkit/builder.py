@@ -63,6 +63,7 @@ def content():
     files = {
         "START.html": pages.cover(),
         "host/guide.html": host.guide(),
+        "host/contact.html": host.contact_sheet(),
         "host/recruitment.html": host.recruitment(),
         "host/plan.html": host.plan(),
         "host/longitudinal.html": host.followup(),

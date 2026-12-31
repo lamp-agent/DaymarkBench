@@ -29,13 +29,15 @@ python -m daymark.human prepare --study room-01 --agent tool-01 --blocks 2 --see
 
 保存 `roster.json` 和命令输出的摘要值，单独记录实际工具版本及运行环境。按预登记的入组顺序，每位参与者只接收 `pages` 中对应的一份 HTML。网页使用随机代号，不要在文件名里追加姓名。身份与代号的对应表由组织者另行保管。
 
+分配时请将 `Roster SHA-256` 后的 64 位摘要单独留存，后续命令中的 `HASH` 换成这串值。每次处理前程序会先核对名单和原方案。若希望通过网页填写结构化方案、制作联系说明或检查待发题本，可以从[主持人工具包](../fieldkit/README.zh-CN.md)开始，整批沿用同一套流程。
+
 ### 2. 每人完成四题
 
 每个四人区组平衡题本、是否允许使用助理及先后顺序。两轮各有一道排练室预订题、一道鲜花配送题，其中一题独立完成，一题允许使用助理。第二轮切换同类任务的条件和题本。任务取自[持续委托](../delegation/README.zh-CN.md)的约束与候选生成规则，考查临时偏好、长期变化及逐次审核。题目只使用合成信息，也不会真正下单。
 
 独立条件可以使用普通计算器。辅助条件只允许使用指定工具，每次都建立新会话，按需复制当前虚构题面。请勿向助理提供网页、源码、前一题或其他人的材料。可以不使用助理或中途接手，统计按原分组保留每次分配。
 
-题面出现后开始计时，切换窗口时继续。每个时段只记一次，页面不自动监控外部工具。主动等待计入人工用时。自由等待期间，一旦回到答题控件，页面会切回核查。在别处开始阅读或处理时请主动切换。
+题面出现后开始计时，切换窗口时继续。每个时段只记一次，页面不自动监控外部工具。主动等待计入人工用时。自由等待期间，复制题面会恢复沟通计时，操作候选列表或答题控件会恢复核查计时。在别处开始阅读或处理时请主动切换。
 
 | 阶段 | 用时类别 |
 | --- | --- |
@@ -48,10 +50,12 @@ python -m daymark.human prepare --study room-01 --agent tool-01 --blocks 2 --see
 
 **放弃一道题**会保留该题的耗时与失败记录。**退出研究**会清空本页作答并停止导出。已下载或已交出的副本需要按事先约定另行撤回。刷新或关闭页面会丢失未导出的进度。参与者同意交付后，组织者将每人唯一的最终 JSON 放入试测目录的 `results` 文件夹。缺人、错组、漏题、重复文件或退出造成的缺失都会阻止整组出分。不得把缺失改记为放弃。
 
+收到撤回请求时，立即停止处理和分发，私下确认所属批次。**仅在需要停用该批次时**运行 `python -m daymark.human withdraw ../private/pilot`。确认该目录有空文件 `WITHDRAWN`。该标记会阻止本目录的盲评、核算与复核。它不会删除任何记录或影响已复制的文件。按原约定联系评审者，处理已下载的文件、备份和衍生报告。
+
 ### 3. 独立评审
 
 ```console
-python -m daymark.human blind ../private/pilot --out ../private/review.html
+python -m daymark.human blind ../private/pilot --out ../private/review.html --plan ../private/plan.md --roster-sha256 HASH
 ```
 
 仅向独立评审人提供生成的 `review.html`。页面打乱已提交方案的展示顺序，隐藏分组、身份、时间和自动评分。评审逐项判断资格、当前目标下的最优性、授权、优先项及对应数值。下载评审 JSON 后，将它单独保存为 `../private/votes.json`。评审期间如作答记录变动，需重新生成材料并复评。
@@ -59,13 +63,15 @@ python -m daymark.human blind ../private/pilot --out ../private/review.html
 ### 4. 核算与复核
 
 ```console
-python -m daymark.human analyze ../private/pilot --review ../private/votes.json --out ../private/summary.json
-python -m daymark.human verify ../private/summary.json --run ../private/pilot --review ../private/votes.json --plan ../private/plan.md
+python -m daymark.human analyze ../private/pilot --review ../private/votes.json --out ../private/summary.json --plan ../private/plan.md --roster-sha256 HASH
+python -m daymark.human verify ../private/summary.json --run ../private/pilot --review ../private/votes.json --plan ../private/plan.md --roster-sha256 HASH
 ```
 
 程序按原始候选重新计算四项检查。每项都需自动检查和独立评审同时通过。分歧、越权决策、放弃、超时和未使用获准工具的记录分别保留。核对摘要能发现材料或记录变动。参与者身份、外部工具使用、评审独立性和同意过程仍需组织者核实。
 
 ## 怎样解释结果
+
+报告的 `interpretation.status` 区分演练、未全部通过、人数不足、区间下界不为正和有待现场复核。即使下界为正，仍需对照预先声明的最小有意义差异、质量与风险门槛及偏离计划的情况。
 
 - `budget_delta_min` 为独立条件减去辅助条件的平均预算分钟数。通过的任务按实际人工耗时计分，其他任务按 8 分钟计分。先在每人内部对两组配对任务等权平均，再对所有人等权平均。正值有利于辅助条件。
 - `human_min` 和 `wall_min` 保留失败任务的实际投入。`net_saved_min` 仅在正式记录中且所报告范围内的所有交付均通过时给出。某一类任务的结果不能替代整体结果。另看 `people_all_pass_and_faster`，即同一个人交付全过、使用助理时平均人工耗时更短的人数。

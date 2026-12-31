@@ -121,6 +121,7 @@ def cover():
             '<div class="links">'
             + link("handouts/participant.html", "参与须知", "Participant handout")
             + link("handouts/reviewer.html", "评审须知", "Reviewer handout")
+            + link("host/contact.html", "制作联系说明", "Create contact sheets")
             + link("host/longitudinal.html", "另行设计长期跟进", "Design optional follow-up")
             + "</div>",
             p(
@@ -169,8 +170,8 @@ def participant():
                     "You may use a basic calculator. When assistant use is allowed, you can decline it or share only the current fictional prompt in a fresh session with the assigned tool. Check the result yourself.",
                 ),
                 (
-                    "按实际活动切换处理、沟通、核查、纠错或接手。等待时需要留意就选守候。只有能完全离开时才选自由等待，回来马上切换。",
-                    "Select work, briefing, review, correction or takeover as you go. Use attentive waiting if you must stay available. Choose free waiting only when completely free, then switch back immediately.",
+                    "按实际活动切换计时。等待时需要留意就选守候，能完全离开才选自由等待。回来读题或查看外部回复前，请先切到核查。自由等待时操作题面会恢复核查，使用复制按钮会恢复沟通。",
+                    "Select the current activity. Use attentive waiting when you must stay available. Choose free waiting only when completely free. Switch to Review before reading a reply or task. During free wait, interacting with the task resumes review. The copy button resumes briefing.",
                 ),
                 (
                     "提交自己的决定，或放弃这一题。使用过助理时填写联系次数。可选择报告费力程度。放弃与超时都会保留该题用时。",
@@ -190,8 +191,8 @@ def participant():
                 "The page records a random code, allocation, consent, decisions, phase durations and optional feedback. It uploads nothing. Closing or refreshing loses unsaved work.",
             ),
             p(
-                "愿意交付时，下载一份最终 JSON，通过约定渠道交给主持人。退出会清空当前作答。已下载、已交出或交给外部工具的副本需要另行处理。",
-                "If willing, download the final JSON once and return it through the agreed channel. Withdrawal clears this page. Handle any downloads, copies already shared and external tool records separately.",
+                "愿意交付时，下载一份最终 JSON，通过约定渠道交给主持人。主持人可用另存的对应表关联身份。请保留个人代号和联系说明。退出只清空本页，不通知主持人。交付后如需撤回，请联系主持人，另行处理下载和外部工具的副本。",
+                "If willing, download the final JSON and return it privately. The coordinator can link your code to you through a separate key. Keep the code and site sheet. Leaving clears only this page and sends no notice. Contact the coordinator to withdraw after handoff. Handle downloads and external tool copies separately.",
             ),
         ),
         contact(),
@@ -201,6 +202,10 @@ def participant():
 def contact():
     return (
         '<section class="section keep">'
+        + p(
+            "请查收单独的现场联系说明。纸质分发时可在下方填写。",
+            "Keep the separate site contact sheet. For paper handoffs, use the blanks below.",
+        )
         + p(
             '现场联系人与交接方式　<span class="line"></span>　撤回期限　<span class="line"></span>',
             'Site contact and return channel　<span class="line"></span>　Withdrawal deadline　<span class="line"></span>',

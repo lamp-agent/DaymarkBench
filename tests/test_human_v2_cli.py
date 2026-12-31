@@ -109,6 +109,33 @@ class HumanCommands(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside"):
                 cli._private(base / "any" / "personal.json")
 
+    def test_private_cli_stops_before_reading_returns_if_plan_or_pin_is_missing(self):
+        out, _ = self.prepare()
+        pin = read_json(self.runpath / "roster.json")["sha256"]
+        self.assertIn(pin, out)
+        target = self.root / "should-not-exist"
+        confirm = ["--plan", self.plan, "--roster-sha256", pin]
+        commands = [
+            ("blind", self.runpath, "--out", target),
+            ("analyze", self.runpath, "--review", self.root / "votes", "--out", target),
+            ("verify", target, "--review", self.root / "votes", "--run", self.runpath),
+        ]
+        with patch.object(cli, "_read", side_effect=AssertionError("opened private returns")):
+            for command in commands:
+                for missing in ([], confirm[:2], confirm[2:], [*confirm[:-1], "e" * 64]):
+                    self.invoke(*command, *missing, code=2)
+            self.plan.write_text("Revised instructions", encoding="utf-8")
+            for command in commands:
+                _, err = self.invoke(*command, *confirm, code=2)
+                self.assertIn("plan differs", err)
+            for _ in range(2):
+                self.invoke("withdraw", self.runpath)
+            self.assertEqual((self.runpath / cli.STOP_FILE).read_bytes(), b"")
+            for command in commands:
+                _, err = self.invoke(*command, *confirm, code=2)
+                self.assertIn("cohort withdrawn", err)
+        self.assertFalse(target.exists())
+
     def test_practice_is_completely_offline_and_has_no_privileged_inputs(self):
         dest = self.root / "practice"
         out, _ = self.invoke("demo", "--out", dest)
@@ -154,10 +181,14 @@ class HumanCommands(unittest.TestCase):
         show = self.runpath / "blind.html"
         summary = self.runpath / "summary.json"
         write_new(file, review)
+        initial_plan = self.plan.read_bytes()
+        rehearsal = json.dumps(["synthetic", roster["protocol"]], separators=(",", ":")).encode()
+        self.plan.write_bytes(rehearsal)
+        seal = ["--plan", self.plan, "--roster-sha256", roster["sha256"]]
         with patch.object(cli, "FIELD", LAB):
-            self.invoke("blind", self.runpath, "--out", show)
+            self.invoke("blind", self.runpath, "--out", show, *seal)
             self.assertEqual(payload(show), demo()[1])
-            self.invoke("analyze", self.runpath, "--review", file, "--out", summary)
+            self.invoke("analyze", self.runpath, "--review", file, "--out", summary, *seal)
             self.assertEqual(read_json(summary), demo()[2])
             self.invoke("verify", summary, "--review", file, "--run", self.runpath)
             verify = (
@@ -170,20 +201,33 @@ class HumanCommands(unittest.TestCase):
                 "--plan",
                 self.plan,
             )
+            self.plan.write_bytes(initial_plan)
             self.invoke(*verify, code=2)
-            self.plan.write_bytes(
-                json.dumps(["synthetic", roster["protocol"]], separators=(",", ":")).encode()
-            )
+            self.plan.write_bytes(rehearsal)
             self.invoke(*verify)
             self.invoke(
-                "analyze", self.runpath, "--review", file, "--out", results / "report.json", code=2
+                "analyze",
+                self.runpath,
+                "--review",
+                file,
+                "--out",
+                results / "report.json",
+                *seal,
+                code=2,
             )
-            self.invoke("analyze", self.runpath, "--review", file, "--out", summary, code=2)
+            self.invoke("analyze", self.runpath, "--review", file, "--out", summary, *seal, code=2)
             self.invoke("verify", summary, "--run", self.runpath, code=2)
             another = self.runpath / "duplicate.json"
             another.write_text('{"record":0,"record":"PRIVATE"}', encoding="utf-8")
             _, err = self.invoke(
-                "analyze", self.runpath, "--review", another, "--out", self.root / "ignored", code=2
+                "analyze",
+                self.runpath,
+                "--review",
+                another,
+                "--out",
+                self.root / "ignored",
+                *seal,
+                code=2,
             )
             self.assertNotIn("PRIVATE", err)
             self.assertFalse((self.root / "ignored").exists())

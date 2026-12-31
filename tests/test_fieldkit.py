@@ -7,6 +7,7 @@ import io
 import json
 import posixpath
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,7 @@ from benchmarks.fieldkit.pilot import (
     check_files,
     plan_settings,
 )
+from daymark.human.cli import STOP_FILE, _read
 from daymark.human.material import LAB, mark
 from daymark.human.records import REVIEW_DRAFT
 from daymark.human.sample import solution
@@ -263,14 +265,49 @@ class TestFieldKit(unittest.TestCase):
         for item in ("restore-draft", "draft-file", "save-draft", "review-batch"):
             self.assertIn(f'id="{item}"', review)
         self.assertIn(b'id="confirm-correction"', self.files["practice/participant.html"])
+        self.assertIn(b'resumeActive("brief")', self.files["practice/participant.html"])
+        self.assertIn(b'id="private-code"', self.files["practice/participant.html"])
         for path, keys in {
-            "host/guide.html": ("timing_corrections", "task_scope", "PILOT_DRAFT"),
+            "host/guide.html": (
+                "timing_corrections",
+                "task_scope",
+                "PILOT_DRAFT",
+                "withdraw ../private/pilot",
+                "WITHDRAWN",
+                "--roster-sha256 HASH",
+                "review_site_criteria",
+                "contact.html",
+            ),
+            "host/contact.html": (
+                "contact-role",
+                "contact-confirm",
+                "contact-export",
+                "resetFields",
+                "保留期限",
+            ),
             "handouts/participant.html": ("误记", "active work", "请勿转发"),
             "handouts/reviewer.html": ("私有草稿", "Resume from a local draft"),
             "practice/report.html": ("独立题目", "fixed menus"),
         }.items():
             for text in keys:
                 self.assertIn(text, self.files[path].decode())
+
+    def test_site_contact_editor_is_separate_from_all_handoffs(self):
+        editor = self.files["host/contact.html"].decode()
+        self.assertIn("document.implementation.createHTMLDocument", editor)
+        self.assertIn("element.textContent=value", editor)
+        self.assertNotIn("innerHTML", editor)
+        self.assertIn("default-src 'none'", editor)
+        self.assertNotIn("plan.json", editor)
+        for field in ("channel", "return", "withdraw", "deadline", "retention", "limits"):
+            self.assertIn(f'id="contact-{field}"', editor)
+        for folder in ("practice", "handouts"):
+            for role in ("participant", "reviewer"):
+                self.assertNotIn(b"contact-export", self.files[f"{folder}/{role}.html"])
+        self.assertEqual(
+            json.loads(self.files["MANIFEST.json"])["files"]["host/contact.html"]["role"],
+            "coordinator",
+        )
 
     def test_registration_requires_deliberate_decisions(self):
         base = plan()
@@ -303,12 +340,17 @@ class TestFieldKit(unittest.TestCase):
         save(private, plan())
         dest = self.root / "blank"
         self.cmd("prepare", "--plan", private, "--practice", "--out", dest, fail=True)
-        self.cmd("prepare", "--plan", private, "--out", dest)
+        output = self.cmd("prepare", "--plan", private, "--out", dest)
+        pin = output.decode().split("--roster-sha256 ")[1].split()[0]
+        self.assertRegex(pin, "^[a-f0-9]{64}$")
         self.cmd("prepare", "--plan", private, "--out", dest, fail=True)
+        self.assertIn(b"[PILOT_ROSTER]", self.cmd("inspect", dest, "--plan", private, fail=True))
         self.assertIn(
-            b"Verified field plan and 4 worksheets", self.cmd("inspect", dest, "--plan", private)
+            b"Verified field plan and 4 worksheets",
+            self.cmd("inspect", dest, "--plan", private, "--roster-sha256", pin),
         )
         roster = read(dest / "roster.json")
+        self.assertEqual(roster["sha256"], pin)
         self.assertEqual(
             roster["settings"]["plan_sha256"], hashlib.sha256(private.read_bytes()).hexdigest()
         )
@@ -333,14 +375,52 @@ class TestFieldKit(unittest.TestCase):
         save(private, plan())
         dest = self.root / "outgoing"
         self.cmd("prepare", "--plan", private, "--out", dest)
+        pin = read(dest / "roster.json")["sha256"]
+        check = ("inspect", dest, "--plan", private, "--roster-sha256", pin)
         save(private, {**plan(), "lang": "zh"})
-        self.cmd("inspect", dest, "--plan", private, fail=True)
+        self.assertIn(b"[PILOT_PLAN]", self.cmd(*check, fail=True))
         save(private, plan())
         file = next((dest / "pages").glob("*.html"))
         file.write_bytes(file.read_bytes() + b" ")
-        self.cmd("inspect", dest, "--plan", private, fail=True)
+        self.assertIn(b"[PILOT_PAGES]", self.cmd(*check, fail=True))
         file.unlink()
-        self.cmd("inspect", dest, "--plan", private, fail=True)
+        self.assertIn(b"[PILOT_PAGES]", self.cmd(*check, fail=True))
+
+    def test_seal_and_withdrawal_checked_before_opening_any_private_returns(self):
+        self.extract()
+        private = self.root / "sealed.json"
+        save(private, plan())
+        dest = self.root / "unused"
+        self.cmd("prepare", "--plan", private, "--out", dest)
+        pin = read(dest / "roster.json")["sha256"]
+        out = self.root / "not-created"
+        calls = (
+            ("blind", dest, "--out", out),
+            ("analyze", dest, "--out", out, "--review", self.root / "missing"),
+            ("verify", dest, "--summary", out, "--review", self.root / "missing"),
+        )
+        for call in calls:
+            self.assertIn(b"[PILOT_PLAN]", self.cmd(*call, fail=True))
+            self.assertIn(
+                b"[PILOT_ROSTER]",
+                self.cmd(*call, "--plan", private, "--roster-sha256", "0" * 64, fail=True),
+            )
+        save(private, {**plan(), "agent": "other"})
+        self.assertIn(
+            b"[PILOT_PLAN]",
+            self.cmd(*calls[0], "--plan", private, "--roster-sha256", pin, fail=True),
+        )
+        self.assertFalse(out.exists())
+        self.assertIn(b"[PILOT_GROUP]", self.cmd("withdraw", dest, "--practice", fail=True))
+        self.assertFalse((dest / STOP_FILE).exists())
+        for _ in range(2):
+            self.assertIn(b"Cohort stopped", self.cmd("withdraw", dest))
+        self.assertEqual((dest / STOP_FILE).read_bytes(), b"")
+        for call in (*calls, ("inspect", dest)):
+            self.assertIn(b"[PILOT_WITHDRAWN]", self.cmd(*call, fail=True))
+        with self.assertRaisesRegex(ValueError, "cohort withdrawn"):
+            _read(dest)
+        self.assertFalse(out.exists())
 
     def test_complete_synthetic_handoffs_and_recomputation(self):
         self.extract()
@@ -400,7 +480,29 @@ class TestFieldKit(unittest.TestCase):
         self.assertIsNone(report["overall"]["net_saved_min"])
         self.assertEqual(report["task_scope"]["distinct_menus"], 4)
         self.assertEqual(report["timing_corrections"]["trials"], 0)
+        self.assertEqual(report["roster_sha256"], read(run / "roster.json")["sha256"])
+        self.assertEqual(report["interpretation"]["status"], "rehearsal")
         self.assertIn(b"Verified synthetic", self.cmd("verify", *args, "--summary", summary))
+        stopped = self.root / "practice-withdrawal"
+        shutil.copytree(run, stopped)
+        copies = (summary, votes, review, stopped / "results" / "0.json")
+        originals = [p.read_bytes() for p in copies]
+        self.cmd("withdraw", stopped, "--practice")
+        self.assertIn(
+            b"[PILOT_WITHDRAWN]",
+            self.cmd(
+                "verify",
+                stopped,
+                "--practice",
+                "--review",
+                votes,
+                "--summary",
+                summary,
+                fail=True,
+            ),
+        )
+        self.assertEqual(originals, [p.read_bytes() for p in copies])
+        self.assertFalse((run / STOP_FILE).exists())
         report["overall"]["net_saved_min"] = 100
         save(summary, report)
         self.assertIn(

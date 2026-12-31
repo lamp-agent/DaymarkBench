@@ -19,6 +19,7 @@
 | `practice/report.html`、`practice/summary.json` | 主持人查看计分示例 |
 | `handouts/participant.html` | 参与者，另附本人的单份题本与现场说明 |
 | `handouts/reviewer.html` | 独立评审，另附新生成的盲评页与现场说明 |
+| `participant-site.html`、`reviewer-site.html` | 由主持人单独导出，各角色只收对应的联系说明 |
 
 ## 演练交接
 
@@ -35,16 +36,23 @@ python pilot.py prepare --practice --out ../drill
 python pilot.py inspect ../drill --practice
 ```
 
+完整演练结束后，如需演练撤回，可运行 `python pilot.py withdraw ../drill --practice`。这份演练目录将停用，下一次演练请选择新目录。
+
 ## 发起正式试测前
 
 按场所要求确定审查、招募和同意流程。明确撤回请求由谁处理、文件与备份保存多久、哪些汇总能公开。入组前通过 `host/plan.html` 填写 13 项现场决策，把下载的私有 `plan.json` 移至包外并封存。每个区组分配四人，人数和停止条件由组织者事先确定。
 
 ```console
 python pilot.py prepare --plan ../private/plan.json --out ../private/pilot
-python pilot.py inspect ../private/pilot --plan ../private/plan.json
 ```
 
-分发前请对照原始分配时保存的名单摘要。`inspect` 只读核对原方案和每份外发题本，不打开参与者交回的记录。
+把 `prepare` 输出中 `--roster-sha256` 后的 64 个字符单独保存，注明日期。下列命令里的 `HASH` 都要换成这串字符。请勿用 ZIP 校验值或自行计算名单文件的摘要替代。丢失原值时暂停分发和计分。
+
+```console
+python pilot.py inspect ../private/pilot --plan ../private/plan.json --roster-sha256 HASH
+```
+
+`inspect` 只读核对原方案和每份外发题本，不打开参与者交回的记录。用 `host/contact.html` 分别生成参与者与评审者的独立联系说明。选择接收角色后再填写，切换角色会清空表单。只写获准提供的现场渠道和期限，勿填姓名、个人代号、题面或分组。将导出的单页保存在包外，核对后随对应须知发放。保留现场同意流程，向参与者说明主持人可通过另存的对应表关联身份，请参与者保留代号。
 
 同一种子下，两类任务在所有区组复用四套候选和对应答案。练习用单独材料，分场隔离已答和待答人员，禁止交流题目或转发文件。事先约定提前接触材料时如何暂停、记录与处理。
 
@@ -52,9 +60,29 @@ python pilot.py inspect ../private/pilot --plan ../private/plan.json
 
 发出请求即算使用助理。若未发请求却误点助理计时按钮，参与者可选“没用”，核对并确认误记。原始时段、决定和状态完整保存。误记段按人工处理，只有自由等待改计时增加人工时间。达到 8 分钟按超时计，不送盲评，已提交的越权决定仍计入风险。任何时候都可直接退出。
 
-新报告的 `timing_corrections` 汇总纠偏段数、各类别转入人工处理的毫秒数和新增超时。`task_scope` 说明区间只反映这四套候选下的参与者差异。增加人数不会增加独立题目，重抽也未重复区组随机分配。既有题本、回收文件和评审仍可复核，旧报告保留原字段。
+自由等待期间，点复制按钮会恢复沟通计时，操作题面或答题控件会恢复核查。网页无法判断何时开始看外部回复，阅读前请主动切回核查。
+
+## 盲评与复核
+
+按主持流程收齐作答。生成盲评页后，等独立评审交回最终文件并另存为 `votes.json`，再运行后两条命令。每步都核对原始方案和分配摘要。盲评页默认使用方案语言，可加 `--lang en` 或 `--lang zh`。
+
+```console
+python pilot.py blind ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --out ../private/review.html
+python pilot.py analyze ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --out ../private/summary.json
+python pilot.py verify ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --summary ../private/summary.json
+```
+
+新报告中，`roster_sha256` 可与单独留存的名单摘要对照。`timing_corrections` 汇总纠偏段数、各类别转入人工处理的毫秒数和新增超时。`task_scope` 说明区间只反映这四套候选下的参与者差异。增加人数不会增加独立题目，重抽也未重复区组随机分配。前两版题本和既有报告可用原方案复核。旧版的 `inspect` 与 `verify` 未提供外存摘要时会提示核验范围，旧报告保留原字段。
+
+查看 `interpretation.status`。演练、质量未全过、不足 8 人或区间下界不大于零时，不能据此宣称省时。即使显示 `review_site_criteria`，仍要按方案核对最小实际差异、质量与风险门槛及现场偏差。
 
 `host/longitudinal.html` 提供次日、第 7 天和第 28 天的独立回访设计，需要另行确定方案并征求同意。四题试测只测量当场投入。
+
+## 收到撤回请求时
+
+退出网页只清空本页，不会通知主持人。交付后请使用联系说明中的渠道撤回。主持人立即暂停使用与分发，私下核对代号和批次，结束该目录正在进行的操作。**仅在撤回时**运行 `python pilot.py withdraw ../private/pilot`。无需原方案或个人资料。确认目录中出现空文件 `WITHDRAWN`。运行失败也要立即停用，隔离目录并检查权限。
+
+该标记阻止本版工具对整批材料继续核验题本、生成盲评、计分和复核。重复执行安全。请勿删除标记、改写同意状态或使用旧版本和旧副本继续出分。命令不删除文件，无法通知评审或控制已经下载、复制、交给外部工具或备份的材料。通知各持有人停用，按约定处理作答、评审页、草稿、投票、汇总及备份，记录结果和处理范围。
 
 ## 从源码生成
 

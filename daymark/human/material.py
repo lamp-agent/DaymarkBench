@@ -14,6 +14,13 @@ from . import ACTIVE_MS, ARMS, CHECKS, PHASES, PROTOCOL, WALL_MS
 TEMPLATE = Path(__file__).with_name("workbook.html")
 # The original field sheets and the published rehearsal remain independently replayable.
 ORIGINAL_TEMPLATE = "5b534529ec81b10f93daf1b25c95813d2905cb0581ad0f5168cc8b066bac70fd"
+PRIOR_TEMPLATES = frozenset(
+    {
+        ORIGINAL_TEMPLATE,
+        # The subsequent edition added timing corrections and resumable blind review.
+        "721120276b6de3a7f257a8308f52fdcb5d9ebd273c4c4142488968b16d0cd5d8",
+    }
+)
 LAB = "synthetic"
 FIELD = "field"
 
@@ -128,10 +135,11 @@ def manifest(*, study, agent, blocks, seed, plan_sha256, nonce, origin=FIELD):
     return {**roster, "sha256": digest(roster)}
 
 
-def original_edition(roster):
-    """Reconstruct the first edition's commitment without trusting a submitted template."""
+def original_edition(roster, template=ORIGINAL_TEMPLATE):
+    """Reconstruct an archived commitment using a pinned historical template."""
+    ensure(template in PRIOR_TEMPLATES, "unknown worksheet edition")
     original = {k: v for k, v in roster.items() if k != "sha256"}
-    original["template_sha256"] = ORIGINAL_TEMPLATE
+    original["template_sha256"] = template
     return {**original, "sha256": digest(original)}
 
 
@@ -141,7 +149,8 @@ def restore(roster, origin):
     settings = roster["settings"]
     ensure(settings.get("origin") == origin, "data origin mismatch")
     expected = manifest(**settings)
-    if roster.get("template_sha256") == ORIGINAL_TEMPLATE:
-        expected = original_edition(expected)
+    template = roster.get("template_sha256")
+    if type(template) is str and template in PRIOR_TEMPLATES:
+        expected = original_edition(expected, template)
     ensure(digest(roster) == digest(expected), "roster or task material changed")
     return list(assignments(settings))

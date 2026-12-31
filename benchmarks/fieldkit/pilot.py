@@ -34,6 +34,10 @@ GUIDANCE = {
         "Check all decisions and use the original confirmed plan. After assignment, do not edit it or change worksheet language.",
         "请核对所有现场决定，使用已确认的原方案。分配后不要修改方案或更改题本起始语言。",
     ),
+    "PILOT_ROSTER": (
+        "Pause this batch. Supply --roster-sha256 with the 64 characters saved separately at allocation. Never replace it with a digest from the current folder.",
+        "请暂停本批次。用 --roster-sha256 传入分配时单独留存的 64 位名单摘要。不要从当前目录重新取值替代。",
+    ),
     "PILOT_GROUP": (
         "Check the roster and origin. Use --practice for every rehearsal step and never mix studies.",
         "请核对名单与来源。演练的每一步都需带 --practice，不要混用不同批次。",
@@ -43,8 +47,12 @@ GUIDANCE = {
         "请暂停分发，逐份检查题本原件，并核对生成时的语言设置。",
     ),
     "PILOT_WITHDRAWN": (
-        "Stop this cohort and honor the withdrawal procedure. Never change consent or replace the record.",
-        "请停止本组分析并执行撤回流程。不得改写同意状态或替换记录。",
+        "Stop this cohort. Follow the withdrawal procedure for every copy. Never change consent, remove the stop marker or replace a record.",
+        "请停用整组，按约定处理所有副本。不得改写同意状态、移除停用标记或替换记录。",
+    ),
+    "PILOT_STOP_FAILED": (
+        "Stop all use immediately. The local stop marker could not be confirmed. Check the original folder and write access, then repeat withdraw.",
+        "请立即停止使用整组材料。未能确认本地停用标记，核对原目录及写入权限后重新运行 withdraw。",
     ),
     "PILOT_RETURNS": (
         "Check for missing or duplicate returns. Do not fill gaps or replace withdrawals. Incomplete cohorts stay unscored.",
@@ -88,6 +96,12 @@ def _failure(stage, exc):
     reason = str(exc) if type(exc) is ValueError else ""
     if stage in ("kit", "check"):
         return "PILOT_KIT"
+    if reason in ("no consent", "cohort withdrawn"):
+        return "PILOT_WITHDRAWN"
+    if reason == "roster pin mismatch":
+        return "PILOT_ROSTER"
+    if stage == "withdraw" and reason != "data origin mismatch":
+        return "PILOT_STOP_FAILED"
     if isinstance(exc, FileExistsError) or any(
         fragment in reason
         for fragment in (
@@ -98,8 +112,6 @@ def _failure(stage, exc):
         )
     ):
         return "PILOT_OUTPUT"
-    if reason == "no consent":
-        return "PILOT_WITHDRAWN"
     if reason == "review draft is not a final submission":
         return "PILOT_DRAFT"
     if "timing correction" in reason or reason == "agent activity without use":
@@ -365,49 +377,58 @@ def _prepare(args):
     print(
         f"{roster['settings']['origin']} | {len(roster['slots'])} worksheets | roster {roster['sha256']}"
     )
+    if not args.practice:
+        print(f"Retain separately before handoff: --roster-sha256 {roster['sha256']}")
     print("Keep roster.json private. Hand each person only their single assigned page.")
 
 
 def _confirm_plan(args, roster):
-    from daymark.human.material import ORIGINAL_TEMPLATE, original_edition
+    from daymark.human.material import PRIOR_TEMPLATES, original_edition
     from daymark.live.catalog import digest
     from daymark.live.runner import read_json
 
+    edition = roster["template_sha256"]
+    pin = args.roster_sha256
     if args.practice:
-        require(args.plan is None, "do not mix field plans and rehearsal data")
+        require(args.plan is None and pin is None, "do not mix field plans and rehearsal data")
         expected = practice_roster()
-        if roster["template_sha256"] == ORIGINAL_TEMPLATE:
-            expected = original_edition(expected)
+        if edition in PRIOR_TEMPLATES:
+            expected = original_edition(expected, edition)
         require(digest(roster) == digest(expected), "different rehearsal")
         return getattr(args, "lang", None) or "zh"
     require(
-        args.plan is not None and getattr(args, "lang", None) is None,
+        args.plan is not None and (args.action != "inspect" or args.lang is None),
         "supply the original private plan",
     )
-    plan = _external(args.plan)
     settings = roster["settings"]
-    require(_hash(plan.read_bytes()) == settings["plan_sha256"], "plan changed")
-    fields = plan_settings(read_json(plan))
+    try:
+        plan = _external(args.plan)
+        require(_hash(plan.read_bytes()) == settings["plan_sha256"], "plan changed")
+        fields = plan_settings(read_json(plan))
+    except (OSError, ValueError, LookupError, TypeError, RuntimeError):
+        raise ValueError("cannot verify original plan") from None
     language = fields.pop("lang")
     require(all(settings[k] == v for k, v in fields.items()), "allocation differs from the plan")
+    if pin is None and edition in PRIOR_TEMPLATES and args.action in ("inspect", "verify"):
+        print("Historical recheck only. No separately retained roster digest supplied.")
+    else:
+        require(pin is not None and pin.lower() == roster["sha256"], "roster pin mismatch")
     return language
 
 
-def _inspect(args, folder, origin):
+def _inspect(folder, roster, assignments, language):
     """Check all outgoing materials without reading or asking for any participant returns."""
-    from daymark.human.material import ORIGINAL_TEMPLATE, restore
+    from daymark.human.cli import _active
+    from daymark.human.material import PRIOR_TEMPLATES
     from daymark.human.view import original_page_matches
-    from daymark.live.runner import read_json
 
-    roster = read_json(folder / "roster.json")
-    assignments = restore(roster, origin)
-    language = _confirm_plan(args, roster)
+    origin = roster["settings"]["origin"]
     pages = _external(folder / "pages")
     require(pages == folder / "pages" and pages.is_dir(), "missing private worksheets")
     actual = {
         p.name for p in pages.iterdir() if p.name not in (".DS_Store", "Thumbs.db", "desktop.ini")
     }
-    original = roster["template_sha256"] == ORIGINAL_TEMPLATE
+    template = roster["template_sha256"]
     for index, (filename, html) in enumerate(_worksheets(assignments, language)):
         path = pages / filename
         expected = html.encode("utf-8")
@@ -417,21 +438,22 @@ def _inspect(args, folder, origin):
             and not path.is_symlink()
             and path.stat().st_size <= 1_000_000
             and (
-                original_page_matches(path.read_bytes(), assignments[index], language)
-                if original
+                original_page_matches(path.read_bytes(), assignments[index], language, template)
+                if template in PRIOR_TEMPLATES
                 else path.read_bytes() == expected
             ),
             "outgoing worksheet missing or changed, pause distribution",
         )
         actual.remove(filename)
     require(not actual, "unexpected item among outgoing worksheets")
+    _active(folder)
     print(f"Verified {origin} plan and {len(assignments)} worksheets | roster {roster['sha256']}")
 
 
 def _run(args):
     from daymark.human.analysis import analyze
-    from daymark.human.cli import _read, _show
-    from daymark.human.material import FIELD, LAB
+    from daymark.human.cli import STOP_FILE, _active, _read, _show, _withdraw
+    from daymark.human.material import FIELD, LAB, restore
     from daymark.human.records import blind
     from daymark.human.sample import demo
     from daymark.human.view import render
@@ -450,22 +472,35 @@ def _run(args):
         _prepare(args)
         return
     folder = _external(args.run)
+    origin = LAB if args.practice else FIELD
+    if args.action == "withdraw":
+        _withdraw(folder, origin)
+        if (sys.stdout.encoding or "utf-8").lower().replace("-", "") == "utf8":
+            print("整批已在本目录停用。没有删除文件，已下载和复制的材料须另行处理。")
+        return
+    _active(folder)
     for name in ("roster.json", "results"):
         require(_external(folder / name) == folder / name, "unexpected study folder link")
-    origin = LAB if args.practice else FIELD
+    roster = read_json(folder / "roster.json")
+    assignments = restore(roster, origin)
+    language = _confirm_plan(args, roster)
     if args.action == "inspect":
-        _inspect(args, folder, origin)
+        _inspect(folder, roster, assignments, language)
         return
-    roster, receipts = _read(folder)
+    del assignments
+    actual, receipts = _read(folder)
+    require(digest(actual) == digest(roster), "roster pin mismatch")
     if args.action in ("blind", "analyze"):
         out = _external(args.out)
         require(
-            not any(out.is_relative_to(folder / d) for d in ("results", "pages")),
+            not any(out.is_relative_to(folder / d) for d in ("results", "pages", STOP_FILE)),
             "reserved folders for worksheets and returns",
         )
     if args.action == "blind":
         packet = blind(roster, receipts, origin)
-        write_text(out, render(packet, args.lang))
+        page = render(packet, args.lang or language)
+        _active(folder)
+        write_text(out, page)
         print(f"{origin} | {len(packet['items'])} submitted decisions for independent review")
         print(
             f"Review batch {packet['packet'][:12]} | Share only the new blinded page and handout."
@@ -474,11 +509,12 @@ def _run(args):
     review = read_json(_external(args.review))
     summary = analyze(roster, receipts, review, origin)
     if args.action == "analyze":
+        _active(folder)
         write_new(out, summary)
         _show(summary)
         return
-    _confirm_plan(args, roster)
     require(digest(read_json(_external(args.summary))) == digest(summary), "summary differs")
+    _active(folder)
     print(f"Verified {origin} report from the original assignments, timings and votes.")
 
 
@@ -493,8 +529,10 @@ def main(argv=None):
     inspect = actions.add_parser(
         "inspect", help="check the plan and each outgoing page before handoff"
     )
+    withdraw = actions.add_parser(
+        "withdraw", help="stop this whole local cohort after withdrawal, without deleting copies"
+    )
     for p in (mk, inspect):
-        p.add_argument("--plan", type=Path, help="coordinator's private plan.json")
         p.add_argument(
             "--lang",
             choices=("zh", "en"),
@@ -503,14 +541,19 @@ def main(argv=None):
     grade = actions.add_parser(
         "blind", help="blind all returned worksheets for an independent reviewer"
     )
-    grade.add_argument("--lang", choices=("zh", "en"), default="zh")
+    grade.add_argument(
+        "--lang", choices=("zh", "en"), help="review language, defaults to field plan"
+    )
     analyze = actions.add_parser("analyze", help="grade all matched trials with independent votes")
     verify = actions.add_parser("verify", help="recompute a private summary")
-    verify.add_argument("--plan", type=Path, help="original plan for field verification")
     verify.add_argument("--summary", type=Path, required=True)
     for p in (mk, inspect, grade, analyze, verify):
-        p.add_argument("--practice", action="store_true", help="use rehearsal records only")
+        p.add_argument("--plan", type=Path, help="original sealed plan.json for field use")
     for p in (inspect, grade, analyze, verify):
+        p.add_argument("--roster-sha256", help="64-character digest saved separately at allocation")
+    for p in (mk, inspect, grade, analyze, verify, withdraw):
+        p.add_argument("--practice", action="store_true", help="use rehearsal records only")
+    for p in (inspect, grade, analyze, verify, withdraw):
         p.add_argument("run", type=Path, help="private study directory")
     for p in (mk, grade, analyze):
         p.add_argument("--out", type=Path, required=True, help="new private path outside this kit")

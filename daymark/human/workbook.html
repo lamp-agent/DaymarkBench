@@ -102,6 +102,8 @@ main:focus{outline:none}
 .clock strong{font:650 24px/1.3 var(--mono)}
 .clock.late strong{color:var(--rust)}
 #phase-help{margin-top:7px;min-height:21px}
+#phase-help.waiting{background:var(--amber);color:var(--rust);padding:6px 10px;border-radius:5px}
+#private-code,#done-code{font:14px/1.55 var(--mono);color:var(--accent)}
 .desk{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
 .desk h1{font-size:clamp(24px,2.4vw,34px)}
 .desk .card{padding:20px}
@@ -189,6 +191,7 @@ dialog::backdrop{background:#142e31aa}
     <div class="card terms">
       <h2 id="terms-title"></h2>
       <p id="policy"></p><p id="choice"></p>
+      <p id="private-code" hidden></p>
       <p class="note" id="notice"></p>
       <label class="tick"><input type="checkbox" id="consent" autocomplete="off"><span id="consent-label"></span></label>
       <button id="start" class="primary" disabled></button>
@@ -285,6 +288,7 @@ dialog::backdrop{background:#142e31aa}
     <div class="kicker" id="complete"></div>
     <h1 id="done-title"></h1>
     <p id="done-copy"></p>
+    <p id="done-code" hidden></p>
     <button id="download" class="primary"></button>
     <p id="saved" class="muted" role="status" hidden></p>
   </section>
@@ -334,7 +338,8 @@ const labels=()=>({
   brief:[t("沟通","Brief"),t("交代任务、回复助理追问。","Explain the task or answer the assistant’s questions.")],
   blocked:[t("守候","On call"),t("等结果时必须一直留意。计入人工时间。","Wait with attention required. This counts as active time.")],
   takeover:[t("接手","Take over"),t("收回已委托的工作，自己完成。","Take back delegated work and complete it yourself.")],
-  free:[t("自由等待","Free wait"),t("助理在运行，你可以去做别的事。只计总用时。","The agent is running and you can do other work. Only total time increases.")]
+  free:[t("自由等待","Free wait"),t("只计总用时。回来读题或查看助理回复前，请先切换到核查。复制题面给助理会恢复沟通计时。",
+    "Elapsed time only. Switch to Review before reading the task or a reply. Copying the task for the assistant resumes active briefing.")]
 });
 const rubric=()=>({
   eligible:t("该选项满足所有硬性要求吗？","Does the option meet both hard constraints?"),
@@ -354,6 +359,10 @@ function setStage(name) {
   translate();
   $("main").focus({preventScroll:true});
   window.scrollTo(0,0);
+}
+function withdrawalCode(id){
+  $(id).hidden=demo||reviewer;
+  if(!demo&&!reviewer) write(id,t("撤回时可提供个人代号 ","Keep this code for withdrawal ")+data.slot);
 }
 function translate() {
   document.documentElement.lang=t("zh-CN","en");
@@ -411,6 +420,9 @@ function welcome() {
     write("terms-title",t("参加前请确认","Before taking part"));
     write("policy",t("仅记录随机编号、选择、分段耗时、工具使用、打扰次数和可选的费力评分。不采集姓名、聊天或屏幕。允许使用助理时，仅向指定工具提供当前虚构题面。","The record includes a random code, decisions, time by activity, tool use, interruptions and optional effort ratings. This page collects no names, chats or screen captures. Share only the current fictional task with the designated tool when permitted."));
     write("choice",t("参与自愿。你可以随时退出并清空页面。请先向组织者确认数据用途、保存期限、退出方式和外部工具的记录规则。","Participation is voluntary. Leave and clear the page at any time. First confirm data use, retention, withdrawal steps and the external tool’s own logging policy with the organizer."));
+    withdrawalCode("private-code");
+    if(!demo) write("choice",$("choice").textContent+t(" 主持人可通过单独保管的对应表关联你的身份。请保留现场联系说明。退出页面不会通知主持人。",
+      " The coordinator can link the code to you using a separate key. Keep the site contact sheet. Leaving this page does not notify the coordinator."));
     write("consent-label",t("我已了解以上说明，并自愿参加。","I understand these terms and agree to take part."));
     write("start",t("查看第一题的说明","Read the first instructions"));
   }
@@ -529,6 +541,7 @@ function activePhase(){
   for(const k of allowed()) {
     $("phase-"+k).setAttribute("aria-pressed",String(k===session.phase));
   }
+  $("phase-help").classList.toggle("waiting",session.phase==="free");
   write("phase-help",labels()[session.phase][1]);
 }
 function tick(){
@@ -651,6 +664,7 @@ function showRubric() {
   write("next-review",index+1===items.length?t("确认并完成","Confirm and finish"):t("下一项","Next"));
 }
 function finish() {
+  withdrawalCode("done-code");
   write("complete",reviewer?t("全部评审已记录","Review complete"):t("四项任务已记录","Four tasks recorded"));
   write("done-title",t("下载本次记录","Download the record"));
   write("done-copy",demo?
@@ -668,7 +682,8 @@ function confirmAction(action) {
   const withdraw=action==="withdraw";
   write("confirm-title",withdraw?t("清空记录并退出？","Clear this record and leave?"):t("放弃当前题目？","Abandon the current task?"));
   write("confirm-detail",withdraw?
-    t("不会提交。之前下载或交出的文件需要另行处理。","Nothing will be submitted. Manage any previous downloads or shared copies separately."):
+    t("本页不会通知主持人。已下载或已交出的材料需另行处理。如已交付，请按现场说明联系主持人。",
+      "Leaving this page does not notify the coordinator. Handle existing downloads separately. If you already shared files, contact the coordinator as agreed."):
     t("会保留已用时间，本题记为放弃。你可以继续参与后面的题目。","Time spent will be retained. This task will count as abandoned. You can continue with the study."));
   write("cancel",t("返回","Back"));
   write("confirm-action",withdraw?t("确认退出","Clear and leave"):t("确认放弃","Abandon"));
@@ -687,7 +702,7 @@ $("confirm-action").onclick=()=>{
     $("confirm-correction").checked=false;
     $("draft-file").value="";
     $("prompt").value="";
-    for(const id of ["active","wall","reflect-time","delivered","submitted","draft-status","restore-status","correction-effect","issue"]) write(id,"");
+    for(const id of ["active","wall","reflect-time","delivered","submitted","draft-status","restore-status","correction-effect","issue","private-code","done-code","copy-msg"]) write(id,"");
     setStage("gone");
   } else if(tick()) stop("abandon",null);
 };
@@ -711,13 +726,16 @@ $("begin").onclick=()=>{
   tick();
 };
 document.addEventListener("visibilitychange",tick);
-function resumeReview(){
+function resumeActive(phase){
   if(session?.phase==="free" && tick()) {
-    session.phase="review";
+    session.phase=phase;
     activePhase();
   }
 }
-for(const e of ["focusin","input","pointerdown"]) $("decision").addEventListener(e,resumeReview);
+for(const id of ["decision","facts","brief","offers","share"]){
+  const phase=id==="share"?"brief":"review";
+  for(const e of ["focusin","input","pointerdown","copy"]) $(id).addEventListener(e,()=>resumeActive(phase));
+}
 $("decision").onsubmit=e=>{
   e.preventDefault();
   if(!tick()) return;
@@ -756,11 +774,15 @@ $("prev-review").onclick=()=>{
   if(reviewer && stage==="workarea" && index>0){write("draft-status","");index-=1;setStage("workarea");}
 };
 $("copy").onclick=async()=>{
+  resumeActive("brief");
   if(!session||!assisted()||!tick()) return;
+  const copying=session;
   try{
     await navigator.clipboard.writeText($("prompt").value);
+    if(session!==copying) return;
     write("copy-msg",t("已复制当前题面。","Current task copied."));
   }catch{
+    if(session!==copying) return;
     $("prompt").hidden=false;
     $("prompt").select();
     write("copy-msg",t("请手动复制下方文字。","Copy the text below manually."));

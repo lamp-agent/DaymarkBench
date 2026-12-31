@@ -70,6 +70,10 @@ def guide():
                 "The start-page review uses a separate set of simulated responses. It cannot score your exercise. Keep rehearsal and field data separate.",
                 warn=True,
             ),
+            p(
+                "演练结束后，如需练习停用，可执行 <code>python pilot.py withdraw ../drill --practice</code>。此后这份演练目录不能再用于计分。再次演练需选新目录。",
+                "After rehearsal, optionally try <code>python pilot.py withdraw ../drill --practice</code>. This stops further scoring in this practice folder. Start the next rehearsal in a fresh directory.",
+            ),
         ),
         card(
             "03　封存方案并分配",
@@ -83,10 +87,13 @@ def guide():
                 "按场所要求完成审查，先封存方案再入组。将下载的原件存为 <code>../private/plan.json</code>，保留时间戳与责任人记录。每种工具配置单独开组。以下均为正式命令。",
                 "Complete the site’s review process. Freeze the plan before enrollment. Save the original download as <code>../private/plan.json</code> with a dated custody record. Use separate cohorts for each tool configuration. The commands below are for field use.",
             ),
-            commands(
-                "prepare --plan ../private/plan.json --out ../private/pilot",
-                "inspect ../private/pilot --plan ../private/plan.json",
+            commands("prepare --plan ../private/plan.json --out ../private/pilot"),
+            note(
+                "在分配目录以外，另行留存 <code>prepare</code> 输出的 <code>--roster-sha256</code> 后 64 个字符，并记录日期。下文每条命令都用该值替换 <code>HASH</code>。请勿使用 ZIP 摘要或临时计算名单文件的摘要。找不到原始值时暂停分发和出分。",
+                "Save the 64 characters after <code>--roster-sha256</code> from <code>prepare</code> in a dated record outside this folder. Replace <code>HASH</code> in every following command with that value. Do not use the ZIP checksum or hash the roster file. Pause distribution and scoring if the original digest is missing.",
+                warn=True,
             ),
+            commands("inspect ../private/pilot --plan ../private/plan.json --roster-sha256 HASH"),
             p(
                 "分发前运行 <code>inspect</code>，按原方案和名单逐份核对题本。对照分配时留存的名单摘要。有出入时暂停分发。",
                 "Before handoff, run <code>inspect</code> to check every page against the original plan and roster. Compare the digest with the one saved at allocation. Stop if they differ.",
@@ -104,10 +111,15 @@ def guide():
         card(
             "04　按角色交接",
             "04　Separate role handoffs",
+            link("contact.html", "制作现场联系说明", "Prepare site contact sheets"),
+            p(
+                "先在上方编辑页按角色分别下载 <code>participant-site.html</code> 和 <code>reviewer-site.html</code>。在包外核对内容，分别附给对应角色。请勿发送编辑页。纸质交接也可填写须知末尾的空栏。联系说明不能替代现场的同意程序。",
+                "Use the editor above to download <code>participant-site.html</code> and <code>reviewer-site.html</code> separately. Check them outside the kit. Give each role only their sheet. Keep the editor private. On paper, you can fill the handout blanks. Obtain consent through the site procedure separately.",
+            ),
             steps(
                 (
-                    "参与者同意后，依入组顺序分发 <code>../private/pilot/pages</code> 中的一份个人 HTML 和参与须知。口头说明工具代号。身份对应表与评审隔离。",
-                    "After consent, issue one personal HTML from <code>../private/pilot/pages</code> in enrollment order plus the participant handout. Explain the tool code. Keep the identity key away from the reviewer.",
+                    "先给参与须知与联系说明。解释代号可由主持人另表关联身份、撤回渠道和指定工具。同意后依入组顺序分发 <code>../private/pilot/pages</code> 中的一份个人 HTML。请参与者保留代号。身份对应表与评审隔离。",
+                    "Give the participant handout and site sheet first. Explain the separate identity key, how to withdraw and the approved tool. After consent, issue one personal HTML from <code>../private/pilot/pages</code> in enrollment order. Ask each person to keep their code. Keep the key away from the reviewer.",
                 ),
                 (
                     "统一练习和休息，监督计时切换。每次使用指定助理时开新会话，只提供当前虚构题面。不要保存真实聊天或屏幕。单记偏差、掉线与意外。",
@@ -130,7 +142,9 @@ def guide():
         card(
             "05　先盲评",
             "05　Review before scoring",
-            commands("blind ../private/pilot --out ../private/review.html"),
+            commands(
+                "blind ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --out ../private/review.html"
+            ),
             p(
                 "只有已提交决策接受逐项评审。仅把新生成的评审页、评审须知和交接说明交给一名独立评审者。不得提前透露分组、时间、身份或自动评分。评审下载后另存为 <code>../private/votes.json</code>。",
                 "Only submitted decisions receive item review. Give one independent reviewer the newly generated review page, their handout and transfer instructions. Withhold allocations, times, identity and automated grades. Save their export as <code>../private/votes.json</code>.",
@@ -148,8 +162,8 @@ def guide():
             "06　核算并复核",
             "06　Score and verify",
             commands(
-                "analyze ../private/pilot --review ../private/votes.json --out ../private/summary.json",
-                "verify ../private/pilot --plan ../private/plan.json --review ../private/votes.json --summary ../private/summary.json",
+                "analyze ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --out ../private/summary.json",
+                "verify ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --summary ../private/summary.json",
             ),
             p(
                 "分析按原分配，保留未使用获准工具的记录。查看每个条件的通过率、越权、评审分歧和返工，分任务及轮次检查练习与疲劳。输出路径必须新建。复核需原始方案、名单、作答和评审。",
@@ -160,10 +174,32 @@ def guide():
                 "Net savings require all deliveries in scope to pass. Interpret effects only in light of predeclared quality and risk thresholds, sample design and uncertainty. Check disclosure permission, small-group identification risk and withdrawal requests before sharing.",
             ),
             p(
+                "对照新报告 <code>roster_sha256</code> 与原始名单摘要，再看 <code>interpretation.status</code>。演练、质量未全过、不足 8 人或区间下界不大于零时，不能据此宣称省时。即使显示 <code>review_site_criteria</code>，仍要核对预定的最小实际差异、质量与风险门槛及现场偏差。",
+                "Compare the new report’s <code>roster_sha256</code> with the original digest. Check <code>interpretation.status</code>. Rehearsal, incomplete quality, fewer than eight people or a nonpositive interval lower bound cannot support a savings claim. Even <code>review_site_criteria</code> requires checking the registered meaningful difference, quality and risk limits, and deviations.",
+            ),
+            p(
                 "报告的 <code>task_scope</code> 标明固定题本范围。两类任务共用四套候选，增加人数不增加独立题目。探索区间只反映这些题本下的人员差异，未重抽题目或重做区组随机分配。<code>timing_corrections</code> 汇总误记段、转入处理的毫秒数和新增超时。对照现场偏差记录，复核自由等待改计人工的影响。旧版摘要沿用原字段。",
                 "Read <code>task_scope</code> before interpreting results. There are four fixed menus across two families. More people add no independent tasks. Intervals resample people given these tasks, without resampling tasks or repeating block randomization. Check <code>timing_corrections</code> against the deviation log for segments, milliseconds moved to work and extra timeouts. Only mistaken free wait adds active time. Earlier summaries retain their original fields.",
             ),
             link("../practice/report.html", "阅读合成示例", "Read the synthetic example"),
+        ),
+        card(
+            "仅在收到撤回请求时停用",
+            "Stop only on withdrawal",
+            note(
+                "这一步不属于正常核算。收到请求立即停止使用和分发，私下核对代号及目录。先结束该目录正在执行的操作。下面命令只作用于指定目录的整批材料，不需要方案、个人代号或姓名。",
+                "Skip this step in routine scoring. On withdrawal, suspend use and distribution immediately. Check the code and folder privately and stop any operations in progress there. The command stops the entire local batch. It requires no plan, personal code or name.",
+                warn=True,
+            ),
+            commands("withdraw ../private/pilot"),
+            p(
+                "确认目录出现空文件 <code>WITHDRAWN</code>。本版工具会停止核验题本、盲评、出分和复核。可重复此命令，切勿清除标记或改写原件的同意状态。命令失败时仍须停止，隔离目录并核查权限。",
+                "Check for the empty <code>WITHDRAWN</code> file. This edition blocks inspection, blinding, scoring and verification. Repeating the command is safe. Keep the marker and original consent unchanged. If the command fails, keep the folder out of use and check access.",
+            ),
+            p(
+                "命令不删除文件，无法通知评审或控制已下载、复制、备份和交给外部工具的材料。通知所有持有人停用，按约定处理题本、作答、盲评页、草稿、评审结果、备份和衍生报告，记录处理结果及无法撤回的范围。请勿用旧版工具或旧副本继续本批次。",
+                "No files are deleted. The command cannot notify reviewers or control downloads, copies, backups or external tools. Notify all holders. Follow the agreed process for sheets, returns, review pages, drafts, votes, backups and derived reports. Document the outcome and any limits. Never continue from earlier software or copies.",
+            ),
         ),
         '<details class="section screen"><summary>'
         + bi("错误码与处理方法", "Error codes and next steps")
@@ -171,6 +207,60 @@ def guide():
         + diagnostic_rows
         + "</tbody></table></details>",
         back(),
+    )
+
+
+def contact_sheet():
+    fields = (
+        ("channel", "现场咨询渠道", "Site contact for questions"),
+        ("return", "私密文件交回方式", "Private return channel"),
+        ("withdraw", "退出与撤回受理渠道", "How to stop or request withdrawal"),
+        ("deadline", "撤回截止时间与时区", "Withdrawal deadline and time zone"),
+        ("retention", "访问范围、保留期限与备份清理", "Access, retention and backup removal"),
+        (
+            "limits",
+            "交付或汇总后可处理的范围",
+            "What can be withdrawn after submission or aggregation",
+        ),
+    )
+    inputs = "".join(
+        f'<label>{bi(zh, en)}<input type="text" required id="contact-{key}" maxlength="180"></label>'
+        for key, zh, en in fields
+    )
+    return page(
+        ("主持人　/　单独交接", "COORDINATOR　/　SEPARATE HANDOFF"),
+        ("制作现场联系说明", "Prepare a site contact sheet"),
+        (
+            "按角色各制作一份。选择接收人能读懂的语言填写。标题和标签为中英文，填写内容按原文保留。切换角色将清空表单。",
+            "Make one sheet per role. Use a language the recipient can read. Headings appear in both languages and entries stay as written. Switching roles clears the form.",
+        ),
+        note(
+            "只填写可向该角色提供的机构联系渠道与流程。不要填姓名、个人代号、分组、题目、工具配置或密钥。数据不写入方案、题本和报告。请勿分发本编辑页。",
+            "Include only approved site channels and instructions for this role. Omit names, personal codes, assignments, tasks, tool settings and secrets. Entries stay outside the plan, worksheets and reports. Keep this editor private.",
+            warn=True,
+        ),
+        '<form id="contact" autocomplete="off"><fieldset><legend>'
+        + bi("接收角色", "Recipient")
+        + '</legend><select id="contact-role" aria-label="接收角色 / Recipient" required>'
+        + '<option value="">—</option><option value="participant">参与者 / Participant</option>'
+        + '<option value="reviewer">评审者 / Reviewer</option></select></fieldset>'
+        + "<fieldset><legend>"
+        + bi("请使用现场批准的说明", "Use approved instructions")
+        + '</legend><div class="entry">'
+        + inputs
+        + '</div></fieldset><section class="section"><label class="check">'
+        + '<input type="checkbox" required id="contact-confirm">'
+        + bi(
+            "我已核实联系渠道、交接角色与撤回安排，可以向此角色提供以上信息。",
+            "I checked these channels, this role and the withdrawal terms. The recipient may see these instructions.",
+        )
+        + '</label><div class="row"><button type="submit" id="contact-export" class="primary">'
+        + bi("下载独立联系说明", "Download contact sheet")
+        + '</button><button type="button" id="contact-clear">'
+        + bi("清空", "Clear")
+        + '</button></div><p id="contact-message" role="status"></p></section></form>',
+        back(),
+        script=(HERE / "contact.js").read_text(encoding="utf-8"),
     )
 
 
@@ -219,6 +309,11 @@ def recruitment():
         card(
             "撤回请求",
             "Withdrawal requests",
+            link("contact.html", "制作独立联系说明", "Create a separate contact sheet"),
+            p(
+                "说明个人代号可通过主持人单独保管的对应表关联身份。请本人留存代号和联系说明。页面退出不会自动发出撤回请求，交出记录后请按现场渠道联系主持人。主持人收到请求后按现场流程中的停用步骤操作。",
+                "Explain that the coordinator can link codes to people through a separate key. Ask each person to retain their code and site sheet. Leaving a page sends no request. Anyone withdrawing after handoff should contact the coordinator, who must follow the stop procedure in the guide.",
+            ),
             note(
                 "事先明确受理渠道、撤回截止日和汇总后能做到的范围。收到请求后暂停使用对应数据，核对代号，处理已交出文件、评审、备份及衍生汇总，记录处理结果。页面退出只清空本页。",
                 "Specify a channel, deadline and any limits after aggregation. On request, suspend use, check the code, address delivered files, reviews, backups and derived summaries, and log the outcome. The page clears only its own state.",
