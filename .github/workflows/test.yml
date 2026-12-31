@@ -174,8 +174,8 @@ jobs:
             python -m benchmarks.journey.robustness --verify
             python -m benchmarks.journey.margin --verify
             python -m benchmarks.board.controls --verify
-            python -m benchmarks.board --out runs/site
-            python -m benchmarks.board --verify runs/site
+            python -m benchmarks.board --out runs/site --complete
+            python -m benchmarks.board --verify runs/site --complete
             python -m benchmarks.attention.study --verify
             python -m benchmarks.lifelong.study --verify
             python -m benchmarks.twin.study --verify
@@ -211,6 +211,11 @@ jobs:
           python -m benchmarks.signals.review --verify
           python -m benchmarks.signals.ties --verify
           python -m benchmarks.twin.recount
+      - name: Match both menus and solve the remaining month in two directions
+        run: |
+          python -m benchmarks.panel.study --verify
+          python -m benchmarks.panel.recovery --verify --progress
+          python -m benchmarks.publication
   browser:
     name: Exercise the study materials offline in Chromium
     runs-on: ubuntu-latest
