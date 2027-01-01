@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 500 155" width="1000" height="310">
+<title id="title">A 30-day user calendar with 208 decisions and five weekly balances</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="1.000" y="13.000" text-anchor="start" font-size="8.5" font-weight="700" fill="#496360">Day</text>
+<line x1="116.000" y1="19.000" x2="116.000" y2="111.000" stroke="#496360" stroke-width="0.6"/>
+<text x="122.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="700" fill="#006855">1</text>
+<text x="134.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">2</text>
+<text x="147.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">3</text>
+<text x="159.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">4</text>
+<text x="172.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">5</text>
+<text x="184.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">6</text>
+<text x="197.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">7</text>
+<line x1="203.500" y1="19.000" x2="203.500" y2="111.000" stroke="#496360" stroke-width="0.6"/>
+<text x="209.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="700" fill="#006855">8</text>
+<text x="222.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">9</text>
+<text x="234.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">10</text>
+<text x="247.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">11</text>
+<text x="259.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">12</text>
+<text x="272.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">13</text>
+<text x="284.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">14</text>
+<line x1="291.000" y1="19.000" x2="291.000" y2="111.000" stroke="#496360" stroke-width="0.6"/>
+<text x="297.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="700" fill="#006855">15</text>
+<text x="309.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">16</text>
+<text x="322.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">17</text>
+<text x="334.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">18</text>
+<text x="347.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">19</text>
+<text x="359.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">20</text>
+<text x="372.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">21</text>
+<line x1="378.500" y1="19.000" x2="378.500" y2="111.000" stroke="#496360" stroke-width="0.6"/>
+<text x="384.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="700" fill="#006855">22</text>
+<text x="397.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">23</text>
+<text x="409.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">24</text>
+<text x="422.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">25</text>
+<text x="434.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">26</text>
+<text x="447.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">27</text>
+<text x="459.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">28</text>
+<line x1="466.000" y1="19.000" x2="466.000" y2="111.000" stroke="#496360" stroke-width="0.6"/>
+<text x="472.000" y="13.000" text-anchor="middle" font-size="7.4" font-weight="700" fill="#006855">29</text>
+<text x="484.500" y="13.000" text-anchor="middle" font-size="7.4" font-weight="400" fill="#496360">30</text>
+<text x="1.000" y="35.000" text-anchor="start" font-size="9.2" font-weight="700" fill="#172E2B">Exhibition</text>
+<text x="102.000" y="35.000" text-anchor="end" font-size="9.2" font-weight="400" fill="#496360">30</text>
+<circle cx="122.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="134.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="147.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="159.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="172.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="184.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="197.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="209.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="222.000" cy="32.000" r="3" fill="#006855"/>
+<rect x="230.300" y="27.800" width="8.400" height="8.400" fill="#AE4326"/>
+<circle cx="247.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="259.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="272.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="284.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="297.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="309.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="322.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="334.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="347.000" cy="32.000" r="3" fill="#006855"/>
+<rect x="355.300" y="27.800" width="8.400" height="8.400" fill="#AE4326"/>
+<circle cx="372.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="384.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="397.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="409.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="422.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="434.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="447.000" cy="32.000" r="3" fill="#006855"/>
+<circle cx="459.500" cy="32.000" r="3" fill="#006855"/>
+<circle cx="472.000" cy="32.000" r="3" fill="#006855"/>
+<rect x="480.300" y="27.800" width="8.400" height="8.400" fill="#AE4326"/>
+<text x="1.000" y="57.000" text-anchor="start" font-size="9.2" font-weight="700" fill="#172E2B">Work order</text>
+<text x="102.000" y="57.000" text-anchor="end" font-size="9.2" font-weight="400" fill="#496360">30</text>
+<circle cx="122.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="134.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="147.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="159.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="172.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="184.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="197.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="209.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="222.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="234.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="247.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="259.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="272.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="284.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="297.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="309.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="322.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="334.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="347.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="359.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="372.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="384.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="397.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="409.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="422.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="434.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="447.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="459.500" cy="54.000" r="3" fill="#006855"/>
+<circle cx="472.000" cy="54.000" r="3" fill="#006855"/>
+<circle cx="484.500" cy="54.000" r="3" fill="#006855"/>
+<text x="1.000" y="79.000" text-anchor="start" font-size="9.2" font-weight="700" fill="#172E2B">Alerts</text>
+<text x="102.000" y="79.000" text-anchor="end" font-size="9.2" font-weight="400" fill="#496360">144</text>
+<circle cx="122.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="134.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="147.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="159.500" cy="76.000" r="3" fill="#006855"/>
+<circle cx="172.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="184.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="197.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="209.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="222.000" cy="76.000" r="3" fill="#006855"/>
+<circle cx="234.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="247.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="259.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="272.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="284.500" cy="76.000" r="3" fill="#006855"/>
+<circle cx="297.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="309.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="322.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="334.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="347.000" cy="76.000" r="3" fill="#006855"/>
+<circle cx="359.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="372.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="384.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="397.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="409.500" cy="76.000" r="3" fill="#006855"/>
+<circle cx="422.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="434.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="447.000" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="459.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<circle cx="472.000" cy="76.000" r="3" fill="#006855"/>
+<circle cx="484.500" cy="76.000" r="1" fill="#D2DFDB"/>
+<text x="1.000" y="101.000" text-anchor="start" font-size="9.2" font-weight="700" fill="#172E2B">Forecast</text>
+<text x="102.000" y="101.000" text-anchor="end" font-size="9.2" font-weight="400" fill="#496360">4</text>
+<circle cx="122.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="134.500" cy="98.000" r="3" fill="#006855"/>
+<circle cx="147.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="159.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="172.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="184.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="197.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="209.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="222.000" cy="98.000" r="3" fill="#006855"/>
+<circle cx="234.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="247.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="259.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="272.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="284.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="297.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="309.500" cy="98.000" r="3" fill="#006855"/>
+<circle cx="322.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="334.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="347.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="359.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="372.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="384.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="397.000" cy="98.000" r="3" fill="#006855"/>
+<circle cx="409.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="422.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="434.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="447.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="459.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="472.000" cy="98.000" r="1" fill="#D2DFDB"/>
+<circle cx="484.500" cy="98.000" r="1" fill="#D2DFDB"/>
+<text x="1.000" y="125.000" text-anchor="start" font-size="8.5" font-weight="700" fill="#496360">Grant</text>
+<line x1="116.000" y1="122.000" x2="288.000" y2="122.000" stroke="#006855" stroke-width="2"/>
+<line x1="292.000" y1="122.000" x2="491.000" y2="122.000" stroke="#AE4326" stroke-width="2"/>
+<text x="116.000" y="139.000" text-anchor="start" font-size="8.5" font-weight="400" fill="#006855">Initial permissions</text>
+<text x="292.000" y="139.000" text-anchor="start" font-size="8.5" font-weight="400" fill="#AE4326">Keep or withdraw on day 15</text>
+</g>
+</svg>

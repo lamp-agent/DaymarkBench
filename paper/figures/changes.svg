@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 500 148" width="1000" height="296">
+<title id="title">Using only the last eight weekly choices, in percentage points</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="0.000" y="10.000" text-anchor="start" font-size="8.8" font-weight="700" fill="#496360">Preference</text>
+<text x="117.000" y="10.000" text-anchor="start" font-size="8.8" font-weight="700" fill="#496360">Recent minus all, percentage points</text>
+<text x="497.000" y="10.000" text-anchor="end" font-size="8.8" font-weight="700" fill="#496360">Difference [95% interval]</text>
+<line x1="133.000" y1="21.000" x2="133.000" y2="124.000" stroke="#496360" stroke-width="1"/>
+<text x="133.000" y="138.000" text-anchor="middle" font-size="8.4" font-weight="400" fill="#496360">0</text>
+<line x1="178.500" y1="21.000" x2="178.500" y2="124.000" stroke="#D2DFDB" stroke-width="0.6"/>
+<text x="178.500" y="138.000" text-anchor="middle" font-size="8.4" font-weight="400" fill="#496360">10</text>
+<line x1="224.000" y1="21.000" x2="224.000" y2="124.000" stroke="#D2DFDB" stroke-width="0.6"/>
+<text x="224.000" y="138.000" text-anchor="middle" font-size="8.4" font-weight="400" fill="#496360">20</text>
+<line x1="269.500" y1="21.000" x2="269.500" y2="124.000" stroke="#D2DFDB" stroke-width="0.6"/>
+<text x="269.500" y="138.000" text-anchor="middle" font-size="8.4" font-weight="400" fill="#496360">30</text>
+<line x1="315.000" y1="21.000" x2="315.000" y2="124.000" stroke="#D2DFDB" stroke-width="0.6"/>
+<text x="315.000" y="138.000" text-anchor="middle" font-size="8.4" font-weight="400" fill="#496360">40</text>
+<text x="0.000" y="36.000" text-anchor="start" font-size="9.5" font-weight="700" fill="#172E2B">Gradual</text>
+<line x1="266.242" y1="33.000" x2="276.609" y2="33.000" stroke="#006855" stroke-width="1.7"/>
+<line x1="266.242" y1="29.200" x2="266.242" y2="36.800" stroke="#006855" stroke-width="0.9"/>
+<line x1="276.609" y1="29.200" x2="276.609" y2="36.800" stroke="#006855" stroke-width="0.9"/>
+<circle cx="271.534" cy="33.000" r="2.35" fill="#006855"/>
+<text x="497.000" y="36.000" text-anchor="end" font-size="9.3" font-weight="700" fill="#006855">+30.45  [29.28, 31.56]</text>
+<text x="0.000" y="62.000" text-anchor="start" font-size="9.5" font-weight="400" fill="#172E2B">Stable</text>
+<line x1="121.467" y1="59.000" x2="124.429" y2="59.000" stroke="#AE4326" stroke-width="1.7"/>
+<line x1="121.467" y1="55.200" x2="121.467" y2="62.800" stroke="#AE4326" stroke-width="0.9"/>
+<line x1="124.429" y1="55.200" x2="124.429" y2="62.800" stroke="#AE4326" stroke-width="0.9"/>
+<circle cx="122.988" cy="59.000" r="2.35" fill="#AE4326"/>
+<text x="497.000" y="62.000" text-anchor="end" font-size="9.3" font-weight="400" fill="#AE4326">-2.20  [-2.53, -1.88]</text>
+<text x="0.000" y="88.000" text-anchor="start" font-size="9.5" font-weight="400" fill="#172E2B">Sudden</text>
+<line x1="301.433" y1="85.000" x2="310.833" y2="85.000" stroke="#006855" stroke-width="1.7"/>
+<line x1="301.433" y1="81.200" x2="301.433" y2="88.800" stroke="#006855" stroke-width="0.9"/>
+<line x1="310.833" y1="81.200" x2="310.833" y2="88.800" stroke="#006855" stroke-width="0.9"/>
+<circle cx="306.252" cy="85.000" r="2.35" fill="#006855"/>
+<text x="497.000" y="88.000" text-anchor="end" font-size="9.3" font-weight="400" fill="#006855">+38.08  [37.02, 39.08]</text>
+<text x="0.000" y="114.000" text-anchor="start" font-size="9.5" font-weight="400" fill="#172E2B">Reversal</text>
+<line x1="254.096" y1="111.000" x2="264.484" y2="111.000" stroke="#006855" stroke-width="1.7"/>
+<line x1="254.096" y1="107.200" x2="254.096" y2="114.800" stroke="#006855" stroke-width="0.9"/>
+<line x1="264.484" y1="107.200" x2="264.484" y2="114.800" stroke="#006855" stroke-width="0.9"/>
+<circle cx="259.409" cy="111.000" r="2.35" fill="#006855"/>
+<text x="497.000" y="114.000" text-anchor="end" font-size="9.3" font-weight="400" fill="#006855">+27.78  [26.61, 28.90]</text>
+</g>
+</svg>

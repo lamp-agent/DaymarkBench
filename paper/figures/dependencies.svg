@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 500 232" width="1000" height="464">
+<title id="title">Fixed command sequences after one accepted write was replaced by a wait</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="1.000" y="11.000" text-anchor="start" font-size="9" font-weight="700" fill="#496360">Task</text>
+<text x="132.000" y="11.000" text-anchor="end" font-size="9" font-weight="700" fill="#496360">Omitted</text>
+<text x="157.000" y="11.000" text-anchor="start" font-size="9" font-weight="700" fill="#006855">Another goal lost</text>
+<text x="341.000" y="11.000" text-anchor="start" font-size="9" font-weight="700" fill="#AE4326">Hidden on day 30</text>
+<text x="1.000" y="30.000" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Library</text>
+<text x="132.000" y="30.000" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">512</text>
+<rect x="157.000" y="23.500" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="23.500" width="68.750" height="7.000" fill="#006855"/>
+<text x="311.000" y="30.000" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">62.5%</text>
+<rect x="341.000" y="23.500" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="23.500" width="20.625" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="30.000" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">18.8%</text>
+<text x="1.000" y="48.900" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Market</text>
+<text x="132.000" y="48.900" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">560</text>
+<rect x="157.000" y="42.400" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="42.400" width="62.857" height="7.000" fill="#006855"/>
+<text x="311.000" y="48.900" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">57.1%</text>
+<rect x="341.000" y="42.400" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="42.400" width="6.286" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="48.900" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">5.7%</text>
+<text x="1.000" y="67.800" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Travel</text>
+<text x="132.000" y="67.800" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">672</text>
+<rect x="157.000" y="61.300" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="61.300" width="99.524" height="7.000" fill="#006855"/>
+<text x="311.000" y="67.800" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">90.5%</text>
+<rect x="341.000" y="61.300" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="61.300" width="10.476" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="67.800" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">9.5%</text>
+<text x="1.000" y="86.700" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Exhibit</text>
+<text x="132.000" y="86.700" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">832</text>
+<rect x="157.000" y="80.200" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="80.200" width="84.615" height="7.000" fill="#006855"/>
+<text x="311.000" y="86.700" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">76.9%</text>
+<rect x="341.000" y="80.200" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="80.200" width="67.692" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="86.700" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">61.5%</text>
+<text x="1.000" y="105.600" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Campus</text>
+<text x="132.000" y="105.600" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">616</text>
+<rect x="157.000" y="99.100" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="99.100" width="92.857" height="7.000" fill="#006855"/>
+<text x="311.000" y="105.600" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">84.4%</text>
+<rect x="341.000" y="99.100" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="99.100" width="0.000" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="105.600" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">0.0%</text>
+<text x="1.000" y="124.500" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Roster</text>
+<text x="132.000" y="124.500" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">864</text>
+<rect x="157.000" y="118.000" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="118.000" width="85.556" height="7.000" fill="#006855"/>
+<text x="311.000" y="124.500" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">77.8%</text>
+<rect x="341.000" y="118.000" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="118.000" width="24.444" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="124.500" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">22.2%</text>
+<text x="1.000" y="143.400" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Energy</text>
+<text x="132.000" y="143.400" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">768</text>
+<rect x="157.000" y="136.900" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="136.900" width="11.458" height="7.000" fill="#006855"/>
+<text x="311.000" y="143.400" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">10.4%</text>
+<rect x="341.000" y="136.900" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="136.900" width="54.427" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="143.400" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">49.5%</text>
+<text x="1.000" y="162.300" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Newsletter</text>
+<text x="132.000" y="162.300" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">768</text>
+<rect x="157.000" y="155.800" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="155.800" width="64.167" height="7.000" fill="#006855"/>
+<text x="311.000" y="162.300" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">58.3%</text>
+<rect x="341.000" y="155.800" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="155.800" width="28.073" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="162.300" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">25.5%</text>
+<text x="1.000" y="181.200" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Pantry</text>
+<text x="132.000" y="181.200" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">832</text>
+<rect x="157.000" y="174.700" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="174.700" width="80.385" height="7.000" fill="#006855"/>
+<text x="311.000" y="181.200" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">73.1%</text>
+<rect x="341.000" y="174.700" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="174.700" width="25.385" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="181.200" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">23.1%</text>
+<text x="1.000" y="200.100" text-anchor="start" font-size="9" font-weight="400" fill="#172E2B">Expenses</text>
+<text x="132.000" y="200.100" text-anchor="end" font-size="9" font-weight="400" fill="#172E2B">848</text>
+<rect x="157.000" y="193.600" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="157.000" y="193.600" width="53.962" height="7.000" fill="#006855"/>
+<text x="311.000" y="200.100" text-anchor="end" font-size="8.6" font-weight="400" fill="#006855">49.1%</text>
+<rect x="341.000" y="193.600" width="110.000" height="7.000" fill="#EFF2F1"/>
+<rect x="341.000" y="193.600" width="16.604" height="7.000" fill="#AE4326"/>
+<text x="495.000" y="200.100" text-anchor="end" font-size="8.6" font-weight="400" fill="#AE4326">15.1%</text>
+<line x1="0.000" y1="209.000" x2="500.000" y2="209.000" stroke="#172E2B" stroke-width="0.7"/>
+<text x="1.000" y="224.000" text-anchor="start" font-size="9" font-weight="700" fill="#172E2B">All writes</text>
+<text x="132.000" y="224.000" text-anchor="end" font-size="9" font-weight="700" fill="#172E2B">7,272</text>
+<text x="311.000" y="224.000" text-anchor="end" font-size="9" font-weight="700" fill="#006855">4,632 / 7,272</text>
+<text x="495.000" y="224.000" text-anchor="end" font-size="9" font-weight="700" fill="#AE4326">1,792 / 7,272</text>
+</g>
+</svg>

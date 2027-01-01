@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 500 98" width="1000" height="196">
+<title id="title">Survey respondents by additional errors caught in four reviews</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="0.000" y="9.000" text-anchor="start" font-size="8.6" font-weight="700" fill="#496360">People</text>
+<text x="493.000" y="9.000" text-anchor="end" font-size="8.6" font-weight="400" fill="#496360">Additional errors caught in four checks</text>
+<line x1="5.000" y1="80.000" x2="496.000" y2="80.000" stroke="#D2DFDB" stroke-width="0.6"/>
+<rect x="19.000" y="79.932" width="30.000" height="0.068" fill="#AE4326"/>
+<text x="34.000" y="75.932" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">1</text>
+<text x="34.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#AE4326">-4</text>
+<rect x="73.000" y="79.319" width="30.000" height="0.681" fill="#AE4326"/>
+<text x="88.000" y="75.319" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">10</text>
+<text x="88.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#AE4326">-3</text>
+<rect x="127.000" y="73.598" width="30.000" height="6.402" fill="#AE4326"/>
+<text x="142.000" y="69.598" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">94</text>
+<text x="142.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#AE4326">-2</text>
+<rect x="181.000" y="51.464" width="30.000" height="28.536" fill="#AE4326"/>
+<text x="196.000" y="47.464" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">419</text>
+<text x="196.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#AE4326">-1</text>
+<rect x="235.000" y="20.000" width="30.000" height="60.000" fill="#496360"/>
+<text x="250.000" y="16.000" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">881</text>
+<text x="250.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#496360">0</text>
+<rect x="289.000" y="44.858" width="30.000" height="35.142" fill="#006855"/>
+<text x="304.000" y="40.858" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">516</text>
+<text x="304.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#006855">+1</text>
+<rect x="343.000" y="71.623" width="30.000" height="8.377" fill="#006855"/>
+<text x="358.000" y="67.623" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">123</text>
+<text x="358.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#006855">+2</text>
+<rect x="397.000" y="79.115" width="30.000" height="0.885" fill="#006855"/>
+<text x="412.000" y="75.115" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">13</text>
+<text x="412.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#006855">+3</text>
+<rect x="451.000" y="79.932" width="30.000" height="0.068" fill="#006855"/>
+<text x="466.000" y="75.932" text-anchor="middle" font-size="8.7" font-weight="700" fill="#172E2B">1</text>
+<text x="466.000" y="92.000" text-anchor="middle" font-size="8.6" font-weight="700" fill="#006855">+4</text>
+</g>
+</svg>
