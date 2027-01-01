@@ -2,7 +2,41 @@
 
 [English](README.md) · [英文数据卡与读取示例](card.md)
 
-在项目根目录运行以下命令即可生成可直接上传到 Hugging Face 的数据目录。导出器只用 Python 3.10 及以上版本的标准库，离线运行，无需账号、模型或外部数据。
+## 直接读取发布包
+
+从 GitHub 的 **v2.0.0rc1** 发布页[下载 DaymarkBench-Public-Observations.zip](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Public-Observations.zip)。
+先将整个 ZIP 的 SHA-256 与[该版校验清单](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-2.0.0rc1-SHA256SUMS.txt)中同名文件的值核对。
+包内清单的 `data_sha256` 只涵盖数据文件，与 ZIP 的校验值不同。
+
+在下载目录用 Python 3.10 或更高版本运行以下代码，无需解压或安装第三方库，即可分别读取 **58 条开发样本**和 **116 条公开测试样本**。
+
+```python
+import json
+from zipfile import ZipFile
+
+with ZipFile("DaymarkBench-Public-Observations.zip") as archive:
+    manifest = json.loads(archive.read("manifest.json"))
+    if manifest["version"] != "2.0.0rc1":
+        raise ValueError("Expected DaymarkBench 2.0.0rc1")
+    rows = {"validation": [], "test": []}
+    for suite in manifest["protocols"]:
+        for split, batch in rows.items():
+            with archive.open(f"data/{suite}/{split}.jsonl") as stream:
+                batch.extend(json.loads(line) for line in stream)
+
+counts = {split: len(batch) for split, batch in rows.items()}
+assert counts == manifest["rows_per_split"] == {"validation": 58, "test": 116}
+print(counts)
+row = rows["validation"][0]
+turns = json.loads(row["context_json"])
+current = json.loads(row["observation_json"])
+```
+
+`turns` 是此前的观察和动作，`current` 是这次决策能看到的输入。每条样本应使用独立会话。
+
+## 从源码重建
+
+在对应版本的源码根目录运行以下命令。导出器只用 Python 标准库，离线运行，无需账号、模型或外部数据。
 
 ```sh
 python -m benchmarks.dataset --out daymark-public
@@ -11,7 +45,7 @@ python -m benchmarks.dataset --verify daymark-public
 
 请选择尚不存在的输出目录。第一条命令生成并校验整个目录，第二条命令在内存中重建同一版本，逐个比较目录结构和文件内容。请在添加仓库元数据或本地缓存前核验。两条命令都会输出数据版本、行数、全量指纹和旧版子集指纹。
 
-进入输出目录后即可运行[读取示例](card.md#read-a-row)。直接读取 JSON Lines 只需 Python。使用 `datasets==5.2.0` 和 `pyarrow==27.0.0` 在本地分别加载默认配置与七个单独配置，两种方式都逐条核对了全部 174 条样本。
+如需按文件读取 JSON Lines 或使用 Hugging Face Datasets，可在解压或导出后的目录中运行[读取示例](card.md#read-a-row)。直接读取 JSON Lines 只需 Python。使用 `datasets==5.2.0` 和 `pyarrow==27.0.0` 在本地分别加载默认配置与七个单独配置，两种方式都逐条核对了全部 174 条样本。
 
 ## 候选版 2.0.0rc1
 

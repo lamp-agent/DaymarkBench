@@ -75,6 +75,41 @@ to score an agent. The examples stop before a new action and contain no answer k
 Different actions can change later bookings, replies and remaining budgets.
 A static replay of the same history cannot measure those effects.
 
+## Read directly from the release ZIP
+
+[Download DaymarkBench-Public-Observations.zip](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Public-Observations.zip)
+from the **v2.0.0rc1** GitHub release. Compare the SHA-256 of the whole ZIP with
+its entry in the [release checksums](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-2.0.0rc1-SHA256SUMS.txt).
+The manifest’s `data_sha256` covers the data files, so its value differs from the ZIP checksum.
+
+Run this example in the download folder with Python 3.10 or later. It reads **58 validation**
+and **116 public test** examples without extracting the ZIP or installing any packages.
+
+```python
+import json
+from zipfile import ZipFile
+
+with ZipFile("DaymarkBench-Public-Observations.zip") as archive:
+    manifest = json.loads(archive.read("manifest.json"))
+    if manifest["version"] != "2.0.0rc1":
+        raise ValueError("Expected DaymarkBench 2.0.0rc1")
+    rows = {"validation": [], "test": []}
+    for suite in manifest["protocols"]:
+        for split, batch in rows.items():
+            with archive.open(f"data/{suite}/{split}.jsonl") as stream:
+                batch.extend(json.loads(line) for line in stream)
+
+counts = {split: len(batch) for split, batch in rows.items()}
+assert counts == manifest["rows_per_split"] == {"validation": 58, "test": 116}
+print(counts)
+row = rows["validation"][0]
+turns = json.loads(row["context_json"])
+current = json.loads(row["observation_json"])
+```
+
+Use `turns` for the earlier observations and actions and `current` for the next decision.
+Each row starts a separate session.
+
 ## Configurations and splits
 
 | Configuration | Example decision | Validation | Public test |
@@ -111,7 +146,8 @@ Templates and service rules recur across splits. Each example comes from a disti
 
 ## Read a row
 
-From the dataset directory, use Python's standard library to read the JSON Lines directly.
+After extracting the ZIP or exporting from source, open the directory containing
+`manifest.json`. Use Python's standard library to read an individual JSON Lines file.
 
 ```python
 import json
