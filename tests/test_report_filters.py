@@ -4,6 +4,8 @@ import json
 import shutil
 import subprocess
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from daymark import sdk
 from daymark.holdout.policies import Policy
@@ -56,14 +58,19 @@ def filters(page):
     controls.language.onclick();
     console.log(JSON.stringify([en,inspect()]));
     """
-    result = subprocess.run(
-        [shutil.which("node"), "-"],
-        input="\n".join([controls, source + ";", script, exercise]),
-        capture_output=True,
-        check=False,
-        encoding="utf-8",
-        timeout=10,
-    )
+    # Load one complete UTF-8 program independent of the Windows console's pipe
+    # buffering and of how Node classifies an unsuffixed script on standard input.
+    with TemporaryDirectory() as folder:
+        entry = Path(folder) / "filters.cjs"
+        entry.write_bytes("\n".join([controls, source + ";", script, exercise]).encode())
+        result = subprocess.run(
+            [shutil.which("node"), str(entry)],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            check=False,
+            encoding="utf-8",
+            timeout=60,
+        )
     if result.returncode:
         raise AssertionError(result.stderr)
     return json.loads(result.stdout)

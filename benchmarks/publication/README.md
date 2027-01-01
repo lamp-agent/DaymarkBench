@@ -4,6 +4,18 @@
 
 This archive records the stable SDK and the first public board. The live board changes as new results arrive. [release.txt](release.txt) and [site.txt](site.txt) are the exact checksum lists from the release and the archived site.
 
+## Rebuild a wheel from source
+
+Use the source tree for the edition you want to check. In a clean Python 3.12 environment, install the pinned build tool once. From the repository root, run the second command to write the local wheel. For the third command, replace `downloads/your-wheel.whl` with the wheel you received.
+
+```console
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r benchmarks/publication/build.txt
+python -m benchmarks.publication.wheel --out runs/wheel
+python -m benchmarks.publication.wheel --verify downloads/your-wheel.whl
+```
+
+The last two commands work offline. They copy the SDK sources into a temporary directory, run setuptools, check every packaged module and data file, normalize metadata line endings and rebuild RECORD and ZIP headers. Verification compares the entire download as bytes without installing it. The release build uses the same procedure on Windows and Linux. Ordinary installations with pip do not need this builder. Use the archived checksums below for the earlier 1.9.0 wheel.
+
 ## Replay offline
 
 Download three files from v1.9.0 into the same folder, keeping their original names.
@@ -31,8 +43,10 @@ The [SDK revision](https://github.com/lamp-agent/DaymarkBench/tree/844043f30f2aa
 
 ## 核对公开发行版
 
-这里保留了稳定版 SDK 和第一版公开榜单的校验文件。实时榜单会随新结果更新。要核对当时发布的内容，请下载上面的三个文件，保留文件名，放在同一目录。
+**从源码重建 wheel**　从 2.0 候选版起，可以在对应版本源码根目录按[上面的构建步骤](#rebuild-a-wheel-from-source)核对安装包。建议单独准备 Python 3.12 环境。第一条命令安装指定版本的构建工具，之后可以离线操作。第二条生成 wheel，第三条中的路径换成下载的原包。程序在临时目录里打包，核对模块和数据文件，统一元数据换行、内容清单和 ZIP 文件头，再逐字节比较，无需安装收到的 wheel。
 
-使用 Python 3.10 或更高版本，在当前源码根目录运行示例命令。第一条核对仓库中的两份清单。第二条加上 `--downloads`，核对下载文件的摘要、包信息、命令入口、十份站点文件及整个 71 行的榜单。程序只读压缩包，全程离线。
+**核对 1.9.0 稳定版**　这里保留了稳定版 SDK 和第一版公开榜单的校验文件。实时榜单会随新结果更新。要核对当时发布的内容，请下载[离线核验](#replay-offline)列出的三个文件，保留文件名，放在同一目录。
+
+使用 Python 3.10 或更高版本，在当前源码根目录运行该节的两条命令。第一条核对仓库中的两份清单。第二条加上 `--downloads`，核对下载文件的摘要、包信息、命令入口、十份站点文件及整个 71 行的榜单。程序只读压缩包，全程离线。
 
 还可用 `--pages` 指定上面链接的历史站点根目录，逐项与发行版比对。当前在线访问情况请直接打开[榜单](https://lamp-agent.github.io/DaymarkBench/#leaderboard?lang=zh)。
