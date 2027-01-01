@@ -1,6 +1,6 @@
 # Testing a change of menu order
 
-[Study plan](PLAN.md) · [Pilot](../workflows/RESULTS.md) · [Analysis](analysis.py) · [中文](#复核方法)
+[Results](RESULTS.md) · [Study plan](PLAN.md) · [CSV files](tables/) · [Pilot](../workflows/RESULTS.md) · [Analysis](analysis.py) · [中文](#复核方法)
 
 One ordinary run and one reversed run can disagree even if position has no effect.
 This study also makes a second ordinary run. Every decision uses fresh inference.
