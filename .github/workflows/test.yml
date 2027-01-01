@@ -245,6 +245,17 @@ jobs:
           python -m benchmarks.publication
       - name: Rebuild all 24 daily service orders and compare the original calendar
         run: python -m benchmarks.journey.order --verify --progress
+      - name: Replay all 120 workflow acquisitions and match the five comparison tables
+        run: |
+          python -m benchmarks.workflow_order study --verify --progress
+          python -m benchmarks.workflow_order.tables --verify
+      - name: Recompute the numerical tables and rebuild the paper and figures
+        run: |
+          python -m paper.tables --out runs/paper-tables
+          python -m pip install -r paper/requirements.txt
+          python -m paper.render --verify
+      - name: Rebuild the evidence inventory and require the local criteria
+        run: python -m benchmarks.readiness --verify --require-local
   browser:
     name: Exercise the study materials offline in Chromium
     runs-on: ubuntu-latest

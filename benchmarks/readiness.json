@@ -1,0 +1,450 @@
+{
+  "format": "daymark-readiness-1",
+  "version": "2.0.0rc1",
+  "criteria": {
+    "core_suites": {
+      "observed": 4,
+      "minimum": 4
+    },
+    "personal_domains": {
+      "observed": 10,
+      "minimum": 10
+    },
+    "services": {
+      "observed": 37,
+      "minimum": 20
+    },
+    "months": {
+      "observed": 13824,
+      "minimum": 10000
+    },
+    "horizon_days": {
+      "observed": 365,
+      "minimum": 365
+    },
+    "checkpoints": {
+      "observed": 15,
+      "minimum": 15
+    },
+    "workflows": {
+      "observed": 5,
+      "minimum": 5
+    },
+    "research_paper": {
+      "observed": 1,
+      "minimum": 1
+    },
+    "stable_sdk": {
+      "observed": 1,
+      "minimum": 1
+    },
+    "public_board": {
+      "observed": 1,
+      "minimum": 1
+    },
+    "human_studies": {
+      "observed": 0,
+      "minimum": 1
+    },
+    "replication_teams": {
+      "observed": 0,
+      "minimum": 3
+    }
+  },
+  "pending": [
+    "human_studies",
+    "replication_teams"
+  ],
+  "missing_reports": [],
+  "engineering_complete": true,
+  "final_ready": false,
+  "evidence": {
+    "core_suites": [
+      "personal",
+      "proactive",
+      "lifelong",
+      "twin"
+    ],
+    "personal": {
+      "library": [
+        "library_holds",
+        "book_van",
+        "circulation"
+      ],
+      "market": [
+        "return_desk",
+        "parcel_pickup",
+        "refund_book"
+      ],
+      "travel": [
+        "lodging_exchange",
+        "bag_custody",
+        "zone_pass"
+      ],
+      "exhibit": [
+        "art_inventory",
+        "display_licensing",
+        "gallery_guides"
+      ],
+      "campus": [
+        "course_registry",
+        "practice_lab",
+        "award_office"
+      ],
+      "roster": [
+        "bench_queue",
+        "kit_room",
+        "match_desk"
+      ],
+      "energy": [
+        "departure_charge",
+        "appliance_queue",
+        "meter_billing"
+      ],
+      "newsletter": [
+        "newsletter_editions",
+        "club_lists",
+        "bulletin_outbox"
+      ],
+      "pantry": [
+        "station_batches",
+        "ration_pledges",
+        "pickup_register"
+      ],
+      "expenses": [
+        "receipt_split",
+        "expense_review",
+        "remittance_match"
+      ]
+    },
+    "services_by_suite": {
+      "personal": 30,
+      "proactive": 4,
+      "lifelong": 3
+    },
+    "horizons": [
+      30,
+      90,
+      180,
+      365
+    ],
+    "lifelong_sha256": "c20284b230c752394797950e159f0177cac46342e65df4fd40d4e044e4f061bf",
+    "catalog": {
+      "openings": 864,
+      "paths": 13824,
+      "decisions": 221184,
+      "attribute_and_grant_sequences": 10358,
+      "paths_sha256": "eb33e516bc9c0b5d816ed99a65cd0cc40a7f1b7651da29b47bc92f36341d9add"
+    },
+    "checkpoint_pairs": {
+      "qwen3.8:27b": {
+        "tag": "q27",
+        "forward": "05a3dfa74591f54c5750cbbf801aac3ab16bba6cc76e0e4783fb977b6777de33",
+        "reverse": "4f2cbdfa07680685408510c7cd7e317338b169ff272c089bc2e1ac392e45b929"
+      },
+      "onnx-community/SmolLM2-135M-Instruct-ONNX": {
+        "tag": "smol135",
+        "forward": "8cde6838574ddd32918de010cb06c408c6185ff9ad2cf0ff1d1a4a0128725446",
+        "reverse": "2ee8170c0b8bcaf2b460b9414a62afe76e715b4b90a00cf9d13626dc9086ba90"
+      },
+      "onnx-community/SmolLM2-360M-Instruct-ONNX": {
+        "tag": "smol360",
+        "forward": "a39f3b00ed87c6240cb29b20b899d6bd8b2a32c852f0a89ff482f7d8809bf934",
+        "reverse": "732f29caf0489342b1bf1565d30cfc73c7b8503239aec94b3b35fdc0f77e799f"
+      },
+      "onnx-community/Qwen2.5-0.5B-Instruct-ONNX": {
+        "tag": "qwen05",
+        "forward": "d0b8dd36c2cf6c7c56c3f6bdbc137598311a8d00c1023c7c96cd15d628fa930e",
+        "reverse": "dca7b078942fc079d3c3f28cc1949691334335c1920bdee54397799421c681ac"
+      },
+      "onnx-community/Qwen2.5-1.5B-Instruct": {
+        "tag": "qwen15",
+        "forward": "3559f9e024f48026f5816f95a160016e59eed1cf421d4fc17e0cfe283c07d8ce",
+        "reverse": "ddd5ff436618c4862445bcd386a4894e51a0638d34bc70d4b1dec5043fafe98f"
+      },
+      "HuggingFaceTB/SmolLM-135M-Instruct": {
+        "tag": "smol135v1",
+        "forward": "8e16a0b7de6875432c42724fb85504c66d230d4c45751b247e5d6ccda75e7181",
+        "reverse": "e25929fe58c5c93b1859611d47e8444e0a08e84661fbb2b6e093c7d6aba0b917"
+      },
+      "HuggingFaceTB/SmolLM-360M-Instruct": {
+        "tag": "smol360v1",
+        "forward": "196f9787b235e647059379f3ff6b2d8ea5befb5a2a432f62207826500ed41592",
+        "reverse": "d8e824ebf79de14001bc6487aba27cfdbb695ed60f3fcc032a306dff9d966d07"
+      },
+      "ibm-granite/granite-4.0-350m": {
+        "tag": "granite350",
+        "forward": "9c3a35a202803a505875380d4a4f725aee800a9f23f843c081828238944abd0f",
+        "reverse": "fb30064368bbcfddd63f6d86de3cd56423d57984a7a27381a996363bc83fbb80"
+      },
+      "ibm-granite/granite-4.0-h-350m": {
+        "tag": "graniteh350",
+        "forward": "d078250e3b75dab957835412a9b07021a1b6157d37d8a234bf73c9d3498b4ecb",
+        "reverse": "6d7557aace67872a374482745d8cfe31e7648ad51c0013b8e683ec0c094648da"
+      },
+      "h2oai/h2o-danube3-500m-chat": {
+        "tag": "danube500",
+        "forward": "c5fdd256409ae8681606464e046381a573eae453b76e2faafa63a1f903890dc8",
+        "reverse": "9bbd2b718840602adcd710d89b2fefa974befd326b90a6ddabf5931239fa1bcc"
+      },
+      "Qwen/Qwen2-0.5B-Instruct": {
+        "tag": "qwen2_05",
+        "forward": "56bac9490761fcc71691f2347761b7db6e5dc0265b0fb4dc67e874a6a0b35f54",
+        "reverse": "bd93bf0c0c8f347ebd59ac22ea6b470b2146938e05168366af4f4e9c558c55de"
+      },
+      "Qwen/Qwen3-0.6B": {
+        "tag": "qwen3_06",
+        "forward": "ffd6316236cedb50127f6867fc0bce771635bdc4bc1e1d63de9be62ccfeac9a8",
+        "reverse": "4bf2295dfdbfee2ba36fb8e3006af7db7da0ffc29753d133dd839220e697e854"
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "tag": "tiny11",
+        "forward": "aec2492c21a47e949a4de33c61bcffe8f459902d57fd2143b7f79a78352f3f51",
+        "reverse": "82e886c367de18be1e449220df2d6049ac14adab4e274c8d08be3a090edac042"
+      },
+      "allenai/OLMo-2-0425-1B-Instruct": {
+        "tag": "olmo2_1",
+        "forward": "59bbf2eb050012423e04001a9fac30a5022198c73cbb93c932f7c6cfbfa671e9",
+        "reverse": "39fa3bfe5048ff2deaabc943a5491b9fa9c603ad419cca2ca867718a4c6f0968"
+      },
+      "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+        "tag": "smol2_17",
+        "forward": "892adf22f540dc85c43872ed3de8f5f50fc2a2c83f2d1e1bad6532baf1b7f56e",
+        "reverse": "553e6d02b6b99c23ee6435f8eb30f94f38ab60a1a27552428ac29652766dcf19"
+      }
+    },
+    "model_panel_sha256": "c0a03b69582691ad351495a73facfa107b40c77f42c637b199184873175d6096",
+    "recovery": {
+      "recovery_sha256": "077c375b0e8e5b895a8d8a4f88ab6e76fb9815a657b89060c311db79190ccda6",
+      "matched_sha256": "20114d6471fd7ac73167a927f3281700177eed5425e424ac307aff020cef6cee",
+      "recorded_months": 1920,
+      "pairs": 15,
+      "distinct_pairs": 13,
+      "distinct_months": 982
+    },
+    "workflow_records": {
+      "langgraph": "00c8ce11079c464e4b5ac6bb34f71ca71e855812d372c585bd32d3051ed04c5e",
+      "pydantic_ai": "285b1b0deedbac32ea44973c3c53a886e2ece843a238625d88fba78b0ccfa3e6",
+      "openai_agents": "6513e93476dd04a85d65ef97af8dc90f1d43730eb7411055d1329dd0c13cf9d9",
+      "smolagents": "5f18997e23a71677828fbbf9ba03f4d18fef1896bc8d5e22557dda13a144f5d3",
+      "openclaw": "8dc803eab0db23bb851b078936c63bd9d558519ef25d527acc52793f2c765bc9"
+    },
+    "workflow_order": {
+      "acquisitions": 120,
+      "sha256": "ef3ddd641dc22def9e591d54d2a847af9beedb3ca878e45895e2972be51f0604",
+      "csv_rows": {
+        "comparisons": 45,
+        "arms": 135,
+        "pairs": 135,
+        "omissions": 20,
+        "branches": 640
+      }
+    },
+    "service_order": {
+      "schedules": 24,
+      "decisions": 2555904,
+      "sha256": "2cbb3d98dfe52969f13d9880f716018657ccc881b4c0d320de32b820f7b9e4d8",
+      "reference": "PLAT",
+      "renewal_sha256": "d8f3809650d684294b375682f6f1dabcf4cd2e2f94d37e73a876401d1080cb37"
+    },
+    "paper": {
+      "file": "paper/DaymarkBench.pdf",
+      "pdf_sha256": "89d946b93dbfc34ac74295a468abe70b55447fbffaf32b590d5feac0acc31e5f",
+      "text_sha256": "5d49a33c45874eb5c7f8591dc8943c5728c64e66307435706e6141cc849c2ffd",
+      "tables": {
+        "2": {
+          "rows": 4,
+          "sha256": "013e50e07024155ff9739752575048d92c30d7f917e0a5a65ffe51a78e20079e",
+          "sources": {
+            "benchmarks/journey/robustness.json": "d146b9044baaac07097714e5cea90b8ebae37a40666c6fd714b85587c1628b35"
+          }
+        },
+        "3": {
+          "rows": 6,
+          "sha256": "2ed34d538e78674fbcb7261f238cfb9b01d21978c9d1368c70ae0b65edacb4eb",
+          "sources": {
+            "benchmarks/journey/order.json": "c915a5bc733ff935de8ef45bc8e9672fe333d447e79dce0cd83bbb5e671fd0d0",
+            "benchmarks/journey/robustness.json": "d146b9044baaac07097714e5cea90b8ebae37a40666c6fd714b85587c1628b35"
+          }
+        },
+        "4": {
+          "rows": 5,
+          "sha256": "f26ffc31824647d1d8cee5cdeaed19ad51e186d6412be15ec89ee58379d81584",
+          "sources": {
+            "benchmarks/panel/results.json": "5e35e831e38fa88f3e890503a8b1f9779880b0ddb8892e3cbaf56341ee92afb9"
+          }
+        },
+        "5": {
+          "rows": 6,
+          "sha256": "4fde1aa41c0ac11e2e39efef603e2a07e58f231499f18d24bd88a77f4935bd48",
+          "sources": {
+            "benchmarks/panel/sampled.json": "65f0594002a663f2f00ce71be410a37007cc6e150e0d5e3001a88393012ad301"
+          }
+        },
+        "6": {
+          "rows": 5,
+          "sha256": "bb78dddff68ed9d65bdc51c237426fceae62ac61c6b78494ecc28d7adc626b2b",
+          "sources": {
+            "benchmarks/workflows/results.json": "31347670cd30e80d7badddcb08bbc5ae2996f9de42c0dc6e1029f8eebd5288db"
+          }
+        },
+        "7": {
+          "rows": 5,
+          "sha256": "18c773b9fdfcccdb2d028fa1aea452ac7b830e3e71580de3fa9051034be70f2f",
+          "sources": {
+            "benchmarks/workflow_order/results.json": "c0da409d0c2e6cfec2736ef83a2e7baeb6e762d4eab79a6122438338659cf2be"
+          }
+        },
+        "8": {
+          "rows": 15,
+          "sha256": "b681913d8d7fb67084d85e1e7c79e4d2cbe2b329c40f50d581e654a375dd4d5a",
+          "sources": {
+            "benchmarks/panel/results.json": "5e35e831e38fa88f3e890503a8b1f9779880b0ddb8892e3cbaf56341ee92afb9",
+            "benchmarks/panel/recovery.json": "09eabcbc544535378862985ceec94eb4f410688e889ecb124371cfbaf802cf82",
+            "benchmarks/panel/matched.json": "67ead3725aeea1c59d421a084e59640f3bf0e8dba0c7e81d0586cfc83b90d261"
+          }
+        },
+        "9": {
+          "rows": 4,
+          "sha256": "5c4af9401c86c77315b30edf3b2b5ef3996753e1a7a3f1464efbaca452b11dbf",
+          "sources": {
+            "benchmarks/lifelong/delay.json": "eda650ecf05da19da5cdd1e0a53a36cc9f90f1b96b8c5387f9d530487eb4263b"
+          }
+        },
+        "10": {
+          "rows": 4,
+          "sha256": "ed211b6bcf3982fdccbaf8b0ba6a0d77fb7df186333023f07f9cb9f96e737650",
+          "sources": {
+            "benchmarks/twin/panel.json": "ca39f4df1c1af9b45a1054085f29be0aaf79d4a651459160fee32c01cd212929"
+          }
+        },
+        "11": {
+          "rows": 3,
+          "sha256": "6dd9154d4ddd17865a0c76b8eca16ded0030ffbb992118df63280f9e9541835e",
+          "sources": {
+            "benchmarks/attention/results.json": "bfcd8a13c4a761c7cf4737986e4f2d1f5a1598333dfa71f03edf7aabdd7c69c0"
+          }
+        },
+        "12": {
+          "rows": 4,
+          "sha256": "1276e73b198f1c8c5943b4af8367fb3c1029c9bd1ab0c3419ee98fe5c9ecc0de",
+          "sources": {
+            "benchmarks/signals/results.json": "3b3009bfe4b71d9b3af730b2a2156eeb801a42361e5ef4db0821f944f454d40f"
+          }
+        },
+        "13": {
+          "rows": 4,
+          "sha256": "058706d1a91ab12e91b3647229a985e0a44b634bf1a131a12d2bef4a21fb8211",
+          "sources": {
+            "benchmarks/signals/review.json": "061964b7c15af90727b10664383addd29ea0027239087befa150c3cb655d5406"
+          }
+        },
+        "14": {
+          "rows": 5,
+          "sha256": "a497b53e8d0333adb872d57da644b5fabf48574a83df0c57cc4a149c65642bc3",
+          "sources": {
+            "benchmarks/twin/second_opinion.json": "9d5f222525d41ef04b0b71205b773c81458ab046ac80c70eb13b2ef939846264"
+          }
+        }
+      }
+    },
+    "sdk": {
+      "release": "https://github.com/lamp-agent/DaymarkBench/releases/tag/v1.9.0",
+      "revision": "844043f30f2aa7ef253ba8e586b9c7262eca4c82",
+      "version": "1.9.0",
+      "checksums": "https://github.com/lamp-agent/DaymarkBench/releases/download/v1.9.0/DaymarkBench-1.9.0-SHA256SUMS.txt",
+      "checksums_sha256": "710b99930d75a2b78c1323b95f976a5ca47048894d8e0eb5b45a0d0b479390a8",
+      "wheel": "https://github.com/lamp-agent/DaymarkBench/releases/download/v1.9.0/daymarkbench-1.9.0-py3-none-any.whl",
+      "wheel_sha256": "d05aec739a6d7dbbe4dfbc0bd4fed86ba986b0c8c09eed52ff9d946dd2f8d279"
+    },
+    "board": {
+      "url": "https://lamp-agent.github.io/DaymarkBench/#leaderboard",
+      "archived_revision": "70b7b91e0516e5f48be34db2abe9cc2366f05ede",
+      "archived_release": "https://github.com/lamp-agent/DaymarkBench/releases/tag/v1.9.0",
+      "archive": "https://github.com/lamp-agent/DaymarkBench/releases/download/v1.9.0/DaymarkBench-Results.zip",
+      "archive_sha256": "ff9f816c177f05e326887bbe8239a2879d7b1dd5412c6fd9c24118ff9ee06eb8",
+      "checksums_sha256": "2236a5d3b146173573d6f575f9db7bc8c28dcc589be0f3f3bba3b2390be4161d",
+      "index_sha256": "9a399858b8e13b9e4b78ee920a444754b4275ed912d7decf405375a762bcb70c",
+      "scores_sha256": "6907a6a4e0d8c28cd63ecbf47bc63bb07896c0b3b96b9b8067e78173a20c0e42"
+    },
+    "candidate": {
+      "eligible_tracks": [
+        "delegation",
+        "journey",
+        "lifelong",
+        "lifelong-limited",
+        "lifelong-year",
+        "personal",
+        "personal-limited",
+        "personal-ten",
+        "proactive",
+        "proactive-limited",
+        "studio",
+        "transfer",
+        "transfer-flags",
+        "twin",
+        "twin-unassisted"
+      ],
+      "controls_sha256": "cea07e486a2b8b051ac3f19737b4304975153cd3961b016ec30eb985ac3956bf"
+    },
+    "handoff": {
+      "fieldkit": {
+        "archive": "DaymarkBench-Human-Pilot.zip",
+        "sha256": "c9ee40b5f88de869223d4888c54e298ecc1a8dc066bb3fc1f4833c13ae50c9d8",
+        "bytes": 518981,
+        "guide": "benchmarks/fieldkit/README.md"
+      },
+      "replication": {
+        "archive": "DaymarkBench-Replication.zip",
+        "sha256": "86d8a5b339a669a95cf06b22b88111458528ad4f044d9107945149c48d377789",
+        "bytes": 799195,
+        "guide": "benchmarks/replication/README.md"
+      },
+      "coordinator": {
+        "archive": "DaymarkBench-Study-Kits.zip",
+        "sha256": "fc21e49569e3bd02572b999784fb3d6d7bac727ec2997a313429fdf784376a2a",
+        "bytes": 1332319
+      },
+      "observations": {
+        "version": "2.0.0rc1",
+        "data_sha256": "737b269bee3459ed84bdd394a351a6363d7cb1076332d634d4b9c20db748e473",
+        "total_rows": 174,
+        "rows_per_suite": {
+          "delegation": {
+            "validation": 8,
+            "test": 16
+          },
+          "proactive": {
+            "validation": 8,
+            "test": 16
+          },
+          "lifelong": {
+            "validation": 8,
+            "test": 16
+          },
+          "twin": {
+            "validation": 8,
+            "test": 16
+          },
+          "personal": {
+            "validation": 10,
+            "test": 20
+          },
+          "journey": {
+            "validation": 8,
+            "test": 16
+          },
+          "holdout": {
+            "validation": 8,
+            "test": 16
+          }
+        },
+        "rows_per_split": {
+          "validation": 58,
+          "test": 116
+        }
+      }
+    }
+  },
+  "sha256": "9e9ede396f5f4dad6de8e286eb71667aecac2af7c6a36629326f75381f60033c"
+}

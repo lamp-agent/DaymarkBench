@@ -119,6 +119,7 @@ def _render(base: Path, *, complete: bool) -> Path:
 
         folder = base / "tables"
         tables.export(folder, tables.check())
+        (folder / "README.md").write_bytes((ROOT / "paper" / "TABLES.md").read_bytes())
         ensure(
             json.loads((folder / "sources.json").read_bytes())
             == report["evidence"]["paper"]["tables"],

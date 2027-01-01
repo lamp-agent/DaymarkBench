@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "daymarkbench"
-version = "2.0.0.dev0"
+version = "2.0.0rc1"
 description = "Evaluate personal agents on continuing tasks under contact and permission limits"
 readme = "README.md"
 license = "MIT"
@@ -16,7 +16,7 @@ dependencies = []
 Homepage = "https://lamp-agent.github.io/DaymarkBench/"
 Leaderboard = "https://lamp-agent.github.io/DaymarkBench/#leaderboard"
 Repository = "https://github.com/lamp-agent/DaymarkBench"
-Documentation = "https://github.com/lamp-agent/DaymarkBench/blob/main/docs/sdk.md"
+Documentation = "https://github.com/lamp-agent/DaymarkBench/blob/v2.0.0rc1/docs/sdk.md"
 Releases = "https://github.com/lamp-agent/DaymarkBench/releases"
 Issues = "https://github.com/lamp-agent/DaymarkBench/issues"
 
