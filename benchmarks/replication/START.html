@@ -22,28 +22,50 @@ nav{margin:1.5rem 0}
 nav a{background:var(--accent);color:white;padding:.6rem 1rem;border-radius:.3rem;text-decoration:none}
 a:hover,a:focus-visible{text-decoration:underline;outline-offset:4px}
 code{display:block;background:var(--ink);color:#effbfa;padding:1rem;border-radius:.3rem;overflow-wrap:anywhere}
-article{border-top:1px solid var(--rule);display:grid;grid-template-columns:3rem 1fr;gap:.5rem;padding:1.05rem 0}
-article b{font-family:monospace;font-size:1.2rem;color:var(--accent)}
+article{border-top:1px solid var(--rule);display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.5rem;padding:1.05rem 0}
+article b{font-family:monospace;color:var(--accent)}
+article>b{font-size:1.2rem}
 article p{margin:.2rem 0;font-size:1rem}
-footer{border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
+footer{border-top:1px solid var(--rule);margin-top:1rem;padding-top:1rem;font-size:.95rem}
 :lang(zh){letter-spacing:normal}
+@media screen and (max-width:540px){
+  article{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  code{font-size:.9rem}
+  h1{overflow-wrap:anywhere}
+}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+  body{background:white;font:10pt/1.35 Arial,"Microsoft YaHei",sans-serif}
+  main{max-width:none;padding:0}
+  header,footer{padding:4pt 0}
+  header strong{font-size:13pt}
+  h1{font-size:23pt;margin:10pt 0 4pt}
+  h2,article>b{font-size:11pt}
+  small,article p,p,footer{font-size:9.6pt}
+  article p,p{margin:2pt 0}
+  nav,footer{margin:6pt 0;gap:10pt}
+  nav a,a{text-decoration:none;background:none;color:var(--accent);padding:0}
+  nav a::after{content:" (" attr(href) ")";font-family:monospace}
+  article{padding:7pt 0;grid-template-columns:20pt minmax(0,1fr);break-inside:avoid}
+  code{font-size:9pt;background:none;color:var(--ink);padding:3pt 5pt;border-left:2pt solid var(--accent)}
+}
 </style>
 </head>
 <body><main>
 <header><strong>DaymarkBench</strong><small>Independent reports pending · <span lang="zh">外部独立复现待验证</span></small></header>
 <h1>Independent replication</h1>
-<p lang="zh">独立复现指南 · 三支团队共用一个版本，各自独立运行并回传证据。</p>
+<p lang="zh">独立复现指南 · 各团队使用同一版本，独立运行并回传证据。</p>
 <p>Check the ZIP digest against the separate release record before running any code.</p>
 <p lang="zh">执行程序前，请先核对 ZIP 摘要与独立留存的发布记录。</p>
 <nav aria-label="Instructions"><a href="README.md">English guide</a><a href="README.zh-CN.md" lang="zh">中文指南</a></nav>
 <article><b>L1</b><div><h2>Rebuild offline · <span lang="zh">离线重放</span></h2>
 <p>Run from this directory using Python 3.10+. No network, login or model required.</p>
-<p lang="zh">在当前目录执行。请使用包外的新输出目录，无需联网、登录或模型。</p>
+<p lang="zh">在当前目录用 Python 3.10 或更新版本执行。使用包外的新输出目录，无需联网、登录或模型。</p>
 <code>python -I -S -B replicate.py --out ../review</code>
 <p>Read REPORT.md and preserve evidence.json and differences.json.</p>
-<p lang="zh">核对四类任务及冻结的 27B 主比较，保留报告、证据与差异文件。</p></div></article>
+<p lang="zh">核对四类任务及冻结的 27B 主比较，保留报告、证据与差异文件。</p>
 <p>L1 evidence can be byte-identical. Verify each team's independence separately.</p>
-<p lang="zh">L1 证据可能逐字节相同。请分别核查各团队的独立性。</p>
+<p lang="zh">L1 证据可能逐字节相同。请分别核查各团队的独立性。</p></div></article>
 <article><b>L2</b><div><h2>Repeat inference · <span lang="zh">独立推理</span></h2>
 <p>Use the specified local checkpoint and new caches. Compare answers on shared prompts separately from runtime changes.</p>
 <p lang="zh">按指南在团队本机分别采集 Instant 和 Ledger，分开核对共有提示上的改答和运行环境变化。</p></div></article>
@@ -56,8 +78,8 @@ footer{border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
 <p>For a scorer check use <b>rehearse</b>. To try the adapter step by step use <b>example</b>. The primary view is raw. Flags label each candidate's eligibility.</p>
 <p lang="zh">快速核对评分器用 rehearse，逐轮调试适配器用 example。主测选用 raw，flags 会逐项标明是否合格。</p></div></article>
 <h2><a href="REVIEW.md">Check a private return / 接收方预检</a></h2>
-<p>Try three synthetic comparisons with the independently recorded ZIP digest in place of SHA. Team eligibility requires human review.</p>
-<p lang="zh">将 SHA 换成独立留存的 ZIP 摘要，先演练三种比对结果。团队资格须人工评审。</p>
+<p>Practice three comparisons. Replace SHA with the separately recorded ZIP digest and point <b>--archive</b> to the original ZIP. Review team independence separately.</p>
+<p lang="zh">演练三种比对结果。将 SHA 换成独立留存的 ZIP 摘要，<b>--archive</b> 指向收到的原始 ZIP。团队独立性须另行审核。</p>
 <code>python -I -S -B replicate.py preflight --demo --archive ../DaymarkBench-Replication.zip --sha256 SHA --out ../preflight-demo</code>
 <footer><a href="REVIEW.md">Return evidence / 回执与审核</a><a href="DISCREPANCY.template.md">Report a difference / 差异表</a>
 <a href="TASKS.json">Tasks</a><a href="EXPECTED.json">Reference</a><a href="MANIFEST.json">Manifest</a></footer>

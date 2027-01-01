@@ -98,7 +98,7 @@ html[lang=en] [lang=zh-CN]:not(button),html[lang=zh-CN] [lang=en]:not(button){di
    <p lang="en">Only the facilitator needs this ZIP. Give each participant their own worksheet and instructions. Give the independent reviewer only the blinded materials and reviewer instructions.</p><p lang="zh-CN">整包只交给主持人。每位参与者只收自己的题本和说明。独立评审只收盲评材料和评审说明。</p>
    <div class="actions"><a class="primary" href="@@fieldkit.archive@@" download>@@fieldkit.archive@@</a><a href="@@fieldkit.checksum@@" download><span lang="en">Checksum</span><span lang="zh-CN">校验文件</span></a></div>
    <code class="cmd">python -I -S -B pilot.py drill --out ../pilot-drill</code>
-   <p lang="en">Practice with four synthetic worksheets and open <b>pilot-drill/OPEN.html</b>. Before recruitment, fix the plan, consent and withdrawal process. Keep the roster digest separately.</p><p lang="zh-CN">先用四份合成题本演练，打开 <b>pilot-drill/OPEN.html</b>。招募前确定方案、同意和撤回流程，正式分组时另存名单摘要。</p>
+   <p lang="en">Practice with four synthetic worksheets and open <b>../pilot-drill/OPEN.html</b>. Before recruitment, fix the plan, consent and withdrawal process. Keep the roster digest separately.</p><p lang="zh-CN">先用四份合成题本演练，打开 <b>../pilot-drill/OPEN.html</b>。招募前确定方案、同意和撤回流程，正式分组时另存名单摘要。</p>
    <section>
     <strong class="tag">SHA-256</strong>
     <code>@@fieldkit.sha256@@</code>
@@ -115,7 +115,7 @@ html[lang=en] [lang=zh-CN]:not(button),html[lang=zh-CN] [lang=en]:not(button){di
    <div class="actions"><a class="primary" href="@@replication.archive@@" download>@@replication.archive@@</a><a href="@@replication.checksum@@" download><span lang="en">Checksum</span><span lang="zh-CN">校验文件</span></a></div>
    <code class="cmd">python -I -S -B replicate.py --out ../review
 python -I -S -B replicate.py exchange drill --out ../drill</code>
-   <p lang="en">Read <b>review/REPORT.md</b> for the offline replay and <b>drill/HANDOFF.md</b> for three blind rounds on public examples. Fresh inference needs a local model.</p><p lang="zh-CN">离线重放结果见 <b>review/REPORT.md</b>。公开题的三轮盲测演练见 <b>drill/HANDOFF.md</b>。重新推理另需本机模型。</p>
+   <p lang="en">Read <b>../review/REPORT.md</b> for the offline replay and <b>../drill/HANDOFF.md</b> for three blind rounds on public examples. Fresh inference needs a local model.</p><p lang="zh-CN">离线重放结果见 <b>../review/REPORT.md</b>。公开题的三轮盲测演练见 <b>../drill/HANDOFF.md</b>。重新推理另需本机模型。</p>
    <section>
     <strong class="tag">SHA-256</strong>
     <code>@@replication.sha256@@</code>

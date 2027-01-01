@@ -29,6 +29,13 @@ class StudyKits(unittest.TestCase):
             page = kit.read(prefix + "START.html").decode()
             self.assertIn(__version__, page)
             self.assertNotIn("@@", page)
+            for folder, result in (
+                ("pilot-drill", "OPEN.html"),
+                ("review", "REPORT.md"),
+                ("drill", "HANDOFF.md"),
+            ):
+                self.assertIn(f"--out ../{folder}", page)
+                self.assertEqual(page.count(f"<b>../{folder}/{result}</b>"), 2)
             script = page.split("<script>")[1].split("</script>")[0]
             signature = b64encode(sha256(script.encode()).digest()).decode()
             self.assertIn("script-src 'sha256-" + signature + "'", page)
