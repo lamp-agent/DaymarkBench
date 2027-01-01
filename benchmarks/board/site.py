@@ -15,7 +15,7 @@ from daymark import __version__, sdk
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json
 
-from .data import HERE, ROOT, board
+from .data import HERE, ROOT, board, source_ref
 from .research import studies
 
 
@@ -89,6 +89,7 @@ def evidence():
         **studies(),
         "journey_sha256": study["sha256"],
         "version": __version__,
+        "ref": source_ref(__version__),
     }
 
 
@@ -146,7 +147,11 @@ def files(data):
 
 
 def build(*, complete=False):
-    return {"board": board(complete=complete), "research": evidence()}
+    research = evidence()
+    if complete:
+        ensure(research.get("orders"), "missing workflow order study")
+        ensure(research.get("calendar"), "missing service order study")
+    return {"board": board(complete=complete), "research": research}
 
 
 def site(directory, *, verify=False, complete=False):

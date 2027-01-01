@@ -16,6 +16,18 @@ from examples.sdk_agent import Observer
 
 
 class BoardTests(unittest.TestCase):
+    def test_scores_link_to_evidence_from_the_published_edition(self):
+        for version, ref in (
+            ("2.0.0.dev0", "main"),
+            ("2.0.0rc1", "v2.0.0rc1"),
+            ("2.0.0", "v2.0.0"),
+        ):
+            with self.subTest(version=version), patch.object(data, "__version__", version):
+                row = next(data._reference())
+                self.assertEqual(
+                    row["url"], f"{data.GITHUB}/blob/{ref}/benchmarks/board/controls.json"
+                )
+
     def test_no_global_rank_or_cohort_mismatch(self):
         rows = list(data._reference())
         self.assertEqual(len(rows), 56)
@@ -93,6 +105,43 @@ class BoardTests(unittest.TestCase):
             (target / "unexpected.txt").write_text("other")
             with self.assertRaisesRegex(ValueError, "file list"):
                 site.site(target, verify=True)
+
+    def test_schedule_comparison_keeps_the_reference_ledger(self):
+        source = research._load("journey/order.json")
+        renewal = research._load("journey/robustness.json")
+        overview = research.calendar_counts(source, renewal)
+        self.assertEqual(len(overview["schedules"]), 24)
+        counts = overview["schedules"]["PLAT"]
+        self.assertEqual(counts["resolved"], {"shared": 1625, "reserve": 1721})
+        self.assertEqual(counts["errors_left"], {"shared": 1215, "reserve": 1456})
+        source["schedules"]["TPLA"]["totals"]["shared"]["contacts"] -= 1
+        with self.assertRaisesRegex(ValueError, "calendar totals"):
+            research.calendar_counts(source, renewal)
+        source["schedules"]["TPLA"]["totals"]["shared"]["contacts"] += 1
+        source["ranges"]["met"][0] -= 1
+        with self.assertRaisesRegex(ValueError, "order sensitivity"):
+            research.calendar_counts(source, renewal)
+        source["seeds"].reverse()
+        with self.assertRaisesRegex(ValueError, "service order panel"):
+            research.calendar_counts(source, renewal)
+
+    def test_quick_start_still_recovers_the_parcel_only(self):
+        cue, clock = [sdk.evaluate("proactive", agent=k, seeds=[2000]) for k in ("cue", "clock")]
+        self.assertEqual(cue["summary"]["resolved"], 0)
+        self.assertEqual(clock["summary"]["resolved"], 1)
+        self.assertEqual(clock["summary"]["missed"], 2)
+        result = sdk.compare(cue, clock)
+        self.assertTrue(result["gate"]["ok"])
+        self.assertEqual(result["changes"][0]["fixed"], ["parcel"])
+
+    def test_complete_site_requires_workflow_order_comparison(self):
+        with (
+            patch.object(site, "board", return_value={"rows": []}),
+            patch.object(site, "evidence", return_value={"orders": None}),
+        ):
+            self.assertIsNone(site.build()["research"]["orders"])
+            with self.assertRaisesRegex(ValueError, "missing workflow order"):
+                site.build(complete=True)
 
     def test_budget_plot_and_intervention_read_observed_values(self):
         facts = site.evidence()

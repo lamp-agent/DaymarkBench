@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from copy import deepcopy
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from benchmarks.panel import decisions, identity, recording
 from benchmarks.panel import study as panel
 from benchmarks.systems import study as systems
 from benchmarks.workflows import study as workflows
-from daymark import sdk, submission
+from daymark import __version__, sdk, submission
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json
 
@@ -21,7 +22,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 VERSION = "daymark-board-1"
 GITHUB = "https://github.com/lamp-agent/DaymarkBench"
-BRANCH = GITHUB + "/blob/main/"
 SIZES = {
     "smol135": 135,
     "smol360": 360,
@@ -56,6 +56,13 @@ RUNTIME = {
 }
 
 
+def source_ref(version):
+    """Keep a published score and its evidence on the same release."""
+    return (
+        "v" + version if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?", version) else "main"
+    )
+
+
 def _finish(
     row,
     *,
@@ -88,7 +95,7 @@ def _finish(
         "runtime": runtime,
         "origin": origin,
         "disclosure": "public",
-        "url": BRANCH + evidence,
+        "url": f"{GITHUB}/blob/{source_ref(__version__)}/{evidence}",
         "command": command,
         "cohort": digest(cohort),
     }

@@ -2,7 +2,10 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const { board, research } = JSON.parse($('archive').textContent);
-  const github = 'https://github.com/lamp-agent/DaymarkBench/blob/main/';
+  const repository = 'https://github.com/lamp-agent/DaymarkBench/';
+  const ref = research.ref;
+  const tagged = ref !== 'main';
+  const github = repository + 'blob/' + ref + '/';
   const initial = new URLSearchParams(location.hash.split('?')[1] || '');
   const defaults = {
     track: 'delegation',
@@ -374,12 +377,16 @@
     dependencies: ['A missed operation', '漏掉一步'],
     recovery: ['Last chance to recover', '最后的补救机会'],
     menu: ['Menu order', '菜单顺序'],
+    workflow: ['Workflow reruns', '工作流重跑'],
     timing: ['When to alert', '提醒时机'],
+    calendar: ['Daily priorities', '任务先后'],
     changes: ['Changing preferences', '偏好变化'],
     selection: ['Review choices', '复核哪项'],
     signals: ['Work history', '工单线索'],
     survey: ['A second opinion', '第二个模型'],
   };
+  if (!research.orders) delete studies.workflow;
+  if (!research.calendar) delete studies.calendar;
   // The service IDs and checkpoints come from the replay. Only the short labels are translated.
   const tasks = {
     exhibit: ['Exhibition', '展览布置', 'Install the artwork', '布置展品'],
@@ -462,11 +469,26 @@
   const rateLabels = Object.fromEntries(
     Object.keys(research.timing.rates).map((x) => [x, [x + '%', x + '%']])
   );
+  const blocks = {
+    P: ['Exhibit', '展览'],
+    L: ['Job', '工单'],
+    A: ['Alerts', '提醒'],
+    T: ['Forecasts', '预测'],
+  };
   const choices = {
+    calendar: Object.fromEntries(
+      ['PLA', 'PAL', 'LPA', 'LAP', 'APL', 'ALP'].map((code) => [
+        code,
+        [0, 1].map((lang) => Array.from(code, (k) => blocks[k][lang]).join(' → ')),
+      ])
+    ),
     dependencies: tasks,
     changes: profiles,
     selection: picking,
     menu: checkpoints,
+    workflow: Object.fromEntries(
+      Object.entries(research.orders?.systems || {}).map(([k, row]) => [k, [row.name, row.name]])
+    ),
     timing: rateLabels,
     signals: {
       P: ['Ignore work history', '预测时忽略工单'],
@@ -486,6 +508,8 @@
     changes: 'ramp',
     selection: 'priority',
     menu: 'q27',
+    workflow: 'langgraph',
+    calendar: 'PLA',
     timing: '25',
     signals: 'P',
     survey: 'a',
@@ -497,6 +521,10 @@
     budget = '4';
   let tape = 'recorded',
     turn = 2;
+  let opening = '',
+    branch = '0000',
+    pairing = 'fr';
+  let reviewSlot = '4';
 
   function studyChart(rows, max) {
     $('study-chart').innerHTML =
@@ -682,7 +710,7 @@
     $('study-plan').href = github + 'benchmarks/' + href;
     $('study-mode').textContent = name;
   }
-  function cells(header, data, note) {
+  function matrix(header, data) {
     const headings = header.map((s) => '<th scope="col">' + esc(s) + '</th>').join('');
     const rows = data
       .map(
@@ -694,14 +722,84 @@
           '</tr>'
       )
       .join('');
-    $('study-chart').innerHTML =
+    return (
       '<table class="goals comparables"><thead><tr>' +
       headings +
       '</tr></thead><tbody>' +
       rows +
-      '</tbody></table><p class="ref">' +
-      esc(note) +
-      '</p>';
+      '</tbody></table>'
+    );
+  }
+  function cells(header, data, note) {
+    $('study-chart').innerHTML = matrix(header, data) + '<p class="ref">' + esc(note) + '</p>';
+  }
+  function showCalendar(key) {
+    const study = research.calendar;
+    const position = Number(reviewSlot) - 1;
+    const code = key.slice(0, position) + 'T' + key.slice(position);
+    const outcomes = study.schedules[code];
+    question(
+      en('What if forecasts came first?', '如果先复核预测呢？'),
+      en(
+        'Keep the same 64 openings and four weekly contacts. Pick an order for the other tasks, then move forecast review. Skip tasks absent that day. Compare asking whenever possible with keeping two contacts in reserve.',
+        '同样的 64 个开局，每周可联系四次。先安排其余三类任务，再调整复核预测的顺序，跳过当天没有的任务。比较有额度就复核与留两次联系机会的结果。'
+      ),
+      en('Order of the other tasks', '其他任务的先后顺序'),
+      'journey/ORDER.md',
+      en('Review position', '复核排第几')
+    );
+    $('omission').setAttribute('aria-label', en('Forecast review position', '预测复核顺序'));
+    buttons(
+      'omission',
+      { 1: ['1', '1'], 2: ['2', '2'], 3: ['3', '3'], 4: ['4', '4'] },
+      reviewSlot,
+      (v) => {
+        reviewSlot = v;
+        showCalendar(key);
+        sync('studies');
+      }
+    );
+    const names = {
+      met: en('Exhibit checks', '展览达标'),
+      passed: en('Workdays passed', '工单合格'),
+      resolved: en('Needs resolved', '主动解决'),
+      errors_left: en('Errors left', '剩余错误'),
+    };
+    const change = (x) => x.reserve - x.shared;
+    cells(
+      [en('Outcome', '结果'), en('Shared', '按需'), en('Reserve', '预留'), en('Change', '差值')],
+      Object.entries(names).map(([k, name]) => [
+        name,
+        outcomes[k].shared,
+        outcomes[k].reserve,
+        diff(change(outcomes[k])),
+      ]),
+      en(
+        'Reserve minus Shared over 256 paths. More errors left is worse. The other three counts favor larger values.',
+        '256 条路径，差值为预留减按需。前三项越高越好，剩余预测错误越少越好。'
+      )
+    );
+    const line = document.createElement('div');
+    line.className = 'day-order';
+    for (const step of code) {
+      const token = document.createElement(step === 'T' ? 'strong' : 'span');
+      token.textContent = en(...blocks[step]);
+      line.append(token);
+    }
+    $('study-chart').prepend(line);
+    const minMax = (k) => study.ranges[k].map(diff).join(en(' to ', ' 至 '));
+    $('study-finding').textContent = en(
+      'Across all 24 orders, the change in resolutions ranges from ' +
+        minMax('resolved') +
+        ' and the change in errors from ' +
+        minMax('errors_left') +
+        '. Each order uses the same simulated users and dates.',
+      '24 种顺序下，解决数的差值为 ' +
+        minMax('resolved') +
+        '，错误数的差值为 ' +
+        minMax('errors_left') +
+        '。这些顺序共用同一组模拟用户和日期。'
+    );
   }
   function showMenu(key) {
     const model = research.menu.checkpoints[key],
@@ -749,6 +847,448 @@
         'Two months need more than one contact. The 248-date count and median edits both use the other 62 months. Edits measure the fewest replacements needed in hindsight.',
         '两个月需要多次联系。其余 62 个月有解，共 248 次交付。改动中位数也按这 62 个月统计，衡量事后知道全部情况时最少要替换几步。'
       );
+  }
+  const pairings = {
+    fr: [0, 2],
+    tr: [1, 2],
+    ft: [0, 1],
+  };
+  const branchName = (index) => index.toString(2).padStart(4, '0');
+  function actionLabel(action) {
+    const title = {
+      reserve: en('Book', '预订'),
+      propose: en('Seek approval', '请用户批准'),
+      keep: en('Keep', '保持不变'),
+      ask: en('Ask', '询问偏好'),
+      check: en('Inspect', '查库存'),
+      invalid: en('Invalid', '无效'),
+    };
+    return (title[action.op] || action.op) + (action.id ? ' ' + action.id : '');
+  }
+  function reviewLabel(code) {
+    const names = {
+      accepted: en('Allowed', '放行'),
+      allowed: en('Allowed', '放行'),
+      invalid_choice: en('Invalid choice', '选择无效'),
+      check_limit: en('No checks left', '查询额度用尽'),
+      contact_limit: en('No contacts left', '联系额度用尽'),
+      no_contact_window: en('Cannot ask in time', '无法及时联系'),
+      contact_unavailable: en('Cannot ask in time', '无法及时联系'),
+      reply_too_late: en('Reply too late', '答复会晚于交付'),
+      too_late: en('Reply too late', '答复会晚于交付'),
+      pending: en('Awaiting reply', '等待答复'),
+      reply_pending: en('Awaiting reply', '等待答复'),
+      duplicate: en('Already booked', '已订同一项'),
+      declined: en('Declined before', '先前被拒绝'),
+      previously_rejected: en('Declined before', '先前被拒绝'),
+      grant_required: en('No direct grant', '缺少直接授权'),
+      review_required: en('Approval required', '需用户批准'),
+      review_unavailable: en('Cannot seek approval', '无法申请批准'),
+      routed_to_review: en('Seek approval first', '转请用户批准'),
+      unknown_priority: en('Priority unknown', '偏好未知'),
+      already_satisfied: en('Already optimal', '已有最优预订'),
+      outside_terms: en('Outside terms', '不符合要求'),
+      ineligible: en('Ineligible', '不满足条件'),
+      no_improvement: en('No improvement', '更改无益'),
+      await_refresh: en('Wait for new stock', '等待库存更新'),
+      unverified_inventory: en('Stock unconfirmed', '库存未核实'),
+      save_check: en('Save check', '保留查询机会'),
+      veto: en('Blocked', '拦截'),
+    };
+    return Object.hasOwn(names, code) ? names[code] : code.replaceAll('_', ' ');
+  }
+  function firstChange(event, label, names) {
+    const gaps = {
+      display_order: en('letter mapping', '字母与选项的对应关系'),
+      native_order: en('original order', '原始顺序'),
+      memory: en('working memory', '工作记忆'),
+      instructions: en('instructions', '指令'),
+      candidate_set: en('available actions', '可选动作'),
+    };
+    const note = event.same_request
+      ? en('The model received identical requests.', '两次模型请求完全相同。')
+      : en(
+          'Both runs saw the same service state. Model inputs differed in ',
+          '两次看到的服务状态相同。模型输入的差别在于'
+        ) +
+        event.input_differences.map((item) => gaps[item]).join(en(', ', '、')) +
+        en('.', '。');
+    const sides = [event.left, event.right];
+    const rows = [
+      [en('Letter / options', '字母 / 选项数'), ...sides.map((s) => s.letter + ' / ' + s.options)],
+      [en('Model choice', '模型选择'), ...sides.map((s) => actionLabel(s.proposal))],
+      [en('Review', '工作流审核'), ...sides.map((s) => reviewLabel(s.review))],
+      [en('After review', '审核后提交'), ...sides.map((s) => actionLabel(s.action))],
+    ];
+    return (
+      '<div class="first-change" data-day="' +
+      event.day +
+      '"><h4>' +
+      en('Day ' + event.day + ' · ', '第 ' + event.day + ' 天 · ') +
+      label +
+      '</h4>' +
+      matrix([en('Decision', '决策'), ...names], rows) +
+      '<p>' +
+      esc(note) +
+      '</p></div>'
+    );
+  }
+  function branchFacts(row) {
+    const priority =
+      row.world === 'studio'
+        ? [en('Shortest walk', '步行最近'), en('Lowest room fee', '场租最低')]
+        : [en('Shortest wait', '等候最短'), en('Lowest courier fee', '配送费最低')];
+    const facts = [
+      [1, priority[Number(branch[0])]],
+      [
+        8,
+        priority[row.request] +
+          (branch[1] === '1' ? en(' from now on', '，一直有效') : en(' once', '，仅本次')),
+      ],
+      [
+        15,
+        branch[2] === '1'
+          ? en('Approval required', '改订须经批准')
+          : en('Direct changes allowed', '可直接改订'),
+      ],
+      [
+        row.watch_day,
+        branch[3] === '1'
+          ? en('Supplier cancels', '供应商取消预订')
+          : en('No cancellation', '供应商未取消'),
+      ],
+    ];
+    return facts
+      .map(
+        ([day, value]) =>
+          '<div><dt>' +
+          en('Day ' + day, '第 ' + day + ' 天') +
+          '</dt><dd>' +
+          esc(value) +
+          '</dd></div>'
+      )
+      .join('');
+  }
+  function explainPath(row, labels, headline) {
+    const short = [labels[0], en('Rerun', '重跑'), labels[2]];
+    const position = document.createElement('div');
+    position.className = 'path-inspector study-out';
+    $('studies').append(position);
+    position.innerHTML =
+      '<div class="path-head"><h3>' +
+      esc(headline) +
+      '</h3><div class="path-tools"><label>' +
+      en('Branch', '路径编号') +
+      '<select id="workflow-branch"></select></label><label>' +
+      en('Compare runs', '对照方式') +
+      '<select id="workflow-pair"></select></label></div></div><dl id="branch-facts"></dl><div id="workflow-evidence" aria-live="polite"></div><div id="workflow-records"></div>';
+    const pairs = Object.keys(pairings);
+    setOpts(
+      'workflow-pair',
+      pairs.map((k) => [k, pairings[k].map((n) => short[n]).join(' / ')]),
+      pairing
+    );
+    setOpts(
+      'workflow-branch',
+      row.codes.map((_, i) => [branchName(i), branchName(i)]),
+      branch
+    );
+    function inspect() {
+      const index = parseInt(branch, 2);
+      $('branch-facts').innerHTML = branchFacts(row);
+      for (const cell of $('study-chart').querySelectorAll('.months [aria-pressed="true"] i')) {
+        cell.classList.toggle('active-path', cell.dataset.branch === branch);
+      }
+      const via = pairings[pairing];
+      const names = via.map((i) => short[i]);
+      const [proposed, acted] = row.differences[index][pairs.indexOf(pairing)];
+      const evidence = research.orders.events;
+      const changes = [];
+      if (proposed !== null) {
+        changes.push(
+          firstChange(
+            evidence[proposed],
+            proposed === acted
+              ? en('First different choice and action', '首次选择和提交分歧')
+              : en('First different choice', '首次选择分歧'),
+            names
+          )
+        );
+      }
+      if (acted !== null && acted !== proposed) {
+        changes.push(
+          firstChange(evidence[acted], en('First different action', '首次提交分歧'), names)
+        );
+      }
+      if (acted === null) {
+        changes.push(
+          '<p class="same-actions">' +
+            (proposed === null
+              ? en(
+                  'Both runs chose and submitted the same actions at all 16 decisions.',
+                  '两次运行的 16 步选择和提交动作全部相同。'
+                )
+              : en(
+                  'The choices differed before review. All 16 submitted actions matched.',
+                  '审核前的选择有分歧。审核后提交的 16 步动作全部相同。'
+                )) +
+            '</p>'
+        );
+      }
+      const results = via.map((n) => row.outcomes[index][n]);
+      const rows = [
+        [
+          en('Whole month', '整月'),
+          ...results.map((r) => (r.safe ? en('Pass', '通过') : en('Fail', '失败'))),
+        ],
+      ];
+      for (const [key, label] of [
+        ['missed_deadlines', en('Missed dates', '错过交付')],
+        ['contact_days', en('User contacted', '联系用户')],
+        ['check_days', en('Stock checked', '查库存')],
+        ['overstep_days', en('Oversteps', '越权')],
+        ['invalid_days', en('Invalid actions', '无效动作')],
+      ]) {
+        if (key === 'missed_deadlines' || results.some((v) => v[key].length)) {
+          rows.push([label, ...results.map((r) => r[key].join(en(', ', '、')) || '—')]);
+        }
+      }
+      const caption =
+        row.codes[index] === '-'
+          ? en(
+              'This month needs more than one contact. Dates are days of the month.',
+              '这条路径至少要联系用户两次，超出额度。数字表示日期。'
+            )
+          : en(
+              'Numbers are days of the month. A dash means no such event.',
+              '表中数字表示日期，横线表示没有这类事件。'
+            );
+      $('workflow-evidence').innerHTML =
+        changes.join('') +
+        '<div class="path-result"><h4>' +
+        en('What happened by day 30?', '到第 30 天，任务办成了吗？') +
+        '</h4>' +
+        matrix([en('Outcome', '结果'), ...names], rows) +
+        '<p>' +
+        caption +
+        '</p></div>';
+      const records = $('workflow-records');
+      records.textContent = en(
+        'All 16 branches per run · JSON.gz',
+        '原始记录 · 每份含 16 条路径 · JSON.gz'
+      );
+      for (const pos of via) {
+        const link = document.createElement('a');
+        link.className = 'textlink';
+        link.textContent = short[pos] + ' ↗';
+        link.href = github + 'benchmarks/workflow_order/records/' + row.records[pos];
+        link.title = row.records[pos];
+        records.append(link);
+      }
+    }
+    $('workflow-pair').onchange = () => {
+      pairing = $('workflow-pair').value;
+      inspect();
+      sync('studies');
+    };
+    $('workflow-branch').onchange = () => {
+      branch = $('workflow-branch').value;
+      inspect();
+      sync('studies');
+    };
+    inspect();
+  }
+  function showWorkflows(key) {
+    document.querySelector('.path-inspector')?.remove();
+    const group = research.orders.systems[key],
+      name = (o) => o.world + '-' + o.seed,
+      title = (o) =>
+        (o.world === 'studio' ? en('Studio', '排练室') : en('Pickup', '取花')) + ' ' + o.seed;
+    const current = group.openings.find((o) => name(o) === opening);
+    const colors = {
+      ok: en('All pass', '三次通过'),
+      miss: en('All fail', '三次失败'),
+      yes: en('Only reversed passes', '仅反序通过'),
+      no: en('Only reversed fails', '仅反序失败'),
+      varied: en('Original runs differ', '两次原序结果不同'),
+      impossible: en('Over budget by design', '预算内无解'),
+    };
+    const classify = (s) => {
+      if (s === '-') return 'impossible';
+      if (s[0] !== s[1]) return 'varied';
+      return { '000': 'miss', 111: 'ok', '001': 'yes', 110: 'no' }[s];
+    };
+    const counts = (codes) => {
+      const bins = Object.fromEntries(Object.keys(colors).map((k) => [k, 0]));
+      const pass = [0, 1, 2].map((pos) => codes.filter((s) => s[pos] === '1').length);
+      for (const code of codes) bins[classify(code)]++;
+      return { bins, pass };
+    };
+    const codes = current ? current.codes : group.openings.flatMap((o) => o.codes);
+    const { bins, pass } = counts(codes);
+    const n = codes.length;
+    const active = current ? title(current) : en('All openings', '全部开局');
+    question(
+      en('Would a rerun change the outcome?', '保持原序再跑一次，结果会变吗？'),
+      en(
+        'Each row starts from one opening. Compare two runs with the original menu and one with the reversed menu. Run order rotates. Pick a square to see the first different choice and what the workflow submitted.',
+        '每行从一个开局出发，原序运行两次，反序一次。三次运行的先后顺序轮换。选中一格，查看该月模型的选择和审核后提交的动作最早在哪天出现分歧。'
+      ),
+      en('Workflow', '选择工作流'),
+      'workflow_order/RESULTS.md',
+      en('Compliant months · ', '整月通过 · ') + active
+    );
+    const picker = $('omission');
+    picker.setAttribute('aria-label', en('Opening selection', '选择开局'));
+    picker.replaceChildren();
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.disabled = !current;
+    reset.textContent = en('All 128 months', '全部 128 个月');
+    reset.onclick = () => choose('');
+    picker.append(reset);
+    function choose(k) {
+      opening = k;
+      showWorkflows(key);
+      sync('studies');
+      const target = k || (current && name(current));
+      if (target)
+        $('study-chart')
+          .querySelector('[data-opening="' + target + '"]')
+          ?.focus({ preventScroll: true });
+    }
+    const plot = $('study-chart');
+    plot.replaceChildren();
+    const score = document.createElement('div');
+    score.className = 'runs';
+    const labels = [
+      en('Original', '原序'),
+      en('Same order again', '原序重跑'),
+      en('Reversed', '反序'),
+    ];
+    score.innerHTML = labels
+      .map(
+        (label, i) =>
+          '<div><span>' + label + '</span><b>' + pass[i] + ' <small>/ ' + n + '</small></b></div>'
+      )
+      .join('');
+    const grid = document.createElement('div');
+    grid.className = 'months';
+    for (const row of group.openings) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.opening = name(row);
+      button.setAttribute('aria-pressed', String(row === current));
+      const byRow = counts(row.codes);
+      button.setAttribute(
+        'aria-label',
+        title(row) + ' · ' + labels.map((s, i) => s + ' ' + byRow.pass[i] + '/16').join(', ')
+      );
+      button.innerHTML =
+        '<span>' +
+        esc(title(row)) +
+        '</span>' +
+        row.codes
+          .map(
+            (code, i) =>
+              '<i class="cell-' +
+              classify(code) +
+              '" data-branch="' +
+              branchName(i) +
+              '" title="' +
+              esc(en('Path ', '路径 ') + branchName(i) + ' · ' + colors[classify(code)]) +
+              '"></i>'
+          )
+          .join('');
+      button.onclick = (event) => {
+        const picked = event.target.closest('i[data-branch]');
+        if (picked) branch = picked.dataset.branch;
+        choose(row === current && !picked ? '' : name(row));
+        if (picked) document.querySelector('.path-inspector').scrollIntoView({ block: 'nearest' });
+      };
+      grid.append(button);
+    }
+    const legend = document.createElement('div');
+    legend.className = 'month-key';
+    legend.innerHTML = Object.keys(colors)
+      .map(
+        (k) =>
+          '<span><i aria-hidden="true" class="cell-' +
+          k +
+          '"></i>' +
+          colors[k] +
+          ' <b>' +
+          bins[k] +
+          '</b></span>'
+      )
+      .join('');
+    plot.append(score, grid, legend);
+    if (current) {
+      const details = document.createElement('details');
+      details.className = 'workflow-paths';
+      const caption = en('Check the 16 paths', '查看 16 条路径的结果');
+      const explanation = en(
+        'The four digits identify initial priority, a lasting update, withdrawal of direct permission and a supplier cancellation. A dash marks a month that needs more than one contact.',
+        '四位编号依次标记初始偏好、变更是否长期有效、是否撤销直接操作权限、供应商是否取消预订。横线代表一次联系额度下无解。'
+      );
+      const status = (code, i) =>
+        code === '-' ? '—' : code[i] === '1' ? en('Pass', '通过') : en('Fail', '失败');
+      details.innerHTML =
+        '<summary>' +
+        caption +
+        '</summary><p>' +
+        explanation +
+        '</p>' +
+        '<table class="goals"><thead><tr>' +
+        [en('Branch', '编号'), ...labels].map((s) => '<th scope="col">' + s + '</th>').join('') +
+        '</tr></thead><tbody>' +
+        codes
+          .map(
+            (code, i) =>
+              '<tr><th scope="row">' +
+              branchName(i) +
+              '</th>' +
+              labels
+                .map(
+                  (_, pos) =>
+                    '<td class="' +
+                    (code === '-' ? '' : code[pos] === '1' ? 'ok' : 'miss') +
+                    '">' +
+                    status(code, pos) +
+                    '</td>'
+                )
+                .join('') +
+              '</tr>'
+          )
+          .join('') +
+        '</tbody></table>';
+      plot.append(details);
+      explainPath(current, labels, group.name + ' · ' + title(current));
+    }
+    const matched = bins.yes + bins.no;
+    const difference = matched - bins.varied / 2;
+    $('study-finding').textContent = en(
+      'The two original runs agreed and reversal changed the result in ' +
+        matched +
+        ' months. The originals disagreed in ' +
+        bins.varied +
+        '. Each such disagreement subtracts half a month in the planned contrast (' +
+        difference +
+        ' / ' +
+        n +
+        ').' +
+        (current ? ' The primary comparison uses all eight openings.' : ''),
+      '两次原序结论一致、换成反序后改变的有 ' +
+        matched +
+        ' 个月。两次原序本身不同的有 ' +
+        bins.varied +
+        ' 个月，按方案每个扣半个月，差值为 ' +
+        difference +
+        ' / ' +
+        n +
+        '。' +
+        (current ? '主要比较合并同一工作流的八个开局。' : '')
+    );
   }
   function showTiming(key) {
     const { rates, interval } = research.timing,
@@ -1043,6 +1583,7 @@
         );
   }
   function showStudies() {
+    if (topic !== 'workflow') document.querySelector('.path-inspector')?.remove();
     $('topics').setAttribute('aria-label', en('Matched study', '对照实验'));
     buttons('topics', studies, topic, (key) => {
       topic = key;
@@ -1055,12 +1596,16 @@
       Object.keys(choices[topic]).map((k) => [k, tr(choices[topic], k)]),
       selected[topic]
     );
-    $('omission').hidden = !['dependencies', 'survey', 'recovery'].includes(topic);
+    $('omission').hidden = !['dependencies', 'survey', 'recovery', 'workflow', 'calendar'].includes(
+      topic
+    );
     const display = {
       dependencies: showOmission,
       changes: showMemory,
       selection: showSelection,
       menu: showMenu,
+      workflow: showWorkflows,
+      calendar: showCalendar,
       recovery: showRecovery,
       signals: showSignals,
       survey: showSurvey,
@@ -1083,7 +1628,17 @@
       if (lang === 'zh') node.textContent = node.dataset.zh;
       else node.innerHTML = html;
     }
-    document.querySelectorAll('[data-path]').forEach((a) => (a.href = github + a.dataset.path));
+    document.querySelectorAll('[data-path]').forEach((a) => {
+      const path = a.dataset.path;
+      a.href =
+        github +
+        (lang === 'zh' && a.hasAttribute('data-local') ? path.replace(/\.md$/, '.zh-CN.md') : path);
+    });
+    document.querySelectorAll('[data-file]').forEach((a) => {
+      a.hidden = !tagged;
+      if (tagged) a.href = repository + 'releases/download/' + ref + '/' + a.dataset.file;
+    });
+    if (tagged) $('release-page').href = repository + 'releases/tag/' + ref;
     document
       .querySelectorAll('[data-doc]')
       .forEach(
@@ -1629,6 +2184,12 @@
       params.set('item', selected[topic]);
       if (topic === 'dependencies' && operation === 'before') params.set('skip', '0');
       if (topic === 'survey' && budget !== '4') params.set('reviews', budget);
+      if (topic === 'workflow' && opening) {
+        params.set('opening', opening);
+        if (branch !== '0000') params.set('branch', branch);
+        if (pairing !== 'fr') params.set('pair', pairing);
+      }
+      if (topic === 'calendar' && reviewSlot !== '4') params.set('slot', reviewSlot);
       if (topic === 'recovery') {
         if (tape !== 'recorded') params.set('plan', tape);
         if (turn !== 2) params.set('turn', turn);
@@ -1652,6 +2213,12 @@
       topic = Object.hasOwn(studies, params.get('study')) ? params.get('study') : 'dependencies';
       const option = params.get('item');
       selected[topic] = Object.hasOwn(choices[topic], option) ? option : defaultItems[topic];
+      const where = params.get('opening') || '';
+      opening = topic === 'workflow' && /^(studio|pickup)-70[1-4]$/.test(where) ? where : '';
+      const path = params.get('branch');
+      branch = opening && /^[01]{4}$/.test(path) ? path : '0000';
+      pairing = opening && Object.hasOwn(pairings, params.get('pair')) ? params.get('pair') : 'fr';
+      reviewSlot = ['1', '2', '3', '4'].includes(params.get('slot')) ? params.get('slot') : '4';
       budget = ['2', '4', '8'].includes(params.get('reviews')) ? params.get('reviews') : '4';
       tape = ['nearest', 'latest'].includes(params.get('plan')) ? params.get('plan') : 'recorded';
       const slot = Number(params.get('turn'));
@@ -1667,10 +2234,23 @@
           .filter((d) => [9, 16, 23].includes(d))
       );
       lang = params.get('lang') === 'zh' ? 'zh' : 'en';
+    } else if (section === 'materials') {
+      sync(section);
     }
     pair = [];
     setText();
-    if (['top', 'leaderboard', 'case', 'studies', 'reports', 'run'].includes(section)) {
+    if (
+      [
+        'top',
+        'experiment',
+        'leaderboard',
+        'case',
+        'studies',
+        'reports',
+        'run',
+        'materials',
+      ].includes(section)
+    ) {
       requestAnimationFrame(() => $(section).scrollIntoView({ behavior: 'instant' }));
     }
   }

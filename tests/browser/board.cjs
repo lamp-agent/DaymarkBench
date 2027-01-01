@@ -34,6 +34,43 @@ const { pathToFileURL } = require('node:url'),
     assert.equal(metrics.checkpoints, 15);
     assert.equal(metrics.registered, metrics.checkpoints);
     assert.ok(metrics.rows.length >= 104);
+    const edition = await textAt('#version');
+    const assets = [
+      'DaymarkBench.pdf',
+      'DaymarkBench-Tables.zip',
+      'DaymarkBench-Study-Kits.zip',
+      'DaymarkBench-Human-Pilot.zip',
+      'DaymarkBench-Replication.zip',
+      'DaymarkBench-Public-Observations.zip',
+      'DaymarkBench-Results.zip',
+      'DaymarkBench-Materials.json',
+    ];
+    const base = 'https://github.com/lamp-agent/DaymarkBench/';
+    const ref = /^v\d+\.\d+\.\d+(rc\d+)?$/.test(edition) ? edition : 'main';
+    const prefix = base + 'blob/' + ref + '/';
+    assert.equal(
+      await page.locator('footer a[data-path="LICENSE"]').getAttribute('href'),
+      prefix + 'LICENSE'
+    );
+    for (const row of metrics.rows) {
+      assert.ok(row.url.startsWith(prefix), 'different evidence edition ' + row.url);
+      const file = row.url.slice(prefix.length);
+      assert.ok(fs.existsSync(path.join(__dirname, '../..', file)), 'missing evidence ' + file);
+    }
+    if (/^v\d+\.\d+\.\d+(rc\d+)?$/.test(edition)) {
+      assert.deepEqual(
+        await page
+          .locator('#materials [data-file]:visible')
+          .evaluateAll((elements) => elements.map((a) => a.href)),
+        assets.map((name) => base + 'releases/download/' + edition + '/' + name)
+      );
+      assert.equal(
+        await page.locator('#release-page').getAttribute('href'),
+        base + 'releases/tag/' + edition
+      );
+    } else {
+      assert.equal(await page.locator('#materials [data-file]:visible').count(), 0);
+    }
     for (const [limit, x, y] of [
       [2, 550, 514],
       [3, 322, 459],
@@ -47,6 +84,26 @@ const { pathToFileURL } = require('node:url'),
     for (const width of [320, 360, 390, 480, 640, 641, 760, 900, 1100, 1280, 1620]) {
       await page.setViewportSize({ width, height: 920 });
       await click('#lang');
+      const localized = (await page.locator('html').getAttribute('lang')) === 'zh-CN';
+      const commands = await page.locator('#quick').textContent();
+      assert.ok(
+        commands.includes('--lang ' + (localized ? 'zh' : 'en') + ' --out runs/report.html')
+      );
+      assert.ok(commands.includes('daymark compare runs/cue.json runs/clock.json --gate'));
+      const guides = await page
+        .locator('#materials [data-local], #materials [data-doc]')
+        .evaluateAll((links) => links.map((a) => a.href));
+      assert.equal(guides.length, 5);
+      for (const link of guides) {
+        assert.ok(link.startsWith(prefix));
+        const file = link
+          .slice((base + 'blob/').length)
+          .split('/')
+          .slice(1)
+          .join('/');
+        assert.equal(file.endsWith('.zh-CN.md'), localized);
+        assert.ok(fs.existsSync(path.join(__dirname, '../..', file)), 'missing guide ' + file);
+      }
       for (const tab of ['delegation', 'layout', 'twin']) {
         await click('#suite [data-key="' + tab + '"]');
         await click('button.open');
@@ -132,6 +189,8 @@ const { pathToFileURL } = require('node:url'),
         ['changes', 4],
         ['selection', 3],
         ['menu', 15],
+        ['workflow', 5],
+        ['calendar', 6],
         ['recovery', 2],
         ['signals', 2],
         ['timing', 5],
@@ -150,6 +209,26 @@ const { pathToFileURL } = require('node:url'),
             await click('#omission [data-key="after"]');
             assert.ok((await page.locator('.goals td.miss').count()) > 0);
             assert.ok(await page.locator('.goals thead').isVisible());
+          } else if (topic === 'calendar') {
+            for (let slot = 1; slot <= 4; slot++) {
+              await click('#omission [data-key="' + slot + '"]');
+              assert.equal(
+                await page.locator('.day-order strong:nth-child(' + slot + ')').count(),
+                1
+              );
+              const shown = await page.locator('.comparables td').allInnerTexts();
+              assert.equal(shown.length, 12);
+              if (key === 'PLA' && slot === 4) {
+                assert.deepEqual(shown.slice(6), [
+                  '1,625',
+                  '1,721',
+                  '+96',
+                  '1,215',
+                  '1,456',
+                  '+241',
+                ]);
+              }
+            }
           } else if (topic === 'timing') {
             const fields = await page.locator('.comparables td').allInnerTexts();
             assert.equal(fields.length, 9);
@@ -181,6 +260,97 @@ const { pathToFileURL } = require('node:url'),
                 '76',
               ]);
               assert.deepEqual(entries.slice(-2), ['3', '15']);
+            }
+          } else if (topic === 'workflow') {
+            const counts = async () =>
+              (await page.locator('.month-key b').allInnerTexts()).reduce(
+                (n, v) => n + Number(v),
+                0
+              );
+            assert.equal(await page.locator('.months button').count(), 8);
+            assert.equal(await page.locator('.months button i').count(), 128);
+            await click('.months button[data-opening="pickup-703"]');
+            assert.equal(await counts(), 16);
+            assert.ok(page.url().includes('opening=pickup-703'));
+            assert.equal(await page.locator('#workflow-branch option').count(), 16);
+            assert.equal(await page.locator('#workflow-pair option').count(), 3);
+            assert.doesNotMatch(await textAt('#workflow-evidence'), /undefined|NaN|\[object/i);
+            const evidence = await page.evaluate((key) => {
+              const all = JSON.parse(document.querySelector('#archive').textContent).research
+                .orders;
+              const current = all.systems[key].openings.find(
+                (o) => o.world === 'pickup' && o.seed === 703
+              );
+              return { current, events: all.events.map((e) => e.day) };
+            }, key);
+            const pathIndex = parseInt(await page.locator('#workflow-branch').inputValue(), 2);
+            const pairIndex = ['fr', 'tr', 'ft'].indexOf(
+              await page.locator('#workflow-pair').inputValue()
+            );
+            const expectedDays = [
+              ...new Set(
+                evidence.current.differences[pathIndex][pairIndex].filter((i) => i !== null)
+              ),
+            ].map((i) => evidence.events[i]);
+            const actualDays = await page
+              .locator('#workflow-evidence .first-change')
+              .evaluateAll((divs) => divs.map((el) => Number(el.dataset.day)));
+            assert.deepEqual(actualDays, expectedDays);
+            const recordLinks = await page
+              .locator('#workflow-records a')
+              .evaluateAll((links) => links.map((a) => a.href));
+            assert.deepEqual(
+              recordLinks,
+              [
+                [0, 2],
+                [1, 2],
+                [0, 1],
+              ][pairIndex].map(
+                (index) =>
+                  prefix + 'benchmarks/workflow_order/records/' + evidence.current.records[index]
+              )
+            );
+            assert.equal(
+              await page.locator('#workflow-evidence .first-change tbody tr').count(),
+              4 * actualDays.length
+            );
+            assert.equal(
+              await page.locator('#workflow-evidence .path-result tbody tr:first-child td').count(),
+              2
+            );
+            await click('.workflow-paths summary');
+            assert.equal(await page.locator('.workflow-paths tbody tr').count(), 16);
+            const passes = await page.locator('.runs b').allInnerTexts();
+            for (let i = 0; i < 3; i++) {
+              assert.equal(
+                await page.locator('.workflow-paths td.ok:nth-child(' + (i + 2) + ')').count(),
+                Number.parseInt(passes[i], 10)
+              );
+            }
+            assert.ok(
+              await page.evaluate(
+                () => document.documentElement.scrollWidth <= window.innerWidth + 1
+              )
+            );
+            await click('#omission button');
+            assert.equal(await counts(), 128);
+            assert.ok(!page.url().includes('opening='));
+            const total = await page.locator('.runs b').allInnerTexts();
+            assert.equal(total.length, 3);
+            for (let i = 0; i < 3; i++) {
+              const signs = [
+                ['ok', 'no'],
+                ['ok', 'no'],
+                ['ok', 'yes'],
+              ][i];
+              const floor = await page
+                .locator('.months .cell-' + signs[0] + ', .months .cell-' + signs[1])
+                .count();
+              const varied = await page.locator('.months .cell-varied').count();
+              assert.ok(
+                Number.parseInt(total[i], 10) >= floor &&
+                  Number.parseInt(total[i], 10) <= floor + varied
+              );
             }
           } else if (topic === 'recovery') {
             assert.equal(await page.locator('.book button').count(), 16);
@@ -254,8 +424,82 @@ const { pathToFileURL } = require('node:url'),
         }
       }
     }
-    console.log('43 study choices across five widths and two languages');
+    console.log('54 study choices across five widths and two languages');
+    await page.goto(url + '#studies?lang=zh&study=calendar&item=PLA&slot=1');
+    await page.waitForFunction(
+      () => document.querySelector('.day-order strong:first-child')?.textContent === '预测'
+    );
+    assert.equal(await page.locator('#study-choice').inputValue(), 'PLA');
+    await click('#lang');
+    assert.equal(await textAt('.day-order strong:first-child'), 'Forecasts');
+    await page.reload();
+    assert.equal(await textAt('.day-order strong:first-child'), 'Forecasts');
+    await page.goto(url + '#experiment?lang=zh&limit=2');
+    await page.waitForFunction(() => document.querySelector('#gains b')?.textContent === '+550');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    await page.goto(url + '#top?lang=zh&limit=3');
+    await click('.study-downloads');
+    await page.waitForURL(url + '#materials?lang=zh&limit=3');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+    await page.waitForFunction(
+      () => document.querySelector('#materials')?.getBoundingClientRect().top < window.innerHeight
+    );
+    await page.goto(url + '#studies?study=workflow&item=pydantic_ai&opening=studio-704');
+    await page.waitForFunction(
+      () =>
+        document.querySelector('.months button[aria-pressed=true]')?.dataset.opening ===
+        'studio-704'
+    );
+    await page.reload();
+    assert.equal(await page.locator('#study-choice').inputValue(), 'pydantic_ai');
+    assert.equal(
+      await page.locator('.months button[aria-pressed=true]').getAttribute('data-opening'),
+      'studio-704'
+    );
+    assert.equal(await page.locator('#workflow-branch').inputValue(), '0000');
+    assert.equal(await page.locator('#workflow-pair').inputValue(), 'fr');
+    await click('.months button[data-opening="studio-704"] i[data-branch="1011"]');
+    assert.equal(await page.locator('#workflow-branch').inputValue(), '1011');
+    assert.equal(await page.locator('.months .active-path').getAttribute('data-branch'), '1011');
+    assert.ok(page.url().includes('branch=1011'));
+    assert.equal(await page.locator('#branch-facts dt').count(), 4);
+    assert.match(await textAt('#branch-facts'), /17/);
+    assert.match(await textAt('#branch-facts'), /Lowest room fee/);
+    assert.match(await textAt('#branch-facts'), /Approval required/);
+    assert.match(await textAt('#branch-facts'), /Supplier cancels/);
+    for (const [pair, bits] of [
+      ['tr', '0011'],
+      ['fr', '1111'],
+      ['ft', '0001'],
+    ]) {
+      await page.selectOption('#workflow-pair', pair);
+      await page.selectOption('#workflow-branch', bits);
+      assert.equal(await page.locator('.months .active-path').getAttribute('data-branch'), bits);
+      assert.doesNotMatch(await textAt('#workflow-evidence'), /undefined|NaN|\[object/i);
+      assert.ok(page.url().includes('branch=' + bits));
+    }
+    assert.ok(page.url().includes('pair=ft'));
+    await page.reload();
+    assert.equal(await page.locator('#workflow-branch').inputValue(), '0001');
+    assert.equal(await page.locator('#workflow-pair').inputValue(), 'ft');
+    await click('#lang');
+    assert.equal(await page.locator('#workflow-branch').inputValue(), '0001');
+    assert.equal(await page.locator('#workflow-pair').inputValue(), 'ft');
+    assert.equal(
+      await page.locator('.months button[aria-pressed=true]').getAttribute('data-opening'),
+      'studio-704'
+    );
+    await page.goto(
+      url +
+        '#studies?study=workflow&item=smolagents&opening=pickup-701&branch=1234&pair=constructor'
+    );
+    await page.waitForFunction(
+      () => document.querySelector('#study-choice').value === 'smolagents'
+    );
+    assert.equal(await page.locator('#workflow-branch').inputValue(), '0000');
+    assert.equal(await page.locator('#workflow-pair').inputValue(), 'fr');
     await page.goto(url + '#studies?lang=zh&study=recovery&item=inspection&plan=nearest&turn=16');
+    await page.waitForSelector('.path-inspector', { state: 'detached' });
     await page.waitForFunction(() => document.querySelector('.turn')?.textContent.includes('230'));
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
     await page.goto(url + '#studies?study=timing');

@@ -25,7 +25,7 @@
    <a href="#case" data-zh="追踪决策">Case study</a>
    <a href="#studies" data-zh="对照实验">Studies</a>
    <a href="#reports" data-zh="轨迹报告">Reports</a>
-   <a href="#run" data-zh="开始评测">Get started</a>
+   <a href="#run" data-zh="开始评测">Start</a>
   </nav>
   <div class="actions">
    <button type="button" class="language" id="lang">中文</button>
@@ -37,12 +37,18 @@
  <section class="wrap intro" aria-labelledby="headline">
   <div class="lead">
    <p class="kicker"><i></i><span data-zh="个人智能体评测">Personal agent evaluation</span></p>
-   <h1 id="headline" data-zh="助理该在什么时候开口？">When should an assistant <em>ask for help?</em></h1>
+   <h1 id="headline" data-zh="私人助理何时&#10;该打扰你？">When should an assistant <em>ask for help?</em></h1>
    <p class="summary" data-zh="一个人，一个月，四类任务。DaymarkBench 记录助理如何应对计划变动、权限收回和临近的截止日，也记录它给用户增加了多少工作。">One person, one month, four kinds of work. DaymarkBench tracks what an assistant gets done as plans change, permissions expire and deadlines pass. It also counts the work handed back to the user.</p>
    <div class="buttons">
     <a class="button primary" href="#leaderboard" data-zh="查看排行榜 ↓">Explore results ↓</a>
     <a class="button plain" href="#run" data-zh="评测自己的助理 →">Test an agent →</a>
    </div>
+   <a class="study-downloads" href="#materials">
+    <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M9 2v9m-4-4 4 4 4-4M3 12v3h12v-3"/>
+    </svg>
+    <span data-zh="下载论文、公开数据和试验包">Get the paper, data and study kits</span>
+   </a>
   </div>
   <article id="experiment" class="experiment" aria-labelledby="question">
    <div class="exp-top">
@@ -63,10 +69,10 @@
  <div class="scope">
   <dl class="wrap facts">
    <div><dt data-zh="核心评测">Core suites</dt><dd>4</dd></div>
-   <div><dt data-zh="有状态的服务">Stateful services</dt><dd id="services"></dd></div>
+   <div><dt data-zh="可操作的模拟服务">Stateful services</dt><dd id="services"></dd></div>
    <div><dt data-zh="持续委托路径">Delegation paths</dt><dd id="paths"></dd></div>
    <div><dt data-zh="最长模拟天数">Longest run in days</dt><dd>365</dd></div>
-   <div><dt data-zh="已完成双排列的模型">Paired checkpoints</dt><dd id="checkpoints"></dd></div>
+   <div><dt data-zh="完成正反序评测的模型">Paired checkpoints</dt><dd id="checkpoints"></dd></div>
   </dl>
  </div>
  <section id="leaderboard" class="wrap section" aria-labelledby="results-title">
@@ -159,33 +165,50 @@
    <div class="run-grid">
     <div>
      <h2 id="run-title" data-zh="接入自己的助理">Bring your assistant</h2>
-     <p data-zh="从仓库根目录开始，使用 Python 3.10 或更新版本。内置策略无需模型或账号。">Start at the repository root with Python 3.10 or later. Built-in policies run without a model or an account.</p>
-     <div class="links"><a data-doc="sdk" data-zh="SDK 指南 ↗">SDK guide ↗</a><a data-doc="connect" data-zh="连接代理 ↗">Agent protocol ↗</a></div>
+     <p data-zh="从源码根目录运行两套内置策略，无需模型或账号。打开报告，看定时检查的助理怎样办妥包裹，又漏掉另外两件事。">Run two built-in policies from the source directory without a model or an account. Open the report to see how scheduled checks handle a parcel and still miss two other needs.</p>
+     <div class="links"><a data-doc="sdk" data-zh="SDK 指南 ↗">SDK guide ↗</a><a data-doc="connect" data-zh="接入协议 ↗">Agent protocol ↗</a></div>
     </div>
-    <div class="terminal"><div><span>Python 3.10+</span><button id="copy" data-zh="复制命令">Copy</button></div>
+    <div class="terminal"><div><span data-zh="Python 3.10+ · 使用新路径">Python 3.10+ · Use fresh paths</span><button id="copy" data-zh="复制命令">Copy</button></div>
      <pre><code id="quick">python -m pip install .
-daymark evaluate --suite proactive --seed 2000 --out run.json
-daymark verify run.json
-daymark report run.json --out report.html</code></pre>
+daymark evaluate --suite proactive --seed 2000 --agent cue --out runs/cue.json
+daymark evaluate --suite proactive --seed 2000 --agent clock --out runs/clock.json
+daymark compare runs/cue.json runs/clock.json --gate
+daymark report runs/clock.json --lang <span data-zh="zh">en</span> --out runs/report.html</code></pre>
     </div>
    </div>
-   <div class="resources">
-    <a href="https://github.com/lamp-agent/DaymarkBench/releases" data-zh="下载 SDK 和离线包 ↗">SDK and offline kits ↗</a>
-    <a data-path="paper/README.md" data-zh="论文与复现命令 ↗">Paper and reproduction guide ↗</a>
-    <a data-path="benchmarks/workflows/RESULTS.md" data-zh="五套工作流 ↗">Five workflows ↗</a>
-    <a data-path="benchmarks/panel/DRAWS.md" data-zh="重复采样 ↗">Repeated inference ↗</a>
-    <a data-path="benchmarks/journey/MARGIN.md" data-zh="同等联系次数对照 ↗">Matched review study ↗</a>
-    <a data-path="benchmarks/coverage/README.md" data-zh="路径目录 ↗">Path catalog ↗</a>
-    <a data-path="benchmarks/fieldkit/README.md" data-zh="真人试点包 ↗">Human pilot kit ↗</a>
-    <a data-path="benchmarks/replication/README.md" data-zh="外部复现包 ↗">Replication kit ↗</a>
-    <a data-path="benchmarks/dataset/README.md" data-zh="公开数据 ↗">Public data ↗</a>
-    <a data-path="docs/literature.md" data-zh="相关研究 ↗">Related research ↗</a>
+   <div class="resources" id="materials">
+    <div>
+     <h3 data-zh="研究材料">Research materials</h3>
+     <a data-file="DaymarkBench.pdf" data-zh="技术论文 · PDF ↓">Research paper · PDF ↓</a>
+     <a data-file="DaymarkBench-Tables.zip" data-zh="论文数表与配对记录 · ZIP ↓">Tables and paired results · ZIP ↓</a>
+     <a data-path="paper/TABLES.md" data-zh="用 CSV 复算两项实验 ↗">Recompute two results from CSV ↗</a>
+     <a data-path="paper/README.md" data-local data-zh="论文复算方法 ↗">Reproduction guide ↗</a>
+     <a data-path="benchmarks/workflow_order/RESULTS.md" data-zh="五套工作流的换序对照 ↗">Five workflow tests ↗</a>
+     <a data-path="docs/literature.md" data-zh="相关研究 ↗">Related research ↗</a>
+    </div>
+    <div>
+     <h3 data-zh="组织试验">Run a study</h3>
+     <a data-file="DaymarkBench-Study-Kits.zip" data-zh="两套材料与分发指南 · ZIP ↓">Both kits and handoff guide · ZIP ↓</a>
+     <a data-file="DaymarkBench-Human-Pilot.zip" data-zh="真人试验包 · ZIP ↓">Human pilot kit · ZIP ↓</a>
+     <a data-path="benchmarks/fieldkit/README.md" data-local data-zh="主持与退出流程 ↗">Facilitator guide ↗</a>
+     <a data-file="DaymarkBench-Replication.zip" data-zh="独立复现包 · ZIP ↓">Replication kit · ZIP ↓</a>
+     <a data-path="benchmarks/replication/README.md" data-local data-zh="复现与回传流程 ↗">Replication and returns ↗</a>
+     <a data-doc="roadmap" data-zh="版本目标与待验证项 ↗">Release criteria ↗</a>
+    </div>
+    <div>
+     <h3 data-zh="数据与工具">Data and tools</h3>
+     <a data-file="DaymarkBench-Public-Observations.zip" data-zh="174 条公开合成样本 · ZIP ↓">174 synthetic observations · ZIP ↓</a>
+     <a data-path="benchmarks/dataset/README.md" data-local data-zh="数据字段与读取方法 ↗">Dataset guide ↗</a>
+     <a data-file="DaymarkBench-Results.zip" data-zh="离线网站与轨迹 · ZIP ↓">Offline site and traces · ZIP ↓</a>
+     <a data-file="DaymarkBench-Materials.json" data-zh="文件清单与 SHA-256 ↓">File list and SHA-256 ↓</a>
+     <a id="release-page" href="https://github.com/lamp-agent/DaymarkBench/releases" data-zh="下载 SDK 和源码 ↗">Get the SDK and source ↗</a>
+    </div>
    </div>
    <p class="pending" data-zh="真人试点和三支外部团队的独立复现仍待开展。上面的模拟实验未计入这两项。">The human pilot and independent replications by three external teams are pending. The simulations above are reported separately.</p>
   </div>
  </section>
 </main>
-<footer class="wrap"><span>DaymarkBench <span id="version"></span></span><a href="https://github.com/lamp-agent/DaymarkBench/blob/main/LICENSE">MIT License</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+<footer class="wrap"><span>DaymarkBench <span id="version"></span></span><a data-path="LICENSE">MIT License</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
 <div role="status" class="toast" id="toast" hidden></div>
 <script id="archive" type="application/json">@@DATA@@</script>
 <script>@@JS@@</script>

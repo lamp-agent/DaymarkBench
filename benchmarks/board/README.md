@@ -10,7 +10,7 @@ python -m benchmarks.board --out runs/web
 python -m benchmarks.board --verify runs/web
 ```
 
-Open `runs/web/index.html`. The directory also contains `scores.json`, local HTML reports in `review/` and checksums in `SHA256SUMS.txt`. Serve it from any static host or share the folder. The optional `--complete` check requires all 15 registered checkpoint pairs, five native workflows and six session controls. The site displays completed pairs only. A partial installation shows how many are present.
+Open `runs/web/index.html`. The directory also contains `scores.json`, local HTML reports in `review/` and checksums in `SHA256SUMS.txt`. Serve it from any static host or share the folder. The optional `--complete` check requires all 15 registered checkpoint pairs, five native workflows, their order comparison and six session controls. The site displays completed pairs only. A partial installation shows how many are present.
 
 ## Use the matched studies
 
@@ -20,8 +20,10 @@ You can open [Studies](https://lamp-agent.github.io/DaymarkBench/#studies?study=
 * [Which history survives a preference change?](https://lamp-agent.github.io/DaymarkBench/#studies?study=changes&item=ramp) Compare [three memory windows](../lifelong/TRADEOFFS.md) with identical weekly feedback.
 * [Which forecast is worth checking?](https://lamp-agent.github.io/DaymarkBench/#studies?study=selection&item=priority) Keep [contact dates](../journey/MARGIN.md) fixed. Then separate the effects of a [prediction and the choice of what to review](https://lamp-agent.github.io/DaymarkBench/#studies?study=signals&item=P).
 * [When should the assistant speak?](https://lamp-agent.github.io/DaymarkBench/#studies?study=timing&item=25) Vary how often the meeting invitation changes. Compare needs resolved, false alerts and safe outcomes.
+* [Which service gets the first chance to ask?](https://lamp-agent.github.io/DaymarkBench/#studies?study=calendar&item=PLA&slot=1) Change the order of three tasks, then move the forecasts. Compare all [24 schedules](../journey/ORDER.md) using the same four contacts a week.
 * [Can an agent meet more deadlines by always choosing A?](https://lamp-agent.github.io/DaymarkBench/#studies?study=menu&item=smol2_17) Reverse the menu and inspect how often the agent makes invalid requests and how many changes it needs to finish.
 * [When was recovery still possible?](https://lamp-agent.github.io/DaymarkBench/#studies?study=recovery&item=inspection&plan=nearest&turn=14) Start on day 26. Switch to the original actions and revisit day 3 to see what happened to the only inventory check. The alternative is a hindsight calculation.
+* [Would the same workflow pass a different month?](https://lamp-agent.github.io/DaymarkBench/#studies?study=workflow&item=langgraph&opening=pickup-703&branch=1011&pair=ft) Pick one of 16 branches. Follow the first choice that changed, the first different submission after review and the dates each run missed. The [study](../workflow_order/README.md) keeps the original run (F), a fresh original-order run (T) and a reversal (R). Use `pair=fr`, `tr` or `ft` to compare two of them. The four bits of `branch` select initial priority, a lasting request, withdrawal of direct permission and a supplier cancellation.
 * [Does a second opinion help?](https://lamp-agent.github.io/DaymarkBench/#studies?study=survey&item=a&reviews=4) Change the number of reviews or swap the two forecasters. The records come from an [existing survey](../twin/SECOND_OPINION.md).
 
 ## Read a row
@@ -51,4 +53,6 @@ Update the existing `gh-pages` branch in a separate clean checkout. Copy the con
 
 * 打开[第 26 天的库存检查](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=recovery&item=inspection&plan=nearest&turn=14)，切回原记录，再看第 3 天。两次检查之间相隔 23 天，只有一次检查额度。替代方案使用了事后已知的信息。
 * 查看[始终选 A 的模型](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=menu&item=smol2_17)。反转菜单后多完成了多少次交付？需要修改多少步才能合规完成整个月？
+* 打开[同一工作流的三次记录](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=workflow&item=langgraph&opening=pickup-703&branch=1011&pair=ft)，点选一格，查看该月的初始偏好、后续要求、授权与取消情况。可以对照模型最早在哪一步改变了选择，审核后提交的动作何时不同，以及哪次交付没有办好。链接里的 `branch` 是四位路径编号，`pair` 可选原序与反序（`fr`）、重跑与反序（`tr`）、原序与重跑（`ft`）。
+* [把复核预测移到最前面](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=calendar&item=PLA&slot=1)，再改动展览、工单和提醒三者的先后。24 种顺序共用 64 个开局，每周都只能联系用户四次。
 * 在[已有问卷](https://lamp-agent.github.io/DaymarkBench/#studies?lang=zh&study=survey&item=a&reviews=4)上交换预测者与复核者，或改变每人复核的题数。数据来自既有研究，与新试点分开。

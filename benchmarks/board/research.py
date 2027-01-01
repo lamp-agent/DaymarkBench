@@ -2,13 +2,12 @@
 
 from pathlib import Path
 
-from benchmarks.workflow_order import patterns
 from daymark.lifelong.services import SERVICES as ORDERS
 from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json
 from daymark.proactive.services import SERVICES as ALERTS
 
-from . import comparisons
+from . import comparisons, decisions
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -159,7 +158,7 @@ def studies():
             read_json(ROOT / "panel/results.json"), distances, _load("panel/matched.json")
         ),
         "recovery": comparisons.trajectories(distances),
-        "orders": patterns.compare_orders(_load(workflow_study))
+        "orders": decisions.explain(_load(workflow_study))
         if (ROOT / workflow_study).is_file()
         else None,
         "timing": comparisons.timing(_load("connections/results.json")),
