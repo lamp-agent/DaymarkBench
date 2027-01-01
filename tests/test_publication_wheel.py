@@ -2,6 +2,8 @@
 
 import csv
 import json
+import subprocess
+import sys
 import unittest
 from base64 import urlsafe_b64encode
 from contextlib import redirect_stderr, redirect_stdout
@@ -41,6 +43,16 @@ class RepeatableWheel(unittest.TestCase):
                     body = body.replace(b"\n", b"\r\n")
                 archive.writestr(item, body)
         return wheel._canonical(buf, self.sources)
+
+    def test_isolated_builder_checks_its_own_version_before_running(self):
+        run = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", wheel.BACKEND, "setuptools==unavailable"],
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn(b"Install setuptools==unavailable", run.stderr)
 
     def test_same_files_same_wheel_and_every_record_matches(self):
         output = self.output()

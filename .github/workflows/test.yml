@@ -328,9 +328,12 @@ jobs:
           python -B -m benchmarks.distribution --out materials "${flags[@]}"
           (cd "$checkout" && python -B -m benchmarks.distribution --verify "$GITHUB_WORKSPACE/materials" "${flags[@]}")
           cp materials/* dist/
-          (cd dist && sha256sum -- * > "$RUNNER_TEMP/sha256")
+          (export LC_ALL=C && cd dist && sha256sum -- * > "$RUNNER_TEMP/sha256")
           cp "$RUNNER_TEMP/sha256" "dist/DaymarkBench-$VERSION-SHA256SUMS.txt"
           (cd dist && sha256sum -c "DaymarkBench-$VERSION-SHA256SUMS.txt")
+          if [[ "$VERSION" == '2.0.0rc1' ]]; then
+            python -B -m benchmarks.publication.rebuild dist
+          fi
       - name: Exercise the installed wheel from a separate directory
         run: |
           python -m pip install --no-deps dist/*.whl

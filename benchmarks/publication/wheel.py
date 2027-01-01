@@ -9,7 +9,6 @@ import subprocess
 import sys
 from base64 import urlsafe_b64encode
 from hashlib import sha256
-from importlib.metadata import PackageNotFoundError, version
 from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,6 +22,19 @@ NAME = f"daymarkbench-{__version__}"
 WHEEL = NAME + "-py3-none-any.whl"
 INFO = NAME + ".dist-info/"
 RECORD = INFO + "RECORD"
+BACKEND = """
+import sys
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    installed = "setuptools==" + version("setuptools")
+except PackageNotFoundError:
+    installed = None
+if installed != sys.argv[1]:
+    raise SystemExit(f"Install {sys.argv[1]} in a virtual environment before building.")
+from setuptools.build_meta import build_wheel
+build_wheel("dist")
+"""
 
 
 def _record(entries):
@@ -70,7 +82,6 @@ def _canonical(wheel, sources):
 def build():
     """Use a trusted checkout. Only the temporary build copy runs setuptools."""
     pin = Path(__file__).with_name("build.txt").read_text("ascii").split()[0]
-    ensure("setuptools==" + version("setuptools") == pin, f"install the release builder {pin}")
     sources = {}
     with TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -87,9 +98,10 @@ def build():
             target.write_bytes(content)
             if name.startswith("daymark/"):
                 sources[name] = content
-        command = "from setuptools.build_meta import build_wheel; build_wheel('dist')"
+        # Check the pin where the backend actually runs. The isolated interpreter
+        # ignores user-site packages that may be visible to the parent.
         backend = subprocess.run(
-            [sys.executable, "-I", "-B", "-c", command],
+            [sys.executable, "-I", "-B", "-c", BACKEND, pin],
             cwd=base,
             env={**os.environ, "SOURCE_DATE_EPOCH": "946684800"},
             check=False,
@@ -123,8 +135,6 @@ def main(argv=None):
             path = args.out / WHEEL
             with path.open("xb") as stream:
                 stream.write(content)
-    except PackageNotFoundError:
-        parser.error("install the release builder with -r benchmarks/publication/build.txt")
     except (OSError, ValueError, RuntimeError) as exc:
         parser.error(str(exc))
     print(f"{sha256(content).hexdigest()}  {path.name}")
