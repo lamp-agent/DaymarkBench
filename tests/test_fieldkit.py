@@ -378,6 +378,42 @@ class TestFieldKit(unittest.TestCase):
         self.cmd("prepare", "--practice", "--out", fake_repo / "study", fail=True)
         self.assertFalse((fake_repo / "study").exists())
 
+    def test_bilingual_coordinator_commands_match_kit_and_stop_without_returns(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        examples = []
+        for language in ("", ".zh-CN"):
+            guide = (docs / f"independent-evaluation{language}.md").read_text("utf-8")
+            examples.append(
+                [
+                    line.split()[2:]
+                    for line in guide.splitlines()
+                    if line.startswith("python pilot.py ")
+                ]
+            )
+        self.assertEqual(examples[0], examples[1])
+        check, practice, inspect_practice, allocate, inspect, *score = examples[0]
+        self.assertEqual([row[0] for row in score], ["blind", "analyze", "verify"])
+        self.extract()
+        (self.root / "drill").mkdir()  # Already used for the replication exchange.
+        for command in (check, practice, inspect_practice):
+            self.cmd(*command)
+        private = self.root / "private"
+        private.mkdir()
+        save(private / "plan.json", plan())
+        allocation = self.cmd(*allocate)
+        pin = allocation.decode().split("--roster-sha256 ")[1].split()[0]
+
+        def with_pin(args):
+            self.assertEqual(args.count("HASH"), 1)
+            return [pin if arg == "HASH" else arg for arg in args]
+
+        self.assertIn(b"Verified field plan and 4 worksheets", self.cmd(*with_pin(inspect)))
+        for command in score:
+            with self.subTest(command=command[0]):
+                self.assertIn(b"[PILOT_RETURNS]", self.cmd(*with_pin(command), fail=True))
+        self.assertFalse((private / "summary.json").exists())
+        self.assertFalse((private / "review.html").exists())
+
     def test_outgoing_inspection_rejects_wrong_plan_or_changed_pages(self):
         self.extract()
         private = self.root / "test-plan.json"

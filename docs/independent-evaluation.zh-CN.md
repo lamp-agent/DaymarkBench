@@ -13,6 +13,27 @@
 | 能复现已发表的比较吗？ | [独立复现](#独立复现) | 分开报告离线重算和重新推理的结果 |
 | 把检查质量的时间也算进去，助手能否减轻人的负担？ | [真人试验](#真人试验) | 在知情同意、采集和独立审核完成后，得到本试验点的配对估计 |
 
+## 组织者先演练
+
+[下载两套材料与单页分发指南](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Study-Kits.zip)，另用可信渠道核对[发布的 SHA-256](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Study-Kits.zip.sha256)。解压外层 ZIP 后离线打开 **START.html**。页面可以在本机核对内层的两个 ZIP，按接收角色列出该发的文件，也能打印一份纸质摘要。各地应使用同一版本。
+
+如需从当前源码重建两套材料或核对下载的合包，请使用 Python 3.10 或更高版本。第二条命令的路径可以换成收到的合包。
+
+```console
+python -m benchmarks.handoff --out runs/kits
+python -m benchmarks.handoff --verify runs/kits/DaymarkBench-Study-Kits.zip
+```
+
+在 Git 之外的私有目录分别解压两个内层 ZIP，进入含相应脚本的目录。每次使用新路径，演练输出由组织者保管。
+
+| 解压的工具包 | 运行命令 | 打开结果 |
+| --- | --- | --- |
+| 真人试验 | `python -I -S -B pilot.py drill --out ../pilot-drill` | `../pilot-drill/OPEN.html` 解释为什么 16 道合成题中有 14 道进入盲评，但全部 16 道都计分。 |
+| 独立复现 | `python -I -S -B replicate.py --out ../review` | `../review/REPORT.md` 对照离线回放和原始记录。如有差异，请原样保留。 |
+| 独立复现 | `python -I -S -B replicate.py exchange drill --out ../drill` | `../drill/HANDOFF.md` 逐轮列出公开题的交接文件，可核对三次回执、执行清单及两套评分。 |
+
+三条命令均可断网运行，无需模型。一人即可演练。正式试点需要真实参与、知情同意和独立评审，独立复现需要外部团队各自运行。
+
 ## 在第一次预测之前
 
 [数据集](../benchmarks/dataset/README.zh-CN.md)里的 `validation` 和 `test` 样例都已公开。15 条公开赛道中的 `transfer` 和 `transfer-flags` 都使用已经发布的数字档案保存题族。入门场景、公开演练、任务生成器和已冻结的模型决策都可以提前查阅。换随机种子会得到新实例。要考查新题族，需另行设计操作、约束和内容。
@@ -98,7 +119,9 @@ python -m daymark scenario verify ../work/task.json ../work/actions.json
 
 ## 三轮盲测
 
-独立出题人可以按[题目由出题人保管的协议](../benchmarks/holdout/BLIND.zh-CN.md)设计新题族。先用公开的花园灌溉示例熟悉文件格式。
+**新一轮盲测**建议使用复现包的[按文件登记与三轮交换流程](../benchmarks/replication/BLIND.md)。答题方登记适配器和提示文件，每轮交答案给出题人，另把执行清单私下交给复核人并记录日期。复核人按下文 L3 流程重算。
+
+**兼容已有的两参数回调**　下面的源码命令使用 `answer(past, observation)`。不能把它们与按文件登记的答题命令混用。 独立出题人可以按[题目由出题人保管的协议](../benchmarks/holdout/BLIND.zh-CN.md)设计新题族。先用公开的花园灌溉示例熟悉文件格式。
 
 ```console
 python -m daymark.holdout blind rehearse --out ../work/practice
@@ -144,11 +167,13 @@ python -I -S -B replicate.py --out ../replay
 
 - **L1** 重新生成四组公开对照，回放 27B 的 Instant 和 Ledger 记录。结果相符说明无需重新调用模型即可重算这些结果。
 - **L2** 需要重新采集两个实验条件的记录，各自从独立空缓存开始。按复现包说明在本地推理。`--inference` 负责比较已采集的档案。沿用冻结记录不能计入本层级。
-- **L3** 重算获准解封的新题族盲测。将授权的 `vault/` 和 `report.json` 一起放在复核人的 `../exchange` 中，使用事先独立登记的承诺值和最终回执。复现包会拒绝公开演练。
+- **L3** 重算获准解封的新题族盲测。复核人将 `vault/`、`report.json` 和按轮私下收到的 `execution-1.json`、`execution-2.json`、`execution-3.json` 一起放在 `../exchange` 根目录。使用事先独立登记的承诺值和最终回执。复现包会拒绝公开演练。
 
 ```console
 python -I -S -B replicate.py --blind ../exchange --commitment C --receipt R3 --out ../recount
 ```
+
+按文件登记的方案缺少任何一份执行清单或内容不一致时，复核会中止。`execution.status=matched` 表示清单与预登记和接收记录相符。早期回调方案可以在没有清单的情况下重算，标记为 `execution.status=not_supplied`，两类结果分列。程序身份、模型、实际提示和团队独立性仍需另行核实。
 
 按[回执清单](../benchmarks/replication/REVIEW.md)操作。把 `receipt.template.json` 复制为 `receipt.json`，将 `state` 改为 `submitted` 并补全其余字段。通过私密渠道交回该文件以及 `REPORT.md`、`evidence.json` 和 `differences.json`。记录所有差异。L2 另附两份新档案和脱敏后的采集日志。L3 安排授权查验盲测材料。复核人确认团队独立性、文件摘要和证据来源后再统计团队数。公开赛道提交、同一团队运行三次或练习报告都不能证明已完成三队独立复现。
 
@@ -158,28 +183,35 @@ python -I -S -B replicate.py --blind ../exchange --commitment C --receipt R3 --o
 
 ```console
 python pilot.py check
-python pilot.py prepare --practice --out ../drill
-python pilot.py inspect ../drill --practice
+python pilot.py prepare --practice --out ../pilot-practice
+python pilot.py inspect ../pilot-practice --practice
 ```
 
 演练全程使用 `--practice`。正式试验前完成试验点审查和知情同意安排，确定获准使用的助手，约定退出、留存和报告规则。招募前用 `host/plan.html` 导出并固定 `../private/plan.json`。每个分组区块分配四个名额。
 
 ```console
 python pilot.py prepare --plan ../private/plan.json --out ../private/pilot
-python pilot.py inspect ../private/pilot --plan ../private/plan.json
 ```
 
-核对分配表摘要。每位参与者只收到自己被分配的任务页、参与者说明和试验点信息。身份对照表另行保管。每个名额的回传文件各收一份，存入 `../private/pilot/results/`。缺失或撤回记录时停止报告整组结果。尊重退出意愿，所有原始材料均保密。
+在发放题本前，把 `prepare` 输出中 `--roster-sha256` 后的 64 个字符单独留存并注明日期。将后续示例中的 `HASH` 换成这个原始值，同时保留原方案文件。摘要遗失时暂停发放和计分，请勿用 ZIP 校验值或现有名单文件重新算出的值替代。
 
 ```console
-python pilot.py blind ../private/pilot --out ../private/review.html
+python pilot.py inspect ../private/pilot --plan ../private/plan.json --roster-sha256 HASH
 ```
 
-盲评页面默认为中文。在 `blind` 命令中加入 `--lang en` 可以生成英文版。独立评审人只收到本次生成的盲评页面、评审说明和交回方式。不要提供分组、时间、身份或自动评分结果。将评审人导出的文件保存为 `../private/votes.json`。答案如有修订，需重新盲评。
+核对题本后，每位参与者只收到自己被分配的任务页、参与者说明和试验点信息。身份对照表另行保管。每个名额的回传文件各收一份，存入 `../private/pilot/results/`。缺失或撤回记录时停止报告整组结果。尊重退出意愿，所有原始材料均保密。
 
 ```console
-python pilot.py analyze ../private/pilot --review ../private/votes.json --out ../private/summary.json
-python pilot.py verify ../private/pilot --plan ../private/plan.json --review ../private/votes.json --summary ../private/summary.json
+python pilot.py blind ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --out ../private/review.html
 ```
 
-按原分配条件分析，包括分配到助手但实际没有使用的情况。同时报告投入、纠正次数和质量。只有报告范围内的每次交付都合格，才能报告净节省时间。计入惩罚后的预算差值或单独的联系次数无法证明节省了时间。仅发布获得同意并通过披露审查的汇总数字。四次决策的试验覆盖单次会话。后续回访需要另订方案并取得同意。
+盲评页面默认使用方案语言。可在 `blind` 命令中加 `--lang en` 或 `--lang zh` 指定语言。独立评审人只收到本次生成的盲评页面、评审说明和交回方式。不要提供分组、时间、身份或自动评分结果。将评审人导出的文件保存为 `../private/votes.json`。答案如有修订，需重新盲评。
+
+```console
+python pilot.py analyze ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --out ../private/summary.json
+python pilot.py verify ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --summary ../private/summary.json
+```
+
+按原分配分析，包括分配到助理组但实际没有使用的情况。同时报告投入、纠正次数和质量。只有报告范围内的每次交付都合格，才计算净省时。惩罚后的预算差或联系次数本身无法证明节省了时间。
+
+即使全部通过，也请检查 `interpretation.status`。少于 8 人、无法计算区间或净省时的 95% 区间下界不大于零时，不能据此宣称省时。`review_site_criteria` 表示还要对照原方案核查最小实际差异、质量与风险门槛及试验偏差。区间只反映固定题本下的人员差异。仅发布获得同意并通过披露审查的汇总数字。四题试测覆盖单次会话，后续回访需要另订方案并取得同意。

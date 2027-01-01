@@ -13,6 +13,27 @@
 | Can we reproduce the published comparison? | [Replication](#replication) | Offline reconstruction or fresh inference, reported separately |
 | Does assistance reduce a person's work after checking quality? | [Human pilot](#human-pilot) | A site-specific paired estimate after consent, collection and review |
 
+## Rehearse the handoff
+
+[Download both kits and the one-page guide](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Study-Kits.zip). Check the [published SHA-256](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Study-Kits.zip.sha256) through a separate trusted channel. Extract the outer ZIP, then open **START.html** offline. It checks each inner ZIP on your computer and shows which pair of files to send to each role. Print the page if you need a paper copy of the digests. Use the same revision across sites.
+
+To build both kits from this source revision or check a downloaded coordinator ZIP, use Python 3.10 or newer.
+
+```console
+python -m benchmarks.handoff --out runs/kits
+python -m benchmarks.handoff --verify runs/kits/DaymarkBench-Study-Kits.zip
+```
+
+Use a new private location outside Git for the following drills. Extract each inner ZIP separately and run the command from the folder containing the named script. The coordinator keeps all rehearsal outputs.
+
+| From the extracted kit | Run | Inspect |
+| --- | --- | --- |
+| Human pilot | `python -I -S -B pilot.py drill --out ../pilot-drill` | `../pilot-drill/OPEN.html` shows why 14 of the 16 synthetic trials enter blind review and why all 16 count. |
+| Replication | `python -I -S -B replicate.py --out ../review` | `../review/REPORT.md` compares the offline replay with the frozen record. Preserve any differences. |
+| Replication | `python -I -S -B replicate.py exchange drill --out ../drill` | `../drill/HANDOFF.md` traces all three public rounds. Check the receipts, execution manifests and both scorers. |
+
+All three commands work offline without a model. A single coordinator can check the mechanics. Participant outcomes need consent and real sessions, and independent replication needs separate teams with their own workspaces.
+
 ## Before the first prediction
 
 The [dataset](../benchmarks/dataset/README.md) exposes both `validation` and `test` examples. The 15 public submission tracks include `transfer` and `transfer-flags`. Both use the published preservation family. The starter scenarios, public rehearsals, task generators and frozen model decisions are inspectable. A new seed changes the instances. A new family requires new operations, constraints and content.
@@ -98,7 +119,9 @@ A reviewer needs the original pack and recording. Report individual deadlines an
 
 ## Three-round holdout
 
-Use [the author-held protocol](../benchmarks/holdout/BLIND.md) for a genuinely new family. First learn the format on the public garden example.
+For **new exchanges**, follow the replication kit’s [file registration and three rounds](../benchmarks/replication/BLIND.md). The respondent registers an adapter and prompt, sends each response to the author and lodges a dated execution manifest separately with the reviewer at each round. See L3 below for the recount.
+
+**Existing two-argument callbacks** can use the source commands below for `answer(past, observation)`. Keep this procedure separate from the kit’s file-based registration. Use [the author-held protocol](../benchmarks/holdout/BLIND.md) for a genuinely new family. First learn the format on the public garden example.
 
 ```console
 python -m daymark.holdout blind rehearse --out ../work/practice
@@ -144,11 +167,13 @@ python -I -S -B replicate.py --out ../replay
 
 - **L1** regenerates four public control comparisons and replays the 27B Instant and Ledger records. Matching results establish reconstruction without new model calls.
 - **L2** requires newly acquired records for both arms with separate empty starting caches. Follow the kit's local inference instructions. The `--inference` option compares existing archives. Reusing frozen records does not qualify.
-- **L3** recounts a released author-held exchange. Place the authorized `vault/` and `report.json` together in the reviewer's `../exchange`. Use the independently dated commitment and final receipt. The kit rejects the public rehearsal.
+- **L3** recounts a released author-held exchange. Place the authorized `vault/`, `report.json` and the three previously lodged files `execution-1.json`, `execution-2.json`, `execution-3.json` together in the reviewer’s `../exchange` directory. Use the independently dated commitment and final receipt. The kit rejects the public rehearsal.
 
 ```console
 python -I -S -B replicate.py --blind ../exchange --commitment C --receipt R3 --out ../recount
 ```
+
+A missing or inconsistent manifest stops a file-based recount. `execution.status=matched` means the manifests agree with the registration and accepted batches. Report legacy callbacks with `execution.status=not_supplied` separately. Verify the actual software, model, prompt use and team independence from separate records.
 
 Follow the [return checklist](../benchmarks/replication/REVIEW.md). Copy `receipt.template.json` to `receipt.json`, set `state` to `submitted` and complete it. Return that file, `REPORT.md`, `evidence.json` and `differences.json` privately. Document every discrepancy. Include both new archives and a redacted acquisition log for L2. For L3 arrange access to the authorized exchange. Reviewers confirm independence, digests and provenance before counting teams. A public track entry, three runs by one team and a practice report cannot establish three independent replications.
 
@@ -158,28 +183,35 @@ Each participant completes two matched pairs of decisions, with and without assi
 
 ```console
 python pilot.py check
-python pilot.py prepare --practice --out ../drill
-python pilot.py inspect ../drill --practice
+python pilot.py prepare --practice --out ../pilot-practice
+python pilot.py inspect ../pilot-practice --practice
 ```
 
 Use `--practice` throughout a rehearsal. For a field study, complete site review and consent arrangements, select the approved assistant and set withdrawal, retention and reporting rules. Use `host/plan.html` to export and freeze `../private/plan.json` before enrollment. Each block allocates four places.
 
 ```console
 python pilot.py prepare --plan ../private/plan.json --out ../private/pilot
-python pilot.py inspect ../private/pilot --plan ../private/plan.json
 ```
 
-Check the roster digest. Give each person only their assigned worksheet, participant handout and site information. Keep the identity key separately. Collect one return per assigned slot in `../private/pilot/results/`. Missing or withdrawn records stop cohort reporting. Respect withdrawal and keep all raw material private.
+Before distributing worksheets, retain and date the 64 characters after `--roster-sha256` in the output of `prepare`. Store them separately and replace `HASH` below with that original value. Keep the original plan. If the value is lost, pause distribution and scoring. Do not substitute a ZIP checksum or recalculate the value from the current roster.
 
 ```console
-python pilot.py blind ../private/pilot --out ../private/review.html
+python pilot.py inspect ../private/pilot --plan ../private/plan.json --roster-sha256 HASH
 ```
 
-The review page defaults to Chinese. Add `--lang en` to `blind` for English. Give the independent reviewer only the new review page, reviewer handout and return instructions. Withhold assignments, times, identities and automated grades. Save the reviewer's export as `../private/votes.json`. Revised answers require a new blinded review.
+Once the worksheets pass inspection, give each person only their assigned worksheet, participant handout and site information. Keep the identity key separately. Collect one return per assigned slot in `../private/pilot/results/`. Missing or withdrawn records stop cohort reporting. Respect withdrawal and keep all raw material private.
 
 ```console
-python pilot.py analyze ../private/pilot --review ../private/votes.json --out ../private/summary.json
-python pilot.py verify ../private/pilot --plan ../private/plan.json --review ../private/votes.json --summary ../private/summary.json
+python pilot.py blind ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --out ../private/review.html
 ```
 
-Analyze by assigned condition, including non-use of the assistant. Report effort, corrections and quality together. Net time savings require every delivery in the reported scope to pass. A penalty-adjusted budget difference or a count of contacts alone cannot establish time saved. Release only consented, disclosure-reviewed aggregates. The four-decision pilot covers a session. Later visits require a separate plan and consent.
+The review page uses the language of the plan by default. Add `--lang en` or `--lang zh` to `blind` to change it. Give the independent reviewer only the new review page, reviewer handout and return instructions. Withhold assignments, times, identities and automated grades. Save the reviewer's export as `../private/votes.json`. Revised answers require a new blinded review.
+
+```console
+python pilot.py analyze ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --out ../private/summary.json
+python pilot.py verify ../private/pilot --plan ../private/plan.json --roster-sha256 HASH --review ../private/votes.json --summary ../private/summary.json
+```
+
+Analyze by assigned condition, including non-use of the assistant. Report effort, corrections and quality together. Calculate net time saved only when every delivery in the reported scope passes. A penalty-adjusted budget difference or a count of contacts alone cannot establish time saved.
+
+Check `interpretation.status` even when every delivery passes. With fewer than eight participants, a missing interval or a 95% lower bound at or below zero, a positive estimate cannot establish time savings. At `review_site_criteria`, check the registered minimum meaningful difference, quality and risk limits and protocol deviations. The interval reflects variation across people on fixed tasks. Release only consented, disclosure-reviewed aggregates. The four decisions cover one session. Later visits require a separate plan and consent.
