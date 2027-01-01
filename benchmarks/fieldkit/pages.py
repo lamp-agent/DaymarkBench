@@ -125,8 +125,8 @@ def cover():
             + link("host/longitudinal.html", "另行设计长期跟进", "Design optional follow-up")
             + "</div>",
             p(
-                "先在解压后的主目录运行 <code>python pilot.py check</code>。文件清单见 <code>MANIFEST.json</code>。",
-                "From the extracted folder run <code>python pilot.py check</code>. See <code>MANIFEST.json</code> for the inventory.",
+                "在解压目录运行 <code>python pilot.py check</code> 核对 <code>MANIFEST.json</code>。主持人单独演练可运行 <code>python -I -S -B pilot.py drill --out ../pilot-drill</code>。打开新目录中的 <code>OPEN.html</code>，内含模拟答案，请勿分发。",
+                "Run <code>python pilot.py check</code> to verify <code>MANIFEST.json</code>. For a solo drill, run <code>python -I -S -B pilot.py drill --out ../pilot-drill</code> and open <code>OPEN.html</code> in the new folder. Simulated answers are for the coordinator only.",
             ),
         ),
     )

@@ -24,8 +24,8 @@ GUIDANCE = {
         "请核对 ZIP 摘要，重新解压并运行 check。试测记录单独存放。",
     ),
     "PILOT_OUTPUT": (
-        "Keep previous outputs. Choose a fresh writable location outside the kit, Git, pages and results.",
-        "请保留旧输出，在工具包、Git 仓库、题本和回收目录之外选择可写的新位置。",
+        "Keep previous outputs. Choose a fresh location outside the kit, Git, pages and results. Start each cohort outside all active and withdrawn studies.",
+        "请保留旧输出，在工具包、Git 仓库、题本和回收目录之外选择新位置。新批次须放在已有研究目录之外，包括已停用的目录。",
     ),
     "PILOT_INPUT": (
         "Check access and the original JSON exports. Use one unmodified file per return. Keep private details out.",
@@ -40,8 +40,8 @@ GUIDANCE = {
         "请暂停本批次。用 --roster-sha256 传入分配时单独留存的 64 位名单摘要。不要从当前目录重新取值替代。",
     ),
     "PILOT_GROUP": (
-        "Check the roster and origin. Use --practice for every rehearsal step and never mix studies.",
-        "请核对名单与来源。演练的每一步都需带 --practice，不要混用不同批次。",
+        "Check the roster and origin. Use --practice when working with a rehearsal folder. Keep studies separate.",
+        "请核对名单与来源。处理演练目录中的记录时需带 --practice，不要混用不同批次。",
     ),
     "PILOT_PAGES": (
         "Pause distribution. Compare every original worksheet and check the language used at preparation.",
@@ -103,6 +103,8 @@ def _failure(stage, exc):
         return "PILOT_ROSTER"
     if stage == "withdraw" and reason != "data origin mismatch":
         return "PILOT_STOP_FAILED"
+    if stage == "drill" and isinstance(exc, OSError):
+        return "PILOT_OUTPUT"
     if isinstance(exc, FileExistsError) or any(
         fragment in reason
         for fragment in (
@@ -353,11 +355,33 @@ def _worksheets(assignments, language):
         yield f"{number:04}-{page['slot']}.html", render(page, language)
 
 
+def _write_sheets(out, roster, language):
+    from daymark.human.cli import _stopped
+    from daymark.human.material import assignments
+    from daymark.live.runner import write_new, write_text
+
+    # Only apply this rule at allocation. Older workspaces still need withdrawal and review.
+    require(
+        not any(
+            os.path.lexists(parent / "roster.json") or _stopped(parent) for parent in out.parents
+        ),
+        "reserved folders for existing studies",
+    )
+    out.mkdir(exist_ok=False, parents=True)
+    (out / "results").mkdir()
+    write_new(out / "roster.json", roster)
+    names = []
+    for filename, html in _worksheets(assignments(roster["settings"]), language):
+        write_text(out / "pages" / filename, html)
+        names.append(filename)
+    return names
+
+
 def _prepare(args):
     from secrets import token_hex
 
-    from daymark.human.material import assignments, manifest
-    from daymark.live.runner import read_json, write_new, write_text
+    from daymark.human.material import manifest
+    from daymark.live.runner import read_json
 
     out = _external(args.out)
     if args.practice:
@@ -370,11 +394,7 @@ def _prepare(args):
         fields = plan_settings(read_json(plan))
         language = fields.pop("lang")
         roster = manifest(**fields, plan_sha256=_hash(plan.read_bytes()), nonce=token_hex(16))
-    out.mkdir(exist_ok=False, parents=True)
-    (out / "results").mkdir()
-    write_new(out / "roster.json", roster)
-    for filename, html in _worksheets(assignments(roster["settings"]), language):
-        write_text(out / "pages" / filename, html)
+    _write_sheets(out, roster, language)
     print(
         f"{roster['settings']['origin']} | {len(roster['slots'])} worksheets | roster {roster['sha256']}"
     )
@@ -469,6 +489,19 @@ def _run(args):
         )
         print("Synthetic rehearsal replayed. No model or participant record required.")
         return
+    if args.action == "drill":
+        from fieldkit.drill import complete
+
+        out = _external(args.out)
+        roster = practice_roster()
+        names = _write_sheets(out, roster, "zh")
+        worksheets = restore(roster, LAB)
+        _inspect(out, roster, worksheets, "zh")
+        _show(complete(out, roster, worksheets, names))
+        print("View OPEN.html in the new folder. Synthetic responses and votes only.")
+        if (sys.stdout.encoding or "utf-8").lower().replace("-", "") == "utf8":
+            print("在新目录打开 OPEN.html。作答与投票均为程序模拟。")
+        return
     if args.action == "prepare":
         _prepare(args)
         return
@@ -524,6 +557,9 @@ def main(argv=None):
     cli = _Arguments(prog="python pilot.py", description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
     actions.add_parser("check", help="check local files and replay the synthetic example")
+    drill = actions.add_parser(
+        "drill", help="write a complete synthetic walkthrough, including simulated votes"
+    )
     mk = actions.add_parser(
         "prepare", help="allocate from a sealed plan or prepare a synthetic practice block"
     )
@@ -556,7 +592,7 @@ def main(argv=None):
         p.add_argument("--practice", action="store_true", help="use rehearsal records only")
     for p in (inspect, grade, analyze, verify, withdraw):
         p.add_argument("run", type=Path, help="private study directory")
-    for p in (mk, grade, analyze):
+    for p in (drill, mk, grade, analyze):
         p.add_argument("--out", type=Path, required=True, help="new private path outside this kit")
     for p in (analyze, verify):
         p.add_argument("--review", required=True, type=Path, help="independent votes JSON")

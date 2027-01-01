@@ -25,7 +25,30 @@ The browser and operating system control access to downloads. `pilot.py` leaves 
 | `handouts/reviewer.html` | Independent reviewer, alongside the newly blinded packet and site information |
 | `participant-site.html`, `reviewer-site.html` | Exported separately by the coordinator, one contact sheet per role |
 
-## Rehearse the handoff
+## Solo coordinator drill
+
+From the extracted kit, choose a new folder outside the kit, any repository and existing studies. No plan, responses or other input is needed.
+
+```console
+python -I -S -B pilot.py drill --out ../pilot-drill
+```
+
+Open **../pilot-drill/OPEN.html**. Keep this entire folder with the coordinator. It links to four practice worksheets, their simulated returns, the roster, blinded page, scripted votes and summary. The `consent` and `independent` fields are simulated. No participants or independent reviewers took part.
+
+Of 16 tasks, 14 reach review. One was abandoned and correcting a 30-second timer error caused one timeout. An unauthorized reservation and a calculation error missed by the simulated votes leave **6 of 8 passes in each condition**. The summary reports charged time separately from active work. Net savings and intervals stay blank.
+
+Optional replay from the kit folder uses the standard practice commands. The two replay files should match `review.html` and `summary.json` respectively.
+
+```console
+python pilot.py inspect ../pilot-drill --practice
+python pilot.py blind ../pilot-drill --practice --out ../pilot-drill/replay.html
+python pilot.py analyze ../pilot-drill --practice --review ../pilot-drill/synthetic-votes.json --out ../pilot-drill/replay.json
+python pilot.py verify ../pilot-drill --practice --review ../pilot-drill/synthetic-votes.json --summary ../pilot-drill/summary.json
+```
+
+Optionally finish with `python pilot.py withdraw ../pilot-drill --practice`. This stops further scoring and verification in the folder. Files remain on disk. Use a fresh directory to start again.
+
+## Separate hands-on rehearsal
 
 The reviewer is blind to assignment, timing and identity. Participants necessarily know when they may use an assistant. The coordinator handles the roster. Keep all three roles' files apart. Each rehearsal uses the same public practice worksheets, so choose a separate workspace for each drill.
 
@@ -36,13 +59,15 @@ See the error-code guide in `host/guide.html` if a check stops. `PILOT_WITHDRAWN
 Open `host/guide.html` for the full sequence. A coordinator can allocate four synthetic worksheets, collect the practice returns and prepare a new independent review. Use `--practice` at every step. Store all outputs in a sibling private directory. The first worksheet is the same file shown on the start page.
 
 ```console
-python pilot.py prepare --practice --out ../drill
-python pilot.py inspect ../drill --practice
+python pilot.py prepare --practice --out ../pilot-practice
+python pilot.py inspect ../pilot-practice --practice
 ```
 
-After the complete rehearsal, optionally try `python pilot.py withdraw ../drill --practice`. This stops the rehearsal folder. Start any later exercise in a fresh folder.
+After the complete rehearsal, optionally try `python pilot.py withdraw ../pilot-practice --practice`. This stops the rehearsal folder. Start any later exercise in a fresh folder.
 
 ## Before a field pilot
+
+Give every cohort its own private directory. Start a new study outside all earlier study and practice directories, including withdrawn ones.
 
 Complete local review, recruitment and consent arrangements. Decide who handles withdrawals, how long copies and backups remain, and what can be reported. Freeze the design before enrollment using `host/plan.html`. It downloads a private `plan.json` with 13 site decisions. Save that file outside the kit. Each block allocates four places. Set sample size and stopping rules in advance.
 

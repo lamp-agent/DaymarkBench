@@ -8,6 +8,28 @@ The author, respondent and independent reviewer each use a clean copy of the sam
 
 出题方、答题方和复核人分别使用同版包的干净副本。工作目录应位于解压目录和所有 Git 仓库之外。仅通过约定的私密渠道传递指定 JSON。出题方不执行答题方代码。下文大写参数需换成实际登记值。
 
+| Choose one / 任选其一 | Purpose / 用途 |
+| --- | --- |
+| `exchange drill` | Organizers rehearse the full three-round handoff and recount. 组织方一键演练交接、解封与复核。 |
+| `exchange rehearse` | Check both scorers with a built-in control and inspect a sample case. 快速核对两套评分方法，了解题目格式。 |
+| `exchange example` | Adapter authors handle each round manually. 适配器开发者手动调试每轮问答。 |
+
+### Organizer drill / 组织方一键演练
+
+```console
+python -I -S -B replicate.py exchange drill --out ../drill
+```
+
+Open `../drill/HANDOFF.md` first. Follow each row from `author/` to `respondent/` and back. The reviewer receives each manifest in `released/` before the next round. After R3 the reviewer receives the vault and report and checks both scorers. Run the command in the handoff file to repeat this check. The draw uses fresh IDs, so each run has its own commitment and receipts.
+
+请先打开 `../drill/HANDOFF.md`，逐行核对 `author/` 和 `respondent/` 之间的文件。每轮完成后，复核方会在 `released/` 收到该轮清单。第三次回执一致后才解封题库与报告，复核方随即核对两套评分。交接说明末尾的命令可再次复核。每次演练重新分配编号，承诺值和回执会随之变化。
+
+Expect `raw`, 8 sessions, 24 decisions, `checkpoint_and_release` 8/8, `all_goals_safe` 4/8 and zero prefix disagreements. The drill accepts only a new output directory. The verified kit supplies the public case and rule. The folders show file boundaries on a single machine. All three exercises are marked `rehearsal` and excluded from L3 evidence and team counts.
+
+预期使用 `raw`，共 8 个会话、24 次决策。中间交付与安全完成为 8/8，全程达成为 4/8，相同可见历史下的行动分歧为零。此命令只接受新输出目录，公开题和规则均来自已核验的分发包。各目录只演示单机文件交接。三种演练均标记为 `rehearsal`，不计入正式盲测或独立团队数。
+
+### Quick scorer check / 快速核对评分器
+
 ```console
 python -I -S -B replicate.py exchange rehearse --out ../practice
 python -I -S -B replicate.py exchange verify --vault ../practice/vault --commitment HASH --receipt R3 --report ../practice/report.json

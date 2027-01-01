@@ -50,9 +50,11 @@ footer{border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
 <article><b>L3</b><div><h2>Author new blind tasks · <span lang="zh">外部新题盲测</span></h2>
 <p><a href="BLIND.md">Three-round exchange / 三轮交换</a> · Separate author, respondent and reviewer.</p>
 <p lang="zh">分离出题、答题与复核角色。公开演练不计入团队数。</p>
-<p>Use raw for the primary test. Flags reveal eligibility per candidate. Try the public adapter in a new practice directory.</p>
-<p lang="zh">主测选用 raw，flags 会逐项标明是否合格。在新目录演练公开适配器。</p>
-<code>python -I -S -B replicate.py exchange example --out ../sealed</code></div></article>
+<p>Organizers can practice the full handoff on one machine with the public example. Choose a new private folder outside the kit and Git. Open ../drill/HANDOFF.md after the run.</p>
+<p lang="zh">组织方可在本机用公开样例演练三轮交接。在包外、Git 仓库外选择新的私有目录，完成后打开 ../drill/HANDOFF.md。</p>
+<code>python -I -S -B replicate.py exchange drill --out ../drill</code>
+<p>For a scorer check use <b>rehearse</b>. To try the adapter step by step use <b>example</b>. The primary view is raw. Flags label each candidate's eligibility.</p>
+<p lang="zh">快速核对评分器用 rehearse，逐轮调试适配器用 example。主测选用 raw，flags 会逐项标明是否合格。</p></div></article>
 <h2><a href="REVIEW.md">Check a private return / 接收方预检</a></h2>
 <p>Try three synthetic comparisons with the independently recorded ZIP digest in place of SHA. Team eligibility requires human review.</p>
 <p lang="zh">将 SHA 换成独立留存的 ZIP 摘要，先演练三种比对结果。团队资格须人工评审。</p>

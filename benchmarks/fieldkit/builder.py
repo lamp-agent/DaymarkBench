@@ -77,6 +77,10 @@ def content():
         "plans/PLAN.zh-CN.md": _text("benchmarks/human/PLAN.zh-CN.md"),
         "pilot.py": _text("benchmarks/fieldkit/pilot.py"),
         "LICENSE": _text("LICENSE"),
+        **{
+            f"source/fieldkit/{name}": _text(f"benchmarks/fieldkit/{name}")
+            for name in ("__init__.py", "drill.py", "pages.py", "shell.html")
+        },
         **{f"source/daymark/{source}": _text("daymark/" + source) for source in SOURCES},
     }
     result = {file: text.encode("utf-8") for file, text in files.items()}

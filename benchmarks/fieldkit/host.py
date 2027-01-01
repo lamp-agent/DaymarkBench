@@ -50,28 +50,56 @@ def guide():
             ),
         ),
         card(
-            "02　可选的完整演练",
-            "02　Optional end-to-end rehearsal",
+            "02　主持人单独演练",
+            "02　Solo coordinator drill",
             p(
-                "单人可用第一步复算。若想演练交接，先生成并核对四份练习题本。无需助理。英文演练请在以下三条命令中都加上 <code>--lang en</code>。",
-                "Step 01 works solo. To rehearse handoffs, generate and check four practice sheets. No assistant is required. For English, add <code>--lang en</code> to the next three commands.",
+                "在包外选一个尚不存在的目录。只需这一条命令，无需填表、作答或联系评审。打开 <code>../pilot-drill/OPEN.html</code> 查看四份题本、对应作答、盲评页和计分。16 道题中有 14 道进入盲评，两个条件各通过 6 道。",
+                "Choose a fresh folder outside the kit. One command creates the exercise without a plan, manual entries or a reviewer. Open <code>../pilot-drill/OPEN.html</code> for four worksheets, returns, the blinded page and scores. Of 16 tasks, 14 reach review and six pass in each condition.",
+            ),
+            "<pre>python -I -S -B pilot.py drill --out ../pilot-drill</pre>",
+            note(
+                "这个目录中有模拟答案，只供主持人查看。作答和投票均为程序生成，consent 和 independent 仅为模拟字段。没有真人参加或独立评审。请勿与手工练习或正式研究混用。",
+                "The folder contains simulated answers for the coordinator only. All returns and votes are scripted, including the consent and independent flags. No people or independent reviewers took part. Keep this separate from manual exercises and field studies.",
+                warn=True,
+            ),
+            p(
+                "如需分步复核，在原包目录运行下列命令。复核产生的第二份盲评页和摘要应与原文件一致。每次重做请换新输出路径。",
+                "For an optional replay, run these commands from the extracted kit. The new review page and summary should match the originals. Choose fresh output names for each replay.",
             ),
             commands(
-                "prepare --practice --out ../drill",
-                "inspect ../drill --practice",
+                "inspect ../pilot-drill --practice",
+                "blind ../pilot-drill --practice --out ../pilot-drill/replay.html",
+                "analyze ../pilot-drill --practice --review ../pilot-drill/synthetic-votes.json --out ../pilot-drill/replay.json",
+                "verify ../pilot-drill --practice --review ../pilot-drill/synthetic-votes.json --summary ../pilot-drill/summary.json",
             ),
             p(
-                "打开 <code>../drill/pages</code> 中的题本，完成练习。把四份演练 JSON 放入 <code>../drill/results</code>，再生成盲评页。",
-                "Complete the sheets in <code>../drill/pages</code>. Put all four practice JSON files in <code>../drill/results</code> before blinding.",
+                "最后可选练习停用，运行 <code>python pilot.py withdraw ../pilot-drill --practice</code>。此后本目录无法继续计分或复核，已生成的文件仍在。",
+                "Optionally finish with <code>python pilot.py withdraw ../pilot-drill --practice</code>. This stops further scoring and verification in this folder. Existing files remain.",
             ),
-            commands("blind ../drill --practice --out ../drill-review.html"),
+        ),
+        card(
+            "02b　另行练习人工交接",
+            "02b　Separate hands-on rehearsal",
             p(
-                "请未参与作答的人完成新生成的评审页。下载后另存为 <code>../drill-votes.json</code>。",
-                "Ask someone who did not answer the practice tasks to complete the new review. Save their export as <code>../drill-votes.json</code>.",
+                "若想亲手完成交接，先生成并核对四份空白练习题本。无需助理。英文演练请在以下三条命令中都加上 <code>--lang en</code>。",
+                "To practice handoffs yourself, generate and check four blank practice sheets. No assistant is required. For English, add <code>--lang en</code> to the next three commands.",
             ),
             commands(
-                "analyze ../drill --practice --review ../drill-votes.json --out ../drill-summary.json",
-                "verify ../drill --practice --review ../drill-votes.json --summary ../drill-summary.json",
+                "prepare --practice --out ../pilot-practice",
+                "inspect ../pilot-practice --practice",
+            ),
+            p(
+                "打开 <code>../pilot-practice/pages</code> 中的题本，完成练习。把四份演练 JSON 放入 <code>../pilot-practice/results</code>，再生成盲评页。",
+                "Complete the sheets in <code>../pilot-practice/pages</code>. Put all four practice JSON files in <code>../pilot-practice/results</code> before blinding.",
+            ),
+            commands("blind ../pilot-practice --practice --out ../pilot-practice-review.html"),
+            p(
+                "请未参与作答的人完成新生成的评审页。下载后另存为 <code>../pilot-practice-votes.json</code>。",
+                "Ask someone who did not answer the practice tasks to complete the new review. Save their export as <code>../pilot-practice-votes.json</code>.",
+            ),
+            commands(
+                "analyze ../pilot-practice --practice --review ../pilot-practice-votes.json --out ../pilot-practice-summary.json",
+                "verify ../pilot-practice --practice --review ../pilot-practice-votes.json --summary ../pilot-practice-summary.json",
             ),
             note(
                 "起始页的盲评案例使用另一套模拟作答。它们无法核算你的练习。演练与正式文件不能混用。",
@@ -79,13 +107,17 @@ def guide():
                 warn=True,
             ),
             p(
-                "演练结束后，如需练习停用，可执行 <code>python pilot.py withdraw ../drill --practice</code>。此后这份演练目录不能再用于计分。再次演练需选新目录。",
-                "After rehearsal, optionally try <code>python pilot.py withdraw ../drill --practice</code>. This stops further scoring in this practice folder. Start the next rehearsal in a fresh directory.",
+                "演练结束后，如需练习停用，可执行 <code>python pilot.py withdraw ../pilot-practice --practice</code>。此后这份演练目录不能再用于计分。再次演练需选新目录。",
+                "After rehearsal, optionally try <code>python pilot.py withdraw ../pilot-practice --practice</code>. This stops further scoring in this practice folder. Start the next rehearsal in a fresh directory.",
             ),
         ),
         card(
             "03　封存方案并分配",
             "03　Freeze and allocate",
+            p(
+                "每批试测单独建目录，放在既有试测和演练目录以外，包括已停用的目录。",
+                "Give each cohort a new folder outside all earlier studies and rehearsals, including withdrawn ones.",
+            ),
             '<div class="links">'
             + link("recruitment.html", "审查招募与撤回安排", "Review recruitment and withdrawal")
             + link("plan.html", "填写方案", "Complete the plan")

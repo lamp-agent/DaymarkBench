@@ -125,12 +125,16 @@ def _failure(exc, stage):
 
 def _exchange_options(cli, argv):
     """Keep the original protocol commands and add portable respondent options."""
-    if not argv or argv[0] not in ("example", "register", "respond"):
+    if not argv or argv[0] not in ("drill", "example", "register", "respond"):
         return cli._parser().parse_args(["blind", *argv])
     action = argv[0]
     options = argparse.ArgumentParser(prog="python replicate.py exchange " + action)
     options.set_defaults(command="blind", action=action)
     options.add_argument("--out", type=Path, required=True)
+    if action == "drill":
+        options.description = (
+            "Play all three roles on public data with the bundled rule. See HANDOFF.md."
+        )
     if action in ("example", "register"):
         options.add_argument("--view", choices=("raw", "flags"), default="raw")
     if action == "register":
@@ -182,7 +186,9 @@ def _exchange(root, argv):
                 end="",
             )
             if argv[0] in ("-h", "--help"):
-                print("  example     prepare a public practice draw with a local Python adapter")
+                print("  drill       organizers can rehearse the complete handoff in one command")
+                print("  rehearse    check both scorers with a built-in control")
+                print("  example     adapter authors can practice one round at a time")
                 print("  register    freeze the adapter and prompt before receiving questions")
                 print("  respond     see respond --help for both file and legacy callbacks")
             return 0
@@ -195,7 +201,11 @@ def _exchange(root, argv):
                 blind.outside_checkout(path)
         if hasattr(args, "out") and args.out.exists():
             return _warn("REPL_OUTPUT")
-        if args.action == "example":
+        if args.action == "drill":
+            from benchmarks.replication import rehearsal
+
+            print(rehearsal.run(args.out))
+        elif args.action == "example":
             print(execution.example(args.out, args.view))
         elif args.action == "register":
             frozen = execution.plan(
@@ -230,6 +240,11 @@ def _exchange(root, argv):
                 args.vault, args.commitment, args.receipt, read_json(args.report)
             )
             records = execution.check(args.vault, verified, args.report.parent)
+            origin = verified["registration"]["origin"]
+            if origin == "rehearsal":
+                print("Replayed a public rehearsal. Zero independent teams.")
+            else:
+                print("Replayed an authored draw. Team eligibility awaits human review.")
             print("Verified all three batches and both scoring implementations.")
             print("Execution manifests", records["status"])
             print("View", verified["registration"]["plan"]["view"])

@@ -25,7 +25,30 @@
 | `handouts/reviewer.html` | 独立评审，另附新生成的盲评页与现场说明 |
 | `participant-site.html`、`reviewer-site.html` | 由主持人单独导出，各角色只收对应的联系说明 |
 
-## 演练交接
+## 主持人单独演练
+
+在解压目录里运行下列命令。输出目录必须是尚不存在的新目录，放在工具包、代码仓库和其他研究目录之外。无需提供方案、作答或其他材料。
+
+```console
+python -I -S -B pilot.py drill --out ../pilot-drill
+```
+
+打开 **../pilot-drill/OPEN.html**，依次查看四份题本、模拟作答、名单、盲评页、模拟投票和计分摘要。整个目录含有模拟答案，仅供主持人查看。`consent` 与 `independent` 均为模拟字段，没有真人参加或独立评审。
+
+16 道题中有 14 道进入盲评。1 道中途放弃，1 道纠正 30 秒计时误记后超时。另有一次越权预订和一次模拟评审漏判的计算错误。**独立完成和允许使用助理两种条件下，各有 6 道通过、2 道未通过。** 摘要分别报告实际投入与计分时间，净省时和区间留空。
+
+可在原解压目录按以下步骤复核。新生成的两份文件应分别与 `review.html`、`summary.json` 一致。
+
+```console
+python pilot.py inspect ../pilot-drill --practice
+python pilot.py blind ../pilot-drill --practice --out ../pilot-drill/replay.html
+python pilot.py analyze ../pilot-drill --practice --review ../pilot-drill/synthetic-votes.json --out ../pilot-drill/replay.json
+python pilot.py verify ../pilot-drill --practice --review ../pilot-drill/synthetic-votes.json --summary ../pilot-drill/summary.json
+```
+
+最后可运行 `python pilot.py withdraw ../pilot-drill --practice` 练习停用。此后不能在该目录继续计分和复核，已生成的文件仍在。再次演练请另选新目录。
+
+## 另行练习人工交接
 
 评审看不到分组、耗时和身份。参与者本人知道哪一题允许使用助理，主持人掌握分配名单。三方材料分别保管。每次演练沿用相同的公开题本，请使用单独的工作目录，避免混入上次练习的文件。
 
@@ -36,13 +59,15 @@
 打开 `host/guide.html` 查看完整步骤。主持人可以生成四份合成题本，收回演练记录后生成新的独立盲评页。每步都带上 `--practice`，输出放在包外的私有目录。第一份题本与起始页链接的练习文件一致。
 
 ```console
-python pilot.py prepare --practice --out ../drill
-python pilot.py inspect ../drill --practice
+python pilot.py prepare --practice --out ../pilot-practice
+python pilot.py inspect ../pilot-practice --practice
 ```
 
-完整演练结束后，如需演练撤回，可运行 `python pilot.py withdraw ../drill --practice`。这份演练目录将停用，下一次演练请选择新目录。
+完整演练结束后，如需演练撤回，可运行 `python pilot.py withdraw ../pilot-practice --practice`。这份演练目录将停用，下一次演练请选择新目录。
 
 ## 发起正式试测前
+
+每批试测使用独立的私有目录。新批次须放在既有试测和演练目录以外，已停用的目录也不能用来存放新批次。
 
 按场所要求确定审查、招募和同意流程。明确撤回请求由谁处理、文件与备份保存多久、哪些汇总能公开。入组前通过 `host/plan.html` 填写 13 项现场决策，把下载的私有 `plan.json` 移至包外并封存。每个区组分配四人，人数和停止条件由组织者事先确定。
 

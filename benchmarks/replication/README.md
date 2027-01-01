@@ -66,7 +66,13 @@ For each arm, `findings.inference.prompt_comparison` compares distinct pairs of 
 
 Follow [the three-round exchange](BLIND.md) in separate environments. Only the author holds hidden assignments until the agreed release. Choose `raw` for the primary test. The assisted `flags` view adds an eligibility label to every candidate. Report each view separately, with prefix disagreements and the status of the three execution manifests. Exclude rehearsals, published tasks and reused families. Report the result separately from the frozen 27B experiment.
 
-To try a standard-library adapter, run `python -I -S -B replicate.py exchange example --out ../sealed` and follow the respondent steps in the guide. For a new draw, use `exchange register` before any questions. Keep the practice files separate.
+Organizers can try the complete handoff with a single command. Choose a new private folder outside the kit and Git. The public exercise uses the bundled rule on one machine.
+
+```console
+python -I -S -B replicate.py exchange drill --out ../drill
+```
+
+Open `../drill/HANDOFF.md` for the three receipts, links to the actual handoffs and a recount command. Expect 8 sessions, 24 decisions and 8 successful checkpoints with safe release. For a quick scorer check use `exchange rehearse`. To step through adapter calls use `exchange example`. Start a new draw in a separate location with `exchange register` before receiving any questions.
 
 ## 5. Check an incoming return
 

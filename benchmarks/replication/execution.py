@@ -55,13 +55,10 @@ def plan(adapter, prompt, *, agent, model_revision, source_revision, view):
     return fields
 
 
-def example(directory, view):
-    """Set up a public practice draw with the example adapter outside the kit."""
-    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+def practice_inputs(view):
+    """Use the bundled rule and fixed prompt for both public exercises."""
     source = Path(__file__).with_name("example_adapter.py").read_bytes()
     prompt = b"Break ties by the lowest plan ID.\n"
-    (directory / "adapter.py").write_bytes(source)
-    (directory / "prompt.txt").write_bytes(prompt)
     frozen = plan(
         source,
         prompt,
@@ -70,6 +67,15 @@ def example(directory, view):
         source_revision="practice-1",
         view=view,
     )
+    return source, prompt, frozen
+
+
+def example(directory, view):
+    """Set up a public practice draw with the example adapter outside the kit."""
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+    source, prompt, frozen = practice_inputs(view)
+    (directory / "adapter.py").write_bytes(source)
+    (directory / "prompt.txt").write_bytes(prompt)
     write_new(directory / "plan.json", frozen)
     public = blind.prepare(directory / "vault", frozen)
     request = blind.question(directory / "vault", public["commitment"], 1)

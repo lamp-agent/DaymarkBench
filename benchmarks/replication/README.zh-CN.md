@@ -66,7 +66,13 @@ python -I -S -B replicate.py --inference ../fresh --out ../review-inference
 
 按[三轮交换说明](BLIND.md)操作，出题方与答题方使用分离的环境。解封前只有出题方持有隐藏分配。主测选用 `raw`，辅助条件 `flags` 逐项提供资格判定。按观察条件分列结果、相同历史下的行动分歧和三轮执行清单核对状态。排除公开演练、已发表题目和复用题族，与 27B 原始主比较分开报告。
 
-如需演练标准库适配器，可运行 `python -I -S -B replicate.py exchange example --out ../sealed`，随后按指南从答题方步骤开始操作。正式新题需另建目录，在发题前用 `exchange register` 完成登记。
+组织方可用一条命令在本机演练完整交接。请选择位于分发包和 Git 仓库之外的新私有目录。演练只使用公开样例和随包规则。
+
+```console
+python -I -S -B replicate.py exchange drill --out ../drill
+```
+
+打开 `../drill/HANDOFF.md`，可逐轮查看三次回执、交接文件链接与复核命令。样例含 8 个会话、24 次决策，8 个会话均完成中间交付与安全发布。快速核对评分器用 `exchange rehearse`，逐轮调试适配器用 `exchange example`。正式新题需另建目录，在发题前用 `exchange register` 完成登记。
 
 ## 第五步　接收方预检
 
