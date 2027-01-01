@@ -34,6 +34,28 @@ current = json.loads(row["observation_json"])
 
 `turns` 是此前的观察和动作，`current` 是这次决策能看到的输入。每条样本应使用独立会话。
 
+## 用 SDK 核对和读取
+
+安装 [2.0 候选版 wheel](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/daymarkbench-2.0.0rc1-py3-none-any.whl) 后，第一条命令核对原包并列出各套任务的样本数，加 `--json` 可以输出机器可读的清单。第二条读取 Personal 的第一条开发样本。
+
+```console
+daymark observations DaymarkBench-Public-Observations.zip
+daymark observations DaymarkBench-Public-Observations.zip --suite personal --index 0
+```
+
+```python
+from daymark.observations import describe, load
+
+archive = "DaymarkBench-Public-Observations.zip"
+print(describe(archive)["rows_per_split"])
+examples = load(archive, suite="personal", split="validation")
+print(len(examples), examples[0]["observation"]["day"])
+```
+
+示例会读到 10 条样本，第一条停在第 2 天。`context` 和 `observation` 已分别解析成列表和字典，同时保留编号、任务、协议和分组信息。每行单独开始一次会话。省略 `suite` 时先按任务名字母顺序读取，再按文件中的行序排列。默认读开发集，公开测试集用 `split="test"`。
+
+SDK 会先核对整个 ZIP 是否与 1.9.0 或 2.0.0rc1 公开的文件完全一致。重新压缩会改变字节，请用原始下载包。较早四套任务的 96 条样本均保留。要按动作的实际后果给策略计分，请运行[模拟器](../../docs/sdk.zh-CN.md)。
+
 ## 从源码重建
 
 在对应版本的源码根目录运行以下命令。导出器只用 Python 标准库，离线运行，无需账号、模型或外部数据。

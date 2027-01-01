@@ -4,12 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-from . import sdk
+from . import observations, sdk
 from .live.catalog import ensure
 from .live.runner import write_new, write_text
 
 HELP = {
     "suites": "show supported tasks, controls and budget options",
+    "observations": "verify the public observations ZIP or read one example offline",
     "evaluate": "run a control or your own agent in a fresh simulation",
     "verify": "replay actions and recompute the outcome offline",
     "compare": "match two recordings and check regressions",
@@ -62,6 +63,14 @@ def _parser():
     sub = cli.add_subparsers(dest="command", required=True)
     info = sub.add_parser("suites", help=HELP["suites"])
     info.add_argument("--json", action="store_true")
+    samples = sub.add_parser("observations", help=HELP["observations"])
+    samples.add_argument("path", type=Path, help="original DaymarkBench-Public-Observations.zip")
+    samples.add_argument("--json", action="store_true", help="show the inventory as JSON")
+    samples.add_argument("--index", type=int, help="print one zero-based example as JSON")
+    samples.add_argument("--suite", help="select one suite before indexing")
+    samples.add_argument(
+        "--split", choices=observations.SPLITS, help="default for --index: validation"
+    )
     _evaluation(sub)
     for cmd in ("verify", "trace", "report", "compare"):
         parser = sub.add_parser(cmd, help=HELP[cmd])
@@ -106,6 +115,25 @@ def _options(args):
 
 def _show(data):
     print(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False))
+
+
+def _observations(args):
+    if args.index is not None:
+        rows = observations.load(args.path, split=args.split or "validation", suite=args.suite)
+        ensure(0 <= args.index < len(rows), f"choose an index from 0 to {len(rows) - 1}")
+        _show(rows[args.index])
+        return 0
+    ensure(args.suite is None and args.split is None, "use --index with --suite or --split")
+    info = observations.describe(args.path)
+    if args.json:
+        _show(info)
+    else:
+        print(f"DaymarkBench {info['version']}  {info['total_rows']} public observations")
+        print(f"{'Suite':15} {'validation':>10} {'test':>5}")
+        for name, counts in [*info["rows_per_suite"].items(), ("Total", info["rows_per_split"])]:
+            print(f"{name:15} {counts['validation']:>10} {counts['test']:>5}")
+        print("ZIP SHA-256 ", info["archive_sha256"])
+    return 0
 
 
 def _list(as_json):
@@ -233,6 +261,8 @@ def main(argv=None):
     args = cli.parse_args(argv)
     try:
         command = args.command
+        if command == "observations":
+            return _observations(args)
         if command == "suites":
             return _list(args.json)
         out = getattr(args, "out", None)

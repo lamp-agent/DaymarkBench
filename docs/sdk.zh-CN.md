@@ -22,6 +22,15 @@ python -m daymark report runs/before.json --lang zh --out runs/review.html
 
 再看 `runs/changes.json`。新版修复了编号 2 和 3 的两条轨迹。第 2 号轨迹中，第一次不同的动作下标为 15，对应第 16 天，新版签下了 119 号许可。轨迹编号和动作下标都从 0 开始。改变案例或种子选择后，轨迹编号也可能变化。
 
+## 接入助理前先看一条输入
+
+下载[公开样本 ZIP](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Public-Observations.zip)，在下载目录用 2.0 候选版 SDK 运行以下命令，核对文件并查看一条历史及下一步输入。[用 Python 读取整个分组](../benchmarks/dataset/README.zh-CN.md#用-sdk-核对和读取)。
+
+```console
+daymark observations DaymarkBench-Public-Observations.zip
+daymark observations DaymarkBench-Public-Observations.zip --suite personal --index 0
+```
+
 ## 选择评测套件
 
 `sdk.CORE` 包含前四个核心套件。Delegation 和 Holdout 分别补充持续委托与陌生任务迁移。Journey 让同一位助理在一份日程上处理四类核心任务。下表按一个种子、各套件的默认配置统计。调用次数指自定义助理收到的 `act` 调用数。每次决策可能调用多次模型，也可能完全不调用。

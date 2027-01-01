@@ -37,6 +37,28 @@ current = json.loads(row["observation_json"])
 Use `turns` for the earlier observations and actions and `current` for the next decision.
 Each row starts a separate session.
 
+## Use the installed SDK
+
+With the [2.0 candidate wheel](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/daymarkbench-2.0.0rc1-py3-none-any.whl) installed, these commands verify the original ZIP, print counts and show the first Personal example. Add `--json` to the first command to read the inventory as JSON.
+
+```console
+daymark observations DaymarkBench-Public-Observations.zip
+daymark observations DaymarkBench-Public-Observations.zip --suite personal --index 0
+```
+
+```python
+from daymark.observations import describe, load
+
+archive = "DaymarkBench-Public-Observations.zip"
+print(describe(archive)["rows_per_split"])
+examples = load(archive, suite="personal", split="validation")
+print(len(examples), examples[0]["observation"]["day"])
+```
+
+The example prints 10 and day 2. The SDK decodes `context` and `observation` into a list and a dictionary. It keeps the ID, suite, protocol and split. Start a new session per row. Without a suite the order is alphabetical by suite, then file order. The default split is `validation`. Use `split="test"` for the public test set.
+
+The SDK checks the entire ZIP against the known 1.9.0 and 2.0.0rc1 release hashes before reading it. A re-packed archive has different bytes. Use the original download for this check. The four older suites retain all 96 examples. Use the [simulator](../../docs/sdk.md) to score a policy on the consequences of its actions.
+
 ## Rebuild from source
 
 Run the following commands from the root of the matching source release. The exporter

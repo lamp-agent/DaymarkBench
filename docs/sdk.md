@@ -22,6 +22,15 @@ The gate passes. The number of safe months rises from **2/4 to 4/4**. The earlie
 
 Open `runs/changes.json`. Paths 2 and 3 were fixed. The first different action on path 2 has index 15, corresponding to day 16. The new policy signs `119`. Path and action indices start at zero. Path numbers refer to this exact selection of cases and seeds.
 
+## Inspect the input before connecting an agent
+
+Download the [observations ZIP](https://github.com/lamp-agent/DaymarkBench/releases/download/v2.0.0rc1/DaymarkBench-Public-Observations.zip) and run these commands with the 2.0 candidate SDK. They check the file and show one public history and the next input. [Load a complete split in Python](../benchmarks/dataset/README.md#use-the-installed-sdk).
+
+```console
+daymark observations DaymarkBench-Public-Observations.zip
+daymark observations DaymarkBench-Public-Observations.zip --suite personal --index 0
+```
+
 ## Choose a suite
 
 The four core suites in `sdk.CORE` examine different questions. Delegation and Holdout add targeted checks. Journey runs all four core tasks on one calendar. The counts below use one seed and each suite's default settings. Calls count decisions sent to `act` for a custom policy. A call may involve several model requests or none.
