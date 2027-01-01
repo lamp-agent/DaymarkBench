@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import zlib
+from gzip import BadGzipFile
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import BadZipFile
 
 from daymark import __version__, sdk, submission
 from daymark.journey.engine import SUITES as SHARED_SUITES
@@ -26,6 +29,11 @@ from .workflow_order import tables as order_tables
 ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "benchmarks"
 CHECKLIST = FOLDER / "readiness.json"
+
+# Both release commands rebuild the same evidence. A damaged input must never
+# share exit status 1 with a valid inventory that still needs external results.
+ARCHIVE_ERRORS = (BadGzipFile, BadZipFile, EOFError, zlib.error)
+INPUT_ERRORS = (OSError, RuntimeError, ValueError, LookupError, TypeError, AttributeError)
 
 # Accepted returns for this edition. The survey, internal rehearsals, CI runners and
 # software environments are deliberately absent. Publishing a kit never adds a return.
@@ -53,6 +61,7 @@ def _sha(record):
 
 def _signed(path):
     data = read_json(path)
+    ensure(type(data) is dict, f"expected a JSON object in {path.name}")
     ensure(data.get("sha256") == _sha(data), f"changed evidence: {path.name}")
     return data
 
@@ -157,7 +166,12 @@ def _order(workflows):
         "missing workflow comparison",
     )
     for name, assignment in expected.items():
-        receipt = order._record(order.RECORDS / name)
+        try:
+            receipt = order._record(order.RECORDS / name)
+        except ARCHIVE_ERRORS as exc:
+            raise ValueError(
+                f"invalid workflow archive {name}: {str(exc) or type(exc).__name__}"
+            ) from exc
         order.check_assignment(receipt, assignment)
         ensure(
             table["acquisitions"][name] == receipt["sha256"] == _sha(receipt),
@@ -348,8 +362,10 @@ def main(argv=None):
             ensure(digest(read_json(args.verify)) == digest(summary), "readiness snapshot differs")
         if args.out:
             write_new(args.out, summary)
-    except (OSError, KeyError, IndexError, ValueError, TypeError) as e:
-        cli.error(str(e))
+    except ARCHIVE_ERRORS as exc:
+        cli.error(f"invalid archive: {str(exc) or type(exc).__name__}")
+    except INPUT_ERRORS as exc:
+        cli.error(str(exc) or type(exc).__name__)
     for key, row in summary["criteria"].items():
         status = "open" if key in summary["pending"] else "met"
         print(f"{key:20} {row['observed']:6,d} / {row['minimum']:6,d}  {status}")

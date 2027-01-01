@@ -1,16 +1,58 @@
 """Portable attachments must come from the builders, never an arbitrary run directory."""
 
+import io
 import json
 import unittest
+import zlib
+from contextlib import redirect_stderr
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from benchmarks import distribution as dist
 
 
 class MaterialsTest(unittest.TestCase):
+    def test_unreadable_input_exits_two_without_publishing(self):
+        for error in (
+            EOFError(),
+            zlib.error("damaged stream"),
+            BadZipFile("bad archive"),
+            AttributeError("wrong shape"),
+            IndexError("empty table"),
+        ):
+            with (
+                self.subTest(error=error),
+                TemporaryDirectory() as tmp,
+                patch.object(dist, "_render", side_effect=error),
+                redirect_stderr(io.StringIO()) as log,
+            ):
+                with self.assertRaises(SystemExit) as exc:
+                    dist.main(["--out", str(Path(tmp) / "dist"), "--complete"])
+                self.assertEqual(exc.exception.code, 2)
+                self.assertIn(str(error) or type(error).__name__, log.getvalue())
+                self.assertEqual([], list(Path(tmp).iterdir()))
+
+    def test_malformed_index_stays_in_the_temporary_directory(self):
+        def malformed(base, *, complete):
+            path = self._example(base, complete=complete)
+            (path / dist.INDEX).write_text(json.dumps(index), encoding="utf-8")
+            return path
+
+        for index in ([], {}, {"files": {}, "results": []}, {"files": {}, "results": {}}):
+            with (
+                self.subTest(index=index),
+                TemporaryDirectory() as tmp,
+                patch.object(dist, "_render", side_effect=malformed),
+                redirect_stderr(io.StringIO()) as log,
+            ):
+                with self.assertRaises(SystemExit) as exc:
+                    dist.main(["--out", str(Path(tmp) / "dist")])
+                self.assertEqual(exc.exception.code, 2)
+                self.assertIn("materials index", log.getvalue())
+                self.assertEqual([], list(Path(tmp).iterdir()))
+
     def test_zip_has_no_platform_dates_or_local_parent(self):
         with TemporaryDirectory() as folder:
             target = Path(folder)
@@ -31,7 +73,8 @@ class MaterialsTest(unittest.TestCase):
     def _example(base, *, complete):
         directory = base / "assets"
         directory.mkdir()
-        (directory / dist.INDEX).write_text(json.dumps({"full": complete}), encoding="utf-8")
+        index = {"full": complete, "files": {}, "results": {"rows": 1, "board_sha256": "a" * 64}}
+        (directory / dist.INDEX).write_text(json.dumps(index), encoding="utf-8")
         (directory / dist.RESULTS).write_bytes(b"expected content")
         return directory
 
@@ -41,7 +84,7 @@ class MaterialsTest(unittest.TestCase):
             patch.object(dist, "_render", side_effect=self._example),
         ):
             result = Path(folder) / "nested" / "out"
-            self.assertEqual({"full": True}, dist.materials(result, complete=True))
+            self.assertIs(dist.materials(result, complete=True)["full"], True)
             dist.materials(result, verify=True, complete=True)
             with self.assertRaisesRegex(ValueError, "new output"):
                 dist.materials(result)

@@ -1,8 +1,10 @@
 """Check what a candidate release can establish from the published evidence."""
 
+import gzip
 import io
 import json
 import unittest
+import zlib
 from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
 from pathlib import Path
@@ -15,6 +17,66 @@ from daymark.live.runner import read_json
 
 
 class EvidenceTest(unittest.TestCase):
+    def test_non_object_evidence_is_invalid_even_when_external_work_is_pending(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.json"
+            for value in (None, [], 1, "value", True):
+                path.write_text(json.dumps(value), encoding="utf-8")
+                with (
+                    self.subTest(value=value),
+                    patch.object(
+                        readiness, "inventory", side_effect=lambda: readiness._signed(path)
+                    ),
+                    redirect_stderr(io.StringIO()) as log,
+                ):
+                    with self.assertRaises(SystemExit) as exc:
+                        readiness.main(["--require-final"])
+                    self.assertEqual(exc.exception.code, 2)
+                    self.assertIn("expected a JSON object in input.json", log.getvalue())
+
+    def test_truncated_workflow_archive_names_the_record(self):
+        schedule = ({"name": "example"},)
+        filename = "example.json.gz"
+        table = {
+            "assignments_sha256": readiness.digest(schedule),
+            "workflows": {"example": {}},
+            "acquisitions": {filename: "unused"},
+        }
+        table["sha256"] = readiness._sha(table)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "workflow_order"
+            records = folder / "records"
+            records.mkdir(parents=True)
+            (folder / "results.json").write_text(json.dumps(table), encoding="utf-8")
+            (records / filename).write_bytes(gzip.compress(b"{}\n")[:-1])
+            with (
+                patch.object(readiness, "FOLDER", root),
+                patch.object(readiness.order, "SCHEDULE", schedule),
+                patch.object(readiness.order, "RECORDS", records),
+                patch.object(
+                    readiness, "inventory", side_effect=lambda: readiness._order(["example"])
+                ),
+                redirect_stderr(io.StringIO()) as log,
+                self.assertRaises(SystemExit) as exc,
+            ):
+                readiness.main(["--out", str(root / "inventory.json"), "--require-local"])
+            self.assertEqual(exc.exception.code, 2)
+            self.assertIn("invalid workflow archive example.json.gz", log.getvalue())
+            self.assertFalse((root / "inventory.json").exists())
+
+    def test_unreadable_archive_or_malformed_nested_evidence_is_an_input_error(self):
+        for error in (EOFError(), zlib.error("damaged stream"), AttributeError("wrong shape")):
+            with (
+                self.subTest(error=error),
+                patch.object(readiness, "inventory", side_effect=error),
+                redirect_stderr(io.StringIO()) as log,
+            ):
+                with self.assertRaises(SystemExit) as exc:
+                    readiness.main(["--require-final"])
+                self.assertEqual(exc.exception.code, 2)
+                self.assertIn(str(error) or type(error).__name__, log.getvalue())
+
     def test_one_layout_cannot_count_as_a_checkpoint(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)

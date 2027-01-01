@@ -12,7 +12,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from daymark import __version__
 from daymark.live.catalog import digest, ensure
 
-from . import dataset, handoff
+from . import dataset, handoff, readiness
 from .board.site import site
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +25,6 @@ READINESS = "DaymarkBench-Readiness.json"
 
 
 def _evidence(target: Path) -> dict:
-    from . import readiness
-
     report = readiness.inventory()
     ensure(report["engineering_complete"], "candidate results are incomplete")
     content = readiness.CHECKLIST.read_bytes()
@@ -137,8 +135,6 @@ def _render(base: Path, *, complete: bool) -> Path:
     if report:
         criteria = report["criteria"]
     else:
-        from . import readiness
-
         criteria = {
             k: {"observed": n, "minimum": readiness.TARGETS[k]}
             for k, n in readiness.EXTERNAL.items()
@@ -189,6 +185,15 @@ def materials(folder: Path, *, verify: bool = False, complete: bool = False) -> 
             for key, value in expected.items():
                 ensure(given[key] == value, f"material differs: {key}")
         index = json.loads((built / INDEX).read_bytes())
+        ensure(type(index) is dict, "expected a JSON object in the materials index")
+        results = index.get("results")
+        ensure(
+            type(index.get("files")) is dict
+            and type(results) is dict
+            and type(results.get("rows")) is int
+            and type(results.get("board_sha256")) is str,
+            "invalid files or results in the materials index",
+        )
         if not verify:
             built.rename(folder)
     return index
@@ -205,8 +210,10 @@ def main(argv=None) -> None:
         index = materials(
             args.out or args.verify, verify=args.verify is not None, complete=args.complete
         )
-    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
-        cli.error(str(exc))
+    except readiness.ARCHIVE_ERRORS as exc:
+        cli.error(f"invalid archive: {str(exc) or type(exc).__name__}")
+    except readiness.INPUT_ERRORS as exc:
+        cli.error(str(exc) or type(exc).__name__)
     print(f"{len(index['files'])} assets, {index['results']['rows']} replayed rows")
     print(index["results"]["board_sha256"])
 
