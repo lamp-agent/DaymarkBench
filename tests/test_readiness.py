@@ -94,7 +94,7 @@ class EvidenceTest(unittest.TestCase):
 
     def test_kit_rehearsals_never_count_as_research_returns(self):
         items = readiness._handoff()
-        for key, module in (("fieldkit", readiness.pilot), ("replication", readiness.replication)):
+        for key, module in {**readiness.handoff.ROLES, "coordinator": readiness.handoff}.items():
             self.assertEqual(items[key]["archive"], module.ARCHIVE)
             self.assertGreater(items[key]["bytes"], 0)
             self.assertEqual(len(items[key]["sha256"]), 64)

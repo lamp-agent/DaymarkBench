@@ -13,15 +13,13 @@ from daymark.live.catalog import digest, ensure
 from daymark.live.runner import read_json, write_new
 from daymark.services.runner import AVAILABLE_CASES
 
-from . import dataset
+from . import dataset, handoff
 from .board.comparisons import menu
-from .board.research import service_cases
+from .board.research import calendar_counts, service_cases
 from .coverage import study as coverage
-from .fieldkit import builder as pilot
 from .panel import identity, matched, recording, recovery
 from .panel import study as panel
 from .publication import receipts
-from .replication import __main__ as replication
 from .workflow_order import archive as order
 from .workflow_order import tables as order_tables
 
@@ -171,19 +169,8 @@ def _order(workflows):
 
 def _handoff():
     """Rebuild both kits, replay the enclosed examples in isolation and check public inputs."""
-    result = {}
     with TemporaryDirectory() as tmp:
-        for name, module in (("fieldkit", pilot), ("replication", replication)):
-            folder = Path(tmp) / name
-            module.build(folder)
-            module.verify(folder)
-            data = (folder / module.ARCHIVE).read_bytes()
-            result[name] = {
-                "guide": f"benchmarks/{name}/README.md",
-                "archive": module.ARCHIVE,
-                "bytes": len(data),
-                "sha256": sha256(data).hexdigest(),
-            }
+        result = handoff.build(Path(tmp) / "kits")
         public = Path(tmp) / "observations"
         dataset.export(public)
         manifest = dataset.verify(public)
@@ -231,6 +218,21 @@ def _paper():
         "pdf_sha256": sha256(data).hexdigest(),
         "text_sha256": sha256(manuscript.encode()).hexdigest(),
         "tables": tables.inventory(tables.check()),
+    }
+
+
+def _priorities():
+    path = FOLDER / "journey/order.json"
+    if not path.is_file():
+        return None
+    report = _signed(path)
+    checked = calendar_counts(report, _signed(FOLDER / "journey/robustness.json"))
+    return {
+        "schedules": len(checked["schedules"]),
+        "decisions": report["decisions"],
+        "sha256": checked["sha256"],
+        "reference": report["reference"],
+        "renewal_sha256": report["renewal_sha256"],
     }
 
 
@@ -301,6 +303,7 @@ def inventory():
         "recovery": _recovery(),
         "workflow_records": workflows,
         "workflow_order": runs,
+        "service_order": _priorities(),
         "paper": research,
         "sdk": published["sdk"],
         "board": published["board"],
@@ -311,7 +314,9 @@ def inventory():
         "handoff": _handoff(),
     }
     missing = [
-        k for k in ("model_panel_sha256", "recovery", "workflow_order") if evidence[k] is None
+        k
+        for k in ("model_panel_sha256", "recovery", "workflow_order", "service_order")
+        if evidence[k] is None
     ]
     body = {
         "format": "daymark-readiness-1",

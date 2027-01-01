@@ -12,10 +12,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from daymark import __version__
 from daymark.live.catalog import digest, ensure
 
-from . import dataset
+from . import dataset, handoff
 from .board.site import site
-from .fieldkit import builder as pilot
-from .replication import __main__ as replication
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "DaymarkBench-Materials.json"
@@ -91,13 +89,7 @@ def _external(criteria):
 
 def _render(base: Path, *, complete: bool) -> Path:
     target = base / "assets"
-    target.mkdir()
-    for module, name in ((pilot, "pilot"), (replication, "replication")):
-        folder = base / name
-        module.build(folder)
-        module.verify(folder)
-        for filename in (module.ARCHIVE, module.CHECKSUM):
-            (folder / filename).rename(target / filename)
+    kits = handoff.build(target)
 
     folder = base / "public"
     dataset.export(folder)
@@ -114,15 +106,16 @@ def _render(base: Path, *, complete: bool) -> Path:
 
         from .workflow_order import tables as order_tables
 
-        handoff = report["evidence"]["handoff"]
-        for key in ("fieldkit", "replication"):
-            item = handoff[key]
+        materials = report["evidence"]["handoff"]
+        for key, built in kits.items():
+            item = materials[key]
             ensure(
-                item["sha256"] == sha256((target / item["archive"]).read_bytes()).hexdigest(),
+                built == item
+                and item["sha256"] == sha256((target / item["archive"]).read_bytes()).hexdigest(),
                 "study kit differs from the evidence inventory",
             )
         ensure(
-            all(public[k] == v for k, v in handoff["observations"].items()),
+            all(public[k] == v for k, v in materials["observations"].items()),
             "public observations differ from the evidence inventory",
         )
 

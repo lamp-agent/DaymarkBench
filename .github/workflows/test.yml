@@ -241,11 +241,25 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/web/node_modules" >> "$GITHUB_ENV"
           chrome="$(command -v google-chrome)"
           echo "DAYMARK_CHROMIUM=$chrome" >> "$GITHUB_ENV"
-      - name: Rehearse withdrawal, timed tasks and reviewing from the distributed files
+      - name: Check local downloads and replay the handoff from the coordinator ZIP
         run: |
-          python -m benchmarks.fieldkit --out runs/pilot
-          python -m zipfile -e runs/pilot/DaymarkBench-Human-Pilot.zip runs/handout
-          node tests/browser/pilot.cjs runs/handout/DaymarkBench-Human-Pilot
+          python -B -m benchmarks.handoff --out runs/kits
+          python -B -m benchmarks.handoff --verify runs/kits
+          work="$RUNNER_TEMP/handout"
+          python -I -S -B -m zipfile -e runs/kits/DaymarkBench-Study-Kits.zip "$work"
+          desk="$work/DaymarkBench-Study-Kits"
+          node tests/browser/handoff.cjs "$desk"
+          for role in Human-Pilot Replication; do
+            python -I -S -B -m zipfile -e "$desk/DaymarkBench-$role.zip" "$work"
+          done
+          node tests/browser/pilot.cjs "$work/DaymarkBench-Human-Pilot"
+          cd "$work/DaymarkBench-Human-Pilot"
+          python -I -S -B pilot.py drill --out ../pilot-drill
+          python -I -S -B pilot.py verify ../pilot-drill --practice \
+            --review ../pilot-drill/synthetic-votes.json --summary ../pilot-drill/summary.json
+          cd "$work/DaymarkBench-Replication"
+          python -I -S -B replicate.py --out ../review
+          python -I -S -B replicate.py exchange drill --out ../drill
       - name: Exercise the complete offline site in English and Chinese
         run: |
           python -m benchmarks.board --out runs/browser-site --complete

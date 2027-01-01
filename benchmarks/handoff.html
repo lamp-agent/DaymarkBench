@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>DaymarkBench · Study kits / 试验与复现材料</title>
+<style>
+article b{overflow-wrap:anywhere}
+:root{--ink:#112e39;--muted:#456165;--leaf:#006a56;--line:#c9d9ce;--mint:#e2ebda;--gold:#d0ab40;--deep:#103b35;--paper:#f8f8f2}
+*{box-sizing:border-box}
+body{margin:0 auto; max-width:1152px; padding:28px 5% 24px; background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+header,footer,.switch,.mark,.checks,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.mark{font-size:20px;letter-spacing:-.5px;color:var(--leaf);gap:9px}
+.mark svg{height:23px;width:23px}
+code,output,.tag{font:14px/1.5 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere}
+button,.choose{font:inherit;color:var(--deep);cursor:pointer;border:1px solid var(--line);border-radius:6px;background:transparent;display:inline-block;padding:7px 14px;font-weight:600;font-size:14px}
+button:hover,.choose:hover,.choose:focus-within{background:var(--mint)}
+a:focus-visible,button:focus-visible,.choose:focus-within,summary:focus-visible{outline:3px solid #cf8925;outline-offset:3px}
+h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;font-weight:500;line-height:1.1;letter-spacing:-.025em;color:var(--deep)}
+h1{font-size:clamp(36px,5vw,59px);margin:14px 0 18px}
+h2{font-size:clamp(27px,3vw,35px);margin:9px 0 15px}
+.intro{padding:38px 0 28px}
+.intro p{max-width:860px;margin:0;color:var(--muted);font-size:17px}
+.tag{font-size:12px;color:var(--leaf);text-transform:uppercase;letter-spacing:.1em;font-weight:bold}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:8px; padding:26px;min-width:0}
+article:last-child{border-top-color:var(--gold)}
+p{margin:0 0 14px}
+.actions{flex-wrap:wrap;justify-content:flex-start;margin:6px 0 20px;row-gap:7px}
+a{color:var(--leaf);font-weight:650;text-underline-offset:3px;overflow-wrap:anywhere}
+a.primary{color:#fff;background:var(--deep);border-radius:6px;padding:9px 13px;line-height:1.35;text-decoration:none}
+a.primary:hover{background:var(--leaf)}
+a.primary::after{content:" ↓"}
+a:not(.primary){font-size:14px}
+.cmd{background:var(--paper);color:var(--deep);border-radius:5px;padding:12px;display:block;white-space:pre-wrap;user-select:all;margin:0 0 12px}
+section{border-top:1px solid var(--line);margin-top:auto;padding-top:16px}
+section code{display:block;max-width:32ch;font-size:14px;user-select:all}
+@media(min-width:851px){@supports(grid-template-rows:subgrid){
+ article{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}
+ .actions,.cmd{align-self:start}
+}}
+.checks{margin-top:13px;justify-content:flex-start;flex-wrap:wrap;gap:10px}
+.choose{color:var(--leaf);position:relative;overflow:hidden}
+input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+output{flex:1 1 150px;font:600 14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted)}
+output[data-state=ok]{color:var(--leaf)}
+output[data-state=no]{color:#9c2d1a}
+aside{border-inline-start:3px solid var(--leaf);padding-left:16px;margin:24px 0}
+aside span,footer{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px}
+html[lang=en] [lang=zh-CN]:not(button),html[lang=zh-CN] [lang=en]:not(button){display:none}
+@media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}article{padding:22px}.intro{padding:28px 0}}
+@media(max-width:570px){body{padding:16px 5%}.mark{font-size:17px;gap:5px}.mark svg{width:18px}.switch,.actions{gap:8px}.switch button{padding:6px 9px}.switch code{display:none}article{padding:20px 16px}footer{flex-wrap:wrap}}
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:white;margin:0;padding:0;font-size:10pt;line-height:1.4}
+ .switch button,.checks{display:none}
+ header{padding-bottom:8pt}
+ .intro{padding:16pt 0}
+ h1{font-size:28pt;margin:4pt 0 9pt}
+ h2{font-size:18pt;margin:4pt 0 8pt}
+ .intro p{font-size:11pt}
+ p{margin-bottom:8pt}
+ .columns{display:block}
+ article{display:block;padding:10pt 14pt;margin-bottom:12pt;break-inside:avoid}
+ .actions{margin:0 0 6pt;gap:12pt}
+ a.primary,a:not(.primary){color:var(--ink);font:10pt monospace;padding:0;background:transparent;text-decoration:none}
+ a.primary::after{content:""}
+ .cmd{margin:0 0 6pt;padding:0;font-size:9pt}
+ section{padding-top:6pt}
+ section code{font-size:9pt;max-width:none}
+ .actions a:not(.primary){font-size:0}
+ .actions a:not(.primary)::after{content:attr(download);font-size:9pt}
+ aside{margin:8pt 0}
+ aside span,footer{font-size:9pt}
+ footer{padding-top:8pt}
+}
+</style>
+</head>
+<body>
+<header>
+ <strong class="mark"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M4 18a12 12 0 1 1 24 0H4ZM0 20h32v3H0zm6 5h20v3H6z"/></svg>DaymarkBench</strong>
+ <div class="switch"><code>v@@VERSION@@</code><button id="language" type="button" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+ <div class="intro">
+ <div class="tag"><span lang="en">Coordinator’s guide</span><span lang="zh-CN">组织者分发指南</span></div>
+ <h1><span lang="en">Who gets which kit?</span><span lang="zh-CN">两套材料，分别交给谁？</span></h1>
+ <p lang="en">Send each recipient the ZIP and checksum in their section. Share the expected SHA-256 separately through a trusted channel. Verify the ZIP before extracting it into a private folder outside Git. Each kit opens with <b>START.html</b>.</p>
+ <p lang="zh-CN">把对应的 ZIP 和校验文件发给接收方。另用可信渠道提供 SHA-256 值。核对无误后，将 ZIP 解压到代码仓库之外的私有目录，打开包内的 <b>START.html</b>。</p>
+ </div>
+ <div class="columns">
+  <article data-kit="fieldkit" data-bytes="@@fieldkit.bytes@@">
+   <div class="tag">01 &nbsp; / &nbsp; <span lang="en">Pilot facilitator</span><span lang="zh-CN">交给试验主持人</span></div>
+   <h2><span lang="en">Human pilot</span><span lang="zh-CN">真人试验包</span></h2>
+   <p lang="en">Only the facilitator needs this ZIP. Give each participant their own worksheet and instructions. Give the independent reviewer only the blinded materials and reviewer instructions.</p><p lang="zh-CN">整包只交给主持人。每位参与者只收自己的题本和说明。独立评审只收盲评材料和评审说明。</p>
+   <div class="actions"><a class="primary" href="@@fieldkit.archive@@" download>@@fieldkit.archive@@</a><a href="@@fieldkit.checksum@@" download><span lang="en">Checksum</span><span lang="zh-CN">校验文件</span></a></div>
+   <code class="cmd">python -I -S -B pilot.py drill --out ../pilot-drill</code>
+   <p lang="en">Practice with four synthetic worksheets and open <b>pilot-drill/OPEN.html</b>. Before recruitment, fix the plan, consent and withdrawal process. Keep the roster digest separately.</p><p lang="zh-CN">先用四份合成题本演练，打开 <b>pilot-drill/OPEN.html</b>。招募前确定方案、同意和撤回流程，正式分组时另存名单摘要。</p>
+   <section>
+    <strong class="tag">SHA-256</strong>
+    <code>@@fieldkit.sha256@@</code>
+    <div class="checks">
+     <label class="choose"><span lang="en">Check ZIP</span><span lang="zh-CN">选择 ZIP 核对</span><input type="file" id="fieldkit" accept=".zip"></label>
+     <output for="fieldkit" data-state="ready" aria-live="polite"></output>
+    </div>
+   </section>
+  </article>
+  <article data-kit="replication" data-bytes="@@replication.bytes@@">
+   <div class="tag">02 &nbsp; / &nbsp; <span lang="en">Replication teams</span><span lang="zh-CN">交给各复现团队</span></div>
+   <h2><span lang="en">Independent replication</span><span lang="zh-CN">独立复现包</span></h2>
+   <p lang="en">Each team starts from the same ZIP on its own. Keep the first run and any discrepancies. Send results through the agreed private channel.</p><p lang="zh-CN">各团队使用同一份 ZIP 独立运行。保留首次记录与差异，通过约定的私有渠道回传结果。</p>
+   <div class="actions"><a class="primary" href="@@replication.archive@@" download>@@replication.archive@@</a><a href="@@replication.checksum@@" download><span lang="en">Checksum</span><span lang="zh-CN">校验文件</span></a></div>
+   <code class="cmd">python -I -S -B replicate.py --out ../review
+python -I -S -B replicate.py exchange drill --out ../drill</code>
+   <p lang="en">Read <b>review/REPORT.md</b> for the offline replay and <b>drill/HANDOFF.md</b> for three blind rounds on public examples. Fresh inference needs a local model.</p><p lang="zh-CN">离线重放结果见 <b>review/REPORT.md</b>。公开题的三轮盲测演练见 <b>drill/HANDOFF.md</b>。重新推理另需本机模型。</p>
+   <section>
+    <strong class="tag">SHA-256</strong>
+    <code>@@replication.sha256@@</code>
+    <div class="checks">
+     <label class="choose"><span lang="en">Check ZIP</span><span lang="zh-CN">选择 ZIP 核对</span><input type="file" id="replication" accept=".zip"></label>
+     <output for="replication" data-state="ready" aria-live="polite"></output>
+    </div>
+   </section>
+  </article>
+ </div>
+ <aside>
+  <b lang="en">Run these commands inside each extracted kit with Python 3.10+ and new output paths.</b>
+  <b lang="zh-CN">请在各自解压后的包内运行命令。使用 Python 3.10 或更高版本，每次选择新的输出目录。</b><br>
+  <span lang="en">The ZIP check stays on this device. A match confirms the bytes against this page. Check the source independently. Keep personal records, answers and unreleased cases out of shared folders.</span>
+  <span lang="zh-CN">所选 ZIP 仅在本机核对。匹配表示内容与本页所列摘要一致，来源仍需独立确认。请勿将人员资料、答案或未公开题目放入共享目录。</span>
+ </aside>
+</main>
+<footer><span lang="en">Rehearsals do not count as participant data or independent team returns.</span><span lang="zh-CN">演练不计入真人数据或独立团队复现结果。</span><code>DaymarkBench v@@VERSION@@</code></footer>
+<script>
+'use strict';
+const root = document.documentElement;
+const language = document.querySelector('#language');
+const notices = {
+  ready: ['Choose the original file.', '请核对原始文件。'],
+  checking: ['Checking…', '正在核对…'],
+  no: ['Mismatch. Stop and confirm the edition.', '文件不匹配。请暂停分发并核实版本。'],
+  manual: ['Check SHA-256 manually.', '请手动核对 SHA-256。'],
+  ok: ['Matches this edition.', '文件与本版一致。']
+};
+function statusOf(output, state) {
+  output.dataset.state = state;
+  output.textContent = notices[state][Number(root.lang === 'zh-CN')];
+}
+function setLang(zh) {
+  root.lang = zh ? 'zh-CN' : 'en';
+  language.lang = zh ? 'en' : 'zh-CN';
+  language.textContent = zh ? 'English' : '简体中文';
+  document.querySelectorAll('output').forEach(el => statusOf(el, el.dataset.state));
+}
+language.addEventListener('click', () => setLang(root.lang === 'en'));
+setLang(navigator.language.toLowerCase().startsWith('zh'));
+for (const card of document.querySelectorAll('article')) {
+  const picker = card.querySelector('input');
+  const output = card.querySelector('output');
+  const expected = card.querySelector('section code').textContent.trim();
+  // Local text links may open in the same tab. Offer the pinned checksum as a download.
+  const checksum = card.querySelector('a[download]:not(.primary)');
+  const archive = card.querySelector('a.primary').getAttribute('href');
+  const content = new Blob([expected + '  ' + archive + '\n'], {type:'application/octet-stream'});
+  checksum.download = checksum.getAttribute('href');
+  checksum.href = URL.createObjectURL(content);
+  let selection = 0;
+  picker.addEventListener('change', async () => {
+    const number = ++selection;
+    const file = picker.files[0];
+    picker.value = '';
+    if (!file) return statusOf(output, 'ready');
+    if (file.size !== Number(card.dataset.bytes)) return statusOf(output, 'no');
+    statusOf(output, 'checking');
+    try {
+      const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()));
+      const actual = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      if (number === selection) statusOf(output, actual === expected ? 'ok' : 'no');
+    } catch {
+      if (number === selection) statusOf(output, 'manual');
+    }
+  });
+}
+</script>
+</body>
+</html>
